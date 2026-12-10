@@ -1,0 +1,10 @@
+import bcrypt
+
+def f1():
+    bcrypt.hashpw(pw, salt)
+
+def f2():
+    bcrypt.checkpw(pw, hashed)
+
+def f3():
+    bcrypt.gensalt(12)

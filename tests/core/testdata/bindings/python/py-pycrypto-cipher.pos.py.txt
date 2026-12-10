@@ -1,0 +1,28 @@
+from Crypto.Cipher import AES, DES, DES3, ARC2, ARC4, Blowfish, PKCS1_OAEP, PKCS1_v1_5, XOR
+
+def f1():
+    AES.new(key, AES.MODE_ECB)
+
+def f2():
+    DES.new(key, DES.MODE_ECB)
+
+def f3():
+    DES3.new(key, DES3.MODE_ECB)
+
+def f4():
+    ARC2.new(key, ARC2.MODE_ECB)
+
+def f5():
+    ARC4.new(key)
+
+def f6():
+    Blowfish.new(key, Blowfish.MODE_ECB)
+
+def f7():
+    PKCS1_OAEP.new(rsa_key)
+
+def f8():
+    PKCS1_v1_5.new(rsa_key)
+
+def f9():
+    XOR.new(key)

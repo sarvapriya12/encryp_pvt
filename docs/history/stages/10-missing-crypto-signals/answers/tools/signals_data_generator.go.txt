@@ -1,0 +1,291 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+
+	. "encrypinv/internal/core/knowledge"
+)
+
+func src(title, url string) Source {
+	return Source{Title: title, URL: url, Accessed: "2026-12-09", Verify: true}
+}
+
+var (
+	cwe295  = src("CWE-295: Improper Certificate Validation", "https://cwe.mitre.org/data/definitions/295.html")
+	cwe319  = src("CWE-319: Cleartext Transmission of Sensitive Information", "https://cwe.mitre.org/data/definitions/319.html")
+	cwe338  = src("CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)", "https://cwe.mitre.org/data/definitions/338.html")
+	cwe347  = src("CWE-347: Improper Verification of Cryptographic Signature", "https://cwe.mitre.org/data/definitions/347.html")
+	rfc8996 = src("RFC 8996: Deprecating TLS 1.0 and TLS 1.1", "https://www.rfc-editor.org/rfc/rfc8996")
+	rfc7568 = src("RFC 7568: Deprecating Secure Sockets Layer Version 3.0", "https://www.rfc-editor.org/rfc/rfc7568")
+	rfc8725 = src("RFC 8725: JSON Web Token Best Current Practices", "https://www.rfc-editor.org/rfc/rfc8725")
+	rfc4513 = src("RFC 4513: LDAP Authentication Methods and Security Mechanisms", "https://www.rfc-editor.org/rfc/rfc4513")
+	rfc4217 = src("RFC 4217: Securing FTP with TLS", "https://www.rfc-editor.org/rfc/rfc4217")
+	rfc2606 = src("RFC 2606: Reserved Top Level DNS Names", "https://www.rfc-editor.org/rfc/rfc2606")
+	rfc6761 = src("RFC 6761: Special-Use Domain Names", "https://www.rfc-editor.org/rfc/rfc6761")
+	rfc5737 = src("RFC 5737: IPv4 Address Blocks Reserved for Documentation", "https://www.rfc-editor.org/rfc/rfc5737")
+	rfc3849 = src("RFC 3849: IPv6 Address Prefix Reserved for Documentation", "https://www.rfc-editor.org/rfc/rfc3849")
+	rfc1122 = src("RFC 1122: Requirements for Internet Hosts (loopback 127/8)", "https://www.rfc-editor.org/rfc/rfc1122")
+	rfc4291 = src("RFC 4291: IP Version 6 Addressing Architecture (::1, ::)", "https://www.rfc-editor.org/rfc/rfc4291")
+	xmlns   = src("Namespaces in XML 1.0 (a namespace name is an identifier, not an address to fetch)", "https://www.w3.org/TR/xml-names/")
+)
+
+func idx(i int) *int { return &i }
+
+func eq(v ...string) SignalTest { return SignalTest{Equals: v} }
+
+func arg(name string, t SignalTest) SignalArg { return SignalArg{Name: name, SignalTest: t} }
+func argAt(i int, t SignalTest) SignalArg     { return SignalArg{Index: idx(i), SignalTest: t} }
+func argAny(t SignalTest) SignalArg           { return SignalArg{SignalTest: t} }
+
+var codeLangs = []string{"go", "python", "java", "c", "cpp", "javascript", "typescript", "rust", "csharp"}
+var allLangs = []string{"go", "python", "java", "c", "cpp", "javascript", "typescript", "rust", "csharp", "config"}
+var jsLangs = []string{"javascript", "typescript"}
+var cfg = []string{"config"}
+var falsy = eq("false", "0", "no", "off")
+
+const hintRe = `(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]`
+
+var codeHosts = []string{"loopback", "documentation", "invalid", "xml-namespaces"}
+var cfgHosts = []string{"loopback", "documentation", "xml-namespaces"}
+
+// urlPatterns: the same three shapes for every plain scheme.
+func urlPatterns(scheme string, conf string) []SignalPattern {
+	t := SignalTest{URLSchemes: []string{scheme}, NotRegex: `(?i)\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)`}
+	return []SignalPattern{
+		{ID: scheme + "-arg-code", Languages: codeLangs, On: []string{"call"}, Args: []SignalArg{argAny(t)}, ExcludeHosts: codeHosts, Confidence: conf,
+			Detail: "a call is given a string that is a plain " + scheme + ":// URL"},
+		{ID: scheme + "-value-code", Languages: codeLangs, On: []string{"config-key", "literal", "constant"}, Value: &t, ExcludeHosts: codeHosts, Confidence: conf,
+			Detail: "a string value is a plain " + scheme + ":// URL"},
+		{ID: scheme + "-value-config", Languages: cfg, On: []string{"config-key"}, Value: &t, ExcludeHosts: cfgHosts, Confidence: conf,
+			Detail: "a configuration value is a plain " + scheme + ":// URL"},
+	}
+}
+
+func main() {
+	f := struct {
+		SchemaVersion int         `json:"schema_version"`
+		HostClasses   []HostClass `json:"host_classes"`
+		Signals       []Signal    `json:"signals"`
+	}{SchemaVersion: 1}
+
+	rb := "2027-12-09"
+	f.HostClasses = []HostClass{
+		{ID: "loopback", Description: "Loopback and unspecified addresses: traffic that never leaves the machine.",
+			Names: []string{"localhost"}, CIDRs: []string{"127.0.0.0/8", "::1/128", "0.0.0.0/32", "::/128"},
+			Sources: []Source{rfc1122, rfc4291, rfc6761}, ReviewBy: rb},
+		{ID: "documentation", Description: "Names and addresses reserved for documentation, examples and tests (RFC 2606, 6761, 5737, 3849). The invalid top-level name is a separate class.",
+			Names:   []string{"example", "example.com", "example.net", "example.org", "test"},
+			CIDRs:   []string{"192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "2001:db8::/32"},
+			Sources: []Source{rfc2606, rfc6761, rfc5737, rfc3849}, ReviewBy: rb},
+		{ID: "invalid", Description: "The invalid top-level name, reserved so that it never resolves (RFC 2606, 6761). Patterns for configuration values do not exclude it: see stages/10-missing-crypto-signals/answers/decisions.md.",
+			Names: []string{"invalid"}, Sources: []Source{rfc2606, rfc6761}, ReviewBy: rb},
+		{ID: "xml-namespaces", Description: "Hosts that XML, schema and licence identifiers conventionally use as names, not as endpoints (a heuristic list, not exhaustive).",
+			Names:   []string{"www.w3.org", "schemas.xmlsoap.org", "schemas.microsoft.com", "schemas.openxmlformats.org", "xmlns.com", "purl.org", "java.sun.com", "xml.apache.org", "maven.apache.org", "www.springframework.org", "ns.adobe.com", "json-schema.org", "www.opengis.net", "www.apache.org", "www.eclipse.org", "xmlpull.org", "docbook.org"},
+			Sources: []Source{xmlns}, ReviewBy: rb},
+	}
+
+	mk := func(s Signal) Signal {
+		s.Candidate = true
+		s.ReviewBy = rb
+		return s
+	}
+
+	http := mk(Signal{ID: "signal-plaintext-http", Title: "Plain http:// endpoint", Kind: "plaintext-transport",
+		Description: "A string that is one whole http:// URL (not loopback, not a reserved example or documentation host, not an XML namespace) is given to a call or stored as a value. The traffic may be unprotected in transit; whether it carries sensitive data is not knowable from the code.",
+		Flags:       []string{"missing-crypto"}, Severity: "medium", Confidence: "medium",
+		Message: "possible missing protection: an http:// endpoint sends data without TLS", Languages: allLangs,
+		Indicators: []string{"http:// URL literal", "http:// URL in a configuration value"},
+		Notes:      "A redirect to https or a local reverse proxy can make a plain http:// URL harmless; the scanner cannot see that.",
+		Sources:    []Source{cwe319}, Patterns: urlPatterns("http", "medium")})
+	ftp := mk(Signal{ID: "signal-plaintext-ftp", Title: "Plain FTP endpoint or client", Kind: "plaintext-transport",
+		Description: "An ftp:// URL, or a plain FTP client class that does not use TLS, is used. FTP sends credentials and data in clear unless it is wrapped in TLS.",
+		Flags:       []string{"missing-crypto"}, Severity: "medium", Confidence: "medium",
+		Message: "possible missing protection: plain FTP sends credentials and data without TLS", Languages: allLangs,
+		Sources: []Source{cwe319, rfc4217},
+		Patterns: append(urlPatterns("ftp", "medium"),
+			SignalPattern{ID: "ftp-client", Languages: []string{"python", "java"}, On: []string{"call"},
+				Symbols: []string{"ftplib.FTP", "org.apache.commons.net.ftp.FTPClient"}, Confidence: "low",
+				Detail: "a plain FTP client is created (the TLS variants are ftplib.FTP_TLS and FTPSClient)"})})
+	telnet := mk(Signal{ID: "signal-plaintext-telnet", Title: "Telnet endpoint or client", Kind: "plaintext-transport",
+		Description: "A telnet:// URL or a Telnet client class is used. Telnet has no encryption.",
+		Flags:       []string{"missing-crypto"}, Severity: "medium", Confidence: "medium",
+		Message: "possible missing protection: telnet sends everything, including credentials, without encryption", Languages: allLangs,
+		Sources: []Source{cwe319},
+		Patterns: append(urlPatterns("telnet", "medium"),
+			SignalPattern{ID: "telnet-client", Languages: []string{"python", "java"}, On: []string{"call"},
+				Symbols: []string{"telnetlib.Telnet", "org.apache.commons.net.telnet.TelnetClient"}, Confidence: "medium",
+				Detail: "a Telnet client is created"})})
+	ldap := mk(Signal{ID: "signal-plaintext-ldap", Title: "Plain ldap:// endpoint", Kind: "plaintext-transport",
+		Description: "An ldap:// URL is used. Plain LDAP sends bind credentials and results in clear unless StartTLS is issued afterwards; ldaps:// is the protected form.",
+		Flags:       []string{"missing-crypto"}, Severity: "low", Confidence: "low",
+		Message: "possible missing protection: an ldap:// endpoint may send bind credentials without TLS", Languages: allLangs,
+		Notes:   "StartTLS on an ldap:// connection is a valid protected setup; the scanner cannot see it, so confidence stays low.",
+		Sources: []Source{rfc4513, cwe319}, Patterns: urlPatterns("ldap", "low")})
+
+	vr := mk(Signal{ID: "signal-tls-verification-disabled", Title: "TLS certificate or hostname verification disabled", Kind: "missing-validation",
+		Description: "A setting or call switches off certificate or hostname verification of a TLS connection (verify=False, InsecureSkipVerify, CERT_NONE, trust-all managers, allow-all hostname verifiers). The peer is then not authenticated.",
+		Flags:       []string{"insecure-config", "missing-crypto"}, Severity: "high", Confidence: "high",
+		Message:   "possible insecure configuration: TLS certificate verification may be disabled",
+		Languages: allLangs,
+		Notes:     "Test code and local development often disable verification on purpose; the finding carries the file context (test, vendored).",
+		Sources:   []Source{cwe295},
+		Patterns: []SignalPattern{
+			{ID: "go-field", Languages: []string{"go"}, On: []string{"config-key"}, Keys: []string{"InsecureSkipVerify"}, Value: &SignalTest{Equals: []string{"true"}}, Detail: "InsecureSkipVerify is true"},
+			{ID: "python-verify-false", Languages: []string{"python"}, On: []string{"call"},
+				Keys:           []string{"get", "post", "put", "patch", "delete", "head", "options", "request", "send", "Session", "Client", "AsyncClient", "PoolManager", "ProxyManager", "urlopen"},
+				RequiresImport: []string{"requests", "httpx", "urllib3", "aiohttp"}, Args: []SignalArg{arg("verify", eq("false"))}, Detail: "verify=False"},
+			{ID: "python-unverified-context", Languages: []string{"python"}, On: []string{"call"}, Symbols: []string{"ssl._create_unverified_context"}, Detail: "an unverified SSL context is created"},
+			{ID: "python-cert-none", Languages: []string{"python"}, On: []string{"call"}, Args: []SignalArg{argAny(eq("*.CERT_NONE", "CERT_NONE"))}, Detail: "CERT_NONE is passed: the peer certificate is not checked"},
+			{ID: "python-check-hostname", Languages: []string{"python"}, On: []string{"config-key"}, Keys: []string{"check_hostname"}, Value: &SignalTest{Equals: []string{"false"}}, Detail: "check_hostname is set to False"},
+			{ID: "python-verify-mode", Languages: []string{"python"}, On: []string{"config-key"}, Keys: []string{"verify_mode"}, Value: &SignalTest{Equals: []string{"*.CERT_NONE", "CERT_NONE"}}, Detail: "verify_mode is set to CERT_NONE"},
+			{ID: "java-lambda-verifier", Languages: []string{"java"}, On: []string{"literal"}, Value: &SignalTest{Equals: []string{"true"}},
+				RawRegex: `^\(\s*\w+\s*,\s*\w+\s*\)\s*->\s*true$`, RequiresImport: []string{"javax.net.ssl.HostnameVerifier", "javax.net.ssl.HttpsURLConnection", "javax.net.ssl.*", "org.apache.http", "okhttp3"}, Confidence: "medium", Evidence: "called",
+				Detail: "a lambda that accepts every host name"},
+			{ID: "java-allow-all-ctor", Languages: []string{"java"}, On: []string{"call"}, Symbols: []string{"*.NoopHostnameVerifier", "*.AllowAllHostnameVerifier"}, Detail: "an allow-all hostname verifier is created"},
+			{ID: "java-allow-all-arg", Languages: []string{"java"}, On: []string{"call"},
+				Args: []SignalArg{argAny(eq("*.NoopHostnameVerifier.INSTANCE", "*.ALLOW_ALL_HOSTNAME_VERIFIER", "*.TrustAllStrategy.INSTANCE"))}, Detail: "an allow-all verifier or trust strategy is passed"},
+			{ID: "java-trust-manager-inline", Languages: []string{"java"}, On: []string{"call"},
+				Symbols: []string{"javax.net.ssl.X509TrustManager", "javax.net.ssl.X509ExtendedTrustManager"}, Confidence: "low",
+				Detail: "an X509TrustManager is implemented inline; a trust-all manager looks like this, a pinning one may too"},
+			{ID: "java-hostname-verifier-inline", Languages: []string{"java"}, On: []string{"call"},
+				Symbols: []string{"javax.net.ssl.HostnameVerifier"}, Confidence: "low",
+				Detail: "a HostnameVerifier is implemented inline; an allow-all one looks like this, a strict one may too"},
+			{ID: "js-reject-unauthorized-field", Languages: jsLangs, On: []string{"config-key"}, Keys: []string{"rejectUnauthorized"}, Value: &SignalTest{Equals: []string{"false", "0"}}, Detail: "rejectUnauthorized is false"},
+			{ID: "js-reject-unauthorized-arg", Languages: jsLangs, On: []string{"call"}, Args: []SignalArg{arg("rejectUnauthorized", eq("false", "0"))}, Detail: "rejectUnauthorized is false"},
+			{ID: "js-reject-unauthorized-object", Languages: jsLangs, On: []string{"call"},
+				Args: []SignalArg{argAny(SignalTest{Regex: `rejectUnauthorized['"]?\s*:\s*(false|0|!1)\b`})}, Detail: "an options object sets rejectUnauthorized to false"},
+			{ID: "js-env-flag", Languages: []string{"javascript", "typescript", "config"}, On: []string{"config-key"}, Keys: []string{"NODE_TLS_REJECT_UNAUTHORIZED"}, Value: &SignalTest{Equals: []string{"0"}}, Detail: "NODE_TLS_REJECT_UNAUTHORIZED is 0"},
+			{ID: "csharp-callback-field", Languages: []string{"csharp"}, On: []string{"config-key"},
+				Keys:  []string{"ServerCertificateCustomValidationCallback", "ServerCertificateValidationCallback", "RemoteCertificateValidationCallback"},
+				Value: &SignalTest{Regex: `=>\s*(\{\s*return\s+)?true\b|DangerousAcceptAnyServerCertificateValidator`}, Detail: "a certificate validation callback accepts every certificate"},
+			{ID: "csharp-callback-arg", Languages: []string{"csharp"}, On: []string{"call"},
+				Args: []SignalArg{argAny(SignalTest{Regex: `=>\s*(\{\s*return\s+)?true\b|DangerousAcceptAnyServerCertificateValidator`})}, Confidence: "medium",
+				Detail: "a certificate validation callback that accepts every certificate is passed"},
+			{ID: "c-set-verify-none", Languages: []string{"c", "cpp"}, On: []string{"call"}, Symbols: []string{"SSL_CTX_set_verify", "SSL_set_verify"},
+				Args: []SignalArg{argAt(1, eq("SSL_VERIFY_NONE", "0"))}, Detail: "SSL_VERIFY_NONE: the peer certificate is not required"},
+			{ID: "c-curl-verify-off", Languages: []string{"c", "cpp"}, On: []string{"call"}, Symbols: []string{"curl_easy_setopt"},
+				Args: []SignalArg{argAt(1, eq("CURLOPT_SSL_VERIFYPEER", "CURLOPT_SSL_VERIFYHOST")), argAt(2, SignalTest{Regex: `^\s*(0[lL]?|false)\s*$`})}, Detail: "libcurl peer or host verification is set to 0"},
+			{ID: "rust-accept-invalid", Languages: []string{"rust"}, On: []string{"call"}, Keys: []string{"danger_accept_invalid_certs", "danger_accept_invalid_hostnames"},
+				Args: []SignalArg{argAny(eq("true"))}, Detail: "invalid certificates or host names are accepted"},
+			{ID: "config-verify-off", Languages: cfg, On: []string{"config-key"}, Fold: true,
+				Keys:  []string{"verify_certificates", "verify_certs", "verify_certificate", "verify_ssl", "ssl_verify", "tls_verify", "verify_tls", "verify_peer", "ssl_verify_peer", "verify_hostname", "check_hostname", "reject_unauthorized", "ssl_verify_certificate"},
+				Value: &falsy, Detail: "a verification setting is switched off"},
+			{ID: "config-skip-verify", Languages: cfg, On: []string{"config-key"}, Fold: true,
+				Keys:  []string{"insecure_skip_verify", "skip_verify", "skip_tls_verify", "tls_skip_verify", "tls_insecure_skip_verify", "insecure_skip_tls_verify", "ssl_no_verify"},
+				Value: &SignalTest{Equals: []string{"true", "1", "yes", "on"}}, Detail: "a setting skips verification"},
+		}})
+
+	oldTLS := mk(Signal{ID: "signal-deprecated-tls-version", Title: "Deprecated TLS or SSL protocol version enabled", Kind: "other",
+		Description: "SSL 2.0, SSL 3.0, TLS 1.0 or TLS 1.1 is selected as a protocol or as a minimum or maximum version (RFC 7568, RFC 8996). Where a library binding already reports the same use as an algorithm finding on the same line, the signal defers to it.",
+		Flags:       []string{"insecure-config", "deprecated"}, Severity: "medium", Confidence: "high", DeferToAlgorithm: true,
+		Message:   "possible insecure configuration: a deprecated TLS or SSL protocol version may be enabled",
+		Languages: allLangs,
+		Sources:   []Source{rfc8996, rfc7568},
+		Patterns: []SignalPattern{
+			{ID: "go-version-field", Languages: []string{"go"}, On: []string{"config-key"}, Keys: []string{"MinVersion", "MaxVersion"}, Value: &SignalTest{Equals: []string{"*.VersionTLS10", "*.VersionTLS11", "*.VersionSSL30"}}, Detail: "a deprecated version constant is set"},
+			{ID: "python-version-arg", Languages: []string{"python"}, On: []string{"call"},
+				Args: []SignalArg{argAny(eq("*.PROTOCOL_SSLv2", "*.PROTOCOL_SSLv3", "*.PROTOCOL_TLSv1", "*.PROTOCOL_TLSv1_1", "*.TLSVersion.SSLv3", "*.TLSVersion.TLSv1", "*.TLSVersion.TLSv1_1"))}, Detail: "a deprecated protocol constant is passed"},
+			{ID: "python-version-attr", Languages: []string{"python"}, On: []string{"config-key"}, Keys: []string{"minimum_version", "maximum_version"},
+				Value: &SignalTest{Equals: []string{"*.TLSVersion.SSLv3", "*.TLSVersion.TLSv1", "*.TLSVersion.TLSv1_1"}}, Detail: "a deprecated version is set"},
+			{ID: "java-get-instance", Languages: []string{"java"}, On: []string{"call"}, Symbols: []string{"javax.net.ssl.SSLContext.getInstance"},
+				Args: []SignalArg{argAt(0, eq("SSL", "SSLv2", "SSLv3", "TLSv1", "TLSv1.1"))}, Detail: "SSLContext.getInstance names a deprecated protocol"},
+			{ID: "java-enabled-protocols", Languages: []string{"java"}, On: []string{"call"}, Keys: []string{"setEnabledProtocols", "setProtocols"},
+				Args: []SignalArg{argAny(SignalTest{Regex: `"(SSLv2|SSLv3|TLSv1|TLSv1\.1)"`})}, Detail: "a deprecated protocol is enabled"},
+			{ID: "js-version-field", Languages: jsLangs, On: []string{"config-key"}, Keys: []string{"minVersion", "maxVersion", "secureProtocol"},
+				Value: &SignalTest{Equals: []string{"TLSv1", "TLSv1.1", "SSLv3", "SSLv2", "TLSv1_method", "TLSv1_1_method", "SSLv3_method", "SSLv2_method"}}, Detail: "a deprecated version is set"},
+			{ID: "js-version-object", Languages: jsLangs, On: []string{"call"},
+				Args: []SignalArg{argAny(SignalTest{Regex: `(minVersion|maxVersion|secureProtocol)['"]?\s*:\s*['"](TLSv1|TLSv1\.1|SSLv3|SSLv2|TLSv1_method|TLSv1_1_method|SSLv3_method)['"]`})}, Detail: "an options object sets a deprecated version"},
+			{ID: "c-method", Languages: []string{"c", "cpp"}, On: []string{"call"},
+				Symbols: []string{"SSLv2_method", "SSLv3_method", "TLSv1_method", "TLSv1_1_method", "SSLv2_client_method", "SSLv3_client_method", "TLSv1_client_method", "TLSv1_1_client_method", "SSLv3_server_method", "TLSv1_server_method", "TLSv1_1_server_method"},
+				Detail:  "a method for a deprecated protocol is requested"},
+			{ID: "c-min-version", Languages: []string{"c", "cpp"}, On: []string{"call"}, Symbols: []string{"SSL_CTX_set_min_proto_version", "SSL_set_min_proto_version", "SSL_CTX_set_max_proto_version"},
+				Args: []SignalArg{argAt(1, eq("SSL3_VERSION", "TLS1_VERSION", "TLS1_1_VERSION"))}, Detail: "a deprecated protocol version bound is set"},
+			{ID: "csharp-protocol", Languages: []string{"csharp"}, On: []string{"call"},
+				Args: []SignalArg{argAny(eq("*.SslProtocols.Ssl2", "*.SslProtocols.Ssl3", "*.SslProtocols.Tls", "*.SslProtocols.Tls11", "*.SecurityProtocolType.Ssl3", "*.SecurityProtocolType.Tls", "*.SecurityProtocolType.Tls11"))}, Detail: "a deprecated protocol is passed"},
+			{ID: "csharp-field", Languages: []string{"csharp"}, On: []string{"config-key"}, Keys: []string{"SslProtocols", "SecurityProtocol", "EnabledSslProtocols"},
+				Value: &SignalTest{Equals: []string{"*.SslProtocols.Ssl2", "*.SslProtocols.Ssl3", "*.SslProtocols.Tls", "*.SslProtocols.Tls11", "*.SecurityProtocolType.Ssl3", "*.SecurityProtocolType.Tls", "*.SecurityProtocolType.Tls11"}}, Detail: "a deprecated protocol is set"},
+			{ID: "config-protocol-list", Languages: cfg, On: []string{"config-key"}, Fold: true,
+				Keys:  []string{"ssl_protocols", "sslprotocol", "ssl_enabled_protocols", "enabled_protocols", "https_protocols", "ssl_protocol_list"},
+				Value: &SignalTest{Tokens: []string{"SSLv2", "SSLv3", "TLSv1", "TLSv1.0", "TLSv1.1", "+SSLv2", "+SSLv3", "+TLSv1", "+TLSv1.1", "TLS1.0", "TLS1.1", "TLS1", "SSL3", "SSL2"}}, Detail: "a deprecated protocol is in the enabled list"},
+			{ID: "config-min-version", Languages: cfg, On: []string{"config-key"}, Fold: true,
+				Keys:  []string{"ssl_min_protocol_version", "minprotocol", "tls_min_version", "minimum_tls_version", "min_tls_version", "ssl_protocol", "tls_version", "ssl_version"},
+				Value: &SignalTest{Equals: []string{"SSLv2", "SSLv3", "TLSv1", "TLSv1.0", "TLSv1.1", "TLS1.0", "TLS1.1", "TLS_1_0", "TLS_1_1", "TLSv1_0", "TLSv1_1", "1.0", "1.1", "TLS1", "SSL3", "tls10", "tls11"}}, Detail: "a deprecated version is the configured protocol or minimum"},
+			{ID: "config-generic-version", Languages: cfg, On: []string{"config-key"}, Fold: true, SymbolRegex: `(?i)(ssl|tls)`,
+				Keys:  []string{"protocol", "min_version", "minimum_version", "max_version", "maximum_version", "version", "protocols"},
+				Value: &SignalTest{Tokens: []string{"SSLv2", "SSLv3", "TLSv1", "TLSv1.0", "TLSv1.1", "TLS1.0", "TLS1.1", "TLS_1_0", "TLS_1_1", "1.0", "1.1", "TLS1", "SSL3"}}, Detail: "a deprecated version is the configured protocol or minimum"},
+		}})
+
+	jwt := mk(Signal{ID: "signal-jwt-alg-none", Title: "JWT with algorithm none", Kind: "missing-integrity",
+		Description: "A JWT library is asked to sign or accept tokens with the algorithm none, which means unsigned tokens (RFC 8725 section 3.1). Where a library binding already reports the same call on the same line, the signal defers to it.",
+		Flags:       []string{"insecure-config", "weak"}, Severity: "high", Confidence: "high", Primitive: "signature", DeferToAlgorithm: true,
+		Message:   "possible insecure configuration: JWT algorithm none produces or accepts unsigned tokens",
+		Languages: allLangs,
+		Notes:     "Algorithm-confusion risks (an RS256 public key used as an HS256 secret) are not nominated: the corpus has no label for them and the call alone does not show them.",
+		Sources:   []Source{rfc8725, cwe347},
+		Patterns: []SignalPattern{
+			{ID: "python-algorithm", Languages: []string{"python"}, On: []string{"call"}, RequiresImport: []string{"jwt", "jose", "authlib", "jwcrypto", "python_jwt"},
+				Args: []SignalArg{arg("algorithm", eq("none"))}, Detail: "algorithm is none"},
+			{ID: "python-algorithms-list", Languages: []string{"python"}, On: []string{"call"}, RequiresImport: []string{"jwt", "jose", "authlib", "jwcrypto", "python_jwt"},
+				Args: []SignalArg{arg("algorithms", SignalTest{Regex: `(?i)['"]none['"]`})}, Detail: "none is an accepted algorithm"},
+			{ID: "js-algorithm-field", Languages: jsLangs, On: []string{"config-key"}, Keys: []string{"algorithm", "alg"}, RequiresImport: []string{"jsonwebtoken", "jose", "jws", "jwt-simple", "njwt", "fast-jwt"},
+				Value: &SignalTest{Equals: []string{"none"}}, Detail: "algorithm is none"},
+			{ID: "js-algorithm-object", Languages: jsLangs, On: []string{"call"}, RequiresImport: []string{"jsonwebtoken", "jose", "jws", "jwt-simple", "njwt", "fast-jwt"},
+				Args: []SignalArg{argAny(SignalTest{Regex: `(?i)\balg(orithm)?s?['"]?\s*:\s*\[?\s*['"]none['"]`})}, Detail: "an options object sets the algorithm to none"},
+			{ID: "go-method", Languages: []string{"go"}, On: []string{"call"}, Args: []SignalArg{argAny(eq("*.SigningMethodNone", "*.UnsafeAllowNoneSignatureType"))}, Detail: "the none signing method is used"},
+			{ID: "java-none", Languages: []string{"java"}, On: []string{"call"}, Symbols: []string{"com.auth0.jwt.algorithms.Algorithm.none"}, Detail: "Algorithm.none() is used"},
+			{ID: "java-none-arg", Languages: []string{"java"}, On: []string{"call"}, Args: []SignalArg{argAny(eq("*.SignatureAlgorithm.NONE"))}, Detail: "SignatureAlgorithm.NONE is used"},
+			{ID: "config-algorithm", Languages: cfg, On: []string{"config-key"}, Fold: true, SymbolRegex: `(?i)(jwt|jws|jose|token)`,
+				Keys: []string{"algorithm", "alg", "jwt_algorithm", "signing_algorithm", "signature_algorithm", "jws_algorithm"}, Value: &SignalTest{Equals: []string{"none"}}, Detail: "the configured algorithm is none"},
+		}})
+
+	rng := mk(Signal{ID: "signal-weak-randomness", Title: "Non-cryptographic random generator in security-looking code", Kind: "weak-randomness",
+		Description: "A call to a general-purpose random generator (math/rand, random, java.util.Random, Math.random, rand) sits in code whose function name or source text looks security related (token, nonce, secret, password, salt, session, key, iv). Only the name hint ties the call to a security use: the data flow is not followed. Where a library binding already reports the same call as a weak algorithm finding, the signal defers to it.",
+		Flags:       []string{"missing-crypto", "weak"}, Severity: "low", Confidence: "low", Primitive: "drbg", DeferToAlgorithm: true,
+		Message:   "possible missing protection: a non-cryptographic random generator may produce a security value",
+		Languages: codeLangs,
+		Notes:     "Conservative on purpose: it needs both a generator call and a security-looking name, never rises above low confidence, and is dropped where the algorithm engine already flags the generator.",
+		Sources:   []Source{cwe338},
+		Patterns: []SignalPattern{
+			{ID: "python-random", Languages: []string{"python"}, On: []string{"call"}, Hint: &SignalHint{FunctionRegex: hintRe, RawRegex: hintRe},
+				Symbols: []string{"random.random", "random.randint", "random.randrange", "random.choice", "random.choices", "random.getrandbits", "random.randbytes", "random.sample", "random.shuffle", "random.uniform"}, Detail: "the random module is not a cryptographic generator"},
+			{ID: "go-math-rand", Languages: []string{"go"}, On: []string{"call"}, Hint: &SignalHint{FunctionRegex: hintRe, RawRegex: hintRe},
+				SymbolRegex: `^math/rand(/v2)?\.[A-Z]`, Detail: "math/rand is not a cryptographic generator"},
+			{ID: "java-random", Languages: []string{"java"}, On: []string{"call"}, Hint: &SignalHint{FunctionRegex: hintRe, RawRegex: hintRe},
+				Symbols: []string{"java.util.Random", "java.lang.Math.random", "Math.random", "java.util.concurrent.ThreadLocalRandom.current"}, Detail: "java.util.Random and Math.random are not cryptographic generators"},
+			{ID: "js-math-random", Languages: jsLangs, On: []string{"call"}, Hint: &SignalHint{FunctionRegex: hintRe, RawRegex: hintRe},
+				Symbols: []string{"Math.random"}, Detail: "Math.random is not a cryptographic generator"},
+			{ID: "c-rand", Languages: []string{"c", "cpp"}, On: []string{"call"}, Hint: &SignalHint{FunctionRegex: hintRe, RawRegex: hintRe},
+				Symbols: []string{"rand", "srand", "random", "drand48", "lrand48", "mrand48", "std::rand"}, Detail: "the C library generator is not cryptographic"},
+			{ID: "csharp-random", Languages: []string{"csharp"}, On: []string{"call"}, Hint: &SignalHint{FunctionRegex: hintRe, RawRegex: hintRe},
+				Symbols: []string{"System.Random", "Random"}, Detail: "System.Random is not a cryptographic generator"},
+		}})
+
+	listener := mk(Signal{ID: "signal-cleartext-listener-config", Title: "Plain HTTP listener or TLS switched off in configuration", Kind: "plaintext-transport",
+		Description: "A server configuration listens on port 80 without TLS, or switches TLS off (ssl.enabled=false and similar). A listener that only redirects to https is low risk.",
+		Flags:       []string{"missing-crypto"}, Severity: "low", Confidence: "low",
+		Message: "possible missing protection: a configured listener may serve cleartext HTTP", Languages: cfg,
+		Notes:   "A plain listener that only redirects to https is a common, safe setup; the scanner cannot tell, so confidence stays low.",
+		Sources: []Source{cwe319},
+		Patterns: []SignalPattern{
+			{ID: "listen-80", Languages: cfg, On: []string{"config-key"}, Keys: []string{"listen"}, Value: &SignalTest{Regex: `(^|:|\s)80(\s|;|$)`, NotRegex: `(?i)\b(ssl|quic|http3)\b`}, Detail: "a listener on port 80 without ssl"},
+			{ID: "tls-enabled-off", Languages: cfg, On: []string{"config-key"}, Fold: true, SymbolRegex: `(?i)(^|\.)(ssl|tls|https)\.enabled$`, Keys: []string{"enabled"}, Value: &falsy, Detail: "ssl or tls is switched off"},
+			{ID: "use-tls-off", Languages: cfg, On: []string{"config-key"}, Fold: true,
+				Keys:  []string{"use_ssl", "use_tls", "enable_ssl", "enable_tls", "ssl_enabled", "tls_enabled", "require_ssl", "require_tls", "force_ssl", "force_https", "https_only", "ssl_required", "tls_required"},
+				Value: &falsy, Detail: "a setting that turns TLS on is switched off"},
+		}})
+
+	f.Signals = []Signal{http, ftp, telnet, ldap, vr, oldTLS, jwt, rng, listener}
+
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetIndent("", "  ")
+	enc.SetEscapeHTML(false)
+	if err := enc.Encode(f); err != nil {
+		panic(err)
+	}
+	if err := os.WriteFile(os.Args[1], buf.Bytes(), 0o644); err != nil {
+		panic(err)
+	}
+}

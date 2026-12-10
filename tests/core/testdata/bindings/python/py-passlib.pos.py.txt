@@ -1,0 +1,37 @@
+from passlib.hash import bcrypt, argon2, scrypt, pbkdf2_sha1, pbkdf2_sha256, pbkdf2_sha512
+
+def f1():
+    bcrypt.hash(pw)
+
+def f2():
+    bcrypt.verify(pw, h)
+
+def f3():
+    argon2.hash(pw)
+
+def f4():
+    argon2.verify(pw, h)
+
+def f5():
+    scrypt.hash(pw)
+
+def f6():
+    scrypt.verify(pw, h)
+
+def f7():
+    pbkdf2_sha1.hash(pw)
+
+def f8():
+    pbkdf2_sha1.verify(pw, h)
+
+def f9():
+    pbkdf2_sha256.hash(pw)
+
+def f10():
+    pbkdf2_sha256.verify(pw, h)
+
+def f11():
+    pbkdf2_sha512.hash(pw)
+
+def f12():
+    pbkdf2_sha512.verify(pw, h)

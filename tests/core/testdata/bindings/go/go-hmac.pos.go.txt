@@ -1,0 +1,9 @@
+package fixture
+
+import (
+	"crypto/hmac"
+)
+
+func f1() {
+	m := hmac.New(h, key)
+}

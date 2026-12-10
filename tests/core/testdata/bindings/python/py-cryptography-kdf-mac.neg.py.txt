@@ -1,0 +1,67 @@
+from cryptography.hazmat.primitives.kdf import pbkdf2, scrypt, hkdf, kbkdf, argon2
+from cryptography.hazmat.primitives import hmac, cmac, keywrap
+from cryptography.hazmat.primitives import poly1305
+import lookalike
+
+def f1():
+    pbkdf2.PBKDF2(h, 32, salt, 1)
+
+def f2():
+    argon2.Argon2(salt=s)
+
+def f3():
+    hmac.HMACX(key, h)
+
+def f4():
+    hmac.compare_digest(a, b)
+
+def f5():
+    lookalike.PBKDF2HMAC(x)
+
+def f6():
+    lookalike.Scrypt(x)
+
+def f7():
+    lookalike.HKDF(x)
+
+def f8():
+    lookalike.HKDFExpand(x)
+
+def f9():
+    lookalike.KBKDFHMAC(x)
+
+def f10():
+    lookalike.KBKDFCMAC(x)
+
+def f11():
+    lookalike.Argon2id(x)
+
+def f12():
+    lookalike.Argon2i(x)
+
+def f13():
+    lookalike.Argon2d(x)
+
+def f14():
+    lookalike.HMAC(x)
+
+def f15():
+    lookalike.CMAC(x)
+
+def f16():
+    lookalike.Poly1305(x)
+
+def f17():
+    lookalike.aes_key_wrap(x)
+
+def f18():
+    lookalike.aes_key_unwrap(x)
+
+def f19():
+    # pbkdf2.PBKDF2HMAC(h, 32, salt, 600000)
+
+def f20():
+    PBKDF2HMAC = 1
+
+def f21():
+    x = 'pbkdf2.PBKDF2HMAC(h, 32, salt, 600000)'

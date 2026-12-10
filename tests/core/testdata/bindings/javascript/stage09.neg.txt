@@ -1,0 +1,2 @@
+const fake = {};
+fake.createHash("sha3-256");

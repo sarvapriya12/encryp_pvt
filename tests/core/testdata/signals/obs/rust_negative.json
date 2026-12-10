@@ -1,0 +1,4 @@
+[
+ {"kind":"call","lang":"rust","line":3,"function":"verify","symbol":"reqwest::ClientBuilder::new().danger_accept_invalid_certs","args":[{"kind":"literal","value":"false","lit_type":"bool"}],"raw":"reqwest::ClientBuilder::new().danger_accept_invalid_certs(false)"},
+ {"kind":"call","lang":"rust","line":5,"function":"other","symbol":"builder.timeout","args":[{"kind":"literal","value":"true","lit_type":"bool"}],"raw":"builder.timeout(true)"}
+]

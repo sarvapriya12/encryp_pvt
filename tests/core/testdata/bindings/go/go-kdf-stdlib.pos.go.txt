@@ -1,0 +1,22 @@
+package fixture
+
+import (
+	"crypto/pbkdf2"
+	"crypto/hkdf"
+)
+
+func f1() {
+	k, _ := pbkdf2.Key(h, pw, salt, 600000, 32)
+}
+
+func f2() {
+	k, _ := hkdf.Key(h, secret, salt, info, 32)
+}
+
+func f3() {
+	k, _ := hkdf.Extract(h, secret, salt)
+}
+
+func f4() {
+	k, _ := hkdf.Expand(h, prk, info, 32)
+}

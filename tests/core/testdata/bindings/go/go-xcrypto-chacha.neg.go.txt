@@ -1,0 +1,34 @@
+package fixture
+
+import (
+	"golang.org/x/crypto/chacha20poly1305"
+	"golang.org/x/crypto/chacha20"
+	chacha8 "example.com/chacha8"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	a, _ := chacha20poly1305.NewY(key)
+}
+
+func f2() {
+	a, _ := chacha8.New(key)
+}
+
+func f3() {
+	lookalike.New(key)
+}
+
+func f4() {
+	lookalike.NewX(key)
+}
+
+func f5() {
+	lookalike.NewUnauthenticatedCipher(key, nonce)
+}
+
+func f6() {
+	// a, _ := chacha20poly1305.New(key)
+	New := 1
+	_ = "a, _ := chacha20poly1305.New(key)"
+}

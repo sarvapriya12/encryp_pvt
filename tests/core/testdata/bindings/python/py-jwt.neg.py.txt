@@ -1,0 +1,31 @@
+import jwt
+from jose import jwt as josejwt
+import myjwt
+import lookalike
+
+def f1():
+    jwt.decode(token, key, algorithms=["HS256"])
+
+def f2():
+    jwt.get_unverified_header(token)
+
+def f3():
+    jwt.encode(payload, key, algorithm="HS256-ish")
+
+def f4():
+    myjwt.encode(payload, key, algorithm="HS256")
+
+def f5():
+    lookalike.encode(x)
+
+def f6():
+    lookalike.encode(x)
+
+def f7():
+    # jwt.encode(payload, key, algorithm="HS256")
+
+def f8():
+    encode = 1
+
+def f9():
+    x = 'jwt.encode(payload, key, algorithm="HS256")'

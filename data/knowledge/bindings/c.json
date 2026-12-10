@@ -1,0 +1,2582 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "c-evp-aes-128-ecb",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_128_ecb",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "EVP_aes_128_ecb()",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "EVP_aes_128_ecb_ex()",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-256-gcm",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_256_gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "EVP_aes_256_gcm(...)",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-des-ede3-cbc",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_des_ede3_cbc",
+      "role": "encrypt",
+      "entity": "3DES",
+      "states": {
+        "mode": "CBC"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "EVP_des_ede3_cbc(...)",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-md5",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "MD5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "MD5(...)",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha1",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "SHA1(...)",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha256",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "SHA256(...)",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha3-256",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha3_256",
+      "role": "hash",
+      "entity": "SHA3-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "EVP_sha3_256(...)",
+            "expect": "SHA3-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-rsa-generate-key-ex",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "RSA_generate_key_ex",
+      "role": "sign",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 1,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "RSA_generate_key_ex(...)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-rand-bytes",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "RAND_bytes",
+      "role": "rng",
+      "entity": "OpenSSL-RAND",
+      "tests": {
+        "positive": [
+          {
+            "code": "RAND_bytes(...)",
+            "expect": "OpenSSL-RAND"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-pkey-ctx-new-from-name",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_PKEY_CTX_new_from_name",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 1,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "EVP_PKEY_CTX_new_from_name(NULL, \"ML-KEM-768\", NULL)",
+            "expect": "ML-KEM-768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-128-cbc",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_128_cbc",
+      "role": "encrypt",
+      "entity": "AES-CBC",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "EVP_aes_128_cbc()",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "EVP_aes_128_cbc_ex()",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_EncryptInit/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-md4",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_md4",
+      "role": "hash",
+      "entity": "MD4",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_md4(); }",
+            "expect": "MD4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_md4(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-md5",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_md5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_md5(); }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_md5(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha1",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_sha1(); }",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_sha1(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha224",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha224",
+      "role": "hash",
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_sha224(); }",
+            "expect": "SHA-224"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_sha224(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha256",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_sha256(); }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_sha256(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha384",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha384",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_sha384(); }",
+            "expect": "SHA-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_sha384(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha512",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha512",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_sha512(); }",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_sha512(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha3-384",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha3_384",
+      "role": "hash",
+      "entity": "SHA3-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_sha3_384(); }",
+            "expect": "SHA3-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_sha3_384(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-sha3-512",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_sha3_512",
+      "role": "hash",
+      "entity": "SHA3-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_sha3_512(); }",
+            "expect": "SHA3-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_sha3_512(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-ripemd160",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_ripemd160",
+      "role": "hash",
+      "entity": "RIPEMD-160",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_ripemd160(); }",
+            "expect": "RIPEMD-160"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_ripemd160(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-md4",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "MD4",
+      "role": "hash",
+      "entity": "MD4",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { MD4(); }",
+            "expect": "MD4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_MD4(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-md5-init",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "MD5_Init",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { MD5_Init(); }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_MD5_Init(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha1-init",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA1_Init",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { SHA1_Init(); }",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_SHA1_Init(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha224",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA224",
+      "role": "hash",
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { SHA224(); }",
+            "expect": "SHA-224"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_SHA224(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha256-init",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA256_Init",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { SHA256_Init(); }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_SHA256_Init(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha384",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA384",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { SHA384(); }",
+            "expect": "SHA-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_SHA384(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha512",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA512",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { SHA512(); }",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_SHA512(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-sha512-init",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "SHA512_Init",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { SHA512_Init(); }",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_SHA512_Init(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-ripemd160",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "RIPEMD160",
+      "role": "hash",
+      "entity": "RIPEMD-160",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { RIPEMD160(); }",
+            "expect": "RIPEMD-160"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_RIPEMD160(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-128-gcm",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_128_gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_128_gcm(); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_128_gcm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-128-ctr",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_128_ctr",
+      "role": "encrypt",
+      "entity": "AES-CTR",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_128_ctr(); }",
+            "expect": "AES-CTR"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_128_ctr(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-128-ccm",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_128_ccm",
+      "role": "encrypt",
+      "entity": "AES-CCM",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_128_ccm(); }",
+            "expect": "AES-CCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_128_ccm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-192-ecb",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_192_ecb",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_192_ecb(); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_192_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-192-cbc",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_192_cbc",
+      "role": "encrypt",
+      "entity": "AES-CBC",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_192_cbc(); }",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_192_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-192-gcm",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_192_gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_192_gcm(); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_192_gcm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-192-ctr",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_192_ctr",
+      "role": "encrypt",
+      "entity": "AES-CTR",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_192_ctr(); }",
+            "expect": "AES-CTR"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_192_ctr(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-192-ccm",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_192_ccm",
+      "role": "encrypt",
+      "entity": "AES-CCM",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_192_ccm(); }",
+            "expect": "AES-CCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_192_ccm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-256-ecb",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_256_ecb",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_256_ecb(); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_256_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-256-cbc",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_256_cbc",
+      "role": "encrypt",
+      "entity": "AES-CBC",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_256_cbc(); }",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_256_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-256-ctr",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_256_ctr",
+      "role": "encrypt",
+      "entity": "AES-CTR",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_256_ctr(); }",
+            "expect": "AES-CTR"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_256_ctr(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-aes-256-ccm",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_aes_256_ccm",
+      "role": "encrypt",
+      "entity": "AES-CCM",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_aes_256_ccm(); }",
+            "expect": "AES-CCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_aes_256_ccm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-des-ecb",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_des_ecb",
+      "role": "encrypt",
+      "entity": "DES",
+      "states": {
+        "mode": "ECB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_des_ecb(); }",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_des_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-des-cbc",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_des_cbc",
+      "role": "encrypt",
+      "entity": "DES",
+      "states": {
+        "mode": "CBC"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_des_cbc(); }",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_des_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-des-ede3-ecb",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_des_ede3_ecb",
+      "role": "encrypt",
+      "entity": "3DES",
+      "states": {
+        "mode": "ECB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_des_ede3_ecb(); }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_des_ede3_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-rc4",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_rc4",
+      "role": "encrypt",
+      "entity": "RC4",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_rc4(); }",
+            "expect": "RC4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_rc4(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-bf-cbc",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_bf_cbc",
+      "role": "encrypt",
+      "entity": "Blowfish",
+      "states": {
+        "mode": "CBC"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_bf_cbc(); }",
+            "expect": "Blowfish"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_bf_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-bf-ecb",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_bf_ecb",
+      "role": "encrypt",
+      "entity": "Blowfish",
+      "states": {
+        "mode": "ECB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_bf_ecb(); }",
+            "expect": "Blowfish"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_bf_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-chacha20-poly1305",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_chacha20_poly1305",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_chacha20_poly1305(); }",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_chacha20_poly1305(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-des-ecb-encrypt",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "DES_ecb_encrypt",
+      "role": "encrypt",
+      "entity": "DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { DES_ecb_encrypt(); }",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_DES_ecb_encrypt(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-des-ncbc-encrypt",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "DES_ncbc_encrypt",
+      "role": "encrypt",
+      "entity": "DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { DES_ncbc_encrypt(); }",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_DES_ncbc_encrypt(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-rc4-set-key",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "RC4_set_key",
+      "role": "encrypt",
+      "entity": "RC4",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { RC4_set_key(); }",
+            "expect": "RC4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_RC4_set_key(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-bf-set-key",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "BF_set_key",
+      "role": "encrypt",
+      "entity": "Blowfish",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { BF_set_key(); }",
+            "expect": "Blowfish"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_BF_set_key(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-aes-set-encrypt-key",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "AES_set_encrypt_key",
+      "role": "encrypt",
+      "entity": "AES",
+      "params": [
+        {
+          "arg": 1,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { AES_set_encrypt_key(k, 128, &s); }",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_AES_set_encrypt_key(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-aes-set-decrypt-key",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "AES_set_decrypt_key",
+      "role": "encrypt",
+      "entity": "AES",
+      "params": [
+        {
+          "arg": 1,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { AES_set_decrypt_key(k, 128, &s); }",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_AES_set_decrypt_key(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-rsa-generate-key",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "RSA_generate_key",
+      "role": "sign",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { RSA_generate_key(2048, 3, 0, 0); }",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_RSA_generate_key(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-pkcs5-pbkdf2-hmac",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "PKCS5_PBKDF2_HMAC",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "params": [
+        {
+          "arg": 4,
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { PKCS5_PBKDF2_HMAC(p, n, s, m, 1000, md, 32, o); }",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_PKCS5_PBKDF2_HMAC(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-pkcs5-pbkdf2-hmac-sha1",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "PKCS5_PBKDF2_HMAC_SHA1",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "params": [
+        {
+          "arg": 4,
+          "as": "iterations"
+        }
+      ],
+      "states": {
+        "hash": "SHA-1"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { PKCS5_PBKDF2_HMAC_SHA1(p, n, s, m, 1000, 32, o); }",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_PKCS5_PBKDF2_HMAC_SHA1(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-hmac",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "HMAC",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { HMAC(EVP_sha256(), k, n, d, m, o, &l); }",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_HMAC(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-md-fetch",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_MD_fetch",
+      "role": "hash",
+      "entity_from": {
+        "arg": 1,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_MD_fetch(NULL, \"SHA256\", NULL); }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_MD_fetch(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-get-digestbyname",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_get_digestbyname",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_get_digestbyname(\"md5\"); }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_get_digestbyname(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-cipher-fetch",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_CIPHER_fetch",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 1,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_CIPHER_fetch(NULL, \"AES-256-GCM\", NULL); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_CIPHER_fetch(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-evp-get-cipherbyname",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_get_cipherbyname",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_get_cipherbyname(\"AES-128-CBC\"); }",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_get_cipherbyname(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3 manual pages",
+          "url": "https://docs.openssl.org/3.0/man3/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-crypto-sign-detached",
+      "language": "c",
+      "library": "libsodium",
+      "symbol": "crypto_sign_detached",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { crypto_sign_detached(); }",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_crypto_sign_detached(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libsodium documentation",
+          "url": "https://doc.libsodium.org/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-crypto-sign-keypair",
+      "language": "c",
+      "library": "libsodium",
+      "symbol": "crypto_sign_keypair",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { crypto_sign_keypair(); }",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_crypto_sign_keypair(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libsodium documentation",
+          "url": "https://doc.libsodium.org/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-crypto-aead-xchacha20poly1305-ietf-encrypt",
+      "language": "c",
+      "library": "libsodium",
+      "symbol": "crypto_aead_xchacha20poly1305_ietf_encrypt",
+      "role": "encrypt",
+      "entity": "XChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { crypto_aead_xchacha20poly1305_ietf_encrypt(); }",
+            "expect": "XChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_crypto_aead_xchacha20poly1305_ietf_encrypt(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libsodium documentation",
+          "url": "https://doc.libsodium.org/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-crypto-aead-chacha20poly1305-ietf-encrypt",
+      "language": "c",
+      "library": "libsodium",
+      "symbol": "crypto_aead_chacha20poly1305_ietf_encrypt",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { crypto_aead_chacha20poly1305_ietf_encrypt(); }",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_crypto_aead_chacha20poly1305_ietf_encrypt(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libsodium documentation",
+          "url": "https://doc.libsodium.org/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-crypto-scalarmult-curve25519",
+      "language": "c",
+      "library": "libsodium",
+      "symbol": "crypto_scalarmult_curve25519",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { crypto_scalarmult_curve25519(); }",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_crypto_scalarmult_curve25519(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libsodium documentation",
+          "url": "https://doc.libsodium.org/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-openssl-EVP-BytesToKey",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_BytesToKey",
+      "role": "kdf",
+      "entity": "EVP_BytesToKey",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_BytesToKey(c, m, s, d, 8, 1, k, v); }",
+            "expect": "EVP_BytesToKey"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_BytesToKey(c); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual: EVP_BytesToKey",
+          "url": "https://docs.openssl.org/master/man3/EVP_BytesToKey/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libargon2-argon2i-hash-raw",
+      "language": "c",
+      "library": "libargon2",
+      "symbol": "argon2i_hash_raw",
+      "role": "kdf",
+      "entity": "Argon2i",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { argon2i_hash_raw(2, 65536, 1, d, 8, s, 16, k, 32); }",
+            "expect": "Argon2i"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_argon2i_hash_raw(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Argon2 reference implementation, include/argon2.h",
+          "url": "https://raw.githubusercontent.com/P-H-C/phc-winner-argon2/master/include/argon2.h",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libargon2-argon2i-hash-encoded",
+      "language": "c",
+      "library": "libargon2",
+      "symbol": "argon2i_hash_encoded",
+      "role": "kdf",
+      "entity": "Argon2i",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { argon2i_hash_encoded(2, 65536, 1, d, 8, s, 16, k, 32); }",
+            "expect": "Argon2i"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_argon2i_hash_encoded(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Argon2 reference implementation, include/argon2.h",
+          "url": "https://raw.githubusercontent.com/P-H-C/phc-winner-argon2/master/include/argon2.h",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libargon2-argon2d-hash-raw",
+      "language": "c",
+      "library": "libargon2",
+      "symbol": "argon2d_hash_raw",
+      "role": "kdf",
+      "entity": "Argon2d",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { argon2d_hash_raw(2, 65536, 1, d, 8, s, 16, k, 32); }",
+            "expect": "Argon2d"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_argon2d_hash_raw(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Argon2 reference implementation, include/argon2.h",
+          "url": "https://raw.githubusercontent.com/P-H-C/phc-winner-argon2/master/include/argon2.h",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libargon2-argon2d-hash-encoded",
+      "language": "c",
+      "library": "libargon2",
+      "symbol": "argon2d_hash_encoded",
+      "role": "kdf",
+      "entity": "Argon2d",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { argon2d_hash_encoded(2, 65536, 1, d, 8, s, 16, k, 32); }",
+            "expect": "Argon2d"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_argon2d_hash_encoded(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Argon2 reference implementation, include/argon2.h",
+          "url": "https://raw.githubusercontent.com/P-H-C/phc-winner-argon2/master/include/argon2.h",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libargon2-argon2id-hash-raw",
+      "language": "c",
+      "library": "libargon2",
+      "symbol": "argon2id_hash_raw",
+      "role": "kdf",
+      "entity": "Argon2id",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { argon2id_hash_raw(2, 65536, 1, d, 8, s, 16, k, 32); }",
+            "expect": "Argon2id"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_argon2id_hash_raw(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Argon2 reference implementation, include/argon2.h",
+          "url": "https://raw.githubusercontent.com/P-H-C/phc-winner-argon2/master/include/argon2.h",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libargon2-argon2id-hash-encoded",
+      "language": "c",
+      "library": "libargon2",
+      "symbol": "argon2id_hash_encoded",
+      "role": "kdf",
+      "entity": "Argon2id",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { argon2id_hash_encoded(2, 65536, 1, d, 8, s, 16, k, 32); }",
+            "expect": "Argon2id"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_argon2id_hash_encoded(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Argon2 reference implementation, include/argon2.h",
+          "url": "https://raw.githubusercontent.com/P-H-C/phc-winner-argon2/master/include/argon2.h",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-openssl-EVP-RAND-fetch",
+      "language": "c",
+      "library": "openssl",
+      "symbol": "EVP_RAND_fetch",
+      "role": "rng",
+      "entity_from": {
+        "arg": 1,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_RAND_fetch(NULL, \"CTR-DRBG\", NULL); }",
+            "expect": "CTR_DRBG"
+          },
+          {
+            "code": "void f() { EVP_RAND_fetch(NULL, \"HMAC-DRBG\", NULL); }",
+            "expect": "HMAC_DRBG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_RAND_fetch(NULL, \"CTR-DRBG\", NULL); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL manual: EVP_RAND-CTR-DRBG, -HASH-DRBG, -HMAC-DRBG",
+          "url": "https://docs.openssl.org/master/man7/EVP_RAND-CTR-DRBG/",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-windows-cng-BCryptOpenAlgorithmProvider",
+      "language": "c",
+      "library": "windows-cng",
+      "symbol": "BCryptOpenAlgorithmProvider",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 1,
+        "parse": "cng-id"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { BCryptOpenAlgorithmProvider(&h, BCRYPT_RNG_DUAL_EC_ALGORITHM, NULL, 0); }",
+            "expect": "Dual_EC_DRBG"
+          },
+          {
+            "code": "void f() { BCryptOpenAlgorithmProvider(&h, BCRYPT_SHA256_ALGORITHM, NULL, 0); }",
+            "expect": "SHA-256"
+          },
+          {
+            "code": "void f() { BCryptOpenAlgorithmProvider(&h, L\"MD5\", NULL, 0); }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_BCryptOpenAlgorithmProvider(&h, BCRYPT_SHA256_ALGORITHM, NULL, 0); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "The role of the finding follows the algorithm named.",
+      "sources": [
+        {
+          "title": "CNG Algorithm Identifiers (Bcrypt.h)",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libc-rand",
+      "language": "c",
+      "library": "libc",
+      "symbol": "rand",
+      "role": "rng",
+      "entity": "libc-rand",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { rand(1); }",
+            "expect": "libc-rand"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_rand(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "cppreference: rand",
+          "url": "https://en.cppreference.com/w/c/numeric/random/rand",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "c-libc-srand",
+      "language": "c",
+      "library": "libc",
+      "symbol": "srand",
+      "role": "rng",
+      "entity": "libc-rand",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { srand(1); }",
+            "expect": "libc-rand"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_rand(1); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "cppreference: rand",
+          "url": "https://en.cppreference.com/w/c/numeric/random/rand",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+package fixture
+
+import (
+	"crypto/md5"
+	"crypto/sha1"
+)
+
+func f1() {
+	_ = md5.Sum(d)
+}
+
+func f2() {
+	h := md5.New()
+}
+
+func f3() {
+	_ = sha1.Sum(d)
+}
+
+func f4() {
+	h := sha1.New()
+}

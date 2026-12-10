@@ -1,0 +1,7 @@
+import ssl
+
+def f1():
+    ssl.SSLContext(ssl.PROTOCOL_TLSv1)
+    ssl.SSLContext(ssl.PROTOCOL_SSLv3)
+    ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ssl.SSLContext()

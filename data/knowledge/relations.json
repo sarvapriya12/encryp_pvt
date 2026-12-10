@@ -1,0 +1,1072 @@
+{
+  "schema_version": 1,
+  "composed_of": [
+    {
+      "id": "AES-ECB",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "ECB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-CBC",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-CTR",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "CTR", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-CFB",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "CFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-OFB",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "OFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-GCM",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-CCM",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "CCM", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-XTS",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "XTS", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-GCM-SIV",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "GCM-SIV", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "HMAC-SHA-1",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "HMAC-SHA-224",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "SHA-224", "role": "hash"}
+      ]
+    },
+    {
+      "id": "HMAC-SHA-256",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "SHA-256", "role": "hash"}
+      ]
+    },
+    {
+      "id": "HMAC-SHA-384",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "SHA-384", "role": "hash"}
+      ]
+    },
+    {
+      "id": "HMAC-SHA-512",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "SHA-512", "role": "hash"}
+      ]
+    },
+    {
+      "id": "HMAC-SHA-512/256",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "SHA-512/256", "role": "hash"}
+      ]
+    },
+    {
+      "id": "HMAC-SHA3-256",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "SHA3-256", "role": "hash"}
+      ]
+    },
+    {
+      "id": "HMAC-MD5",
+      "parts": [
+        {"entity": "HMAC", "role": "mac"},
+        {"entity": "MD5", "role": "hash"}
+      ]
+    },
+    {
+      "id": "MD5withRSA",
+      "parts": [
+        {"entity": "MD5", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA1withRSA",
+      "parts": [
+        {"entity": "SHA-1", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA256withRSA",
+      "parts": [
+        {"entity": "SHA-256", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA384withRSA",
+      "parts": [
+        {"entity": "SHA-384", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA512withRSA",
+      "parts": [
+        {"entity": "SHA-512", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "RSASSA-PSS-SHA256",
+      "parts": [
+        {"entity": "SHA-256", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "RSASSA-PSS-SHA384",
+      "parts": [
+        {"entity": "SHA-384", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "RSASSA-PSS-SHA512",
+      "parts": [
+        {"entity": "SHA-512", "role": "hash"},
+        {"entity": "RSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA256withDSA",
+      "parts": [
+        {"entity": "SHA-256", "role": "hash"},
+        {"entity": "DSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA256withECDSA",
+      "parts": [
+        {"entity": "SHA-256", "role": "hash"},
+        {"entity": "ECDSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA384withECDSA",
+      "parts": [
+        {"entity": "SHA-384", "role": "hash"},
+        {"entity": "ECDSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA512withECDSA",
+      "parts": [
+        {"entity": "SHA-512", "role": "hash"},
+        {"entity": "ECDSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "SHA1withECDSA",
+      "parts": [
+        {"entity": "SHA-1", "role": "hash"},
+        {"entity": "ECDSA", "role": "sign"}
+      ]
+    },
+    {
+      "id": "X25519MLKEM768",
+      "parts": [
+        {"entity": "ML-KEM-768", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "SecP256r1MLKEM768",
+      "parts": [
+        {"entity": "ML-KEM-768", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "SecP384r1MLKEM1024",
+      "parts": [
+        {"entity": "ML-KEM-1024", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "mlkem768x25519-sha256",
+      "parts": [
+        {"entity": "ML-KEM-768", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"},
+        {"entity": "SHA-256", "role": "hash"}
+      ]
+    },
+    {
+      "id": "sntrup761x25519-sha512",
+      "parts": [
+        {"entity": "sntrup761", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"},
+        {"entity": "SHA-512", "role": "hash"}
+      ]
+    },
+    {
+      "id": "ssh-dh-group1-sha1",
+      "parts": [
+        {"entity": "DH-group1", "role": "key-agree"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "ssh-dh-group14-sha1",
+      "parts": [
+        {"entity": "DH-group14", "role": "key-agree"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "ssh-dh-group14-sha256",
+      "parts": [
+        {"entity": "DH-group14", "role": "key-agree"},
+        {"entity": "SHA-256", "role": "hash"}
+      ]
+    },
+    {
+      "id": "ssh-curve25519-sha256",
+      "parts": [
+        {"entity": "X25519", "role": "key-agree"},
+        {"entity": "SHA-256", "role": "hash"}
+      ]
+    },
+    {
+      "id": "TLS_AES_128_GCM_SHA256",
+      "parts": [
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "SHA-256", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_AES_256_GCM_SHA384",
+      "parts": [
+        {"entity": "AES-256", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "SHA-384", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_CHACHA20_POLY1305_SHA256",
+      "parts": [
+        {"entity": "ChaCha20-Poly1305", "role": "encrypt"},
+        {"entity": "SHA-256", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "parts": [
+        {"entity": "ECDH", "role": "key-agree"},
+        {"entity": "RSA", "role": "sign"},
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "SHA-256", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "parts": [
+        {"entity": "ECDH", "role": "key-agree"},
+        {"entity": "RSA", "role": "sign"},
+        {"entity": "AES-256", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "SHA-384", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "parts": [
+        {"entity": "ECDH", "role": "key-agree"},
+        {"entity": "ECDSA", "role": "sign"},
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "SHA-256", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "parts": [
+        {"entity": "ECDH", "role": "key-agree"},
+        {"entity": "ECDSA", "role": "sign"},
+        {"entity": "AES-256", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "SHA-384", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "parts": [
+        {"entity": "ECDH", "role": "key-agree"},
+        {"entity": "RSA", "role": "sign"},
+        {"entity": "ChaCha20-Poly1305", "role": "encrypt"},
+        {"entity": "SHA-256", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+      "parts": [
+        {"entity": "ECDH", "role": "key-agree"},
+        {"entity": "RSA", "role": "sign"},
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "HMAC-SHA-1", "role": "mac"}
+      ]
+    },
+    {
+      "id": "TLS_RSA_WITH_AES_128_GCM_SHA256",
+      "parts": [
+        {"entity": "RSA-key-transport", "role": "key-agree"},
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "SHA-256", "role": "kdf"}
+      ]
+    },
+    {
+      "id": "TLS_RSA_WITH_AES_128_CBC_SHA",
+      "parts": [
+        {"entity": "RSA-key-transport", "role": "key-agree"},
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "HMAC-SHA-1", "role": "mac"}
+      ]
+    },
+    {
+      "id": "TLS_RSA_WITH_AES_256_CBC_SHA",
+      "parts": [
+        {"entity": "RSA-key-transport", "role": "key-agree"},
+        {"entity": "AES-256", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "HMAC-SHA-1", "role": "mac"}
+      ]
+    },
+    {
+      "id": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+      "parts": [
+        {"entity": "RSA-key-transport", "role": "key-agree"},
+        {"entity": "3DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "HMAC-SHA-1", "role": "mac"}
+      ]
+    },
+    {
+      "id": "TLS_RSA_WITH_RC4_128_SHA",
+      "parts": [
+        {"entity": "RSA-key-transport", "role": "key-agree"},
+        {"entity": "RC4", "role": "encrypt"},
+        {"entity": "HMAC-SHA-1", "role": "mac"}
+      ]
+    },
+    {
+      "id": "TLS_RSA_WITH_RC4_128_MD5",
+      "parts": [
+        {"entity": "RSA-key-transport", "role": "key-agree"},
+        {"entity": "RC4", "role": "encrypt"},
+        {"entity": "HMAC-MD5", "role": "mac"}
+      ]
+    },
+    {
+      "id": "ARIA-CBC",
+      "parts": [
+        {"entity": "ARIA", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "ARIA-CTR",
+      "parts": [
+        {"entity": "ARIA", "role": "encrypt"},
+        {"entity": "CTR", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "ARIA-ECB",
+      "parts": [
+        {"entity": "ARIA", "role": "encrypt"},
+        {"entity": "ECB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "ARIA-OFB",
+      "parts": [
+        {"entity": "ARIA", "role": "encrypt"},
+        {"entity": "OFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "ARIA-CCM",
+      "parts": [
+        {"entity": "ARIA", "role": "encrypt"},
+        {"entity": "CCM", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "ARIA-GCM",
+      "parts": [
+        {"entity": "ARIA", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "ARIA-CFB",
+      "parts": [
+        {"entity": "ARIA", "role": "encrypt"},
+        {"entity": "CFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "Camellia-CBC",
+      "parts": [
+        {"entity": "Camellia", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "Camellia-CTR",
+      "parts": [
+        {"entity": "Camellia", "role": "encrypt"},
+        {"entity": "CTR", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "Camellia-ECB",
+      "parts": [
+        {"entity": "Camellia", "role": "encrypt"},
+        {"entity": "ECB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "Camellia-OFB",
+      "parts": [
+        {"entity": "Camellia", "role": "encrypt"},
+        {"entity": "OFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "Camellia-CFB",
+      "parts": [
+        {"entity": "Camellia", "role": "encrypt"},
+        {"entity": "CFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-CBC",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-CTR",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "CTR", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-ECB",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "ECB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-GCM",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-CCM",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "CCM", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-XTS",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "XTS", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-OFB",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "OFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "SM4-CFB",
+      "parts": [
+        {"entity": "SM4", "role": "encrypt"},
+        {"entity": "CFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "IDEA-ECB",
+      "parts": [
+        {"entity": "IDEA", "role": "encrypt"},
+        {"entity": "ECB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "IDEA-CBC",
+      "parts": [
+        {"entity": "IDEA", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "IDEA-OFB",
+      "parts": [
+        {"entity": "IDEA", "role": "encrypt"},
+        {"entity": "OFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "IDEA-CFB",
+      "parts": [
+        {"entity": "IDEA", "role": "encrypt"},
+        {"entity": "CFB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "AES-OCB",
+      "parts": [
+        {"entity": "AES", "role": "encrypt"},
+        {"entity": "OCB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "mlkem768nistp256-sha256",
+      "parts": [
+        {"entity": "ML-KEM-768", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"},
+        {"entity": "SHA-256", "role": "hash"}
+      ]
+    },
+    {
+      "id": "mlkem1024nistp384-sha384",
+      "parts": [
+        {"entity": "ML-KEM-1024", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"},
+        {"entity": "SHA-384", "role": "hash"}
+      ]
+    },
+    {
+      "id": "SecP256r1MLKEM512",
+      "parts": [
+        {"entity": "ML-KEM-512", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x25519_mlkem512",
+      "parts": [
+        {"entity": "ML-KEM-512", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "bp256_mlkem512",
+      "parts": [
+        {"entity": "ML-KEM-512", "role": "key-agree"},
+        {"entity": "brainpoolP256r1", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p384_mlkem768",
+      "parts": [
+        {"entity": "ML-KEM-768", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x448_mlkem768",
+      "parts": [
+        {"entity": "ML-KEM-768", "role": "key-agree"},
+        {"entity": "X448", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "bp384_mlkem768",
+      "parts": [
+        {"entity": "ML-KEM-768", "role": "key-agree"},
+        {"entity": "brainpoolP384r1", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p521_mlkem1024",
+      "parts": [
+        {"entity": "ML-KEM-1024", "role": "key-agree"},
+        {"entity": "P-521", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "bp512_mlkem1024",
+      "parts": [
+        {"entity": "ML-KEM-1024", "role": "key-agree"},
+        {"entity": "brainpoolP512r1", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p256_frodo640aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p256_efrodo640aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p256_frodo640shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p256_efrodo640shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x25519_frodo640aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x25519_efrodo640aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x25519_frodo640shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x25519_efrodo640shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p384_frodo976aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p384_efrodo976aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p384_frodo976shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p384_efrodo976shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x448_frodo976aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X448", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x448_efrodo976aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X448", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x448_frodo976shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X448", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x448_efrodo976shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "X448", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p521_frodo1344aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-521", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p521_efrodo1344aes",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-521", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p521_frodo1344shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-521", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p521_efrodo1344shake",
+      "parts": [
+        {"entity": "FrodoKEM", "role": "key-agree"},
+        {"entity": "P-521", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p256_bikel1",
+      "parts": [
+        {"entity": "BIKE", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p256_hqc1",
+      "parts": [
+        {"entity": "HQC", "role": "key-agree"},
+        {"entity": "P-256", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x25519_bikel1",
+      "parts": [
+        {"entity": "BIKE", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x25519_hqc1",
+      "parts": [
+        {"entity": "HQC", "role": "key-agree"},
+        {"entity": "X25519", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p384_bikel3",
+      "parts": [
+        {"entity": "BIKE", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p384_hqc3",
+      "parts": [
+        {"entity": "HQC", "role": "key-agree"},
+        {"entity": "P-384", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x448_bikel3",
+      "parts": [
+        {"entity": "BIKE", "role": "key-agree"},
+        {"entity": "X448", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "x448_hqc3",
+      "parts": [
+        {"entity": "HQC", "role": "key-agree"},
+        {"entity": "X448", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p521_bikel5",
+      "parts": [
+        {"entity": "BIKE", "role": "key-agree"},
+        {"entity": "P-521", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "p521_hqc5",
+      "parts": [
+        {"entity": "HQC", "role": "key-agree"},
+        {"entity": "P-521", "role": "key-agree"}
+      ]
+    }
+  ],
+  "replaced_by": [
+    {
+      "from": "SHA-1",
+      "role": "hash",
+      "to": ["SHA-256"]
+    },
+    {
+      "from": "MD5",
+      "role": "hash",
+      "to": ["SHA-256"]
+    },
+    {
+      "from": "MD2",
+      "role": "hash",
+      "to": ["SHA-256"]
+    },
+    {
+      "from": "MD4",
+      "role": "hash",
+      "to": ["SHA-256"]
+    },
+    {
+      "from": "HMAC-MD5",
+      "role": "mac",
+      "to": ["HMAC-SHA-256"]
+    },
+    {
+      "from": "DES",
+      "role": "encrypt",
+      "to": ["AES-256"]
+    },
+    {
+      "from": "3DES",
+      "role": "encrypt",
+      "to": ["AES-256"]
+    },
+    {
+      "from": "RC4",
+      "role": "encrypt",
+      "to": ["AES-256"]
+    },
+    {
+      "from": "RC2",
+      "role": "encrypt",
+      "to": ["AES-256"]
+    },
+    {
+      "from": "Blowfish",
+      "role": "encrypt",
+      "to": ["AES-256"]
+    },
+    {
+      "from": "XOR-cipher",
+      "role": "encrypt",
+      "to": ["AES-256"]
+    },
+    {
+      "from": "AES-ECB",
+      "role": "encrypt",
+      "to": ["AES-GCM"]
+    },
+    {
+      "from": "RSA",
+      "role": "key-agree",
+      "to": ["ML-KEM-768"],
+      "notes": "ML-KEM-768 is NIST's recommended default parameter set (IR 8547 section 4.1.2)."
+    },
+    {
+      "from": "RSA",
+      "role": "encrypt",
+      "to": ["ML-KEM-768"],
+      "verify": true,
+      "notes": "RSA encryption is used to move keys; the post-quantum counterpart is a KEM. ML-KEM-768 as default is from IR 8547; mapping RSA encrypt to a KEM is this knowledge base's reading."
+    },
+    {
+      "from": "DH",
+      "role": "key-agree",
+      "to": ["ML-KEM-768"]
+    },
+    {
+      "from": "ECC",
+      "role": "key-agree",
+      "to": ["ML-KEM-768"]
+    },
+    {
+      "from": "ElGamal",
+      "role": "encrypt",
+      "to": ["ML-KEM-768"],
+      "verify": true,
+      "notes": "Same reading as RSA encrypt."
+    },
+    {
+      "from": "SIKE",
+      "role": "key-agree",
+      "to": ["ML-KEM-768"]
+    },
+    {
+      "from": "Kyber",
+      "role": "key-agree",
+      "to": ["ML-KEM-768"]
+    },
+    {
+      "from": "RSA",
+      "role": "sign",
+      "to": ["ML-DSA-65"],
+      "verify": true,
+      "notes": "IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+    },
+    {
+      "from": "ECC",
+      "role": "sign",
+      "to": ["ML-DSA-65"],
+      "verify": true,
+      "notes": "IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+    },
+    {
+      "from": "ECDSA",
+      "role": "sign",
+      "to": ["ML-DSA-65"],
+      "verify": true,
+      "notes": "IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+    },
+    {
+      "from": "EdDSA",
+      "role": "sign",
+      "to": ["ML-DSA-65"],
+      "verify": true,
+      "notes": "IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+    },
+    {
+      "from": "DSA",
+      "role": "sign",
+      "to": ["ML-DSA-65"],
+      "verify": true,
+      "notes": "IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+    },
+    {
+      "from": "Dilithium",
+      "role": "sign",
+      "to": ["ML-DSA-65"],
+      "verify": true,
+      "notes": "IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+    },
+    {
+      "from": "Rainbow",
+      "role": "sign",
+      "to": ["ML-DSA-65"],
+      "verify": true,
+      "notes": "IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+    },
+    {
+      "from": "Dual_EC_DRBG",
+      "role": "rng",
+      "to": ["CTR_DRBG"]
+    },
+    {
+      "from": "MT19937",
+      "role": "rng",
+      "to": ["OS-CSPRNG"]
+    },
+    {
+      "from": "math/rand",
+      "role": "rng",
+      "to": ["OS-CSPRNG"]
+    },
+    {
+      "from": "Math.random",
+      "role": "rng",
+      "to": ["OS-CSPRNG"]
+    },
+    {
+      "from": "System.Random",
+      "role": "rng",
+      "to": ["OS-CSPRNG"]
+    },
+    {
+      "from": "SmallRng",
+      "role": "rng",
+      "to": ["OS-CSPRNG"]
+    },
+    {
+      "from": "libc-rand",
+      "role": "rng",
+      "to": ["OS-CSPRNG"]
+    },
+    {
+      "from": "LCG",
+      "role": "rng",
+      "to": ["OS-CSPRNG"]
+    },
+    {
+      "from": "PBKDF1",
+      "role": "kdf",
+      "to": ["PBKDF2"]
+    },
+    {
+      "from": "EVP_BytesToKey",
+      "role": "kdf",
+      "to": ["PBKDF2"]
+    }
+  ]
+}

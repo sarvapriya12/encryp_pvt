@@ -1,0 +1,63 @@
+# encryp-inv
+
+A local, open-source command-line tool that scans a source repository, without executing it, and reports where cryptography is used, what is weak or quantum-vulnerable, what to replace it with, and where protection may be missing.
+
+**Status: unreleased.** It works from source. There are no published packages, no release signing keys and no hosted data or feedback server yet.
+
+## Try it
+
+```
+go build -tags gotreesitter_no_copyleft -o encryp-inv .
+./encryp-inv scan path/to/repository
+./encryp-inv scan path/to/repository --format sarif --output results.sarif
+./encryp-inv scan path/to/repository --fail-on weak
+./encryp-inv scan path/to/repository --policy bsi
+```
+
+Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [security](SECURITY.md).
+
+## What it reads
+
+| Input | Coverage |
+|---|---|
+| Go, Java, Python | strongest |
+| C, C++, JavaScript, TypeScript, Rust, C# | the common APIs only |
+| Config files (nginx, sshd, Spring, Ansible lists and similar) | listed settings only |
+| Shell scripts and Dockerfiles | `openssl` and `ssh-keygen` commands |
+| Dependency manifests, PEM/DER keys and certificates | yes |
+
+## What it reports
+
+- Algorithms, modes, key sizes and protocol versions in use.
+- Weak, deprecated and quantum-vulnerable choices, with suggested replacements.
+- Dated verdicts from a policy: `nist` (default), `bsi`, `eu` or `uk`.
+- Possible misuse: hard-coded keys, passwords, IVs, salts and seeds; disabled certificate and hostname checks.
+- Possible missing protection, such as plain `http://` endpoints.
+- Some hand-written cryptography: well-known algorithms, repeating-key XOR, ECB built in a loop.
+
+## How much to trust it
+
+- A finding says what the code contains. It is not proof of a vulnerability.
+- **A clean report does not mean there is no weak cryptography.** It misses invented ciphers, much indirect use, and libraries it has no rules for.
+- Many facts about library APIs are marked unverified against their documentation.
+- Measured numbers, and how far to trust them, are in [result.md](result.md).
+
+## Layout
+
+```
+main.go              entry point
+internal/commands/   command line: flags, output, exit codes
+internal/core/       walker, readers, matcher, advisor, exporters, knowledge base
+internal/datasync/   signed data updates      internal/feedback/   opt-in reviews
+data/knowledge/      algorithm facts, library bindings, signals, policy rules
+tests/               unit, command and end-to-end tests
+docs/                guides, schemas, decisions, development history
+tools/               test-repository scripts and the data bundle tool
+deploy/              feedback server
+```
+
+Contributors: [CLAUDE.md](CLAUDE.md) has the working rules, [brain.md](brain.md) the decisions and state.
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

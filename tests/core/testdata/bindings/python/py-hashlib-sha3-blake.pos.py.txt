@@ -1,0 +1,25 @@
+import hashlib
+
+def f1():
+    hashlib.sha3_224(b"x")
+
+def f2():
+    hashlib.sha3_256(b"x")
+
+def f3():
+    hashlib.sha3_384(b"x")
+
+def f4():
+    hashlib.sha3_512(b"x")
+
+def f5():
+    hashlib.shake_128(b"x")
+
+def f6():
+    hashlib.shake_256(b"x")
+
+def f7():
+    hashlib.blake2b(b"x")
+
+def f8():
+    hashlib.blake2s(b"x")

@@ -1,0 +1,9 @@
+import hashlib
+
+def f1():
+    hashlib.new("sha256")
+    hashlib.new("md5")
+    hashlib.new("sha1")
+    hashlib.new("sha512_256")
+    hashlib.new("sha3_256")
+    hashlib.new("SHA512")

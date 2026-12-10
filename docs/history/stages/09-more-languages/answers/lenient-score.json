@@ -1,0 +1,932 @@
+{
+  "schema": "encryp-inv/score/v0",
+  "mode": "lenient (line tolerance 3)",
+  "line_tolerance": 3,
+  "headline": false,
+  "truth": {
+    "cases": 208,
+    "tp": 178,
+    "tn": 29,
+    "unk": 1,
+    "languages": [
+      "c",
+      "config",
+      "cpp",
+      "csharp",
+      "go",
+      "java",
+      "javascript",
+      "manifests",
+      "pem",
+      "python",
+      "rust",
+      "typescript"
+    ]
+  },
+  "findings": {
+    "total": 172,
+    "scored": 171,
+    "ignored_corpus_metadata": 1,
+    "ignored_outside_corpus": 0,
+    "resolved": 164,
+    "ambiguous": 4,
+    "unknown": 3
+  },
+  "overall": {
+    "name": "overall",
+    "tp": 151,
+    "fp": 13,
+    "fn": 27,
+    "precision": 0.920732,
+    "recall": 0.848315,
+    "f1": 0.883041
+  },
+  "macro_by_language": {
+    "groups": 12,
+    "precision": 0.923591,
+    "recall": 0.831626,
+    "f1": 0.870773
+  },
+  "macro_by_category": {
+    "groups": 21,
+    "precision": 0.902871,
+    "recall": 0.851808,
+    "f1": 0.862769
+  },
+  "by_language": [
+    {
+      "name": "c",
+      "tp": 12,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1,
+      "recall": 0.75,
+      "f1": 0.857143
+    },
+    {
+      "name": "config",
+      "tp": 11,
+      "fp": 8,
+      "fn": 5,
+      "precision": 0.578947,
+      "recall": 0.6875,
+      "f1": 0.628571
+    },
+    {
+      "name": "cpp",
+      "tp": 5,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.714286,
+      "f1": 0.833333
+    },
+    {
+      "name": "csharp",
+      "tp": 13,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.8125,
+      "f1": 0.896552
+    },
+    {
+      "name": "go",
+      "tp": 18,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "java",
+      "tp": 18,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.947368,
+      "recall": 1,
+      "f1": 0.972973
+    },
+    {
+      "name": "javascript",
+      "tp": 13,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.928571,
+      "recall": 0.8125,
+      "f1": 0.866667
+    },
+    {
+      "name": "manifests",
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "pem",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "python",
+      "tp": 25,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.961538,
+      "recall": 0.862069,
+      "f1": 0.909091
+    },
+    {
+      "name": "rust",
+      "tp": 10,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.769231,
+      "f1": 0.869565
+    },
+    {
+      "name": "typescript",
+      "tp": 4,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.666667,
+      "recall": 0.571429,
+      "f1": 0.615385
+    }
+  ],
+  "by_category": [
+    {
+      "name": "comment-only",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "composite",
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.833333,
+      "recall": 1,
+      "f1": 0.909091
+    },
+    {
+      "name": "concat",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "config",
+      "tp": 4,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.666667,
+      "recall": 0.666667,
+      "f1": 0.666667
+    },
+    {
+      "name": "config-driven",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "constant-var",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "direct",
+      "tp": 62,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1,
+      "recall": 0.873239,
+      "f1": 0.932331
+    },
+    {
+      "name": "handwritten",
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.25,
+      "f1": 0.4
+    },
+    {
+      "name": "jwt",
+      "tp": 1,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.2,
+      "recall": 0.2,
+      "f1": 0.2
+    },
+    {
+      "name": "kdf",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "manifest",
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "near-miss",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "non-security",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "pem",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "pq",
+      "tp": 7,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.777778,
+      "f1": 0.875
+    },
+    {
+      "name": "rng",
+      "tp": 12,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1,
+      "recall": 0.75,
+      "f1": 0.857143
+    },
+    {
+      "name": "signal",
+      "tp": 10,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.909091,
+      "recall": 1,
+      "f1": 0.952381
+    },
+    {
+      "name": "test-dir",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "tls",
+      "tp": 6,
+      "fp": 5,
+      "fn": 3,
+      "precision": 0.545455,
+      "recall": 0.666667,
+      "f1": 0.6
+    },
+    {
+      "name": "vendored",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "wrapper",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "by_primitive": [
+    {
+      "name": "(none)",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "ae",
+      "tp": 9,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.9,
+      "f1": 0.947368
+    },
+    {
+      "name": "block-cipher",
+      "tp": 16,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.941176,
+      "f1": 0.969697
+    },
+    {
+      "name": "drbg",
+      "tp": 12,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1,
+      "recall": 0.75,
+      "f1": 0.857143
+    },
+    {
+      "name": "hash",
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "kdf",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "kem",
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.666667,
+      "f1": 0.8
+    },
+    {
+      "name": "key-agree",
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    {
+      "name": "library",
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "mac",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "other",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "pke",
+      "tp": 21,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1,
+      "recall": 0.777778,
+      "f1": 0.875
+    },
+    {
+      "name": "protocol",
+      "tp": 16,
+      "fp": 6,
+      "fn": 3,
+      "precision": 0.727273,
+      "recall": 0.842105,
+      "f1": 0.780488
+    },
+    {
+      "name": "signature",
+      "tp": 11,
+      "fp": 6,
+      "fn": 6,
+      "precision": 0.647059,
+      "recall": 0.647059,
+      "f1": 0.647059
+    },
+    {
+      "name": "stream-cipher",
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.666667
+    }
+  ],
+  "field_accuracy": [
+    {
+      "name": "context",
+      "total": 151,
+      "correct": 149,
+      "accuracy": 0.986755
+    },
+    {
+      "name": "curve",
+      "total": 4,
+      "correct": 3,
+      "accuracy": 0.75
+    },
+    {
+      "name": "evidence",
+      "total": 151,
+      "correct": 147,
+      "accuracy": 0.97351
+    },
+    {
+      "name": "flags",
+      "total": 151,
+      "correct": 69,
+      "accuracy": 0.456954
+    },
+    {
+      "name": "hash",
+      "total": 12,
+      "correct": 7,
+      "accuracy": 0.583333
+    },
+    {
+      "name": "key_bits",
+      "total": 22,
+      "correct": 13,
+      "accuracy": 0.590909
+    },
+    {
+      "name": "mode",
+      "total": 23,
+      "correct": 20,
+      "accuracy": 0.869565
+    },
+    {
+      "name": "padding",
+      "total": 9,
+      "correct": 0,
+      "accuracy": 0
+    },
+    {
+      "name": "primitive",
+      "total": 151,
+      "correct": 138,
+      "accuracy": 0.913907
+    }
+  ],
+  "flag_agreement": {
+    "expected": 170,
+    "reported": 198,
+    "agreed": 133,
+    "precision": 0.671717,
+    "recall": 0.782353
+  },
+  "outcomes": {
+    "matched": 151,
+    "ambiguous": 4,
+    "abstained": 2,
+    "wrong": 5,
+    "missed": 16
+  },
+  "coverage": {
+    "answerable_cases": 178,
+    "resolved_answers": 156,
+    "coverage": 0.876404,
+    "recall_on_resolved": 0.967949
+  },
+  "true_negatives": {
+    "cases": 29,
+    "cases_hit": 0,
+    "false_positives": 0,
+    "false_positive_rate": 0,
+    "false_positive_rate_definition": "TN cases with at least one finding on them / TN cases"
+  },
+  "unknown_cases": {
+    "cases": 1,
+    "abstained": 1,
+    "ambiguous": 0,
+    "guessed": 0,
+    "missed": 0,
+    "correct_abstention_rate": 1
+  },
+  "missed": [
+    {
+      "id": "c-handwritten-chacha",
+      "file": "c/src/handwritten.c",
+      "line": 6,
+      "category": "handwritten",
+      "expected_algorithm": "ChaCha20",
+      "outcome": "missed"
+    },
+    {
+      "id": "c-rsa-pkcs1",
+      "file": "c/src/openssl_use.c",
+      "line": 29,
+      "category": "direct",
+      "expected_algorithm": "RSA",
+      "outcome": "missed"
+    },
+    {
+      "id": "c-weak-rand",
+      "file": "c/src/openssl_use.c",
+      "line": 33,
+      "category": "rng",
+      "expected_algorithm": "libc rand",
+      "outcome": "missed"
+    },
+    {
+      "id": "c-sslv23",
+      "file": "c/src/openssl_use.c",
+      "line": 42,
+      "category": "tls",
+      "expected_algorithm": "SSL/TLS negotiation",
+      "outcome": "missed"
+    },
+    {
+      "id": "cfg-yaml-tls-min",
+      "file": "config/app/settings.yaml",
+      "line": 3,
+      "category": "tls",
+      "expected_algorithm": "TLS 1.0",
+      "outcome": "abstained"
+    },
+    {
+      "id": "cfg-nginx-tls10",
+      "file": "config/nginx/site.conf",
+      "line": 4,
+      "category": "tls",
+      "expected_algorithm": "TLS 1.0/1.1",
+      "outcome": "wrong"
+    },
+    {
+      "id": "cfg-spring-jwt-none",
+      "file": "config/spring/application.properties",
+      "line": 4,
+      "category": "jwt",
+      "expected_algorithm": "none",
+      "outcome": "wrong"
+    },
+    {
+      "id": "cfg-ssh-ciphers",
+      "file": "config/ssh/sshd_config",
+      "line": 2,
+      "category": "config",
+      "expected_algorithm": "3DES",
+      "outcome": "abstained"
+    },
+    {
+      "id": "cfg-ssh-kex",
+      "file": "config/ssh/sshd_config",
+      "line": 4,
+      "category": "config",
+      "expected_algorithm": "Diffie-Hellman group1",
+      "outcome": "wrong"
+    },
+    {
+      "id": "cpp-mt19937",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 21,
+      "category": "rng",
+      "expected_algorithm": "Mersenne Twister PRNG",
+      "outcome": "missed"
+    },
+    {
+      "id": "cpp-random-device",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 26,
+      "category": "rng",
+      "expected_algorithm": "OS entropy",
+      "outcome": "missed"
+    },
+    {
+      "id": "cs-rsa-pkcs1",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 28,
+      "category": "direct",
+      "expected_algorithm": "RSA",
+      "outcome": "missed"
+    },
+    {
+      "id": "cs-rsa-oaep",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 29,
+      "category": "direct",
+      "expected_algorithm": "RSA",
+      "outcome": "missed"
+    },
+    {
+      "id": "cs-weak-rng",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 39,
+      "category": "rng",
+      "expected_algorithm": "System.Random PRNG",
+      "outcome": "missed"
+    },
+    {
+      "id": "js-rsa-1024",
+      "file": "javascript/src/crypto_use.js",
+      "line": 22,
+      "category": "direct",
+      "expected_algorithm": "RSA",
+      "outcome": "ambiguous"
+    },
+    {
+      "id": "js-rsa-2048",
+      "file": "javascript/src/crypto_use.js",
+      "line": 23,
+      "category": "direct",
+      "expected_algorithm": "RSA",
+      "outcome": "ambiguous"
+    },
+    {
+      "id": "js-ec-p256",
+      "file": "javascript/src/crypto_use.js",
+      "line": 24,
+      "category": "direct",
+      "expected_algorithm": "ECDSA",
+      "outcome": "ambiguous"
+    },
+    {
+      "id": "py-ec-p256",
+      "file": "python/app/asym.py",
+      "line": 23,
+      "category": "direct",
+      "expected_algorithm": "ECDSA",
+      "outcome": "ambiguous"
+    },
+    {
+      "id": "py-handwritten-chacha",
+      "file": "python/app/handwritten.py",
+      "line": 7,
+      "category": "handwritten",
+      "expected_algorithm": "ChaCha20",
+      "outcome": "missed"
+    },
+    {
+      "id": "py-xor-obfuscation",
+      "file": "python/app/handwritten.py",
+      "line": 15,
+      "category": "handwritten",
+      "expected_algorithm": "XOR repeating-key",
+      "outcome": "missed"
+    },
+    {
+      "id": "py-jwt-none",
+      "file": "python/app/signals.py",
+      "line": 16,
+      "category": "jwt",
+      "expected_algorithm": "none",
+      "outcome": "wrong"
+    },
+    {
+      "id": "rs-ring-gcm",
+      "file": "rust/src/main.rs",
+      "line": 16,
+      "category": "direct",
+      "expected_algorithm": "AES",
+      "outcome": "missed"
+    },
+    {
+      "id": "rs-rsa-pkcs1",
+      "file": "rust/src/main.rs",
+      "line": 32,
+      "category": "direct",
+      "expected_algorithm": "RSA",
+      "outcome": "missed"
+    },
+    {
+      "id": "rs-ml-kem",
+      "file": "rust/src/main.rs",
+      "line": 49,
+      "category": "pq",
+      "expected_algorithm": "ML-KEM-768",
+      "outcome": "missed"
+    },
+    {
+      "id": "ts-jwt-none",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 20,
+      "category": "jwt",
+      "expected_algorithm": "none",
+      "outcome": "wrong"
+    },
+    {
+      "id": "ts-jwt-rs256",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 24,
+      "category": "jwt",
+      "expected_algorithm": "RSA",
+      "outcome": "missed"
+    },
+    {
+      "id": "ts-ml-kem",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 28,
+      "category": "pq",
+      "expected_algorithm": "ML-KEM-768",
+      "outcome": "missed"
+    }
+  ],
+  "false_positives": [
+    {
+      "file": "config/nginx/site.conf",
+      "line": 4,
+      "rule": "config-ssl-protocols",
+      "algorithm": "TLS-1.0",
+      "status": "resolved",
+      "reason": "wrong-answer",
+      "case": "cfg-nginx-tls10",
+      "category": "tls"
+    },
+    {
+      "file": "config/nginx/site.conf",
+      "line": 5,
+      "rule": "config-ssl-ciphers",
+      "algorithm": "HMAC-SHA-1",
+      "status": "resolved",
+      "reason": "duplicate",
+      "case": "cfg-nginx-ciphers",
+      "category": "tls"
+    },
+    {
+      "file": "config/nginx/site.conf",
+      "line": 5,
+      "rule": "config-ssl-ciphers",
+      "algorithm": "RSA-key-transport",
+      "status": "resolved",
+      "reason": "duplicate",
+      "case": "cfg-nginx-ciphers",
+      "category": "tls"
+    },
+    {
+      "file": "config/spring/application.properties",
+      "line": 3,
+      "rule": "config-server-ssl-ciphers",
+      "algorithm": "AES",
+      "status": "resolved",
+      "reason": "duplicate",
+      "case": "cfg-spring-suite",
+      "category": "tls"
+    },
+    {
+      "file": "config/spring/application.properties",
+      "line": 3,
+      "rule": "config-server-ssl-ciphers",
+      "algorithm": "HMAC-SHA-1",
+      "status": "resolved",
+      "reason": "duplicate",
+      "case": "cfg-spring-suite",
+      "category": "tls"
+    },
+    {
+      "file": "config/spring/application.properties",
+      "line": 4,
+      "rule": "config-jwt-algorithm",
+      "algorithm": "JWS-none",
+      "status": "resolved",
+      "reason": "wrong-answer",
+      "case": "cfg-spring-jwt-none",
+      "category": "jwt"
+    },
+    {
+      "file": "config/ssh/sshd_config",
+      "line": 4,
+      "rule": "config-kexalgorithms",
+      "algorithm": "ssh-dh-group1-sha1",
+      "status": "resolved",
+      "reason": "wrong-answer",
+      "case": "cfg-ssh-kex",
+      "category": "config"
+    },
+    {
+      "file": "config/ssh/sshd_config",
+      "line": 5,
+      "rule": "config-hostkeyalgorithms",
+      "algorithm": "SHA-1",
+      "status": "resolved",
+      "reason": "duplicate",
+      "case": "cfg-ssh-hostkey",
+      "category": "config"
+    },
+    {
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 55,
+      "rule": "java-java-security-Signature-getInstance",
+      "algorithm": "SHA-256",
+      "status": "resolved",
+      "reason": "duplicate",
+      "case": "java-sha256withrsa",
+      "category": "composite"
+    },
+    {
+      "file": "javascript/src/crypto_use.js",
+      "line": 40,
+      "rule": "signal-tls-verification-disabled",
+      "status": "resolved",
+      "reason": "duplicate",
+      "case": "js-reject-unauthorized",
+      "category": "signal"
+    },
+    {
+      "file": "python/app/signals.py",
+      "line": 16,
+      "rule": "python-pyjwt-jwt-encode",
+      "algorithm": "JWS-none",
+      "status": "resolved",
+      "reason": "wrong-answer",
+      "case": "py-jwt-none",
+      "category": "jwt"
+    },
+    {
+      "file": "typescript/src/crypto_use.ts",
+      "line": 20,
+      "rule": "signal-jwt-alg-none",
+      "status": "resolved",
+      "reason": "wrong-answer",
+      "case": "ts-jwt-none",
+      "category": "jwt"
+    },
+    {
+      "file": "typescript/src/crypto_use.ts",
+      "line": 20,
+      "rule": "signal-jwt-alg-none",
+      "status": "resolved",
+      "reason": "wrong-answer",
+      "case": "ts-jwt-none",
+      "category": "jwt"
+    }
+  ]
+}

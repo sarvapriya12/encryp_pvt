@@ -1,0 +1,69 @@
+from cryptography.hazmat.primitives.asymmetric import rsa, dsa, dh, ec, ed25519, ed448, x25519, x448
+import fakersa
+import lookalike
+
+def f1():
+    rsa.generate_public_key(65537, 2048)
+
+def f2():
+    ec.generate_key(curve)
+
+def f3():
+    ed25519.Ed25519PrivateKey.generate_key()
+
+def f4():
+    fakersa.generate_private_key(65537, 2048)
+
+def f5():
+    lookalike.generate_private_key(x)
+
+def f6():
+    lookalike.generate_private_key(x)
+
+def f7():
+    lookalike.generate_parameters(x)
+
+def f8():
+    lookalike.generate_parameters(x)
+
+def f9():
+    lookalike.DHParameterNumbers(x)
+
+def f10():
+    lookalike.generate_private_key(x)
+
+def f11():
+    lookalike.derive_private_key(x)
+
+def f12():
+    lookalike.ECDSA(x)
+
+def f13():
+    lookalike.ECDH(x)
+
+def f14():
+    lookalike.generate(x)
+
+def f15():
+    lookalike.from_private_bytes(x)
+
+def f16():
+    lookalike.from_public_bytes(x)
+
+def f17():
+    lookalike.generate(x)
+
+def f18():
+    lookalike.generate(x)
+
+def f19():
+    lookalike.generate(x)
+
+def f20():
+    # rsa.generate_private_key(65537, 2048)
+
+def f21():
+    generate_private_key = 1
+
+def f22():
+    x = 'rsa.generate_private_key(65537, 2048)'

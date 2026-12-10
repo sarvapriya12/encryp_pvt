@@ -1,0 +1,1528 @@
+{
+  "schema": 1,
+  "language": "python",
+  "groups": [
+    {
+      "id": "py-hashlib-sha2",
+      "title": "hashlib md5, sha1 and SHA-2 constructors",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-hashlib-md5",
+        "python-hashlib-sha1",
+        "python-hashlib-sha224",
+        "python-hashlib-sha256",
+        "python-hashlib-sha384",
+        "python-hashlib-sha512"
+      ],
+      "positive": {
+        "file": "py-hashlib-sha2.pos.py.txt",
+        "hits": [
+          "python-hashlib-md5=MD5",
+          "python-hashlib-sha1=SHA-1",
+          "python-hashlib-sha224=SHA-224",
+          "python-hashlib-sha256=SHA-256",
+          "python-hashlib-sha384=SHA-384",
+          "python-hashlib-sha512=SHA-512"
+        ]
+      },
+      "negative": {
+        "file": "py-hashlib-sha2.neg.py.txt",
+        "hits": [
+          "python-hashlib-sha3-256=SHA3-256"
+        ],
+        "forbid_entities": [
+          "SHA-256",
+          "SHA-512",
+          "SHA-1",
+          "MD5"
+        ]
+      }
+    },
+    {
+      "id": "py-hashlib-sha3-blake",
+      "title": "hashlib sha3, shake and blake2 constructors",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-hashlib-sha3-224",
+        "python-hashlib-sha3-256",
+        "python-hashlib-sha3-384",
+        "python-hashlib-sha3-512",
+        "python-hashlib-shake-128",
+        "python-hashlib-shake-256",
+        "python-hashlib-blake2b",
+        "python-hashlib-blake2s"
+      ],
+      "positive": {
+        "file": "py-hashlib-sha3-blake.pos.py.txt",
+        "hits": [
+          "python-hashlib-blake2b=BLAKE2b",
+          "python-hashlib-blake2s=BLAKE2s",
+          "python-hashlib-sha3-224=SHA3-224",
+          "python-hashlib-sha3-256=SHA3-256",
+          "python-hashlib-sha3-384=SHA3-384",
+          "python-hashlib-sha3-512=SHA3-512",
+          "python-hashlib-shake-128=SHAKE128",
+          "python-hashlib-shake-256=SHAKE256"
+        ]
+      },
+      "negative": {
+        "file": "py-hashlib-sha3-blake.neg.py.txt",
+        "hits": [
+          "python-hashlib-sha256=SHA-256"
+        ],
+        "forbid_entities": [
+          "SHA3-256",
+          "SHA3-512",
+          "SHAKE128"
+        ]
+      }
+    },
+    {
+      "id": "py-hashlib-new",
+      "title": "hashlib.new with an algorithm name",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-hashlib-new"
+      ],
+      "positive": {
+        "file": "py-hashlib-new.pos.py.txt",
+        "hits": [
+          "python-hashlib-new=MD5",
+          "python-hashlib-new=SHA-1",
+          "python-hashlib-new=SHA-256",
+          "python-hashlib-new=SHA-512",
+          "python-hashlib-new=SHA-512/256",
+          "python-hashlib-new=SHA3-256"
+        ]
+      },
+      "negative": {
+        "file": "py-hashlib-new.neg.py.txt",
+        "hits": [
+          "python-hashlib-new=?"
+        ],
+        "forbid_entities": [
+          "SHA-256"
+        ]
+      }
+    },
+    {
+      "id": "py-hashlib-kdf",
+      "title": "hashlib pbkdf2_hmac, scrypt, file_digest",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-hashlib-pbkdf2-hmac",
+        "python-hashlib-scrypt",
+        "python-hashlib-file-digest"
+      ],
+      "positive": {
+        "file": "py-hashlib-kdf.pos.py.txt",
+        "hits": [
+          "python-hashlib-file-digest=MD5",
+          "python-hashlib-file-digest=SHA-256",
+          "python-hashlib-pbkdf2-hmac=PBKDF2",
+          "python-hashlib-scrypt=scrypt"
+        ]
+      },
+      "negative": {
+        "file": "py-hashlib-kdf.neg.py.txt",
+        "hits": [
+          "python-hashlib-file-digest=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-hmac",
+      "title": "hmac module",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-hmac-new",
+        "python-hmac-digest",
+        "python-hmac-HMAC"
+      ],
+      "positive": {
+        "file": "py-hmac.pos.py.txt",
+        "hits": [
+          "python-hmac-HMAC=HMAC",
+          "python-hmac-digest=HMAC",
+          "python-hmac-new=HMAC"
+        ]
+      },
+      "negative": {
+        "file": "py-hmac.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "HMAC"
+        ]
+      }
+    },
+    {
+      "id": "py-csprng",
+      "title": "secrets, os.urandom, SystemRandom (the OS CSPRNG)",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-secrets-token-bytes",
+        "python-secrets-token-hex",
+        "python-secrets-token-urlsafe",
+        "python-secrets-randbelow",
+        "python-secrets-randbits",
+        "python-secrets-choice",
+        "python-secrets-SystemRandom",
+        "python-random-SystemRandom",
+        "python-os-urandom",
+        "python-os-getrandom"
+      ],
+      "positive": {
+        "file": "py-csprng.pos.py.txt",
+        "hits": [
+          "python-os-getrandom=OS-CSPRNG",
+          "python-os-urandom=OS-CSPRNG",
+          "python-random-SystemRandom=OS-CSPRNG",
+          "python-secrets-SystemRandom=OS-CSPRNG",
+          "python-secrets-choice=OS-CSPRNG",
+          "python-secrets-randbelow=OS-CSPRNG",
+          "python-secrets-randbits=OS-CSPRNG",
+          "python-secrets-token-bytes=OS-CSPRNG",
+          "python-secrets-token-hex=OS-CSPRNG",
+          "python-secrets-token-urlsafe=OS-CSPRNG"
+        ]
+      },
+      "negative": {
+        "file": "py-csprng.neg.py.txt",
+        "hits": [
+          "python-random-randint=MT19937",
+          "python-random-random=MT19937"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-random",
+      "title": "random module (Mersenne Twister, not for security)",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-random-random",
+        "python-random-randint",
+        "python-random-randrange",
+        "python-random-choice",
+        "python-random-choices",
+        "python-random-sample",
+        "python-random-shuffle",
+        "python-random-getrandbits",
+        "python-random-randbytes",
+        "python-random-uniform",
+        "python-random-seed",
+        "python-random-gauss",
+        "python-random-Random"
+      ],
+      "positive": {
+        "file": "py-random.pos.py.txt",
+        "hits": [
+          "python-random-Random=MT19937",
+          "python-random-choice=MT19937",
+          "python-random-choices=MT19937",
+          "python-random-gauss=MT19937",
+          "python-random-getrandbits=MT19937",
+          "python-random-randbytes=MT19937",
+          "python-random-randint=MT19937",
+          "python-random-random=MT19937",
+          "python-random-randrange=MT19937",
+          "python-random-sample=MT19937",
+          "python-random-seed=MT19937",
+          "python-random-shuffle=MT19937",
+          "python-random-uniform=MT19937"
+        ]
+      },
+      "negative": {
+        "file": "py-random.neg.py.txt",
+        "hits": [
+          "python-os-urandom=OS-CSPRNG",
+          "python-random-SystemRandom=OS-CSPRNG",
+          "python-secrets-token-hex=OS-CSPRNG"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-ssl",
+      "title": "ssl.SSLContext protocol argument",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-ssl-SSLContext"
+      ],
+      "positive": {
+        "file": "py-ssl.pos.py.txt",
+        "hits": [
+          "python-ssl-SSLContext=?",
+          "python-ssl-SSLContext=TLS-1.0"
+        ]
+      },
+      "negative": {
+        "file": "py-ssl.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-cryptography-hashes",
+      "title": "cryptography.hazmat.primitives.hashes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-hashes-SHA1",
+        "python-cryptography-hazmat-primitives-hashes-SHA224",
+        "python-cryptography-hazmat-primitives-hashes-SHA256",
+        "python-cryptography-hazmat-primitives-hashes-SHA384",
+        "python-cryptography-hazmat-primitives-hashes-SHA512",
+        "python-cryptography-hazmat-primitives-hashes-SHA512-224",
+        "python-cryptography-hazmat-primitives-hashes-SHA512-256",
+        "python-cryptography-hazmat-primitives-hashes-SHA3-224",
+        "python-cryptography-hazmat-primitives-hashes-SHA3-256",
+        "python-cryptography-hazmat-primitives-hashes-SHA3-384",
+        "python-cryptography-hazmat-primitives-hashes-SHA3-512",
+        "python-cryptography-hazmat-primitives-hashes-MD5",
+        "python-cryptography-hazmat-primitives-hashes-BLAKE2b",
+        "python-cryptography-hazmat-primitives-hashes-BLAKE2s",
+        "python-cryptography-hazmat-primitives-hashes-SM3",
+        "python-cryptography-hazmat-primitives-hashes-SHAKE128",
+        "python-cryptography-hazmat-primitives-hashes-SHAKE256"
+      ],
+      "positive": {
+        "file": "py-cryptography-hashes.pos.py.txt",
+        "hits": [
+          "python-cryptography-hazmat-primitives-hashes-BLAKE2b=BLAKE2b",
+          "python-cryptography-hazmat-primitives-hashes-BLAKE2s=BLAKE2s",
+          "python-cryptography-hazmat-primitives-hashes-MD5=MD5",
+          "python-cryptography-hazmat-primitives-hashes-SHA1=SHA-1",
+          "python-cryptography-hazmat-primitives-hashes-SHA224=SHA-224",
+          "python-cryptography-hazmat-primitives-hashes-SHA256=SHA-256",
+          "python-cryptography-hazmat-primitives-hashes-SHA3-224=SHA3-224",
+          "python-cryptography-hazmat-primitives-hashes-SHA3-256=SHA3-256",
+          "python-cryptography-hazmat-primitives-hashes-SHA3-384=SHA3-384",
+          "python-cryptography-hazmat-primitives-hashes-SHA3-512=SHA3-512",
+          "python-cryptography-hazmat-primitives-hashes-SHA384=SHA-384",
+          "python-cryptography-hazmat-primitives-hashes-SHA512-224=SHA-512/224",
+          "python-cryptography-hazmat-primitives-hashes-SHA512-256=SHA-512/256",
+          "python-cryptography-hazmat-primitives-hashes-SHA512=SHA-512",
+          "python-cryptography-hazmat-primitives-hashes-SHAKE128=SHAKE128",
+          "python-cryptography-hazmat-primitives-hashes-SHAKE256=SHAKE256",
+          "python-cryptography-hazmat-primitives-hashes-SM3=SM3"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-hashes.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "SHA-256"
+        ]
+      }
+    },
+    {
+      "id": "py-cryptography-algorithms",
+      "title": "cryptography cipher algorithms",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-AES",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-AES128",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-AES256",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-ChaCha20",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-SM4",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-Camellia",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-TripleDES",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-ARC4",
+        "python-cryptography-hazmat-primitives-ciphers-algorithms-Blowfish",
+        "python-cryptography-hazmat-decrepit-ciphers-algorithms-TripleDES",
+        "python-cryptography-hazmat-decrepit-ciphers-algorithms-ARC4",
+        "python-cryptography-hazmat-decrepit-ciphers-algorithms-Blowfish"
+      ],
+      "positive": {
+        "file": "py-cryptography-algorithms.pos.py.txt",
+        "hits": [
+          "python-cryptography-hazmat-decrepit-ciphers-algorithms-ARC4=RC4",
+          "python-cryptography-hazmat-decrepit-ciphers-algorithms-Blowfish=Blowfish",
+          "python-cryptography-hazmat-decrepit-ciphers-algorithms-TripleDES=3DES",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-AES128=AES-128",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-AES256=AES-256",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-AES=AES",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-ARC4=RC4",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-Blowfish=Blowfish",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-Camellia=Camellia",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-ChaCha20=ChaCha20",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-SM4=SM4",
+          "python-cryptography-hazmat-primitives-ciphers-algorithms-TripleDES=3DES"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-algorithms.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "AES-128",
+          "AES-256"
+        ]
+      }
+    },
+    {
+      "id": "py-cryptography-modes",
+      "title": "cryptography cipher modes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-ciphers-modes-ECB",
+        "python-cryptography-hazmat-primitives-ciphers-modes-CBC",
+        "python-cryptography-hazmat-primitives-ciphers-modes-CTR",
+        "python-cryptography-hazmat-primitives-ciphers-modes-OFB",
+        "python-cryptography-hazmat-primitives-ciphers-modes-CFB",
+        "python-cryptography-hazmat-primitives-ciphers-modes-CFB8",
+        "python-cryptography-hazmat-primitives-ciphers-modes-GCM",
+        "python-cryptography-hazmat-primitives-ciphers-modes-XTS"
+      ],
+      "positive": {
+        "file": "py-cryptography-modes.pos.py.txt",
+        "hits": [
+          "python-cryptography-hazmat-primitives-ciphers-modes-CBC=CBC",
+          "python-cryptography-hazmat-primitives-ciphers-modes-CFB8=CFB",
+          "python-cryptography-hazmat-primitives-ciphers-modes-CFB=CFB",
+          "python-cryptography-hazmat-primitives-ciphers-modes-CTR=CTR",
+          "python-cryptography-hazmat-primitives-ciphers-modes-ECB=ECB",
+          "python-cryptography-hazmat-primitives-ciphers-modes-GCM=GCM",
+          "python-cryptography-hazmat-primitives-ciphers-modes-OFB=OFB",
+          "python-cryptography-hazmat-primitives-ciphers-modes-XTS=XTS"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-modes.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "GCM",
+          "CBC"
+        ]
+      }
+    },
+    {
+      "id": "py-cryptography-aead",
+      "title": "cryptography AEAD classes and Fernet",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-ciphers-aead-ChaCha20Poly1305",
+        "python-cryptography-hazmat-primitives-ciphers-aead-AESGCM",
+        "python-cryptography-hazmat-primitives-ciphers-aead-AESCCM",
+        "python-cryptography-hazmat-primitives-ciphers-aead-AESOCB3",
+        "python-cryptography-hazmat-primitives-ciphers-aead-AESGCMSIV",
+        "python-cryptography-hazmat-primitives-ciphers-aead-AESGCM-generate-key",
+        "python-cryptography-hazmat-primitives-ciphers-aead-AESCCM-generate-key",
+        "python-cryptography-fernet-Fernet",
+        "python-cryptography-fernet-Fernet-generate-key"
+      ],
+      "positive": {
+        "file": "py-cryptography-aead.pos.py.txt",
+        "hits": [
+          "python-cryptography-fernet-Fernet-generate-key=Fernet",
+          "python-cryptography-fernet-Fernet=Fernet",
+          "python-cryptography-hazmat-primitives-ciphers-aead-AESCCM-generate-key=AES-CCM",
+          "python-cryptography-hazmat-primitives-ciphers-aead-AESCCM=AES-CCM",
+          "python-cryptography-hazmat-primitives-ciphers-aead-AESGCM-generate-key=AES-GCM",
+          "python-cryptography-hazmat-primitives-ciphers-aead-AESGCM=AES-GCM",
+          "python-cryptography-hazmat-primitives-ciphers-aead-AESGCMSIV=AES-GCM-SIV",
+          "python-cryptography-hazmat-primitives-ciphers-aead-AESOCB3=AES-OCB",
+          "python-cryptography-hazmat-primitives-ciphers-aead-ChaCha20Poly1305=ChaCha20-Poly1305"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-aead.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "AES-GCM",
+          "Fernet"
+        ]
+      }
+    },
+    {
+      "id": "py-cryptography-keys",
+      "title": "cryptography asymmetric key generation",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-asymmetric-rsa-generate-private-key",
+        "python-cryptography-hazmat-primitives-asymmetric-dsa-generate-private-key",
+        "python-cryptography-hazmat-primitives-asymmetric-dsa-generate-parameters",
+        "python-cryptography-hazmat-primitives-asymmetric-dh-generate-parameters",
+        "python-cryptography-hazmat-primitives-asymmetric-dh-DHParameterNumbers",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-generate-private-key",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-derive-private-key",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-ECDSA",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-ECDH",
+        "python-cryptography-hazmat-primitives-asymmetric-ed25519-Ed25519PrivateKey-generate",
+        "python-cryptography-hazmat-primitives-asymmetric-ed25519-Ed25519PrivateKey-from-private-bytes",
+        "python-cryptography-hazmat-primitives-asymmetric-ed25519-Ed25519PublicKey-from-public-bytes",
+        "python-cryptography-hazmat-primitives-asymmetric-ed448-Ed448PrivateKey-generate",
+        "python-cryptography-hazmat-primitives-asymmetric-x25519-X25519PrivateKey-generate",
+        "python-cryptography-hazmat-primitives-asymmetric-x448-X448PrivateKey-generate"
+      ],
+      "positive": {
+        "file": "py-cryptography-keys.pos.py.txt",
+        "hits": [
+          "python-cryptography-hazmat-primitives-asymmetric-dh-DHParameterNumbers=DH",
+          "python-cryptography-hazmat-primitives-asymmetric-dh-generate-parameters=DH",
+          "python-cryptography-hazmat-primitives-asymmetric-dsa-generate-parameters=DSA",
+          "python-cryptography-hazmat-primitives-asymmetric-dsa-generate-private-key=DSA",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-ECDH=ECDH",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-ECDSA=ECDSA",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-derive-private-key=ECC",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-generate-private-key=",
+          "python-cryptography-hazmat-primitives-asymmetric-ed25519-Ed25519PrivateKey-from-private-bytes=Ed25519",
+          "python-cryptography-hazmat-primitives-asymmetric-ed25519-Ed25519PrivateKey-generate=Ed25519",
+          "python-cryptography-hazmat-primitives-asymmetric-ed25519-Ed25519PublicKey-from-public-bytes=Ed25519",
+          "python-cryptography-hazmat-primitives-asymmetric-ed448-Ed448PrivateKey-generate=Ed448",
+          "python-cryptography-hazmat-primitives-asymmetric-rsa-generate-private-key=RSA",
+          "python-cryptography-hazmat-primitives-asymmetric-x25519-X25519PrivateKey-generate=X25519",
+          "python-cryptography-hazmat-primitives-asymmetric-x448-X448PrivateKey-generate=X448"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-keys.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "RSA",
+          "Ed25519",
+          "X25519"
+        ]
+      }
+    },
+    {
+      "id": "py-cryptography-curves",
+      "title": "cryptography elliptic curve classes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-asymmetric-ec-SECP256R1",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-SECP384R1",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-SECP521R1",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-SECP256K1",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-SECP224R1",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-BrainpoolP256R1",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-BrainpoolP384R1",
+        "python-cryptography-hazmat-primitives-asymmetric-ec-BrainpoolP512R1"
+      ],
+      "positive": {
+        "file": "py-cryptography-curves.pos.py.txt",
+        "hits": [
+          "python-cryptography-hazmat-primitives-asymmetric-ec-BrainpoolP256R1=brainpoolP256r1",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-BrainpoolP384R1=brainpoolP384r1",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-BrainpoolP512R1=brainpoolP512r1",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-SECP224R1=P-224",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-SECP256K1=secp256k1",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-SECP256R1=P-256",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-SECP384R1=P-384",
+          "python-cryptography-hazmat-primitives-asymmetric-ec-SECP521R1=P-521"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-curves.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "P-256",
+          "P-384"
+        ]
+      }
+    },
+    {
+      "id": "py-cryptography-padding",
+      "title": "cryptography RSA padding classes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-asymmetric-padding-OAEP",
+        "python-cryptography-hazmat-primitives-asymmetric-padding-PSS",
+        "python-cryptography-hazmat-primitives-asymmetric-padding-PKCS1v15"
+      ],
+      "positive": {
+        "file": "py-cryptography-padding.pos.py.txt",
+        "hits": [
+          "python-cryptography-hazmat-primitives-asymmetric-padding-OAEP=RSAES-OAEP",
+          "python-cryptography-hazmat-primitives-asymmetric-padding-PKCS1v15=RSAES-PKCS1-v1_5",
+          "python-cryptography-hazmat-primitives-asymmetric-padding-PSS=RSASSA-PSS"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-padding.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "RSAES-OAEP",
+          "RSASSA-PSS"
+        ]
+      }
+    },
+    {
+      "id": "py-cryptography-kdf-mac",
+      "title": "cryptography KDF, MAC and key wrap classes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-cryptography-hazmat-primitives-kdf-pbkdf2-PBKDF2HMAC",
+        "python-cryptography-hazmat-primitives-kdf-scrypt-Scrypt",
+        "python-cryptography-hazmat-primitives-kdf-hkdf-HKDF",
+        "python-cryptography-hazmat-primitives-kdf-hkdf-HKDFExpand",
+        "python-cryptography-hazmat-primitives-kdf-kbkdf-KBKDFHMAC",
+        "python-cryptography-hazmat-primitives-kdf-kbkdf-KBKDFCMAC",
+        "python-cryptography-hazmat-primitives-kdf-argon2-Argon2id",
+        "python-cryptography-hazmat-primitives-kdf-argon2-Argon2i",
+        "python-cryptography-hazmat-primitives-kdf-argon2-Argon2d",
+        "python-cryptography-hazmat-primitives-hmac-HMAC",
+        "python-cryptography-hazmat-primitives-cmac-CMAC",
+        "python-cryptography-hazmat-primitives-poly1305-Poly1305",
+        "python-cryptography-hazmat-primitives-keywrap-aes-key-wrap",
+        "python-cryptography-hazmat-primitives-keywrap-aes-key-unwrap",
+        "python-cryptography-cryptography-hazmat-primitives-kdf-concatkdf-ConcatKDFHash",
+        "python-cryptography-cryptography-hazmat-primitives-kdf-concatkdf-ConcatKDFHMAC"
+      ],
+      "positive": {
+        "file": "py-cryptography-kdf-mac.pos.py.txt",
+        "hits": [
+          "python-cryptography-cryptography-hazmat-primitives-kdf-concatkdf-ConcatKDFHMAC=SP800-56C-KDF",
+          "python-cryptography-cryptography-hazmat-primitives-kdf-concatkdf-ConcatKDFHash=SP800-56C-KDF",
+          "python-cryptography-hazmat-primitives-cmac-CMAC=CMAC",
+          "python-cryptography-hazmat-primitives-hmac-HMAC=HMAC",
+          "python-cryptography-hazmat-primitives-kdf-argon2-Argon2d=Argon2d",
+          "python-cryptography-hazmat-primitives-kdf-argon2-Argon2i=Argon2i",
+          "python-cryptography-hazmat-primitives-kdf-argon2-Argon2id=Argon2id",
+          "python-cryptography-hazmat-primitives-kdf-hkdf-HKDF=HKDF",
+          "python-cryptography-hazmat-primitives-kdf-hkdf-HKDFExpand=HKDF",
+          "python-cryptography-hazmat-primitives-kdf-kbkdf-KBKDFCMAC=SP800-108-KDF",
+          "python-cryptography-hazmat-primitives-kdf-kbkdf-KBKDFHMAC=SP800-108-KDF",
+          "python-cryptography-hazmat-primitives-kdf-pbkdf2-PBKDF2HMAC=PBKDF2",
+          "python-cryptography-hazmat-primitives-kdf-scrypt-Scrypt=scrypt",
+          "python-cryptography-hazmat-primitives-keywrap-aes-key-unwrap=AES-KW",
+          "python-cryptography-hazmat-primitives-keywrap-aes-key-wrap=AES-KW",
+          "python-cryptography-hazmat-primitives-poly1305-Poly1305=Poly1305"
+        ]
+      },
+      "negative": {
+        "file": "py-cryptography-kdf-mac.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "PBKDF2",
+          "HMAC",
+          "Argon2id"
+        ]
+      }
+    },
+    {
+      "id": "py-pycryptodome-cipher",
+      "title": "pycryptodome: Crypto.Cipher modules",
+      "lookup_library": "pycryptodome",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodome-Crypto-Cipher-AES-new",
+        "python-pycryptodome-Crypto-Cipher-DES-new",
+        "python-pycryptodome-Crypto-Cipher-DES3-new",
+        "python-pycryptodome-Crypto-Cipher-ARC2-new",
+        "python-pycryptodome-Crypto-Cipher-ARC4-new",
+        "python-pycryptodome-Crypto-Cipher-Blowfish-new",
+        "python-pycryptodome-Crypto-Cipher-PKCS1-OAEP-new",
+        "python-pycryptodome-Crypto-Cipher-PKCS1-v1-5-new",
+        "python-pycryptodome-Crypto-Cipher-ChaCha20-new",
+        "python-pycryptodome-Crypto-Cipher-ChaCha20-Poly1305-new"
+      ],
+      "positive": {
+        "file": "py-pycryptodome-cipher.pos.py.txt",
+        "hits": [
+          "python-pycryptodome-Crypto-Cipher-AES-new=AES",
+          "python-pycryptodome-Crypto-Cipher-ARC2-new=RC2",
+          "python-pycryptodome-Crypto-Cipher-ARC4-new=RC4",
+          "python-pycryptodome-Crypto-Cipher-Blowfish-new=Blowfish",
+          "python-pycryptodome-Crypto-Cipher-ChaCha20-Poly1305-new=ChaCha20-Poly1305",
+          "python-pycryptodome-Crypto-Cipher-ChaCha20-new=ChaCha20",
+          "python-pycryptodome-Crypto-Cipher-DES-new=DES",
+          "python-pycryptodome-Crypto-Cipher-DES3-new=3DES",
+          "python-pycryptodome-Crypto-Cipher-PKCS1-OAEP-new=RSAES-OAEP",
+          "python-pycryptodome-Crypto-Cipher-PKCS1-v1-5-new=RSAES-PKCS1-v1_5"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodome-cipher.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodome-hash",
+      "title": "pycryptodome: Crypto.Hash modules",
+      "lookup_library": "pycryptodome",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodome-Crypto-Hash-MD2-new",
+        "python-pycryptodome-Crypto-Hash-MD4-new",
+        "python-pycryptodome-Crypto-Hash-MD5-new",
+        "python-pycryptodome-Crypto-Hash-SHA256-new",
+        "python-pycryptodome-Crypto-Hash-SHA384-new",
+        "python-pycryptodome-Crypto-Hash-SHA512-new",
+        "python-pycryptodome-Crypto-Hash-SHA1-new",
+        "python-pycryptodome-Crypto-Hash-SHA224-new",
+        "python-pycryptodome-Crypto-Hash-SHA3-224-new",
+        "python-pycryptodome-Crypto-Hash-SHA3-256-new",
+        "python-pycryptodome-Crypto-Hash-SHA3-384-new",
+        "python-pycryptodome-Crypto-Hash-SHA3-512-new",
+        "python-pycryptodome-Crypto-Hash-RIPEMD160-new",
+        "python-pycryptodome-Crypto-Hash-BLAKE2b-new",
+        "python-pycryptodome-Crypto-Hash-BLAKE2s-new",
+        "python-pycryptodome-Crypto-Hash-SHAKE128-new",
+        "python-pycryptodome-Crypto-Hash-SHAKE256-new",
+        "python-pycryptodome-Crypto-Hash-HMAC-new",
+        "python-pycryptodome-Crypto-Hash-CMAC-new",
+        "python-pycryptodome-Crypto-Hash-Poly1305-new",
+        "python-pycryptodome-Crypto-Hash-keccak-new",
+        "python-pycryptodome-Crypto-Hash-cSHAKE128-new",
+        "python-pycryptodome-Crypto-Hash-cSHAKE256-new"
+      ],
+      "positive": {
+        "file": "py-pycryptodome-hash.pos.py.txt",
+        "hits": [
+          "python-pycryptodome-Crypto-Hash-BLAKE2b-new=BLAKE2b",
+          "python-pycryptodome-Crypto-Hash-BLAKE2s-new=BLAKE2s",
+          "python-pycryptodome-Crypto-Hash-CMAC-new=CMAC",
+          "python-pycryptodome-Crypto-Hash-HMAC-new=HMAC",
+          "python-pycryptodome-Crypto-Hash-MD2-new=MD2",
+          "python-pycryptodome-Crypto-Hash-MD4-new=MD4",
+          "python-pycryptodome-Crypto-Hash-MD5-new=MD5",
+          "python-pycryptodome-Crypto-Hash-Poly1305-new=Poly1305",
+          "python-pycryptodome-Crypto-Hash-RIPEMD160-new=RIPEMD-160",
+          "python-pycryptodome-Crypto-Hash-SHA1-new=SHA-1",
+          "python-pycryptodome-Crypto-Hash-SHA224-new=SHA-224",
+          "python-pycryptodome-Crypto-Hash-SHA256-new=SHA-256",
+          "python-pycryptodome-Crypto-Hash-SHA3-224-new=SHA3-224",
+          "python-pycryptodome-Crypto-Hash-SHA3-256-new=SHA3-256",
+          "python-pycryptodome-Crypto-Hash-SHA3-384-new=SHA3-384",
+          "python-pycryptodome-Crypto-Hash-SHA3-512-new=SHA3-512",
+          "python-pycryptodome-Crypto-Hash-SHA384-new=SHA-384",
+          "python-pycryptodome-Crypto-Hash-SHA512-new=SHA-512",
+          "python-pycryptodome-Crypto-Hash-SHAKE128-new=SHAKE128",
+          "python-pycryptodome-Crypto-Hash-SHAKE256-new=SHAKE256",
+          "python-pycryptodome-Crypto-Hash-cSHAKE128-new=cSHAKE128",
+          "python-pycryptodome-Crypto-Hash-cSHAKE256-new=cSHAKE256",
+          "python-pycryptodome-Crypto-Hash-keccak-new=Keccak-256"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodome-hash.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodome-publickey",
+      "title": "pycryptodome: Crypto.PublicKey modules",
+      "lookup_library": "pycryptodome",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodome-Crypto-PublicKey-RSA-generate",
+        "python-pycryptodome-Crypto-PublicKey-RSA-construct",
+        "python-pycryptodome-Crypto-PublicKey-DSA-generate",
+        "python-pycryptodome-Crypto-PublicKey-ElGamal-generate",
+        "python-pycryptodome-Crypto-PublicKey-RSA-import-key",
+        "python-pycryptodome-Crypto-PublicKey-ECC-generate"
+      ],
+      "positive": {
+        "file": "py-pycryptodome-publickey.pos.py.txt",
+        "hits": [
+          "python-pycryptodome-Crypto-PublicKey-DSA-generate=DSA",
+          "python-pycryptodome-Crypto-PublicKey-ECC-generate=ECC",
+          "python-pycryptodome-Crypto-PublicKey-ElGamal-generate=ElGamal",
+          "python-pycryptodome-Crypto-PublicKey-RSA-construct=RSA",
+          "python-pycryptodome-Crypto-PublicKey-RSA-generate=RSA",
+          "python-pycryptodome-Crypto-PublicKey-RSA-import-key=RSA"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodome-publickey.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodome-signature",
+      "title": "pycryptodome: Crypto.Signature modules",
+      "lookup_library": "pycryptodome",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodome-Crypto-Signature-PKCS1-v1-5-new",
+        "python-pycryptodome-Crypto-Signature-PKCS1-PSS-new",
+        "python-pycryptodome-Crypto-Signature-pkcs1-15-new",
+        "python-pycryptodome-Crypto-Signature-pss-new",
+        "python-pycryptodome-Crypto-Signature-eddsa-new"
+      ],
+      "positive": {
+        "file": "py-pycryptodome-signature.pos.py.txt",
+        "hits": [
+          "python-pycryptodome-Crypto-Signature-PKCS1-PSS-new=RSASSA-PSS",
+          "python-pycryptodome-Crypto-Signature-PKCS1-v1-5-new=RSASSA-PKCS1-v1_5",
+          "python-pycryptodome-Crypto-Signature-eddsa-new=EdDSA",
+          "python-pycryptodome-Crypto-Signature-pkcs1-15-new=RSASSA-PKCS1-v1_5",
+          "python-pycryptodome-Crypto-Signature-pss-new=RSASSA-PSS"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodome-signature.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodome-kdf",
+      "title": "pycryptodome: Crypto.Protocol.KDF",
+      "lookup_library": "pycryptodome",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodome-Crypto-Protocol-KDF-PBKDF2",
+        "python-pycryptodome-Crypto-Protocol-KDF-PBKDF1",
+        "python-pycryptodome-Crypto-Protocol-KDF-scrypt",
+        "python-pycryptodome-Crypto-Protocol-KDF-bcrypt",
+        "python-pycryptodome-Crypto-Protocol-KDF-HKDF",
+        "python-pycryptodome-Crypto-Protocol-KDF-SP800-108-Counter"
+      ],
+      "positive": {
+        "file": "py-pycryptodome-kdf.pos.py.txt",
+        "hits": [
+          "python-pycryptodome-Crypto-Protocol-KDF-HKDF=HKDF",
+          "python-pycryptodome-Crypto-Protocol-KDF-PBKDF1=PBKDF1",
+          "python-pycryptodome-Crypto-Protocol-KDF-PBKDF2=PBKDF2",
+          "python-pycryptodome-Crypto-Protocol-KDF-SP800-108-Counter=SP800-108-KDF",
+          "python-pycryptodome-Crypto-Protocol-KDF-bcrypt=bcrypt",
+          "python-pycryptodome-Crypto-Protocol-KDF-scrypt=scrypt"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodome-kdf.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodome-random",
+      "title": "pycryptodome: Crypto.Random",
+      "lookup_library": "pycryptodome",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodome-Crypto-Random-get-random-bytes",
+        "python-pycryptodome-Crypto-Random-new",
+        "python-pycryptodome-Crypto-Random-random-randint",
+        "python-pycryptodome-Crypto-Random-random-choice",
+        "python-pycryptodome-Crypto-Random-random-getrandbits",
+        "python-pycryptodome-Crypto-Random-random-randrange",
+        "python-pycryptodome-Crypto-Random-random-sample",
+        "python-pycryptodome-Crypto-Random-random-shuffle"
+      ],
+      "positive": {
+        "file": "py-pycryptodome-random.pos.py.txt",
+        "hits": [
+          "python-pycryptodome-Crypto-Random-get-random-bytes=OS-CSPRNG",
+          "python-pycryptodome-Crypto-Random-new=OS-CSPRNG",
+          "python-pycryptodome-Crypto-Random-random-choice=OS-CSPRNG",
+          "python-pycryptodome-Crypto-Random-random-getrandbits=OS-CSPRNG",
+          "python-pycryptodome-Crypto-Random-random-randint=OS-CSPRNG",
+          "python-pycryptodome-Crypto-Random-random-randrange=OS-CSPRNG",
+          "python-pycryptodome-Crypto-Random-random-sample=OS-CSPRNG",
+          "python-pycryptodome-Crypto-Random-random-shuffle=OS-CSPRNG"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodome-random.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodomex-cipher",
+      "title": "pycryptodomex: Cryptodome.Cipher modules",
+      "lookup_library": "pycryptodomex",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodomex-Cryptodome-Cipher-AES-new",
+        "python-pycryptodomex-Cryptodome-Cipher-DES-new",
+        "python-pycryptodomex-Cryptodome-Cipher-DES3-new",
+        "python-pycryptodomex-Cryptodome-Cipher-ARC2-new",
+        "python-pycryptodomex-Cryptodome-Cipher-ARC4-new",
+        "python-pycryptodomex-Cryptodome-Cipher-Blowfish-new",
+        "python-pycryptodomex-Cryptodome-Cipher-PKCS1-OAEP-new",
+        "python-pycryptodomex-Cryptodome-Cipher-PKCS1-v1-5-new",
+        "python-pycryptodomex-Cryptodome-Cipher-ChaCha20-new",
+        "python-pycryptodomex-Cryptodome-Cipher-ChaCha20-Poly1305-new"
+      ],
+      "positive": {
+        "file": "py-pycryptodomex-cipher.pos.py.txt",
+        "hits": [
+          "python-pycryptodomex-Cryptodome-Cipher-AES-new=AES",
+          "python-pycryptodomex-Cryptodome-Cipher-ARC2-new=RC2",
+          "python-pycryptodomex-Cryptodome-Cipher-ARC4-new=RC4",
+          "python-pycryptodomex-Cryptodome-Cipher-Blowfish-new=Blowfish",
+          "python-pycryptodomex-Cryptodome-Cipher-ChaCha20-Poly1305-new=ChaCha20-Poly1305",
+          "python-pycryptodomex-Cryptodome-Cipher-ChaCha20-new=ChaCha20",
+          "python-pycryptodomex-Cryptodome-Cipher-DES-new=DES",
+          "python-pycryptodomex-Cryptodome-Cipher-DES3-new=3DES",
+          "python-pycryptodomex-Cryptodome-Cipher-PKCS1-OAEP-new=RSAES-OAEP",
+          "python-pycryptodomex-Cryptodome-Cipher-PKCS1-v1-5-new=RSAES-PKCS1-v1_5"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodomex-cipher.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodomex-hash",
+      "title": "pycryptodomex: Cryptodome.Hash modules",
+      "lookup_library": "pycryptodomex",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodomex-Cryptodome-Hash-MD2-new",
+        "python-pycryptodomex-Cryptodome-Hash-MD4-new",
+        "python-pycryptodomex-Cryptodome-Hash-MD5-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA256-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA384-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA512-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA1-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA224-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA3-224-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA3-256-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA3-384-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHA3-512-new",
+        "python-pycryptodomex-Cryptodome-Hash-RIPEMD160-new",
+        "python-pycryptodomex-Cryptodome-Hash-BLAKE2b-new",
+        "python-pycryptodomex-Cryptodome-Hash-BLAKE2s-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHAKE128-new",
+        "python-pycryptodomex-Cryptodome-Hash-SHAKE256-new",
+        "python-pycryptodomex-Cryptodome-Hash-HMAC-new",
+        "python-pycryptodomex-Cryptodome-Hash-CMAC-new",
+        "python-pycryptodomex-Cryptodome-Hash-Poly1305-new",
+        "python-pycryptodomex-Cryptodome-Hash-keccak-new",
+        "python-pycryptodomex-Cryptodome-Hash-cSHAKE128-new",
+        "python-pycryptodomex-Cryptodome-Hash-cSHAKE256-new"
+      ],
+      "positive": {
+        "file": "py-pycryptodomex-hash.pos.py.txt",
+        "hits": [
+          "python-pycryptodomex-Cryptodome-Hash-BLAKE2b-new=BLAKE2b",
+          "python-pycryptodomex-Cryptodome-Hash-BLAKE2s-new=BLAKE2s",
+          "python-pycryptodomex-Cryptodome-Hash-CMAC-new=CMAC",
+          "python-pycryptodomex-Cryptodome-Hash-HMAC-new=HMAC",
+          "python-pycryptodomex-Cryptodome-Hash-MD2-new=MD2",
+          "python-pycryptodomex-Cryptodome-Hash-MD4-new=MD4",
+          "python-pycryptodomex-Cryptodome-Hash-MD5-new=MD5",
+          "python-pycryptodomex-Cryptodome-Hash-Poly1305-new=Poly1305",
+          "python-pycryptodomex-Cryptodome-Hash-RIPEMD160-new=RIPEMD-160",
+          "python-pycryptodomex-Cryptodome-Hash-SHA1-new=SHA-1",
+          "python-pycryptodomex-Cryptodome-Hash-SHA224-new=SHA-224",
+          "python-pycryptodomex-Cryptodome-Hash-SHA256-new=SHA-256",
+          "python-pycryptodomex-Cryptodome-Hash-SHA3-224-new=SHA3-224",
+          "python-pycryptodomex-Cryptodome-Hash-SHA3-256-new=SHA3-256",
+          "python-pycryptodomex-Cryptodome-Hash-SHA3-384-new=SHA3-384",
+          "python-pycryptodomex-Cryptodome-Hash-SHA3-512-new=SHA3-512",
+          "python-pycryptodomex-Cryptodome-Hash-SHA384-new=SHA-384",
+          "python-pycryptodomex-Cryptodome-Hash-SHA512-new=SHA-512",
+          "python-pycryptodomex-Cryptodome-Hash-SHAKE128-new=SHAKE128",
+          "python-pycryptodomex-Cryptodome-Hash-SHAKE256-new=SHAKE256",
+          "python-pycryptodomex-Cryptodome-Hash-cSHAKE128-new=cSHAKE128",
+          "python-pycryptodomex-Cryptodome-Hash-cSHAKE256-new=cSHAKE256",
+          "python-pycryptodomex-Cryptodome-Hash-keccak-new=Keccak-256"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodomex-hash.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodomex-publickey",
+      "title": "pycryptodomex: Cryptodome.PublicKey modules",
+      "lookup_library": "pycryptodomex",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodomex-Cryptodome-PublicKey-RSA-generate",
+        "python-pycryptodomex-Cryptodome-PublicKey-RSA-construct",
+        "python-pycryptodomex-Cryptodome-PublicKey-DSA-generate",
+        "python-pycryptodomex-Cryptodome-PublicKey-ElGamal-generate",
+        "python-pycryptodomex-Cryptodome-PublicKey-RSA-import-key",
+        "python-pycryptodomex-Cryptodome-PublicKey-ECC-generate"
+      ],
+      "positive": {
+        "file": "py-pycryptodomex-publickey.pos.py.txt",
+        "hits": [
+          "python-pycryptodomex-Cryptodome-PublicKey-DSA-generate=DSA",
+          "python-pycryptodomex-Cryptodome-PublicKey-ECC-generate=ECC",
+          "python-pycryptodomex-Cryptodome-PublicKey-ElGamal-generate=ElGamal",
+          "python-pycryptodomex-Cryptodome-PublicKey-RSA-construct=RSA",
+          "python-pycryptodomex-Cryptodome-PublicKey-RSA-generate=RSA",
+          "python-pycryptodomex-Cryptodome-PublicKey-RSA-import-key=RSA"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodomex-publickey.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodomex-signature",
+      "title": "pycryptodomex: Cryptodome.Signature modules",
+      "lookup_library": "pycryptodomex",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodomex-Cryptodome-Signature-PKCS1-v1-5-new",
+        "python-pycryptodomex-Cryptodome-Signature-PKCS1-PSS-new",
+        "python-pycryptodomex-Cryptodome-Signature-pkcs1-15-new",
+        "python-pycryptodomex-Cryptodome-Signature-pss-new",
+        "python-pycryptodomex-Cryptodome-Signature-eddsa-new"
+      ],
+      "positive": {
+        "file": "py-pycryptodomex-signature.pos.py.txt",
+        "hits": [
+          "python-pycryptodomex-Cryptodome-Signature-PKCS1-PSS-new=RSASSA-PSS",
+          "python-pycryptodomex-Cryptodome-Signature-PKCS1-v1-5-new=RSASSA-PKCS1-v1_5",
+          "python-pycryptodomex-Cryptodome-Signature-eddsa-new=EdDSA",
+          "python-pycryptodomex-Cryptodome-Signature-pkcs1-15-new=RSASSA-PKCS1-v1_5",
+          "python-pycryptodomex-Cryptodome-Signature-pss-new=RSASSA-PSS"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodomex-signature.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodomex-kdf",
+      "title": "pycryptodomex: Cryptodome.Protocol.KDF",
+      "lookup_library": "pycryptodomex",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodomex-Cryptodome-Protocol-KDF-PBKDF2",
+        "python-pycryptodomex-Cryptodome-Protocol-KDF-PBKDF1",
+        "python-pycryptodomex-Cryptodome-Protocol-KDF-scrypt",
+        "python-pycryptodomex-Cryptodome-Protocol-KDF-bcrypt",
+        "python-pycryptodomex-Cryptodome-Protocol-KDF-HKDF",
+        "python-pycryptodomex-Cryptodome-Protocol-KDF-SP800-108-Counter"
+      ],
+      "positive": {
+        "file": "py-pycryptodomex-kdf.pos.py.txt",
+        "hits": [
+          "python-pycryptodomex-Cryptodome-Protocol-KDF-HKDF=HKDF",
+          "python-pycryptodomex-Cryptodome-Protocol-KDF-PBKDF1=PBKDF1",
+          "python-pycryptodomex-Cryptodome-Protocol-KDF-PBKDF2=PBKDF2",
+          "python-pycryptodomex-Cryptodome-Protocol-KDF-SP800-108-Counter=SP800-108-KDF",
+          "python-pycryptodomex-Cryptodome-Protocol-KDF-bcrypt=bcrypt",
+          "python-pycryptodomex-Cryptodome-Protocol-KDF-scrypt=scrypt"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodomex-kdf.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycryptodomex-random",
+      "title": "pycryptodomex: Cryptodome.Random",
+      "lookup_library": "pycryptodomex",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycryptodomex-Cryptodome-Random-get-random-bytes",
+        "python-pycryptodomex-Cryptodome-Random-new",
+        "python-pycryptodomex-Cryptodome-Random-random-randint",
+        "python-pycryptodomex-Cryptodome-Random-random-choice",
+        "python-pycryptodomex-Cryptodome-Random-random-getrandbits",
+        "python-pycryptodomex-Cryptodome-Random-random-randrange",
+        "python-pycryptodomex-Cryptodome-Random-random-sample",
+        "python-pycryptodomex-Cryptodome-Random-random-shuffle"
+      ],
+      "positive": {
+        "file": "py-pycryptodomex-random.pos.py.txt",
+        "hits": [
+          "python-pycryptodomex-Cryptodome-Random-get-random-bytes=OS-CSPRNG",
+          "python-pycryptodomex-Cryptodome-Random-new=OS-CSPRNG",
+          "python-pycryptodomex-Cryptodome-Random-random-choice=OS-CSPRNG",
+          "python-pycryptodomex-Cryptodome-Random-random-getrandbits=OS-CSPRNG",
+          "python-pycryptodomex-Cryptodome-Random-random-randint=OS-CSPRNG",
+          "python-pycryptodomex-Cryptodome-Random-random-randrange=OS-CSPRNG",
+          "python-pycryptodomex-Cryptodome-Random-random-sample=OS-CSPRNG",
+          "python-pycryptodomex-Cryptodome-Random-random-shuffle=OS-CSPRNG"
+        ]
+      },
+      "negative": {
+        "file": "py-pycryptodomex-random.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycrypto-cipher",
+      "title": "pycrypto: Crypto.Cipher modules",
+      "lookup_library": "pycrypto",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycrypto-Crypto-Cipher-AES-new",
+        "python-pycrypto-Crypto-Cipher-DES-new",
+        "python-pycrypto-Crypto-Cipher-DES3-new",
+        "python-pycrypto-Crypto-Cipher-ARC2-new",
+        "python-pycrypto-Crypto-Cipher-ARC4-new",
+        "python-pycrypto-Crypto-Cipher-Blowfish-new",
+        "python-pycrypto-Crypto-Cipher-PKCS1-OAEP-new",
+        "python-pycrypto-Crypto-Cipher-PKCS1-v1-5-new",
+        "python-pycrypto-Crypto-Cipher-XOR-new"
+      ],
+      "positive": {
+        "file": "py-pycrypto-cipher.pos.py.txt",
+        "hits": [
+          "python-pycrypto-Crypto-Cipher-AES-new=AES",
+          "python-pycrypto-Crypto-Cipher-ARC2-new=RC2",
+          "python-pycrypto-Crypto-Cipher-ARC4-new=RC4",
+          "python-pycrypto-Crypto-Cipher-Blowfish-new=Blowfish",
+          "python-pycrypto-Crypto-Cipher-DES-new=DES",
+          "python-pycrypto-Crypto-Cipher-DES3-new=3DES",
+          "python-pycrypto-Crypto-Cipher-PKCS1-OAEP-new=RSAES-OAEP",
+          "python-pycrypto-Crypto-Cipher-PKCS1-v1-5-new=RSAES-PKCS1-v1_5",
+          "python-pycrypto-Crypto-Cipher-XOR-new=XOR-cipher"
+        ]
+      },
+      "negative": {
+        "file": "py-pycrypto-cipher.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycrypto-hash",
+      "title": "pycrypto: Crypto.Hash modules",
+      "lookup_library": "pycrypto",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycrypto-Crypto-Hash-MD2-new",
+        "python-pycrypto-Crypto-Hash-MD4-new",
+        "python-pycrypto-Crypto-Hash-MD5-new",
+        "python-pycrypto-Crypto-Hash-SHA256-new",
+        "python-pycrypto-Crypto-Hash-SHA384-new",
+        "python-pycrypto-Crypto-Hash-SHA512-new",
+        "python-pycrypto-Crypto-Hash-SHA-new",
+        "python-pycrypto-Crypto-Hash-RIPEMD-new",
+        "python-pycrypto-Crypto-Hash-HMAC-new"
+      ],
+      "positive": {
+        "file": "py-pycrypto-hash.pos.py.txt",
+        "hits": [
+          "python-pycrypto-Crypto-Hash-HMAC-new=HMAC",
+          "python-pycrypto-Crypto-Hash-MD2-new=MD2",
+          "python-pycrypto-Crypto-Hash-MD4-new=MD4",
+          "python-pycrypto-Crypto-Hash-MD5-new=MD5",
+          "python-pycrypto-Crypto-Hash-RIPEMD-new=RIPEMD-160",
+          "python-pycrypto-Crypto-Hash-SHA-new=SHA-1",
+          "python-pycrypto-Crypto-Hash-SHA256-new=SHA-256",
+          "python-pycrypto-Crypto-Hash-SHA384-new=SHA-384",
+          "python-pycrypto-Crypto-Hash-SHA512-new=SHA-512"
+        ]
+      },
+      "negative": {
+        "file": "py-pycrypto-hash.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycrypto-publickey",
+      "title": "pycrypto: Crypto.PublicKey modules",
+      "lookup_library": "pycrypto",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycrypto-Crypto-PublicKey-RSA-generate",
+        "python-pycrypto-Crypto-PublicKey-RSA-construct",
+        "python-pycrypto-Crypto-PublicKey-DSA-generate",
+        "python-pycrypto-Crypto-PublicKey-ElGamal-generate",
+        "python-pycrypto-Crypto-PublicKey-RSA-importKey"
+      ],
+      "positive": {
+        "file": "py-pycrypto-publickey.pos.py.txt",
+        "hits": [
+          "python-pycrypto-Crypto-PublicKey-DSA-generate=DSA",
+          "python-pycrypto-Crypto-PublicKey-ElGamal-generate=ElGamal",
+          "python-pycrypto-Crypto-PublicKey-RSA-construct=RSA",
+          "python-pycrypto-Crypto-PublicKey-RSA-generate=RSA",
+          "python-pycrypto-Crypto-PublicKey-RSA-importKey=RSA"
+        ]
+      },
+      "negative": {
+        "file": "py-pycrypto-publickey.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycrypto-signature",
+      "title": "pycrypto: Crypto.Signature modules",
+      "lookup_library": "pycrypto",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycrypto-Crypto-Signature-PKCS1-v1-5-new",
+        "python-pycrypto-Crypto-Signature-PKCS1-PSS-new"
+      ],
+      "positive": {
+        "file": "py-pycrypto-signature.pos.py.txt",
+        "hits": [
+          "python-pycrypto-Crypto-Signature-PKCS1-PSS-new=RSASSA-PSS",
+          "python-pycrypto-Crypto-Signature-PKCS1-v1-5-new=RSASSA-PKCS1-v1_5"
+        ]
+      },
+      "negative": {
+        "file": "py-pycrypto-signature.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycrypto-kdf",
+      "title": "pycrypto: Crypto.Protocol.KDF",
+      "lookup_library": "pycrypto",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycrypto-Crypto-Protocol-KDF-PBKDF2",
+        "python-pycrypto-Crypto-Protocol-KDF-PBKDF1"
+      ],
+      "positive": {
+        "file": "py-pycrypto-kdf.pos.py.txt",
+        "hits": [
+          "python-pycrypto-Crypto-Protocol-KDF-PBKDF1=PBKDF1",
+          "python-pycrypto-Crypto-Protocol-KDF-PBKDF2=PBKDF2"
+        ]
+      },
+      "negative": {
+        "file": "py-pycrypto-kdf.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-pycrypto-random",
+      "title": "pycrypto: Crypto.Random",
+      "lookup_library": "pycrypto",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pycrypto-Crypto-Random-get-random-bytes",
+        "python-pycrypto-Crypto-Random-new",
+        "python-pycrypto-Crypto-Random-random-randint",
+        "python-pycrypto-Crypto-Random-random-choice",
+        "python-pycrypto-Crypto-Random-random-getrandbits",
+        "python-pycrypto-Crypto-Random-random-randrange",
+        "python-pycrypto-Crypto-Random-random-sample",
+        "python-pycrypto-Crypto-Random-random-shuffle"
+      ],
+      "positive": {
+        "file": "py-pycrypto-random.pos.py.txt",
+        "hits": [
+          "python-pycrypto-Crypto-Random-get-random-bytes=OS-CSPRNG",
+          "python-pycrypto-Crypto-Random-new=OS-CSPRNG",
+          "python-pycrypto-Crypto-Random-random-choice=OS-CSPRNG",
+          "python-pycrypto-Crypto-Random-random-getrandbits=OS-CSPRNG",
+          "python-pycrypto-Crypto-Random-random-randint=OS-CSPRNG",
+          "python-pycrypto-Crypto-Random-random-randrange=OS-CSPRNG",
+          "python-pycrypto-Crypto-Random-random-sample=OS-CSPRNG",
+          "python-pycrypto-Crypto-Random-random-shuffle=OS-CSPRNG"
+        ]
+      },
+      "negative": {
+        "file": "py-pycrypto-random.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-bcrypt",
+      "title": "bcrypt package",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-bcrypt-hashpw",
+        "python-bcrypt-checkpw",
+        "python-bcrypt-gensalt"
+      ],
+      "positive": {
+        "file": "py-bcrypt.pos.py.txt",
+        "hits": [
+          "python-bcrypt-checkpw=bcrypt",
+          "python-bcrypt-gensalt=bcrypt",
+          "python-bcrypt-hashpw=bcrypt"
+        ]
+      },
+      "negative": {
+        "file": "py-bcrypt.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "bcrypt"
+        ]
+      }
+    },
+    {
+      "id": "py-passlib",
+      "title": "passlib.hash schemes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-passlib-hash-bcrypt-hash",
+        "python-passlib-hash-bcrypt-verify",
+        "python-passlib-hash-argon2-hash",
+        "python-passlib-hash-argon2-verify",
+        "python-passlib-hash-scrypt-hash",
+        "python-passlib-hash-scrypt-verify",
+        "python-passlib-hash-pbkdf2-sha1-hash",
+        "python-passlib-hash-pbkdf2-sha1-verify",
+        "python-passlib-hash-pbkdf2-sha256-hash",
+        "python-passlib-hash-pbkdf2-sha256-verify",
+        "python-passlib-hash-pbkdf2-sha512-hash",
+        "python-passlib-hash-pbkdf2-sha512-verify"
+      ],
+      "positive": {
+        "file": "py-passlib.pos.py.txt",
+        "hits": [
+          "python-passlib-hash-argon2-hash=Argon2",
+          "python-passlib-hash-argon2-verify=Argon2",
+          "python-passlib-hash-bcrypt-hash=bcrypt",
+          "python-passlib-hash-bcrypt-verify=bcrypt",
+          "python-passlib-hash-pbkdf2-sha1-hash=PBKDF2",
+          "python-passlib-hash-pbkdf2-sha1-verify=PBKDF2",
+          "python-passlib-hash-pbkdf2-sha256-hash=PBKDF2",
+          "python-passlib-hash-pbkdf2-sha256-verify=PBKDF2",
+          "python-passlib-hash-pbkdf2-sha512-hash=PBKDF2",
+          "python-passlib-hash-pbkdf2-sha512-verify=PBKDF2",
+          "python-passlib-hash-scrypt-hash=scrypt",
+          "python-passlib-hash-scrypt-verify=scrypt"
+        ]
+      },
+      "negative": {
+        "file": "py-passlib.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-jwt",
+      "title": "PyJWT and python-jose encode (algorithm name)",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-pyjwt-jwt-encode",
+        "python-python-jose-jose-jwt-encode"
+      ],
+      "positive": {
+        "file": "py-jwt.pos.py.txt",
+        "hits": [
+          "python-pyjwt-jwt-encode=?",
+          "python-pyjwt-jwt-encode=HMAC-SHA-256",
+          "python-pyjwt-jwt-encode=JWS-none",
+          "python-pyjwt-jwt-encode=SHA256withRSA",
+          "python-python-jose-jose-jwt-encode=HMAC-SHA-256",
+          "python-python-jose-jose-jwt-encode=SHA256withECDSA"
+        ]
+      },
+      "negative": {
+        "file": "py-jwt.neg.py.txt",
+        "hits": [
+          "python-pyjwt-jwt-encode=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-liboqs",
+      "title": "liboqs-python KeyEncapsulation and Signature (algorithm name)",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-liboqs-oqs-KeyEncapsulation",
+        "python-liboqs-oqs-Signature"
+      ],
+      "positive": {
+        "file": "py-liboqs.pos.py.txt",
+        "hits": [
+          "python-liboqs-oqs-KeyEncapsulation=ML-KEM-768",
+          "python-liboqs-oqs-Signature=ML-DSA-65"
+        ]
+      },
+      "negative": {
+        "file": "py-liboqs.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-blake3",
+      "title": "blake3 package",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-blake3-blake3-blake3"
+      ],
+      "positive": {
+        "file": "py-blake3.pos.py.txt",
+        "hits": [
+          "python-blake3-blake3-blake3=BLAKE3"
+        ]
+      },
+      "negative": {
+        "file": "py-blake3.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "BLAKE3"
+        ]
+      }
+    },
+    {
+      "id": "py-argon2-cffi",
+      "title": "argon2-cffi PasswordHasher",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "python-argon2-cffi-argon2-PasswordHasher"
+      ],
+      "positive": {
+        "file": "py-argon2-cffi.pos.py.txt",
+        "hits": [
+          "python-argon2-cffi-argon2-PasswordHasher=Argon2id"
+        ]
+      },
+      "negative": {
+        "file": "py-argon2-cffi.neg.py.txt",
+        "hits": [],
+        "forbid_entities": [
+          "Argon2id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+from Cryptodome.Cipher import AES, DES, DES3, ARC2, ARC4, Blowfish, PKCS1_OAEP, PKCS1_v1_5, ChaCha20, ChaCha20_Poly1305
+import lookalike
+
+def f1():
+    AES.news(key)
+
+def f2():
+    AESX.new(key)
+
+def f3():
+    lookalike.new(x)
+
+def f4():
+    lookalike.new(x)
+
+def f5():
+    lookalike.new(x)
+
+def f6():
+    lookalike.new(x)
+
+def f7():
+    lookalike.new(x)
+
+def f8():
+    lookalike.new(x)
+
+def f9():
+    lookalike.new(x)
+
+def f10():
+    lookalike.new(x)
+
+def f11():
+    lookalike.new(x)
+
+def f12():
+    lookalike.new(x)
+
+def f13():
+    # AES.new(key, AES.MODE_ECB)
+
+def f14():
+    new = 1
+
+def f15():
+    x = 'AES.new(key, AES.MODE_ECB)'

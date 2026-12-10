@@ -1,0 +1,23 @@
+from Crypto.Protocol.KDF import PBKDF2, PBKDF1
+import lookalike
+
+def f1():
+    PBKDF3(pw, salt, 32, 1)
+
+def f2():
+    PBKDF2X(pw, salt, 32, 1)
+
+def f3():
+    lookalike.PBKDF2(x)
+
+def f4():
+    lookalike.PBKDF1(x)
+
+def f5():
+    # PBKDF2(pw, salt, 32, 600000)
+
+def f6():
+    PBKDF2 = 1
+
+def f7():
+    x = 'PBKDF2(pw, salt, 32, 600000)'

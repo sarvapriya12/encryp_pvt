@@ -1,0 +1,21 @@
+# Built binaries
+bin/encryp-inv-bin
+bin/encryp-inv-bin.exe
+*.exe
+# Test and tool output
+coverage.out
+*.test
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/encryp-inv
+dist/
+__pycache__/
+# Feedback server: installed packages, local state and secrets
+deploy/feedback-worker/node_modules/
+deploy/feedback-worker/.wrangler/
+deploy/feedback-worker/.dev.vars
+# Local assistant settings
+.claude/settings.local.json

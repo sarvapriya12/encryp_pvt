@@ -1,0 +1,4 @@
+from blake3 import blake3
+
+def f1():
+    blake3(b"x")

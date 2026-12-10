@@ -1,0 +1,30 @@
+import bcrypt
+import bcryptx
+import lookalike
+
+def f1():
+    bcrypt.kdf(pw, salt, 32, 100)
+
+def f2():
+    bcrypt.hashpw2(pw, salt)
+
+def f3():
+    bcryptx.hashpw(pw, salt)
+
+def f4():
+    lookalike.hashpw(x)
+
+def f5():
+    lookalike.checkpw(x)
+
+def f6():
+    lookalike.gensalt(x)
+
+def f7():
+    # bcrypt.hashpw(pw, salt)
+
+def f8():
+    hashpw = 1
+
+def f9():
+    x = 'bcrypt.hashpw(pw, salt)'

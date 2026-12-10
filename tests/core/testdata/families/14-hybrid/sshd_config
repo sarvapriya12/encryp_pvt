@@ -1,0 +1,12 @@
+# want: mlkem768x25519-sha256
+KexAlgorithms mlkem768x25519-sha256
+# want: sntrup761x25519-sha512
+KexAlgorithms sntrup761x25519-sha512@openssh.com
+# want: ssh-curve25519-sha256
+KexAlgorithms curve25519-sha256
+# want: ssh-dh-group1-sha1
+KexAlgorithms diffie-hellman-group1-sha1
+# want: ssh-dh-group14-sha1
+KexAlgorithms diffie-hellman-group14-sha1
+# want: ssh-dh-group14-sha256
+KexAlgorithms diffie-hellman-group14-sha256

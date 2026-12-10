@@ -1,0 +1,1 @@
+fn f() { local::Sha256::digest(b"x"); }

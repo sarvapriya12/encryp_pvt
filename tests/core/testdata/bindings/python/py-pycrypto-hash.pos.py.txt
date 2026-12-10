@@ -1,0 +1,28 @@
+from Crypto.Hash import MD2, MD4, MD5, SHA256, SHA384, SHA512, SHA, RIPEMD, HMAC
+
+def f1():
+    MD2.new(b'x')
+
+def f2():
+    MD4.new(b'x')
+
+def f3():
+    MD5.new(b'x')
+
+def f4():
+    SHA256.new(b'x')
+
+def f5():
+    SHA384.new(b'x')
+
+def f6():
+    SHA512.new(b'x')
+
+def f7():
+    SHA.new(b'x')
+
+def f8():
+    RIPEMD.new(b'x')
+
+def f9():
+    HMAC.new(key, msg, SHA256)

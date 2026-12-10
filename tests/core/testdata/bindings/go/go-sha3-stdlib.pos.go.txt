@@ -1,0 +1,61 @@
+package fixture
+
+import (
+	"crypto/sha3"
+)
+
+func f1() {
+	_ = sha3.Sum224(d)
+}
+
+func f2() {
+	_ = sha3.Sum256(d)
+}
+
+func f3() {
+	_ = sha3.Sum384(d)
+}
+
+func f4() {
+	_ = sha3.Sum512(d)
+}
+
+func f5() {
+	h := sha3.New224()
+}
+
+func f6() {
+	h := sha3.New256()
+}
+
+func f7() {
+	h := sha3.New384()
+}
+
+func f8() {
+	h := sha3.New512()
+}
+
+func f9() {
+	_ = sha3.SumSHAKE128(d, 32)
+}
+
+func f10() {
+	_ = sha3.SumSHAKE256(d, 64)
+}
+
+func f11() {
+	h := sha3.NewSHAKE128()
+}
+
+func f12() {
+	h := sha3.NewSHAKE256()
+}
+
+func f13() {
+	h := sha3.NewCSHAKE128(n, s)
+}
+
+func f14() {
+	h := sha3.NewCSHAKE256(n, s)
+}

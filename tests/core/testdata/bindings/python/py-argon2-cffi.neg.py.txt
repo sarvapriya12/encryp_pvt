@@ -1,0 +1,4 @@
+import mylib
+
+def f1():
+    mylib.PasswordHasher()

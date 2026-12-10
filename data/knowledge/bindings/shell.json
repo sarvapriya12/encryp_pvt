@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "shell-openssl-newkey",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.newkey",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": 1,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl req -newkey rsa:1024",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl version",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-genpkey",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.genpkey",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": 1,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl genpkey -algorithm ED25519",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl list",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-genrsa",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.genrsa",
+      "role": "encrypt",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl genrsa 1024",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-dhparam",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.dhparam",
+      "role": "key-agree",
+      "entity": "DH",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl dhparam 1024",
+            "expect": "DH"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-dsaparam",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.dsaparam",
+      "role": "sign",
+      "entity": "DSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl dsaparam 1024",
+            "expect": "DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-curve",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.curve",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "curve"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl ecparam -name prime256v1",
+            "expect": "P-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-digest",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.digest",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl dgst -sha1 f",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-cipher",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.cipher",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl enc -aes-256-cbc",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-pbkdf2",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.pbkdf2",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "params": [
+        {
+          "arg": 0,
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl enc -aes-256-cbc -iter 100",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-protocol",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.protocol",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "protocol"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl s_client -tls1",
+            "expect": "TLS-1.0"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-cipher-list",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.cipher-list",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "cipher-suite",
+        "rest": true,
+        "drop_prefixes": [
+          "!",
+          "-",
+          "+",
+          "@"
+        ]
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl s_client -cipher RC4-SHA",
+            "expect": "TLS_RSA_WITH_RC4_128_SHA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-openssl-groups",
+      "language": "shell",
+      "library": "openssl",
+      "symbol": "openssl.groups",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "rest": true
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "openssl s_client -groups X25519MLKEM768",
+            "expect": "X25519MLKEM768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "openssl rand 32",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL command documentation",
+          "url": "https://docs.openssl.org/master/man1/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-ssh-keygen",
+      "language": "shell",
+      "library": "openssh",
+      "symbol": "ssh-keygen",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name"
+      },
+      "params": [
+        {
+          "arg": 1,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "ssh-keygen -t dsa",
+            "expect": "DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "ssh-keygen -l -f key",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ssh-keygen(1) manual page",
+          "url": "https://man.openbsd.org/ssh-keygen.1",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

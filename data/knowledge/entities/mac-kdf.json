@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "id": "HMAC",
+      "type": "mac",
+      "aliases": ["HMAC-construction", "keyed-hash"],
+      "names": {
+        "go": ["crypto/hmac"],
+        "rustcrypto": ["hmac"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "The HMAC construction. HMAC-<hash> entities name a hash; this one does not.",
+      "sources": [
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-SHA-1",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacSHA1"],
+        "ssh": ["hmac-sha1", "hmac-sha1-etm@openssh.com"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "HMAC keyed with SHA-1.",
+      "sources": [
+        {"title": "OpenBSD sshd_config(5), MACs", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-SHA-224",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacSHA224"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "HMAC keyed with SHA-224.",
+      "sources": [
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-SHA-256",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacSHA256"],
+        "ssh": ["hmac-sha2-256", "hmac-sha2-256-etm@openssh.com"],
+        "jose": ["HS256"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "HMAC keyed with SHA-256.",
+      "sources": [
+        {"title": "OpenBSD sshd_config(5), MACs", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-SHA-384",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacSHA384"],
+        "jose": ["HS384"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "HMAC keyed with SHA-384.",
+      "sources": [
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-SHA-512",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacSHA512"],
+        "ssh": ["hmac-sha2-512", "hmac-sha2-512-etm@openssh.com"],
+        "jose": ["HS512"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "HMAC keyed with SHA-512.",
+      "sources": [
+        {"title": "OpenBSD sshd_config(5), MACs", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-SHA-512/256",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacSHA512/256"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "HMAC keyed with SHA-512/256.",
+      "sources": [
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-SHA3-256",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacSHA3-256"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "HMAC keyed with SHA3-256.",
+      "sources": [
+        {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "CMAC",
+      "type": "mac",
+      "aliases": ["AES-CMAC", "OMAC1"],
+      "names": {
+        "rustcrypto": ["cmac"],
+        "jca": ["AESCMAC"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_AES_CMAC_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-38B: The CMAC Mode for Authentication",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38b.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Bouncy Castle provider registrations (symmetric/AES.java)", "url": "https://raw.githubusercontent.com/bcgit/bc-java/main/prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/AES.java", "accessed": "2026-12-10"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "GMAC",
+      "type": "mac",
+      "aliases": ["AES-GMAC"],
+      "names": {
+        "jca": ["AESGMAC"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_AES_GMAC_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-38D: Galois/Counter Mode (GCM) and GMAC",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Bouncy Castle provider registrations (symmetric/AES.java)", "url": "https://raw.githubusercontent.com/bcgit/bc-java/main/prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/AES.java", "accessed": "2026-12-10"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Poly1305",
+      "type": "mac",
+      "names": {
+        "rustcrypto": ["poly1305"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "One-time authenticator: a key must never authenticate two messages.",
+      "sources": [
+        {"title": "RFC 8439: ChaCha20 and Poly1305 for IETF Protocols", "url": "https://www.rfc-editor.org/rfc/rfc8439", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "KMAC128",
+      "type": "mac",
+      "aliases": ["KMAC-128"],
+      "scoped_names": {
+        "cng": ["BCRYPT_KMAC128_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "security_bits": 128,
+      "sources": [
+        {
+          "title": "NIST SP 800-185: SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "KMAC256",
+      "type": "mac",
+      "aliases": ["KMAC-256"],
+      "scoped_names": {
+        "cng": ["BCRYPT_KMAC256_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "security_bits": 256,
+      "sources": [
+        {
+          "title": "NIST SP 800-185: SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HKDF",
+      "type": "kdf",
+      "aliases": ["HKDF-Extract-and-Expand"],
+      "names": {
+        "rustcrypto": ["hkdf"],
+        "go": ["golang.org/x/crypto/hkdf"],
+        "dotnet": ["System.Security.Cryptography.HKDF"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_HKDF_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+          "url": "https://www.rfc-editor.org/rfc/rfc5869",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-56C Rev. 2: Recommendation for Key-Derivation Methods in Key-Establishment Schemes",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Cr2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "PBKDF2",
+      "type": "kdf",
+      "aliases": ["PBKDF2-HMAC", "PKCS5-PBKDF2", "pbkdf2_hmac"],
+      "names": {
+        "rustcrypto": ["pbkdf2"],
+        "go": ["golang.org/x/crypto/pbkdf2"]
+      },
+      "oids": ["1.2.840.113549.1.5.12"],
+      "scoped_names": {
+        "cng": ["BCRYPT_PBKDF2_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "Password-based KDF (RFC 8018, SP 800-132). Strength depends on the iteration count, which is a parameter, not part of the name.",
+      "sources": [
+        {
+          "title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8018",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-132: Recommendation for Password-Based Key Derivation",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "scrypt",
+      "type": "kdf",
+      "names": {
+        "rustcrypto": ["scrypt"],
+        "go": ["golang.org/x/crypto/scrypt"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "Memory-hard password-based KDF (RFC 7914).",
+      "sources": [
+        {"title": "RFC 7914: The scrypt Password-Based Key Derivation Function", "url": "https://www.rfc-editor.org/rfc/rfc7914", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Argon2",
+      "type": "password-hash",
+      "names": {
+        "rustcrypto": ["argon2"],
+        "go": ["golang.org/x/crypto/argon2"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "Family: Argon2d, Argon2i, Argon2id (RFC 9106).",
+      "sources": [
+        {
+          "title": "RFC 9106: Argon2, the Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+          "url": "https://www.rfc-editor.org/rfc/rfc9106",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Argon2d",
+      "type": "password-hash",
+      "parent": "Argon2",
+      "aliases": ["Argon2-d"],
+      "quantum": "grover-reduced",
+      "notes": "Data-dependent memory access (side-channel exposure).",
+      "sources": [
+        {
+          "title": "RFC 9106: Argon2, the Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+          "url": "https://www.rfc-editor.org/rfc/rfc9106",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Argon2i",
+      "type": "password-hash",
+      "parent": "Argon2",
+      "aliases": ["Argon2-i"],
+      "quantum": "grover-reduced",
+      "notes": "Data-independent memory access.",
+      "sources": [
+        {
+          "title": "RFC 9106: Argon2, the Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+          "url": "https://www.rfc-editor.org/rfc/rfc9106",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Argon2id",
+      "type": "password-hash",
+      "parent": "Argon2",
+      "aliases": ["Argon2-id"],
+      "names": {
+        "python": ["argon2.Type.ID"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "RFC 9106 recommends Argon2id as the primary variant.",
+      "sources": [
+        {
+          "title": "RFC 9106: Argon2, the Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+          "url": "https://www.rfc-editor.org/rfc/rfc9106",
+          "accessed": "2026-12-09"
+        },
+        {"title": "argon2-cffi API reference: PasswordHasher default type", "url": "https://argon2-cffi.readthedocs.io/en/stable/api.html", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "bcrypt",
+      "type": "password-hash",
+      "aliases": ["bcrypt-password-hash"],
+      "names": {
+        "go": ["golang.org/x/crypto/bcrypt"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "Adaptive password hash based on Blowfish (Provos and Mazieres, 1999); cost is a parameter.",
+      "sources": [
+        {
+          "title": "Provos and Mazieres: A Future-Adaptable Password Scheme (USENIX 1999)",
+          "url": "https://www.usenix.org/legacy/events/usenix99/provos/provos.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SP800-108-KDF",
+      "type": "kdf",
+      "aliases": ["KBKDF", "NIST-SP800-108"],
+      "scoped_names": {
+        "cng": ["BCRYPT_SP800108_CTR_HMAC_ALGORITHM", "SP800_108_CTR_HMAC"]
+      },
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-108 Rev. 1: Recommendation for Key Derivation Using Pseudorandom Functions",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-108r1.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SP800-56C-KDF",
+      "type": "kdf",
+      "aliases": ["OneStepKDF", "TwoStepKDF"],
+      "scoped_names": {
+        "cng": ["BCRYPT_SP80056A_CONCAT_ALGORITHM", "SP800_56A_CONCAT"]
+      },
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-56C Rev. 2: Recommendation for Key-Derivation Methods in Key-Establishment Schemes",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Cr2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "DRBG",
+      "type": "rng",
+      "aliases": ["NIST-DRBG"],
+      "names": {
+        "jca": ["DRBG"]
+      },
+      "quantum": "not-applicable",
+      "notes": "Family: Hash_DRBG, HMAC_DRBG, CTR_DRBG (SP 800-90A Rev. 1).",
+      "sources": [
+        {
+          "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Hash_DRBG",
+      "type": "rng",
+      "parent": "DRBG",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC_DRBG",
+      "type": "rng",
+      "parent": "DRBG",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "CTR_DRBG",
+      "type": "rng",
+      "parent": "DRBG",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "OS-CSPRNG",
+      "type": "rng",
+      "aliases": ["OS-entropy", "/dev/urandom", "getrandom", "getentropy", "BCryptGenRandom"],
+      "names": {
+        "go": ["crypto/rand"],
+        "jca": ["NativePRNG", "Windows-PRNG"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_RNG_ALGORITHM", "RNG"]
+      },
+      "quantum": "not-applicable",
+      "notes": "The operating system's cryptographically secure generator (Linux getrandom(2) / urandom, Windows BCryptGenRandom).",
+      "sources": [
+        {"title": "Linux man-pages: getrandom(2)", "url": "https://man7.org/linux/man-pages/man2/getrandom.2.html", "accessed": "2026-12-09"},
+        {
+          "title": "Microsoft Learn: BCryptGenRandom",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgenrandom",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Java-SecureRandom",
+      "type": "rng",
+      "aliases": ["SecureRandom", "java.security.SecureRandom"],
+      "quantum": "not-applicable",
+      "notes": "Class name: the algorithm comes from the configured provider (NativePRNG, DRBG, SHA1PRNG).",
+      "sources": [
+        {
+          "title": "Java SE 21 API: java.security.SecureRandom",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "OpenSSL-RAND",
+      "type": "rng",
+      "aliases": ["OpenSSL-RNG", "RAND_bytes", "RAND_priv_bytes"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "OpenSSL 3.0 docs: RAND_bytes", "url": "https://docs.openssl.org/3.0/man3/RAND_bytes/", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

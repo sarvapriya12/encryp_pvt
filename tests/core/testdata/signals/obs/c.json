@@ -1,0 +1,7 @@
+[
+ {"kind":"call","lang":"c","line":3,"function":"no_verify","symbol":"SSL_CTX_set_verify","args":[{"kind":"identifier","value":"ctx"},{"kind":"identifier","value":"SSL_VERIFY_NONE"},{"kind":"literal","value":"NULL","lit_type":"null"}],"raw":"SSL_CTX_set_verify(ctx, SSL_VERIFY_NONE, NULL)"},
+ {"kind":"call","lang":"c","line":5,"function":"curl_off","symbol":"curl_easy_setopt","args":[{"kind":"identifier","value":"h"},{"kind":"identifier","value":"CURLOPT_SSL_VERIFYPEER"},{"kind":"literal","value":"0L","lit_type":"number"}],"raw":"curl_easy_setopt(h, CURLOPT_SSL_VERIFYPEER, 0L)"},
+ {"kind":"call","lang":"cpp","line":7,"function":"old_proto","symbol":"SSLv3_method","raw":"SSLv3_method()"},
+ {"kind":"call","lang":"c","line":9,"function":"old_min","symbol":"SSL_CTX_set_min_proto_version","args":[{"kind":"identifier","value":"ctx"},{"kind":"identifier","value":"TLS1_VERSION"}],"raw":"SSL_CTX_set_min_proto_version(ctx, TLS1_VERSION)"},
+ {"kind":"call","lang":"c","line":11,"function":"make_session_key","symbol":"rand","raw":"rand()"}
+]

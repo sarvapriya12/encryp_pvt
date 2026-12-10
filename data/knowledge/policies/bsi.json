@@ -1,0 +1,396 @@
+{
+ "schema_version": 1,
+ "profiles": [
+  {
+   "id": "bsi",
+   "title": "BSI TR-02102-1 (Germany)",
+   "description": "Recommendations of the German Federal Office for Information Security.",
+   "rules": [
+    {
+     "id": "bsi-rsa-key-agree-sole-use-2031",
+     "subject": "RSA",
+     "role": "key-agree",
+     "kind": "deprecated",
+     "effective": "2032-01-01",
+     "as_stated": "Sole use of classical asymmetric encryption and key agreement is only recommended until the end of 2031",
+     "status": "verified",
+     "notes": "Beyond 2031 only in combination with a quantum-safe KEM.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1 and 2.3, Table 2.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-rsa-encrypt-sole-use-2031",
+     "subject": "RSA",
+     "role": "encrypt",
+     "kind": "deprecated",
+     "effective": "2032-01-01",
+     "as_stated": "Sole use of classical asymmetric encryption and key agreement is only recommended until the end of 2031",
+     "status": "verified",
+     "notes": "Beyond 2031 only in combination with a quantum-safe KEM.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1 and 2.3, Table 2.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-dh-sole-use-2031",
+     "subject": "DH",
+     "role": "key-agree",
+     "kind": "deprecated",
+     "effective": "2032-01-01",
+     "as_stated": "Sole use of classical asymmetric encryption and key agreement is only recommended until the end of 2031",
+     "status": "verified",
+     "notes": "Beyond 2031 only in combination with a quantum-safe KEM.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1 and 2.3, Table 2.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-ecdh-sole-use-2031",
+     "subject": "ECDH",
+     "role": "key-agree",
+     "kind": "deprecated",
+     "effective": "2032-01-01",
+     "as_stated": "Sole use of classical asymmetric encryption and key agreement is only recommended until the end of 2031",
+     "status": "verified",
+     "notes": "Beyond 2031 only in combination with a quantum-safe KEM.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1 and 2.3, Table 2.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-rsa-signature-2035",
+     "subject": "RSA",
+     "role": "sign",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "The use of classic signature mechanisms is only recommended until the end of 2035",
+     "status": "verified",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1, 5.3 and 5.3.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-ecdsa-signature-2035",
+     "subject": "ECDSA",
+     "role": "sign",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "The use of classic signature mechanisms is only recommended until the end of 2035",
+     "status": "verified",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1, 5.3 and 5.3.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-eddsa-signature-2035",
+     "subject": "EdDSA",
+     "role": "sign",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "The use of classic signature mechanisms is only recommended until the end of 2035",
+     "status": "verified",
+     "notes": "EdDSA is not in the list of recommended signature algorithms (Table 5.3); the 2035 sentence is about classical signatures in general.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1, 5.3 and 5.3.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-dsa-2029",
+     "subject": "DSA",
+     "role": "sign",
+     "kind": "deprecated",
+     "effective": "2030-01-01",
+     "as_stated": "DSA is only recommended until 2029",
+     "status": "verified",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 5.3.2, Remark 5.5)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-rsa-min-3000",
+     "subject": "RSA",
+     "kind": "min-key-bits",
+     "value": 3000,
+     "effective": "2026-01-01",
+     "as_stated": "Recommended key length at least 3000 bits",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.3.2 and 5.3.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-dsa-min-3000",
+     "subject": "DSA",
+     "kind": "min-key-bits",
+     "value": 3000,
+     "effective": "2026-01-01",
+     "as_stated": "Recommended key length at least 3000 bits",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 5.3.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-dh-min-3000",
+     "subject": "DH",
+     "kind": "min-key-bits",
+     "value": 3000,
+     "effective": "2026-01-01",
+     "as_stated": "Recommended key length at least 3000 bits",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 2.3.5, Table 1.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-ecdh-min-250",
+     "subject": "ECDH",
+     "kind": "min-key-bits",
+     "value": 250,
+     "effective": "2026-01-01",
+     "as_stated": "Recommended key length at least 250 bits",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (Tables 1.2 and 2.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-ecdsa-min-250",
+     "subject": "ECDSA",
+     "kind": "min-key-bits",
+     "value": 250,
+     "effective": "2026-01-01",
+     "as_stated": "Recommended key length at least 250 bits",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (Table 1.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-sha1",
+     "subject": "SHA-1",
+     "kind": "deprecated",
+     "effective": "2026-01-01",
+     "as_stated": "SHA1 should therefore never be used as a secure cryptographic hash function",
+     "status": "verified",
+     "notes": "The same remark says use inside HMAC should also be avoided.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 4, Remark 4.2)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-des-block-width",
+     "subject": "DES",
+     "kind": "deprecated",
+     "effective": "2026-01-01",
+     "as_stated": "Block ciphers with a block width of less than 128 bits are not recommended",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 1.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-3des-block-width",
+     "subject": "3DES",
+     "kind": "deprecated",
+     "effective": "2026-01-01",
+     "as_stated": "Block ciphers with a block width of less than 128 bits are not recommended",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 1.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-blowfish-block-width",
+     "subject": "Blowfish",
+     "kind": "deprecated",
+     "effective": "2026-01-01",
+     "as_stated": "Block ciphers with a block width of less than 128 bits are not recommended",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 1.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-rc2-block-width",
+     "subject": "RC2",
+     "kind": "deprecated",
+     "effective": "2026-01-01",
+     "as_stated": "Block ciphers with a block width of less than 128 bits are not recommended",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 1.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-idea-block-width",
+     "subject": "IDEA",
+     "kind": "deprecated",
+     "effective": "2026-01-01",
+     "as_stated": "Block ciphers with a block width of less than 128 bits are not recommended",
+     "status": "verified",
+     "notes": "In force when version 2026-01 was published; the publication month is used.",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (section 1.1)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-ml-kem-768-suitable",
+     "subject": "ML-KEM-768",
+     "role": "key-agree",
+     "kind": "recommended",
+     "effective": "2026-01-01",
+     "as_stated": "Cryptographically suitable for the long-term protection of confidential information; to be used in hybrid form",
+     "status": "verified",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1 and 2.4.3, Table 2.7)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-ml-kem-1024-suitable",
+     "subject": "ML-KEM-1024",
+     "role": "key-agree",
+     "kind": "recommended",
+     "effective": "2026-01-01",
+     "as_stated": "Cryptographically suitable for the long-term protection of confidential information; to be used in hybrid form",
+     "status": "verified",
+     "sources": [
+      {
+       "title": "BSI TR-02102-1, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01 (sections 2.1 and 2.4.3, Table 2.7)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "bsi-classic-mceliece-new-use",
+     "subject": "Classic-McEliece",
+     "kind": "deprecated",
+     "effective": "2026-09-29",
+     "as_stated": "Classic McEliece should currently no longer be used in new developments or when planning new cryptographic applications",
+     "status": "verified",
+     "notes": "BSI says the recommendation will be revised in the next version of TR-02102-1.",
+     "sources": [
+      {
+       "title": "BSI: Notes on recent developments concerning Classic McEliece (29 September 2026)",
+       "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    }
+   ]
+  }
+ ]
+}

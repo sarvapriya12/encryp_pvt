@@ -1,0 +1,2602 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "csharp-aes-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "Aes.Create",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "Aes.Create(...)",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-aesgcm",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "AesGcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [
+          {
+            "code": "AesGcm(...)",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-md5-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "MD5.Create",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "MD5.Create(...)",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha1-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA1.Create",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "SHA1.Create(...)",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha256-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA256.Create",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "SHA256.Create(...)",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-rsa-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "RSA.Create",
+      "role": "sign",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "RSA.Create(...)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-ecdsa-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "ECDsa.Create",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "ECDsa.Create(...)",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "params": [
+        {
+          "arg": 0,
+          "as": "curve",
+          "parse": "curve"
+        }
+      ]
+    },
+    {
+      "id": "csharp-rfc2898derivebytes-pbkdf2",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "Rfc2898DeriveBytes.Pbkdf2",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "Rfc2898DeriveBytes.Pbkdf2(...)",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "params": [
+        {
+          "arg": 2,
+          "as": "iterations"
+        },
+        {
+          "arg": 3,
+          "as": "hash"
+        }
+      ]
+    },
+    {
+      "id": "csharp-des-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "DES.Create",
+      "role": "encrypt",
+      "entity": "DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "DES.Create(...)",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-randomnumbergenerator-getbytes",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "RandomNumberGenerator.GetBytes",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "RandomNumberGenerator.GetBytes(...)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET cryptography API",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-md5-hashdata",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "MD5.HashData",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { MD5.HashData(); } }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyMD5.HashData(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha1-hashdata",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA1.HashData",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA1.HashData(); } }",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA1.HashData(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha256-hashdata",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA256.HashData",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA256.HashData(); } }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA256.HashData(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha384-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA384.Create",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA384.Create(); } }",
+            "expect": "SHA-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA384.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha384-hashdata",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA384.HashData",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA384.HashData(); } }",
+            "expect": "SHA-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA384.HashData(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha512-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA512.Create",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA512.Create(); } }",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA512.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha512-hashdata",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA512.HashData",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA512.HashData(); } }",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA512.HashData(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha3-256-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA3_256.Create",
+      "role": "hash",
+      "entity": "SHA3-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA3_256.Create(); } }",
+            "expect": "SHA3-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA3_256.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha3-256-hashdata",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA3_256.HashData",
+      "role": "hash",
+      "entity": "SHA3-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA3_256.HashData(); } }",
+            "expect": "SHA3-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA3_256.HashData(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha3-512-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA3_512.Create",
+      "role": "hash",
+      "entity": "SHA3-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA3_512.Create(); } }",
+            "expect": "SHA3-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA3_512.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha3-512-hashdata",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA3_512.HashData",
+      "role": "hash",
+      "entity": "SHA3-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { SHA3_512.HashData(); } }",
+            "expect": "SHA3-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA3_512.HashData(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-md5cryptoserviceprovider",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "MD5CryptoServiceProvider",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new MD5CryptoServiceProvider(); } }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyMD5CryptoServiceProvider(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha1managed",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA1Managed",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new SHA1Managed(); } }",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA1Managed(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha1cryptoserviceprovider",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA1CryptoServiceProvider",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new SHA1CryptoServiceProvider(); } }",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA1CryptoServiceProvider(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-sha256managed",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "SHA256Managed",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new SHA256Managed(); } }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MySHA256Managed(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-hmacmd5",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "HMACMD5",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new HMACMD5(k); } }",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyHMACMD5(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "HMAC over MD5",
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-hmacsha1",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "HMACSHA1",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new HMACSHA1(k); } }",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyHMACSHA1(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "HMAC over SHA-1",
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-hmacsha256",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "HMACSHA256",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new HMACSHA256(k); } }",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyHMACSHA256(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "HMAC over SHA-256",
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-hmacsha384",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "HMACSHA384",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new HMACSHA384(k); } }",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyHMACSHA384(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "HMAC over SHA-384",
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-hmacsha512",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "HMACSHA512",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new HMACSHA512(k); } }",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyHMACSHA512(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "HMAC over SHA-512",
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-tripledes-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "TripleDES.Create",
+      "role": "encrypt",
+      "entity": "3DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { TripleDES.Create(); } }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyTripleDES.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-rc2-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "RC2.Create",
+      "role": "encrypt",
+      "entity": "RC2",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { RC2.Create(); } }",
+            "expect": "RC2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyRC2.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-descryptoserviceprovider",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "DESCryptoServiceProvider",
+      "role": "encrypt",
+      "entity": "DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new DESCryptoServiceProvider(k); } }",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyDESCryptoServiceProvider(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-tripledescryptoserviceprovider",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "TripleDESCryptoServiceProvider",
+      "role": "encrypt",
+      "entity": "3DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new TripleDESCryptoServiceProvider(k); } }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyTripleDESCryptoServiceProvider(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-aesmanaged",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "AesManaged",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new AesManaged(k); } }",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyAesManaged(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-aescryptoserviceprovider",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "AesCryptoServiceProvider",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new AesCryptoServiceProvider(k); } }",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyAesCryptoServiceProvider(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-aesccm",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "AesCcm",
+      "role": "encrypt",
+      "entity": "AES-CCM",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new AesCcm(k); } }",
+            "expect": "AES-CCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyAesCcm(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-chacha20poly1305",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "ChaCha20Poly1305",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new ChaCha20Poly1305(k); } }",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyChaCha20Poly1305(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-rsacryptoserviceprovider",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "RSACryptoServiceProvider",
+      "role": "sign",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new RSACryptoServiceProvider(2048); } }",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyRSACryptoServiceProvider(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-dsa-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "DSA.Create",
+      "role": "sign",
+      "entity": "DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { DSA.Create(); } }",
+            "expect": "DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyDSA.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-ecdiffiehellman-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "ECDiffieHellman.Create",
+      "role": "key-agree",
+      "entity": "ECDH",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { ECDiffieHellman.Create(); } }",
+            "expect": "ECDH"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyECDiffieHellman.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "params": [
+        {
+          "arg": 0,
+          "as": "curve",
+          "parse": "curve"
+        }
+      ]
+    },
+    {
+      "id": "csharp-rfc2898derivebytes",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "Rfc2898DeriveBytes",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "params": [
+        {
+          "arg": 2,
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { new Rfc2898DeriveBytes(p, s, 1000); } }",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyRfc2898DeriveBytes(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-randomnumbergenerator-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "RandomNumberGenerator.Create",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { RandomNumberGenerator.Create(); } }",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyRandomNumberGenerator.Create(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-randomnumbergenerator-fill",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "RandomNumberGenerator.Fill",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "class P { void F() { RandomNumberGenerator.Fill(); } }",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class P { void F() { MyRandomNumberGenerator.Fill(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": ".NET API: System.Security.Cryptography",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-system-Random",
+      "language": "csharp",
+      "library": "system",
+      "symbol": "Random",
+      "role": "rng",
+      "entity": "System.Random",
+      "tests": {
+        "positive": [
+          {
+            "code": "class C { void F() { var r = new Random(); } }",
+            "expect": "System.Random"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { void F() { var r = new MyRandom(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: System.Random",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.random",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-system-System-Random",
+      "language": "csharp",
+      "library": "system",
+      "symbol": "System.Random",
+      "role": "rng",
+      "entity": "System.Random",
+      "tests": {
+        "positive": [
+          {
+            "code": "class C { void F() { var r = new System.Random(); } }",
+            "expect": "System.Random"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { void F() { var r = new MyRandom(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: System.Random",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.random",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-system-Random-Shared-Next",
+      "language": "csharp",
+      "library": "system",
+      "symbol": "Random.Shared.Next",
+      "role": "rng",
+      "entity": "System.Random",
+      "tests": {
+        "positive": [
+          {
+            "code": "class C { void F() { var n = Random.Shared.Next(); } }",
+            "expect": "System.Random"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { void F() { var r = new MyRandom(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: Random.Shared",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.random.shared",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-system-Random-Shared-NextBytes",
+      "language": "csharp",
+      "library": "system",
+      "symbol": "Random.Shared.NextBytes",
+      "role": "rng",
+      "entity": "System.Random",
+      "tests": {
+        "positive": [
+          {
+            "code": "class C { void F() { Random.Shared.NextBytes(b); } }",
+            "expect": "System.Random"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { void F() { var r = new MyRandom(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: Random.Shared",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.random.shared",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-generatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.GenerateKey",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-KEM"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.GenerateKey(MLKemAlgorithm.MLKem768); } }",
+            "expect": "ML-KEM-768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { void F() { MyKem.GenerateKey(x); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem.GenerateKey(MLKemAlgorithm)",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-generatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.GenerateKey",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-DSA"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.GenerateKey(MLDsaAlgorithm.MLDsa65); } }",
+            "expect": "ML-DSA-65"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.GenerateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importmldsaprivatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportMLDsaPrivateKey",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-DSA"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportMLDsaPrivateKey(MLDsaAlgorithm.MLDsa65); } }",
+            "expect": "ML-DSA-65"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportMLDsaPrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importmldsaprivateseed",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportMLDsaPrivateSeed",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-DSA"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportMLDsaPrivateSeed(MLDsaAlgorithm.MLDsa65); } }",
+            "expect": "ML-DSA-65"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportMLDsaPrivateSeed(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importmldsapublickey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportMLDsaPublicKey",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-DSA"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportMLDsaPublicKey(MLDsaAlgorithm.MLDsa65); } }",
+            "expect": "ML-DSA-65"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportMLDsaPublicKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportPkcs8PrivateKey",
+      "role": "sign",
+      "entity": "ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportPkcs8PrivateKey(data); } }",
+            "expect": "ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importencryptedpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportEncryptedPkcs8PrivateKey",
+      "role": "sign",
+      "entity": "ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importsubjectpublickeyinfo",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportSubjectPublicKeyInfo",
+      "role": "sign",
+      "entity": "ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importfrompem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportFromPem",
+      "role": "sign",
+      "entity": "ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportFromPem(data); } }",
+            "expect": "ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportFromPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mldsa-importfromencryptedpem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLDsa.ImportFromEncryptedPem",
+      "role": "sign",
+      "entity": "ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLDsa.ImportFromEncryptedPem(data); } }",
+            "expect": "ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLDsa.ImportFromEncryptedPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-generatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.GenerateKey",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "SLH-DSA"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.GenerateKey(SlhDsaAlgorithm.SlhDsaSha2_128f); } }",
+            "expect": "SLH-DSA-SHA2-128f"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.GenerateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-importslhdsaprivatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.ImportSlhDsaPrivateKey",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "SLH-DSA"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.ImportSlhDsaPrivateKey(SlhDsaAlgorithm.SlhDsaSha2_128f); } }",
+            "expect": "SLH-DSA-SHA2-128f"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.ImportSlhDsaPrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-importslhdsapublickey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.ImportSlhDsaPublicKey",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "SLH-DSA"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.ImportSlhDsaPublicKey(SlhDsaAlgorithm.SlhDsaSha2_128f); } }",
+            "expect": "SLH-DSA-SHA2-128f"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.ImportSlhDsaPublicKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-importpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.ImportPkcs8PrivateKey",
+      "role": "sign",
+      "entity": "SLH-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.ImportPkcs8PrivateKey(data); } }",
+            "expect": "SLH-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.ImportPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-importencryptedpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.ImportEncryptedPkcs8PrivateKey",
+      "role": "sign",
+      "entity": "SLH-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "SLH-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-importsubjectpublickeyinfo",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.ImportSubjectPublicKeyInfo",
+      "role": "sign",
+      "entity": "SLH-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "SLH-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-importfrompem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.ImportFromPem",
+      "role": "sign",
+      "entity": "SLH-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.ImportFromPem(data); } }",
+            "expect": "SLH-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.ImportFromPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-slhdsa-importfromencryptedpem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "SlhDsa.ImportFromEncryptedPem",
+      "role": "sign",
+      "entity": "SLH-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { SlhDsa.ImportFromEncryptedPem(data); } }",
+            "expect": "SLH-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MySlhDsa.ImportFromEncryptedPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: SlhDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importdecapsulationkey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportDecapsulationKey",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-KEM"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportDecapsulationKey(MLKemAlgorithm.MLKem768); } }",
+            "expect": "ML-KEM-768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportDecapsulationKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importencapsulationkey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportEncapsulationKey",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-KEM"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportEncapsulationKey(MLKemAlgorithm.MLKem768); } }",
+            "expect": "ML-KEM-768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportEncapsulationKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importprivateseed",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportPrivateSeed",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "ML-KEM"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportPrivateSeed(MLKemAlgorithm.MLKem768); } }",
+            "expect": "ML-KEM-768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportPrivateSeed(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportPkcs8PrivateKey",
+      "role": "key-agree",
+      "entity": "ML-KEM",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportPkcs8PrivateKey(data); } }",
+            "expect": "ML-KEM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importencryptedpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportEncryptedPkcs8PrivateKey",
+      "role": "key-agree",
+      "entity": "ML-KEM",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "ML-KEM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importsubjectpublickeyinfo",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportSubjectPublicKeyInfo",
+      "role": "key-agree",
+      "entity": "ML-KEM",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "ML-KEM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importfrompem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportFromPem",
+      "role": "key-agree",
+      "entity": "ML-KEM",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportFromPem(data); } }",
+            "expect": "ML-KEM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportFromPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-mlkem-importfromencryptedpem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "MLKem.ImportFromEncryptedPem",
+      "role": "key-agree",
+      "entity": "ML-KEM",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MLKem.ImportFromEncryptedPem(data); } }",
+            "expect": "ML-KEM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyMLKem.ImportFromEncryptedPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: MLKem class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-generatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.GenerateKey",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.GenerateKey(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.GenerateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-importcompositemldsaprivatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.ImportCompositeMLDsaPrivateKey",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.ImportCompositeMLDsaPrivateKey(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.ImportCompositeMLDsaPrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-importcompositemldsapublickey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.ImportCompositeMLDsaPublicKey",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.ImportCompositeMLDsaPublicKey(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.ImportCompositeMLDsaPublicKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-importpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.ImportPkcs8PrivateKey",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.ImportPkcs8PrivateKey(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.ImportPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-importencryptedpkcs8privatekey",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.ImportEncryptedPkcs8PrivateKey",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.ImportEncryptedPkcs8PrivateKey(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-importsubjectpublickeyinfo",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.ImportSubjectPublicKeyInfo",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.ImportSubjectPublicKeyInfo(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-importfrompem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.ImportFromPem",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.ImportFromPem(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.ImportFromPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-compositemldsa-importfromencryptedpem",
+      "language": "csharp",
+      "library": "dotnet",
+      "symbol": "CompositeMLDsa.ImportFromEncryptedPem",
+      "role": "sign",
+      "entity": "Composite-ML-DSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { CompositeMLDsa.ImportFromEncryptedPem(data); } }",
+            "expect": "Composite-ML-DSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyCompositeMLDsa.ImportFromEncryptedPem(data); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: CompositeMLDsa class",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+          "accessed": "2026-12-10"
+        }
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

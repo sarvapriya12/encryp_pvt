@@ -1,0 +1,16 @@
+# Stage 06 decisions (steps 2 to 5)
+
+Engine-internal decisions of steps 2 to 4 are in `engine/decisions.md`. Added or changed in step 5:
+
+1. **Index key is the symbol.** `(language, symbol)`, not `library + "." + symbol`. Reason: the binding data (and the readers) use fully qualified symbols; the old key matched nothing. `library` stays as the grouping/ambiguity label.
+2. **Import gate for Python and Go.** A symbol must be covered by an import of the same file (exact match). Without it `md5(x)` of a local function would nominate MD5. Java is not gated: the reader qualifies names through single-type imports and the engine has the wildcard and `java.lang` fallbacks; gating there would lose the unqualified `Math.random` style names the data already binds.
+3. **Additive schema (schema_version stays 1, all old data loads unchanged):**
+   - `name` on `entity_from` and `params[]`: keyword argument addressing; `arg: -1` is keyword-only. Reads the keyword first, then the positional index, never a positional index that is itself a keyword.
+   - `params_only`: for calls that name no algorithm and only refine an earlier use (`KeyPairGenerator.initialize(2048)`). Needs the earlier use of the same receiver type in the same function. One candidate: refined finding at the refining line with confidence lowered to medium and `derived`. None: unknown. Several different: ambiguous.
+   - `entity_candidates`: two or more entities the call could mean; always ambiguous, the params apply to every candidate. Used for `ec.generate_private_key` (ECDSA or ECDH; the curve call does not say).
+   - `default_mode`: library default for a bare block-cipher name (`Cipher.getInstance("AES")` is ECB in the JCA default provider). The finding says the mode is assumed, not written. Only allowed with `parse: transformation`.
+   Documented in `docs/KNOWLEDGE_SCHEMA.md`. Loader validation and tests added.
+4. **`absorbRestated`.** A call nested inside another call of the same function with the same answer and role (`bcrypt.hashpw(pw, bcrypt.gensalt())`) is dropped as a restatement of the enclosing use. Only for resolved single-component outcomes within 20 lines.
+5. **Composite default stays `parts`** (the plan says SHA256withRSA yields two findings). `--composite primary` gives one. On this corpus primary scores better (FP 4 to 3) only because the corpus labels one half; I did not change the default to chase that.
+6. **Did not do, deliberately:** signals (stage 10); alias `none` for `JWS-none`; changes to the scorer or the corpus; use-site correlation to turn the `ec.generate_private_key` ambiguity into ECDSA; list-valued arguments and alias-to-padding mapping (the baseline shows no concrete miss that needs either).
+7. **Data fixes found by the baseline** (via `engine`-side tests, applied by `answers/bindings/step5_patch.py`, idempotent): python pbkdf2 argument indexes (iterations had been read as salt); keyword names for rsa `key_size`, OAEP hash, jwt `algorithm`; missing nested-call params (OAEP hash, ecdsa/ec curve) that had produced duplicate findings; new liboqs `KeyEncapsulation`/`Signature` bindings (the corpus has ML-KEM/ML-DSA Python cases); Java `Cipher.getInstance` default mode; Java `KeyPairGenerator.initialize` and `KeyGenerator.init`.

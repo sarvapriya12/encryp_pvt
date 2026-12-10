@@ -1,0 +1,2528 @@
+{
+  "schema": "encryp-inv/findings/v0",
+  "findings": [
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 11,
+      "status": "resolved",
+      "function": "ecb",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "key_bits": 128,
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 13,
+      "status": "resolved",
+      "function": "gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "key_bits": 256,
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 15,
+      "status": "resolved",
+      "function": "old_des",
+      "algorithm": "3DES",
+      "mode": "CBC",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 18,
+      "status": "resolved",
+      "function": "digests",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 19,
+      "status": "resolved",
+      "function": "digests",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 20,
+      "status": "resolved",
+      "function": "digests",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 21,
+      "status": "resolved",
+      "function": "digests",
+      "algorithm": "SHA3-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 25,
+      "status": "resolved",
+      "function": "rsa_keys",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 26,
+      "status": "resolved",
+      "function": "rsa_keys",
+      "algorithm": "RSA",
+      "key_bits": 4096,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 29,
+      "status": "resolved",
+      "function": "pad",
+      "algorithm": "RSA",
+      "padding": "PKCS1v15",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 33,
+      "status": "resolved",
+      "function": "weak_rand",
+      "algorithm": "libc rand",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 36,
+      "status": "resolved",
+      "function": "good_rand",
+      "algorithm": "OpenSSL RNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 39,
+      "status": "resolved",
+      "function": "no_verify",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 42,
+      "status": "resolved",
+      "function": "old_proto",
+      "algorithm": "SSL/TLS negotiation",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/openssl_use.c",
+      "line": 44,
+      "status": "resolved",
+      "function": "kem",
+      "algorithm": "ML-KEM-768",
+      "primitive": "kem",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "c/src/handwritten.c",
+      "line": 6,
+      "status": "resolved",
+      "function": "qround",
+      "algorithm": "ChaCha20",
+      "primitive": "stream-cipher",
+      "evidence": "implemented",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/nginx/site.conf",
+      "line": 4,
+      "status": "resolved",
+      "algorithm": "TLS 1.0/1.1",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated",
+        "insecure-config"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/nginx/site.conf",
+      "line": 5,
+      "status": "resolved",
+      "algorithm": "RC4",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/nginx/site.conf",
+      "line": 6,
+      "status": "resolved",
+      "algorithm": "X25519MLKEM768",
+      "primitive": "key-agree",
+      "evidence": "called",
+      "flags": [
+        "hybrid-pq"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/nginx/site.conf",
+      "line": 11,
+      "status": "resolved",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/ssh/sshd_config",
+      "line": 2,
+      "status": "resolved",
+      "algorithm": "3DES",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/ssh/sshd_config",
+      "line": 3,
+      "status": "resolved",
+      "algorithm": "HMAC-MD5",
+      "primitive": "mac",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/ssh/sshd_config",
+      "line": 4,
+      "status": "resolved",
+      "algorithm": "Diffie-Hellman group1",
+      "hash": "SHA-1",
+      "primitive": "key-agree",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/ssh/sshd_config",
+      "line": 5,
+      "status": "resolved",
+      "algorithm": "RSA",
+      "hash": "SHA-1",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/spring/application.properties",
+      "line": 2,
+      "status": "resolved",
+      "algorithm": "TLS 1.0",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated",
+        "insecure-config"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/spring/application.properties",
+      "line": 3,
+      "status": "resolved",
+      "algorithm": "RSA key exchange",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/spring/application.properties",
+      "line": 4,
+      "status": "resolved",
+      "algorithm": "none",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/spring/application.properties",
+      "line": 5,
+      "status": "resolved",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "non-security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/app/settings.yaml",
+      "line": 3,
+      "status": "resolved",
+      "algorithm": "TLS 1.0",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated",
+        "insecure-config"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/app/settings.yaml",
+      "line": 4,
+      "status": "resolved",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/app/settings.yaml",
+      "line": 6,
+      "status": "resolved",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "config/app/settings.yaml",
+      "line": 8,
+      "status": "resolved",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 10,
+      "status": "resolved",
+      "function": "botan_hash",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 11,
+      "status": "resolved",
+      "function": "botan_hash",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 15,
+      "status": "resolved",
+      "function": "cryptopp_modes",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 16,
+      "status": "resolved",
+      "function": "cryptopp_modes",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 17,
+      "status": "resolved",
+      "function": "cryptopp_modes",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 21,
+      "status": "resolved",
+      "function": "weak_random",
+      "algorithm": "Mersenne Twister PRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "cpp/src/botan_cryptopp.cpp",
+      "line": 26,
+      "status": "resolved",
+      "function": "good_random",
+      "algorithm": "OS entropy",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 10,
+      "status": "resolved",
+      "function": "Ecb",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 14,
+      "status": "resolved",
+      "function": "Gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 18,
+      "status": "resolved",
+      "function": "Hashes",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 19,
+      "status": "resolved",
+      "function": "Hashes",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 20,
+      "status": "resolved",
+      "function": "Hashes",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 26,
+      "status": "resolved",
+      "function": "Rsa",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 27,
+      "status": "resolved",
+      "function": "Rsa",
+      "algorithm": "RSA",
+      "key_bits": 2048,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 28,
+      "status": "resolved",
+      "function": "Rsa",
+      "algorithm": "RSA",
+      "padding": "PKCS1v15",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 29,
+      "status": "resolved",
+      "function": "Rsa",
+      "algorithm": "RSA",
+      "hash": "SHA-256",
+      "padding": "OAEP",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 32,
+      "status": "resolved",
+      "function": "Curves",
+      "algorithm": "ECDSA",
+      "curve": "P-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 35,
+      "status": "resolved",
+      "function": "Kdf",
+      "algorithm": "PBKDF2",
+      "hash": "SHA-256",
+      "primitive": "kdf",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 37,
+      "status": "resolved",
+      "function": "Des",
+      "algorithm": "DES",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 39,
+      "status": "resolved",
+      "function": "WeakRandom",
+      "algorithm": "System.Random PRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 41,
+      "status": "resolved",
+      "function": "GoodRandom",
+      "algorithm": "OS CSPRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 45,
+      "status": "resolved",
+      "function": "TrustAll",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "csharp/src/CryptoUse.cs",
+      "line": 48,
+      "status": "resolved",
+      "function": "PostQuantum",
+      "algorithm": "ML-KEM-768",
+      "primitive": "kem",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 22,
+      "status": "resolved",
+      "function": "gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 28,
+      "status": "resolved",
+      "function": "cbc",
+      "algorithm": "AES",
+      "mode": "CBC",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 34,
+      "status": "resolved",
+      "function": "ecbByHand",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 40,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 41,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 42,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 43,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA-512/256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 47,
+      "status": "resolved",
+      "function": "rsaKeys",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 48,
+      "status": "resolved",
+      "function": "rsaKeys",
+      "algorithm": "RSA",
+      "key_bits": 3072,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 52,
+      "status": "resolved",
+      "function": "oaep",
+      "algorithm": "RSA",
+      "padding": "PKCS1v15",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 53,
+      "status": "resolved",
+      "function": "oaep",
+      "algorithm": "RSA",
+      "hash": "SHA-256",
+      "padding": "OAEP",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 57,
+      "status": "resolved",
+      "function": "curve",
+      "algorithm": "ECDSA",
+      "curve": "P-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 61,
+      "status": "resolved",
+      "function": "pq",
+      "algorithm": "ML-KEM-768",
+      "primitive": "kem",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 65,
+      "status": "resolved",
+      "function": "tlsConfig",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 65,
+      "status": "resolved",
+      "function": "tlsConfig",
+      "algorithm": "TLS 1.0",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated",
+        "insecure-config"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 69,
+      "status": "resolved",
+      "function": "weakToken",
+      "algorithm": "math/rand PRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/app/crypto.go",
+      "line": 74,
+      "status": "resolved",
+      "function": "goodToken",
+      "algorithm": "OS CSPRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "go/vendor/legacy.go",
+      "line": 7,
+      "status": "resolved",
+      "function": "stream",
+      "algorithm": "RC4",
+      "primitive": "stream-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "vendored"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 13,
+      "status": "resolved",
+      "function": "ecb",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "padding": "PKCS5",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 17,
+      "status": "resolved",
+      "function": "gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 21,
+      "status": "resolved",
+      "function": "bareAes",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 25,
+      "status": "resolved",
+      "function": "des",
+      "algorithm": "3DES",
+      "mode": "CBC",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 29,
+      "status": "resolved",
+      "function": "concatenated",
+      "algorithm": "AES",
+      "mode": "CBC",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 33,
+      "status": "resolved",
+      "function": "rsaPkcs1",
+      "algorithm": "RSA",
+      "padding": "PKCS1v15",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 37,
+      "status": "resolved",
+      "function": "rsaOaep",
+      "algorithm": "RSA",
+      "hash": "SHA-256",
+      "padding": "OAEP",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 41,
+      "status": "resolved",
+      "function": "md5",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 45,
+      "status": "resolved",
+      "function": "sha3",
+      "algorithm": "SHA3-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 50,
+      "status": "resolved",
+      "function": "rsa1024",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 55,
+      "status": "resolved",
+      "function": "signer",
+      "algorithm": "RSA",
+      "hash": "SHA-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Ciphers.java",
+      "line": 59,
+      "status": "resolved",
+      "function": "mlDsa",
+      "algorithm": "ML-DSA",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Signals.java",
+      "line": 11,
+      "status": "resolved",
+      "function": "oldTls",
+      "algorithm": "TLS 1.0",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated",
+        "insecure-config"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Signals.java",
+      "line": 15,
+      "status": "resolved",
+      "function": "allowAll",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Signals.java",
+      "line": 19,
+      "status": "resolved",
+      "function": "weakToken",
+      "algorithm": "LCG PRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/main/java/fx/Signals.java",
+      "line": 24,
+      "status": "resolved",
+      "function": "goodToken",
+      "algorithm": "SecureRandom",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/src/test/java/fx/CiphersTest.java",
+      "line": 8,
+      "status": "resolved",
+      "function": "vector",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "test"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "java/vendor/LegacyHelper.java",
+      "line": 8,
+      "status": "resolved",
+      "function": "rc4",
+      "algorithm": "RC4",
+      "primitive": "stream-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "vendored"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 7,
+      "status": "resolved",
+      "function": "ecb",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "key_bits": 128,
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 11,
+      "status": "resolved",
+      "function": "gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "key_bits": 256,
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 15,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 16,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 17,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 18,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA3-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 22,
+      "status": "resolved",
+      "function": "keys",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 23,
+      "status": "resolved",
+      "function": "keys",
+      "algorithm": "RSA",
+      "key_bits": 2048,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 24,
+      "status": "resolved",
+      "function": "keys",
+      "algorithm": "ECDSA",
+      "curve": "P-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 28,
+      "status": "resolved",
+      "function": "oldPadding",
+      "algorithm": "RSA",
+      "padding": "PKCS1v15",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 32,
+      "status": "resolved",
+      "function": "webcrypto",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "key_bits": 256,
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 36,
+      "status": "resolved",
+      "function": "cryptojs",
+      "algorithm": "AES",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 40,
+      "status": "resolved",
+      "function": "badTls",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 44,
+      "status": "resolved",
+      "function": "weakToken",
+      "algorithm": "Math.random PRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/src/crypto_use.js",
+      "line": 48,
+      "status": "resolved",
+      "function": "goodToken",
+      "algorithm": "OS CSPRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "javascript/node_modules/fake/index.js",
+      "line": 3,
+      "status": "resolved",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "vendored"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/go.mod",
+      "line": 7,
+      "status": "resolved",
+      "algorithm": "golang.org/x/crypto",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/go.mod",
+      "line": 8,
+      "status": "resolved",
+      "algorithm": "circl",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/pom.xml",
+      "line": 6,
+      "status": "resolved",
+      "algorithm": "Bouncy Castle",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/requirements.txt",
+      "line": 2,
+      "status": "resolved",
+      "algorithm": "PyCrypto",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/requirements.txt",
+      "line": 3,
+      "status": "resolved",
+      "algorithm": "PyCryptodome",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/requirements.txt",
+      "line": 4,
+      "status": "resolved",
+      "algorithm": "cryptography",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/requirements.txt",
+      "line": 5,
+      "status": "resolved",
+      "algorithm": "liboqs",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/package.json",
+      "line": 5,
+      "status": "resolved",
+      "algorithm": "crypto-js",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/package.json",
+      "line": 6,
+      "status": "resolved",
+      "algorithm": "node-forge",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/package.json",
+      "line": 7,
+      "status": "resolved",
+      "algorithm": "jsonwebtoken",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/Cargo.toml",
+      "line": 7,
+      "status": "resolved",
+      "algorithm": "ring",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/Cargo.toml",
+      "line": 8,
+      "status": "resolved",
+      "algorithm": "RSA",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/Cargo.toml",
+      "line": 9,
+      "status": "resolved",
+      "algorithm": "ML-KEM",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/Cargo.toml",
+      "line": 10,
+      "status": "resolved",
+      "algorithm": "MD5",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "manifests/App.csproj",
+      "line": 4,
+      "status": "resolved",
+      "algorithm": "Bouncy Castle",
+      "primitive": "library",
+      "evidence": "mentioned",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "pem/rsa1024_private.pem",
+      "line": 1,
+      "status": "resolved",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "pem/rsa2048_public.pem",
+      "line": 1,
+      "status": "resolved",
+      "algorithm": "RSA",
+      "key_bits": 2048,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "pem/ec_p256_private.pem",
+      "line": 1,
+      "status": "resolved",
+      "algorithm": "ECDSA",
+      "curve": "P-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "pem/ed25519_private.pem",
+      "line": 1,
+      "status": "resolved",
+      "algorithm": "Ed25519",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "pem/cert_ecdsa_sha256.pem",
+      "line": 1,
+      "status": "resolved",
+      "algorithm": "ECDSA",
+      "curve": "P-256",
+      "hash": "SHA-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "pem/cert_rsa2048_sha256.pem",
+      "line": 1,
+      "status": "resolved",
+      "algorithm": "RSA",
+      "key_bits": 2048,
+      "hash": "SHA-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "pem/cert_rsa1024_sha1.pem",
+      "line": 1,
+      "status": "resolved",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "hash": "SHA-1",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/aes_modes.py",
+      "line": 6,
+      "status": "resolved",
+      "function": "encrypt_ecb",
+      "algorithm": "AES",
+      "mode": "ECB",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/aes_modes.py",
+      "line": 11,
+      "status": "resolved",
+      "function": "encrypt_gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/aes_modes.py",
+      "line": 16,
+      "status": "resolved",
+      "function": "encrypt_cbc",
+      "algorithm": "AES",
+      "mode": "CBC",
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/hashes.py",
+      "line": 8,
+      "status": "resolved",
+      "function": "password_digest",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/hashes.py",
+      "line": 13,
+      "status": "resolved",
+      "function": "cache_key",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "non-security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/hashes.py",
+      "line": 17,
+      "status": "resolved",
+      "function": "strong",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/hashes.py",
+      "line": 21,
+      "status": "resolved",
+      "function": "sha3",
+      "algorithm": "SHA3-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/hashes.py",
+      "line": 25,
+      "status": "resolved",
+      "function": "via_constant",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/hashes.py",
+      "line": 29,
+      "status": "resolved",
+      "function": "truncated",
+      "algorithm": "SHA-512/256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/asym.py",
+      "line": 7,
+      "status": "resolved",
+      "function": "weak_rsa",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/asym.py",
+      "line": 11,
+      "status": "resolved",
+      "function": "normal_rsa",
+      "algorithm": "RSA",
+      "key_bits": 2048,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/asym.py",
+      "line": 15,
+      "status": "resolved",
+      "function": "old_padding",
+      "algorithm": "RSA",
+      "padding": "PKCS1v15",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/asym.py",
+      "line": 19,
+      "status": "resolved",
+      "function": "oaep_padding",
+      "algorithm": "RSA",
+      "hash": "SHA-256",
+      "padding": "OAEP",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/asym.py",
+      "line": 23,
+      "status": "resolved",
+      "function": "curve_key",
+      "algorithm": "ECDSA",
+      "curve": "P-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/kdf_rng.py",
+      "line": 9,
+      "status": "resolved",
+      "function": "derive",
+      "algorithm": "PBKDF2",
+      "hash": "SHA-256",
+      "primitive": "kdf",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/kdf_rng.py",
+      "line": 13,
+      "status": "resolved",
+      "function": "hash_login",
+      "algorithm": "bcrypt",
+      "primitive": "kdf",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/kdf_rng.py",
+      "line": 17,
+      "status": "resolved",
+      "function": "session_token",
+      "algorithm": "Mersenne Twister PRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/kdf_rng.py",
+      "line": 21,
+      "status": "resolved",
+      "function": "good_token",
+      "algorithm": "OS CSPRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/postquantum.py",
+      "line": 6,
+      "status": "resolved",
+      "function": "kem_demo",
+      "algorithm": "ML-KEM-768",
+      "primitive": "kem",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/postquantum.py",
+      "line": 10,
+      "status": "resolved",
+      "function": "sig_demo",
+      "algorithm": "ML-DSA-65",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/indirect.py",
+      "line": 11,
+      "status": "resolved",
+      "function": "uses_wrapper",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/indirect.py",
+      "line": 16,
+      "status": "unknown",
+      "function": "from_environment",
+      "detail": "not statically known",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/handwritten.py",
+      "line": 7,
+      "status": "resolved",
+      "function": "quarter_round",
+      "algorithm": "ChaCha20",
+      "primitive": "stream-cipher",
+      "evidence": "implemented",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/handwritten.py",
+      "line": 15,
+      "status": "resolved",
+      "function": "xor_obfuscate",
+      "algorithm": "XOR repeating-key",
+      "primitive": "other",
+      "evidence": "implemented",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/signals.py",
+      "line": 8,
+      "status": "resolved",
+      "function": "fetch",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/signals.py",
+      "line": 12,
+      "status": "resolved",
+      "function": "old_tls",
+      "algorithm": "TLS 1.0",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated",
+        "insecure-config"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/signals.py",
+      "line": 16,
+      "status": "resolved",
+      "function": "unsigned_token",
+      "algorithm": "none",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/app/signals.py",
+      "line": 20,
+      "status": "resolved",
+      "function": "signed_token",
+      "algorithm": "HMAC-SHA-256",
+      "primitive": "mac",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/vendor/third_party_hash.py",
+      "line": 6,
+      "status": "resolved",
+      "function": "legacy_digest",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "vendored"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "python/tests/test_hashes.py",
+      "line": 6,
+      "status": "resolved",
+      "function": "test_known_vector",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "test"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 12,
+      "status": "resolved",
+      "function": "gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "key_bits": 256,
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 16,
+      "status": "resolved",
+      "function": "ring_gcm",
+      "algorithm": "AES",
+      "mode": "GCM",
+      "key_bits": 256,
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 20,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 21,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 22,
+      "status": "resolved",
+      "function": "hashes",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 27,
+      "status": "resolved",
+      "function": "rsa_keys",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 28,
+      "status": "resolved",
+      "function": "rsa_keys",
+      "algorithm": "RSA",
+      "key_bits": 2048,
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 32,
+      "status": "resolved",
+      "function": "paddings",
+      "algorithm": "RSA",
+      "padding": "PKCS1v15",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 33,
+      "status": "resolved",
+      "function": "paddings",
+      "algorithm": "RSA",
+      "hash": "SHA-256",
+      "padding": "OAEP",
+      "primitive": "pke",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 37,
+      "status": "resolved",
+      "function": "kdf",
+      "algorithm": "PBKDF2",
+      "hash": "SHA-256",
+      "primitive": "kdf",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 41,
+      "status": "resolved",
+      "function": "weak_rng",
+      "algorithm": "SmallRng PRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 45,
+      "status": "resolved",
+      "function": "no_verify",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "rust/src/main.rs",
+      "line": 49,
+      "status": "resolved",
+      "function": "pq",
+      "algorithm": "ML-KEM-768",
+      "primitive": "kem",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 6,
+      "status": "resolved",
+      "function": "digest",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 10,
+      "status": "resolved",
+      "function": "strong",
+      "algorithm": "SHA-256",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 16,
+      "status": "resolved",
+      "function": "viaConstant",
+      "algorithm": "AES",
+      "mode": "CBC",
+      "key_bits": 256,
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 20,
+      "status": "resolved",
+      "function": "signNone",
+      "algorithm": "none",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "insecure-config",
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 24,
+      "status": "resolved",
+      "function": "signRs256",
+      "algorithm": "RSA",
+      "hash": "SHA-256",
+      "primitive": "signature",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 28,
+      "status": "resolved",
+      "function": "mlkem",
+      "algorithm": "ML-KEM-768",
+      "primitive": "kem",
+      "evidence": "called",
+      "flags": [
+        "pq-safe"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "synth.truth",
+      "file": "typescript/src/crypto_use.ts",
+      "line": 33,
+      "status": "resolved",
+      "function": "token",
+      "algorithm": "OS CSPRNG",
+      "primitive": "drbg",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    }
+  ]
+}

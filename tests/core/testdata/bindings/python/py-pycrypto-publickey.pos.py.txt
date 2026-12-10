@@ -1,0 +1,16 @@
+from Crypto.PublicKey import DSA, ElGamal, RSA
+
+def f1():
+    RSA.generate(2048)
+
+def f2():
+    RSA.construct((n, e))
+
+def f3():
+    DSA.generate(2048)
+
+def f4():
+    ElGamal.generate(2048, rf)
+
+def f5():
+    RSA.importKey(data)

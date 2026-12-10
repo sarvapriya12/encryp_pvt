@@ -1,0 +1,5 @@
+def blake3(x):
+    return x
+
+def f1():
+    blake3(b"x")

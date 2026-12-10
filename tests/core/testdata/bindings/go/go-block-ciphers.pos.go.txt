@@ -1,0 +1,32 @@
+package fixture
+
+import (
+	"crypto/aes"
+	"crypto/des"
+	"crypto/rc4"
+	"golang.org/x/crypto/blowfish"
+)
+
+func f1() {
+	b, _ := aes.NewCipher(key)
+}
+
+func f2() {
+	b, _ := des.NewCipher(key)
+}
+
+func f3() {
+	b, _ := des.NewTripleDESCipher(key)
+}
+
+func f4() {
+	c, _ := rc4.NewCipher(key)
+}
+
+func f5() {
+	c, _ := blowfish.NewCipher(key)
+}
+
+func f6() {
+	c, _ := blowfish.NewSaltedCipher(key, salt)
+}

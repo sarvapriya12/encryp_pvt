@@ -1,0 +1,1 @@
+void f() { Other::HashFunction::create("SHA-256"); }

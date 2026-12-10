@@ -1,0 +1,77 @@
+from Crypto.Hash import MD2, MD4, MD5, SHA256, SHA384, SHA512, SHA1, SHA224, SHA3_224, SHA3_256, SHA3_384, SHA3_512, RIPEMD160, BLAKE2b, BLAKE2s, SHAKE128, SHAKE256, HMAC, CMAC, Poly1305
+import lookalike
+
+def f1():
+    SHA256.news(b'x')
+
+def f2():
+    SHA2.new(b'x')
+
+def f3():
+    lookalike.new(x)
+
+def f4():
+    lookalike.new(x)
+
+def f5():
+    lookalike.new(x)
+
+def f6():
+    lookalike.new(x)
+
+def f7():
+    lookalike.new(x)
+
+def f8():
+    lookalike.new(x)
+
+def f9():
+    lookalike.new(x)
+
+def f10():
+    lookalike.new(x)
+
+def f11():
+    lookalike.new(x)
+
+def f12():
+    lookalike.new(x)
+
+def f13():
+    lookalike.new(x)
+
+def f14():
+    lookalike.new(x)
+
+def f15():
+    lookalike.new(x)
+
+def f16():
+    lookalike.new(x)
+
+def f17():
+    lookalike.new(x)
+
+def f18():
+    lookalike.new(x)
+
+def f19():
+    lookalike.new(x)
+
+def f20():
+    lookalike.new(x)
+
+def f21():
+    lookalike.new(x)
+
+def f22():
+    lookalike.new(x)
+
+def f23():
+    # MD2.new(b'x')
+
+def f24():
+    new = 1
+
+def f25():
+    x = "MD2.new(b'x')"

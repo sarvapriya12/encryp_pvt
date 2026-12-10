@@ -1,0 +1,21 @@
+package fixture
+
+import (
+	"crypto/dsa"
+)
+
+func f1() {
+	err := dsa.GenerateKey(priv, r)
+}
+
+func f2() {
+	err := dsa.GenerateParameters(params, r, dsa.L2048N256)
+}
+
+func f3() {
+	x, y, _ := dsa.Sign(r, priv, h)
+}
+
+func f4() {
+	ok := dsa.Verify(pub, h, x, y)
+}

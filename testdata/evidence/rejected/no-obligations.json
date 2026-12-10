@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.6",
+  "spec": {
+    "id": "sha1.compress",
+    "version": "1",
+    "fingerprint": "ecf2a2673c695b4bcee40cb899f975c3771d79b9d051380322f2f97aeaba16b9",
+    "algorithm": "SHA-1",
+    "variant": "FIPS 180-4",
+    "scope": "compress",
+    "provenance": {
+      "document": "FIPS 180-4 Secure Hash Standard",
+      "section": "4.1.1, 4.2.1, 5.3.1, 6.1.2",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+    }
+  },
+  "contract": "sha1-fips180-4-compress",
+  "target": {
+    "dir": "testdata/pyfixtures/sha1.py",
+    "symbol": "compress",
+    "goos": "",
+    "goarch": "",
+    "int_bits": 0,
+    "language": "python",
+    "file_hashes": [
+      "sha1.py:3a75bab624e7d464abe9d2bd781d4f2e6a72fd3674af5d2b94a6984c483f0a3e"
+    ]
+  },
+  "status": "proved",
+  "obligations": [],
+  "cases": 0,
+  "solver": "Z3 version 5.5.0 - 64 bit - build hashcode a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c",
+  "solver_queries": 56,
+  "structural_proofs": 0,
+  "ssa_instructions_executed": 0,
+  "duration_ms": 580,
+  "verified_claim": "SHA-1 compression function"
+}

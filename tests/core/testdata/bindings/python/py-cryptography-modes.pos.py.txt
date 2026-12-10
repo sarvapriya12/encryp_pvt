@@ -1,0 +1,25 @@
+from cryptography.hazmat.primitives.ciphers import modes
+
+def f1():
+    modes.ECB()
+
+def f2():
+    modes.CBC(iv)
+
+def f3():
+    modes.CTR(nonce)
+
+def f4():
+    modes.OFB(iv)
+
+def f5():
+    modes.CFB(iv)
+
+def f6():
+    modes.CFB8(iv)
+
+def f7():
+    modes.GCM(iv)
+
+def f8():
+    modes.XTS(tweak)

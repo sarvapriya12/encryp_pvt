@@ -1,0 +1,77 @@
+package fx;
+
+import org.bouncycastle.crypto.modes.CBCBlockCipher;
+import org.bouncycastle.crypto.modes.GCMBlockCipher;
+import org.bouncycastle.crypto.modes.CCMBlockCipher;
+import org.bouncycastle.crypto.modes.CFBBlockCipher;
+import org.bouncycastle.crypto.modes.OFBBlockCipher;
+import org.bouncycastle.crypto.modes.SICBlockCipher;
+import org.bouncycastle.crypto.modes.OCBBlockCipher;
+import org.bouncycastle.crypto.modes.GCMSIVBlockCipher;
+import org.bouncycastle.crypto.modes.ChaCha20Poly1305;
+import org.bouncycastle.crypto.modes.XChaCha20Poly1305;
+import org.bouncycastle.crypto.modes.EAXBlockCipher;
+import org.bouncycastle.crypto.modes.PaddedBlockCipher;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new EAXBlockCipher(e);
+    }
+
+    void f2() throws Exception {
+        Object o = new PaddedBlockCipher(c);
+    }
+
+    void f3() throws Exception {
+        Object o = new CBCBlockCipherX();
+    }
+
+    void f4() throws Exception {
+        Object o = new lookalike.CBCBlockCipher(x);
+    }
+
+    void f5() throws Exception {
+        Object o = new lookalike.GCMBlockCipher(x);
+    }
+
+    void f6() throws Exception {
+        Object o = new lookalike.CCMBlockCipher(x);
+    }
+
+    void f7() throws Exception {
+        Object o = new lookalike.CFBBlockCipher(x);
+    }
+
+    void f8() throws Exception {
+        Object o = new lookalike.OFBBlockCipher(x);
+    }
+
+    void f9() throws Exception {
+        Object o = new lookalike.SICBlockCipher(x);
+    }
+
+    void f10() throws Exception {
+        Object o = new lookalike.OCBBlockCipher(x);
+    }
+
+    void f11() throws Exception {
+        Object o = new lookalike.GCMSIVBlockCipher(x);
+    }
+
+    void f12() throws Exception {
+        Object o = new lookalike.ChaCha20Poly1305(x);
+    }
+
+    void f13() throws Exception {
+        Object o = new lookalike.XChaCha20Poly1305(x);
+    }
+
+    void f14() throws Exception {
+        // Object o = new CBCBlockCipher();
+        int CBCBlockCipher = 1;
+        String s = "Object o = new CBCBlockCipher();";
+    }
+
+}

@@ -1,0 +1,2 @@
+#include <openssl/evp.h>
+void f(void) { EVP_aes_128_ecb(); EVP_sha3_256(); }

@@ -1,0 +1,45 @@
+package fixture
+
+import (
+	"crypto/cipher"
+)
+
+func f1() {
+	g, _ := cipher.NewGCM(b)
+}
+
+func f2() {
+	g, _ := cipher.NewGCMWithNonceSize(b, 16)
+}
+
+func f3() {
+	g, _ := cipher.NewGCMWithTagSize(b, 12)
+}
+
+func f4() {
+	g, _ := cipher.NewGCMWithRandomNonce(b)
+}
+
+func f5() {
+	m := cipher.NewCBCEncrypter(b, iv)
+}
+
+func f6() {
+	m := cipher.NewCBCDecrypter(b, iv)
+}
+
+func f7() {
+	s := cipher.NewCFBEncrypter(b, iv)
+}
+
+func f8() {
+	s := cipher.NewCFBDecrypter(b, iv)
+}
+
+func f9() {
+	s := cipher.NewCTR(b, iv)
+}
+
+func f10() {
+	s := cipher.NewOFB(b, iv)
+}

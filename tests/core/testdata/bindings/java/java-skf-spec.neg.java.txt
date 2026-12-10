@@ -1,0 +1,74 @@
+package fx;
+
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.SecretKeySpec;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.DESKeySpec;
+import javax.crypto.spec.DESedeKeySpec;
+import javax.crypto.spec.OAEPParameterSpec;
+import java.security.spec.ECGenParameterSpec;
+import java.security.spec.RSAKeyGenParameterSpec;
+import java.security.spec.PSSParameterSpec;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object k = new SecretKeySpec(b, "AES-CBC-X");
+    }
+
+    void f2() throws Exception {
+        Object k = new SecretKeySpec(b, alg);
+    }
+
+    void f3() throws Exception {
+        Object s = new ECGenParameterSpec(name);
+    }
+
+    void f4() throws Exception {
+        Object s = new IvParameterSpec(iv);
+    }
+
+    void f5() throws Exception {
+        lookalike.SecretKeyFactory.getInstance(x);
+    }
+
+    void f6() throws Exception {
+        Object o = new lookalike.SecretKeySpec(x);
+    }
+
+    void f7() throws Exception {
+        Object o = new lookalike.GCMParameterSpec(x);
+    }
+
+    void f8() throws Exception {
+        Object o = new lookalike.DESKeySpec(x);
+    }
+
+    void f9() throws Exception {
+        Object o = new lookalike.DESedeKeySpec(x);
+    }
+
+    void f10() throws Exception {
+        Object o = new lookalike.OAEPParameterSpec(x);
+    }
+
+    void f11() throws Exception {
+        Object o = new lookalike.PSSParameterSpec(x);
+    }
+
+    void f12() throws Exception {
+        Object o = new lookalike.ECGenParameterSpec(x);
+    }
+
+    void f13() throws Exception {
+        Object o = new lookalike.RSAKeyGenParameterSpec(x);
+    }
+
+    void f14() throws Exception {
+        // SecretKeyFactory f = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+        int getInstance = 1;
+        String s = "SecretKeyFactory f = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");";
+    }
+
+}

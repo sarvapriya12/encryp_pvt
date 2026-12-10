@@ -1,0 +1,44 @@
+package fixture
+
+import (
+	"crypto/x509"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	k, _ := x509.ParsePKCS8PrivateKey(der)
+}
+
+func f2() {
+	k, _ := x509.ParsePKCS1PrivateKeys(der)
+}
+
+func f3() {
+	lookalike.ParsePKCS1PrivateKey(der)
+}
+
+func f4() {
+	lookalike.MarshalPKCS1PrivateKey(k)
+}
+
+func f5() {
+	lookalike.ParsePKCS1PublicKey(der)
+}
+
+func f6() {
+	lookalike.MarshalPKCS1PublicKey(k)
+}
+
+func f7() {
+	lookalike.ParseECPrivateKey(der)
+}
+
+func f8() {
+	lookalike.MarshalECPrivateKey(k)
+}
+
+func f9() {
+	// k, _ := x509.ParsePKCS1PrivateKey(der)
+	ParsePKCS1PrivateKey := 1
+	_ = "k, _ := x509.ParsePKCS1PrivateKey(der)"
+}

@@ -1,0 +1,29 @@
+from cryptography.hazmat.primitives.ciphers import aead
+from cryptography.fernet import Fernet
+
+def f1():
+    aead.ChaCha20Poly1305(key)
+
+def f2():
+    aead.AESGCM(key)
+
+def f3():
+    aead.AESCCM(key)
+
+def f4():
+    aead.AESOCB3(key)
+
+def f5():
+    aead.AESGCMSIV(key)
+
+def f6():
+    aead.AESGCM.generate_key(256)
+
+def f7():
+    aead.AESCCM.generate_key(128)
+
+def f8():
+    Fernet(key)
+
+def f9():
+    Fernet.generate_key()

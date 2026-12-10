@@ -1,0 +1,21 @@
+package fixture
+
+import (
+	"crypto/sha256"
+)
+
+func f1() {
+	_ = sha256.Sum256(d)
+}
+
+func f2() {
+	_ = sha256.Sum224(d)
+}
+
+func f3() {
+	h := sha256.New()
+}
+
+func f4() {
+	h := sha256.New224()
+}

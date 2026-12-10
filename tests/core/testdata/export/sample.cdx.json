@@ -1,0 +1,309 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "crypto-0001",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "cryptoFunctions": [
+            "encrypt"
+          ],
+          "mode": "gcm",
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "javascript-crypto-createcipheriv",
+            "line": 3,
+            "location": "app/a b.js",
+            "offset": 1
+          }
+        ]
+      },
+      "name": "AES mode GCM 256-bit",
+      "properties": [
+        {
+          "name": "encryp-inv:status",
+          "value": "resolved"
+        },
+        {
+          "name": "encryp-inv:flags",
+          "value": "grover-reduced"
+        },
+        {
+          "name": "encryp-inv:evidence",
+          "value": "called"
+        },
+        {
+          "name": "encryp-inv:severity",
+          "value": "low"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto-0002",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "primitive": "hash"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "javascript-crypto-createhash",
+            "line": 2,
+            "location": "app/a b.js",
+            "offset": 1
+          }
+        ]
+      },
+      "name": "MD5",
+      "properties": [
+        {
+          "name": "encryp-inv:status",
+          "value": "resolved"
+        },
+        {
+          "name": "encryp-inv:flags",
+          "value": "grover-reduced; weak"
+        },
+        {
+          "name": "encryp-inv:evidence",
+          "value": "called"
+        },
+        {
+          "name": "encryp-inv:severity",
+          "value": "high"
+        },
+        {
+          "name": "encryp-inv:advice",
+          "value": "consider SHA-256"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto-0003",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "cryptoFunctions": [
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "1024",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "javascript-crypto-generatekeypairsync",
+            "line": 4,
+            "location": "app/a b.js",
+            "offset": 1
+          }
+        ]
+      },
+      "name": "RSA 1024-bit",
+      "properties": [
+        {
+          "name": "encryp-inv:status",
+          "value": "resolved"
+        },
+        {
+          "name": "encryp-inv:flags",
+          "value": "quantum-vulnerable; weak"
+        },
+        {
+          "name": "encryp-inv:evidence",
+          "value": "called"
+        },
+        {
+          "name": "encryp-inv:severity",
+          "value": "high"
+        },
+        {
+          "name": "encryp-inv:advice",
+          "value": "consider ML-DSA-65 (unconfirmed against a primary document; IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement.); nist policy: deprecated from 2031-01-01 \"Deprecated after 2030\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]; nist policy: disallowed from 2036-01-01 \"Disallowed after 2035\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]; nist policy: min-key-bits since 2019-03-01 \"len(n) >= 2048 for signature generation; smaller is disallowed\" [NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths]"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto-0004",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "config-ssl-protocols",
+            "line": 1,
+            "location": "nginx.conf",
+            "offset": 1
+          }
+        ]
+      },
+      "name": "TLS-1.0",
+      "properties": [
+        {
+          "name": "encryp-inv:status",
+          "value": "resolved"
+        },
+        {
+          "name": "encryp-inv:flags",
+          "value": "deprecated"
+        },
+        {
+          "name": "encryp-inv:evidence",
+          "value": "called"
+        },
+        {
+          "name": "encryp-inv:severity",
+          "value": "high"
+        },
+        {
+          "name": "encryp-inv:advice",
+          "value": "nist policy: disallowed since 2019-08-01 \"Government-only servers shall not use TLS 1.0; discouraged elsewhere\" [NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations]"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto-0005",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "config-ssl-protocols",
+            "line": 1,
+            "location": "nginx.conf",
+            "offset": 1
+          }
+        ]
+      },
+      "name": "TLS-1.3",
+      "properties": [
+        {
+          "name": "encryp-inv:status",
+          "value": "resolved"
+        },
+        {
+          "name": "encryp-inv:evidence",
+          "value": "called"
+        },
+        {
+          "name": "encryp-inv:severity",
+          "value": "info"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto-0006",
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "mention.dependency",
+            "line": 1,
+            "location": "requirements.txt",
+            "offset": 1
+          }
+        ]
+      },
+      "name": "pycrypto",
+      "properties": [
+        {
+          "name": "encryp-inv:status",
+          "value": "resolved"
+        },
+        {
+          "name": "encryp-inv:evidence",
+          "value": "mentioned"
+        },
+        {
+          "name": "encryp-inv:severity",
+          "value": "info"
+        }
+      ],
+      "type": "library"
+    },
+    {
+      "bom-ref": "crypto-0007",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "primitive": "unknown"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "javascript-crypto-createhash",
+            "line": 5,
+            "location": "app/a b.js",
+            "offset": 1
+          }
+        ]
+      },
+      "name": "unresolved cryptography",
+      "properties": [
+        {
+          "name": "encryp-inv:status",
+          "value": "unknown"
+        },
+        {
+          "name": "encryp-inv:evidence",
+          "value": "called"
+        },
+        {
+          "name": "encryp-inv:detail",
+          "value": "argument 0 of crypto.createHash: nested call pick() does not resolve"
+        }
+      ],
+      "type": "cryptographic-asset"
+    }
+  ],
+  "metadata": {
+    "properties": [
+      {
+        "name": "encryp-inv:signalsNotListed",
+        "value": "0"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "name": "encryp-inv",
+          "type": "application",
+          "version": "test"
+        }
+      ]
+    }
+  },
+  "specVersion": "1.7",
+  "version": 1
+}

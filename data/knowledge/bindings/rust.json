@@ -1,0 +1,1238 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "rust-aes-gcm-aes256gcm-new-from-slice",
+      "language": "rust",
+      "library": "aes_gcm",
+      "symbol": "aes_gcm::Aes256Gcm::new_from_slice",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "aes_gcm::Aes256Gcm::new_from_slice(...)",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-md5-md5-digest",
+      "language": "rust",
+      "library": "md5",
+      "symbol": "md5::Md5::digest",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "md5::Md5::digest(...)",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha1-sha1-digest",
+      "language": "rust",
+      "library": "sha1",
+      "symbol": "sha1::Sha1::digest",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "sha1::Sha1::digest(...)",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha256-digest",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha256::digest",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "sha2::Sha256::digest(...)",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-rsa-rsaprivatekey-new",
+      "language": "rust",
+      "library": "rsa",
+      "symbol": "rsa::RsaPrivateKey::new",
+      "role": "sign",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 1,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "rsa::RsaPrivateKey::new(...)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-rsa-oaep-new-sha256",
+      "language": "rust",
+      "library": "rsa",
+      "symbol": "rsa::Oaep::new::<Sha256>",
+      "role": "encrypt",
+      "entity": "RSAES-OAEP",
+      "states": {
+        "hash": "SHA-256"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "rsa::Oaep::new::<Sha256>(...)",
+            "expect": "RSAES-OAEP"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-pbkdf2-pbkdf2-hmac-sha256",
+      "language": "rust",
+      "library": "pbkdf2",
+      "symbol": "pbkdf2::pbkdf2_hmac::<Sha256>",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "states": {
+        "hash": "SHA-256"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "pbkdf2::pbkdf2_hmac::<Sha256>(...)",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-rand-rngs-smallrng-seed-from-u64",
+      "language": "rust",
+      "library": "rand",
+      "symbol": "rand::rngs::SmallRng::seed_from_u64",
+      "role": "rng",
+      "entity": "SmallRng",
+      "tests": {
+        "positive": [
+          {
+            "code": "rand::rngs::SmallRng::seed_from_u64(...)",
+            "expect": "SmallRng"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto crate documentation",
+          "url": "https://docs.rs/crypto/latest/crypto/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-md5-md5-new",
+      "language": "rust",
+      "library": "md5",
+      "symbol": "md5::Md5::new",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { md5::Md5::new(); }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Md5::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-md4-md4-new",
+      "language": "rust",
+      "library": "md4",
+      "symbol": "md4::Md4::new",
+      "role": "hash",
+      "entity": "MD4",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { md4::Md4::new(); }",
+            "expect": "MD4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Md4::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-md4-md4-digest",
+      "language": "rust",
+      "library": "md4",
+      "symbol": "md4::Md4::digest",
+      "role": "hash",
+      "entity": "MD4",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { md4::Md4::digest(d); }",
+            "expect": "MD4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Md4::digest(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha1-sha1-new",
+      "language": "rust",
+      "library": "sha1",
+      "symbol": "sha1::Sha1::new",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha1::Sha1::new(); }",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha1::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha224-new",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha224::new",
+      "role": "hash",
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha2::Sha224::new(); }",
+            "expect": "SHA-224"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha224::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha224-digest",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha224::digest",
+      "role": "hash",
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha2::Sha224::digest(d); }",
+            "expect": "SHA-224"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha224::digest(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha256-new",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha256::new",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha2::Sha256::new(); }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha256::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha384-new",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha384::new",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha2::Sha384::new(); }",
+            "expect": "SHA-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha384::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha384-digest",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha384::digest",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha2::Sha384::digest(d); }",
+            "expect": "SHA-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha384::digest(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha512-new",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha512::new",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha2::Sha512::new(); }",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha512::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha2-sha512-digest",
+      "language": "rust",
+      "library": "sha2",
+      "symbol": "sha2::Sha512::digest",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha2::Sha512::digest(d); }",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha512::digest(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha3-sha3-256-new",
+      "language": "rust",
+      "library": "sha3",
+      "symbol": "sha3::Sha3_256::new",
+      "role": "hash",
+      "entity": "SHA3-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha3::Sha3_256::new(); }",
+            "expect": "SHA3-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha3_256::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha3-sha3-256-digest",
+      "language": "rust",
+      "library": "sha3",
+      "symbol": "sha3::Sha3_256::digest",
+      "role": "hash",
+      "entity": "SHA3-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha3::Sha3_256::digest(d); }",
+            "expect": "SHA3-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha3_256::digest(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha3-sha3-512-new",
+      "language": "rust",
+      "library": "sha3",
+      "symbol": "sha3::Sha3_512::new",
+      "role": "hash",
+      "entity": "SHA3-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha3::Sha3_512::new(); }",
+            "expect": "SHA3-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha3_512::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-sha3-sha3-512-digest",
+      "language": "rust",
+      "library": "sha3",
+      "symbol": "sha3::Sha3_512::digest",
+      "role": "hash",
+      "entity": "SHA3-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { sha3::Sha3_512::digest(d); }",
+            "expect": "SHA3-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Sha3_512::digest(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-ripemd-ripemd160-new",
+      "language": "rust",
+      "library": "ripemd",
+      "symbol": "ripemd::Ripemd160::new",
+      "role": "hash",
+      "entity": "RIPEMD-160",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { ripemd::Ripemd160::new(); }",
+            "expect": "RIPEMD-160"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Ripemd160::new(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-ripemd-ripemd160-digest",
+      "language": "rust",
+      "library": "ripemd",
+      "symbol": "ripemd::Ripemd160::digest",
+      "role": "hash",
+      "entity": "RIPEMD-160",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { ripemd::Ripemd160::digest(d); }",
+            "expect": "RIPEMD-160"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Ripemd160::digest(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-md5-compute",
+      "language": "rust",
+      "library": "md5",
+      "symbol": "md5::compute",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { md5::compute(d); }",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::compute(d); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-aes-gcm-aes128gcm-new",
+      "language": "rust",
+      "library": "aes_gcm",
+      "symbol": "aes_gcm::Aes128Gcm::new",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { aes_gcm::Aes128Gcm::new(k); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Aes128Gcm::new(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-aes-gcm-aes128gcm-new-from-slice",
+      "language": "rust",
+      "library": "aes_gcm",
+      "symbol": "aes_gcm::Aes128Gcm::new_from_slice",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { aes_gcm::Aes128Gcm::new_from_slice(k); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Aes128Gcm::new_from_slice(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-aes-gcm-aes256gcm-new",
+      "language": "rust",
+      "library": "aes_gcm",
+      "symbol": "aes_gcm::Aes256Gcm::new",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { aes_gcm::Aes256Gcm::new(k); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::Aes256Gcm::new(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-chacha20poly1305-chacha20poly1305-new",
+      "language": "rust",
+      "library": "chacha20poly1305",
+      "symbol": "chacha20poly1305::ChaCha20Poly1305::new",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { chacha20poly1305::ChaCha20Poly1305::new(k); }",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::ChaCha20Poly1305::new(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-chacha20poly1305-chacha20poly1305-new-from-slice",
+      "language": "rust",
+      "library": "chacha20poly1305",
+      "symbol": "chacha20poly1305::ChaCha20Poly1305::new_from_slice",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { chacha20poly1305::ChaCha20Poly1305::new_from_slice(k); }",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::ChaCha20Poly1305::new_from_slice(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-chacha20poly1305-xchacha20poly1305-new",
+      "language": "rust",
+      "library": "chacha20poly1305",
+      "symbol": "chacha20poly1305::XChaCha20Poly1305::new",
+      "role": "encrypt",
+      "entity": "XChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { chacha20poly1305::XChaCha20Poly1305::new(k); }",
+            "expect": "XChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::XChaCha20Poly1305::new(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-chacha20poly1305-xchacha20poly1305-new-from-slice",
+      "language": "rust",
+      "library": "chacha20poly1305",
+      "symbol": "chacha20poly1305::XChaCha20Poly1305::new_from_slice",
+      "role": "encrypt",
+      "entity": "XChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { chacha20poly1305::XChaCha20Poly1305::new_from_slice(k); }",
+            "expect": "XChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::XChaCha20Poly1305::new_from_slice(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-ed25519-dalek-signingkey-generate",
+      "language": "rust",
+      "library": "ed25519_dalek",
+      "symbol": "ed25519_dalek::SigningKey::generate",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { ed25519_dalek::SigningKey::generate(x); }",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::SigningKey::generate(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-ed25519-dalek-signingkey-from-bytes",
+      "language": "rust",
+      "library": "ed25519_dalek",
+      "symbol": "ed25519_dalek::SigningKey::from_bytes",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { ed25519_dalek::SigningKey::from_bytes(x); }",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::SigningKey::from_bytes(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-x25519-dalek-ephemeralsecret-random-from-rng",
+      "language": "rust",
+      "library": "x25519_dalek",
+      "symbol": "x25519_dalek::EphemeralSecret::random_from_rng",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { x25519_dalek::EphemeralSecret::random_from_rng(x); }",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::EphemeralSecret::random_from_rng(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-x25519-dalek-staticsecret-random-from-rng",
+      "language": "rust",
+      "library": "x25519_dalek",
+      "symbol": "x25519_dalek::StaticSecret::random_from_rng",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { x25519_dalek::StaticSecret::random_from_rng(x); }",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::StaticSecret::random_from_rng(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-bcrypt-hash",
+      "language": "rust",
+      "library": "bcrypt",
+      "symbol": "bcrypt::hash",
+      "role": "kdf",
+      "entity": "bcrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { bcrypt::hash(x); }",
+            "expect": "bcrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::hash(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-scrypt-scrypt",
+      "language": "rust",
+      "library": "scrypt",
+      "symbol": "scrypt::scrypt",
+      "role": "kdf",
+      "entity": "scrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { scrypt::scrypt(x); }",
+            "expect": "scrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { mine::scrypt(x); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "docs.rs crate documentation",
+          "url": "https://docs.rs/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

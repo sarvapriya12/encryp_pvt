@@ -1,0 +1,13 @@
+package fixture
+
+import (
+	"crypto/tls"
+)
+
+func f1() {
+	c := &tls.Config{MinVersion: tls.VersionTLS10}
+}
+
+func f2() {
+	c := &tls.Config{MaxVersion: tls.VersionTLS10}
+}

@@ -1,0 +1,41 @@
+package fixture
+
+import (
+	"crypto/rand"
+	mrand "math/rand"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	_, _ = mrand.Read(b)
+}
+
+func f2() {
+	n := mrand.Int()
+}
+
+func f3() {
+	_, _ = rand.Reader.Read(b)
+}
+
+func f4() {
+	lookalike.Read(b)
+}
+
+func f5() {
+	lookalike.Int(rand.Reader, max)
+}
+
+func f6() {
+	lookalike.Prime(rand.Reader, 2048)
+}
+
+func f7() {
+	lookalike.Text()
+}
+
+func f8() {
+	// _, _ = rand.Read(b)
+	Read := 1
+	_ = "_, _ = rand.Read(b)"
+}

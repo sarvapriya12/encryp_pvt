@@ -1,0 +1,32 @@
+from Cryptodome.Signature import PKCS1_v1_5, PKCS1_PSS, pkcs1_15, pss, eddsa
+import lookalike
+
+def f1():
+    pss.news(key)
+
+def f2():
+    pkcs1_16.new(key)
+
+def f3():
+    lookalike.new(x)
+
+def f4():
+    lookalike.new(x)
+
+def f5():
+    lookalike.new(x)
+
+def f6():
+    lookalike.new(x)
+
+def f7():
+    lookalike.new(x)
+
+def f8():
+    # PKCS1_v1_5.new(key)
+
+def f9():
+    new = 1
+
+def f10():
+    x = 'PKCS1_v1_5.new(key)'

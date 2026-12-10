@@ -1,0 +1,93 @@
+package fx;
+
+import org.bouncycastle.crypto.generators.RSAKeyPairGenerator;
+import org.bouncycastle.crypto.generators.ECKeyPairGenerator;
+import org.bouncycastle.crypto.generators.Ed25519KeyPairGenerator;
+import org.bouncycastle.crypto.generators.Ed448KeyPairGenerator;
+import org.bouncycastle.crypto.generators.X25519KeyPairGenerator;
+import org.bouncycastle.crypto.generators.X448KeyPairGenerator;
+import org.bouncycastle.crypto.generators.DHKeyPairGenerator;
+import org.bouncycastle.crypto.generators.DSAKeyPairGenerator;
+import org.bouncycastle.crypto.generators.ElGamalKeyPairGenerator;
+import org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator;
+import org.bouncycastle.crypto.generators.PKCS5S1ParametersGenerator;
+import org.bouncycastle.crypto.generators.HKDFBytesGenerator;
+import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
+import org.bouncycastle.crypto.generators.MLKEMKeyPairGenerator;
+import org.bouncycastle.crypto.generators.MLDSAKeyPairGenerator;
+import org.bouncycastle.crypto.generators.SCrypt;
+import org.bouncycastle.crypto.generators.BCrypt;
+import org.bouncycastle.crypto.generators.KDF2BytesGenerator;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new RSAKeyPairGenerator();
+    }
+
+    void f2() throws Exception {
+        Object o = new ECKeyPairGenerator();
+    }
+
+    void f3() throws Exception {
+        Object o = new Ed25519KeyPairGenerator();
+    }
+
+    void f4() throws Exception {
+        Object o = new Ed448KeyPairGenerator();
+    }
+
+    void f5() throws Exception {
+        Object o = new X25519KeyPairGenerator();
+    }
+
+    void f6() throws Exception {
+        Object o = new X448KeyPairGenerator();
+    }
+
+    void f7() throws Exception {
+        Object o = new DHKeyPairGenerator();
+    }
+
+    void f8() throws Exception {
+        Object o = new DSAKeyPairGenerator();
+    }
+
+    void f9() throws Exception {
+        Object o = new ElGamalKeyPairGenerator();
+    }
+
+    void f10() throws Exception {
+        Object o = new PKCS5S2ParametersGenerator();
+    }
+
+    void f11() throws Exception {
+        Object o = new PKCS5S1ParametersGenerator();
+    }
+
+    void f12() throws Exception {
+        Object o = new HKDFBytesGenerator();
+    }
+
+    void f13() throws Exception {
+        Object o = new Argon2BytesGenerator();
+    }
+
+    void f14() throws Exception {
+        Object o = new MLKEMKeyPairGenerator();
+    }
+
+    void f15() throws Exception {
+        Object o = new MLDSAKeyPairGenerator();
+    }
+
+    void f16() throws Exception {
+        byte[] k = SCrypt.generate(pw, salt, 16384, 8, 1, 32);
+    }
+
+    void f17() throws Exception {
+        byte[] k = BCrypt.generate(pw, salt, 12);
+    }
+
+}

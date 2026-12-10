@@ -1,0 +1,32 @@
+# encryp-inv feedback Worker. Nothing here has been deployed; see SETUP.md.
+name = "encryp-feedback"
+main = "src/index.ts"
+compatibility_date = "2026-12-09"
+
+# Serve only from the maintainer's own route or custom domain (placeholder
+# below), not from a public workers.dev subdomain, and no preview URLs.
+workers_dev = false
+preview_urls = false
+# routes = [{ pattern = "feedback.example.invalid", custom_domain = true }]   # set in SETUP.md step 7
+
+# Workers Logs OFF. New Workers have observability ON by default, and the docs
+# warn that invocation logs can retain client IPs (cf-connecting-ip), so this is
+# stated explicitly and must stay false. The code also has no console.* calls.
+[observability]
+enabled = false
+head_sampling_rate = 0
+
+# Daily retention job (UTC): delete reviews older than 12 months and expired rate rows.
+[triggers]
+crons = ["17 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "encryp-feedback"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+
+# Plain settings. Secrets are NOT set here: run `wrangler secret put RATE_SECRET`.
+[vars]
+DAILY_CAP = "300"            # reviews accepted per UTC day (D1 free quota is 100,000 writes/day)
+RATE_LIMIT_PER_HOUR = "5"    # reviews per source per hour
+MIN_POW_BITS = "20"          # proof-of-work difficulty, leading zero bits

@@ -1,0 +1,126 @@
+{
+  "schema": "encryp-inv/findings/v0",
+  "findings": [
+    {
+      "rule": "test.rule",
+      "file": "alpha/app/a.py",
+      "line": 6,
+      "status": "resolved",
+      "algorithm": "AES",
+      "function": "ecb",
+      "mode": "ECB",
+      "key_bits": 128,
+      "primitive": "block-cipher",
+      "evidence": "called",
+      "flags": [
+        "weak"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "test.rule",
+      "file": "alpha/app/a.py",
+      "line": 11,
+      "status": "resolved",
+      "algorithm": "AES",
+      "function": "gcm",
+      "mode": "GCM",
+      "key_bits": 256,
+      "primitive": "ae",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "test.rule",
+      "file": "alpha/app/a.py",
+      "line": 16,
+      "status": "resolved",
+      "algorithm": "SHA2-256",
+      "function": "hashes",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "test.rule",
+      "file": "alpha/app/a.py",
+      "line": 20,
+      "status": "resolved",
+      "algorithm": "SHA-256",
+      "function": "hashes",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [],
+      "context": "security"
+    },
+    {
+      "rule": "test.rule",
+      "file": "alpha/app/a.py",
+      "line": 30,
+      "status": "resolved",
+      "algorithm": "RSA",
+      "function": "both",
+      "key_bits": 2048,
+      "primitive": "pke",
+      "padding": "OAEP",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "test.rule",
+      "file": "alpha/app/a.py",
+      "line": 30,
+      "status": "resolved",
+      "algorithm": "SHA-1",
+      "function": "both",
+      "primitive": "hash",
+      "evidence": "called",
+      "flags": [
+        "weak",
+        "deprecated"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "test.rule",
+      "file": "alpha/app/a.py",
+      "line": 50,
+      "status": "unknown",
+      "function": "dyn",
+      "detail": "hashlib.new(os.environ[...])"
+    },
+    {
+      "rule": "test.rule",
+      "file": "beta/nginx/site.conf",
+      "line": 4,
+      "status": "resolved",
+      "algorithm": "TLS 1.0/1.1",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "deprecated",
+        "insecure-config"
+      ],
+      "context": "security"
+    },
+    {
+      "rule": "test.rule",
+      "file": "beta/nginx/site.conf",
+      "line": 8,
+      "status": "resolved",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "missing-crypto"
+      ],
+      "context": "security"
+    }
+  ]
+}

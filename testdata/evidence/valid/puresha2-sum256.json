@@ -1,0 +1,179 @@
+{
+  "schema_version": "0.6",
+  "spec": {
+    "id": "sha256.hash",
+    "version": "1",
+    "fingerprint": "21f970c3ba3259c53231e94b4c127985f23c77dee2b31c1614f99cd821d5decf",
+    "algorithm": "SHA-256",
+    "variant": "FIPS 180-4",
+    "scope": "hash",
+    "provenance": {
+      "document": "FIPS 180-4 Secure Hash Standard",
+      "section": "4.1.2, 4.2.2, 5.1.1, 5.2.1, 5.3.3, 6.2.2",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+    }
+  },
+  "contract": "sha256-fips180-4-hash",
+  "target": {
+    "dir": "internal/samples/puresha2",
+    "symbol": "Sum256",
+    "goos": "windows",
+    "goarch": "amd64",
+    "int_bits": 64,
+    "file_hashes": [
+      "sha256.go:e5ca8e2fbecb3b6dab33de213665700cc031616d02136d7882cd737810c9f051"
+    ]
+  },
+  "binding": {
+    "params": [
+      {
+        "kind": "symslice",
+        "port": "message"
+      }
+    ],
+    "results": [
+      {
+        "kind": "result",
+        "port": "digest"
+      }
+    ]
+  },
+  "status": "proved",
+  "obligations": [
+    {
+      "id": "loop_step#0",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[0] equals specification state word 0 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#1",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[1] equals specification state word 1 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#2",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[2] equals specification state word 2 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#3",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[3] equals specification state word 3 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#4",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[4] equals specification state word 4 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#5",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[5] equals specification state word 5 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#6",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[6] equals specification state word 6 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#7",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@sha256.go:23[7] equals specification state word 7 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "output:digest#8",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "output:digest",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "all 32 elements are identical canonical terms",
+      "occurrences": 64
+    },
+    {
+      "id": "no_panic:slice_bounds#9",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "no_panic:slice_bounds",
+      "status": "proved",
+      "method": "validity under the contract's preconditions",
+      "detail": "1 conditions",
+      "occurrences": 64
+    },
+    {
+      "id": "frame#10",
+      "case": "Sum256#3@0 residue=0 ",
+      "kind": "frame",
+      "status": "proved",
+      "method": "term identity",
+      "detail": "0 memory cells reachable from pointer parameters are unchanged outside the declared post-state",
+      "occurrences": 64
+    }
+  ],
+  "folds": [
+    {
+      "key": "Sum256#3@0",
+      "function": "Sum256",
+      "chunk_bytes": 64,
+      "carried_values": 8,
+      "matched_to_spec_state": 8,
+      "residue_cases": 64,
+      "step_proof": "proved"
+    }
+  ],
+  "components": [
+    {
+      "symbol": "compress256",
+      "spec": "sha256.compress",
+      "spec_fingerprint": "fb3893e1a469923741bce66318061bd63ccdf1153ede451115501a5bda642135",
+      "status": "proved",
+      "duration_ms": 1832
+    }
+  ],
+  "cases": 64,
+  "library_summaries": [
+    "encoding/binary.bigEndian.PutUint32",
+    "encoding/binary.bigEndian.PutUint64",
+    "proved:encryp/internal/samples/puresha2.compress256"
+  ],
+  "functions_executed": [
+    "encryp/internal/samples/puresha2.Sum256"
+  ],
+  "bindings_tried": 1,
+  "solver": "Z3 version 5.5.0 - 64 bit - build hashcode a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c",
+  "solver_queries": 64,
+  "structural_proofs": 2120,
+  "ssa_instructions_executed": 10568,
+  "duration_ms": 26780,
+  "verified_claim": "SHA-256 hash"
+}

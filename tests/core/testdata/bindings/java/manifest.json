@@ -1,0 +1,613 @@
+{
+  "schema": 1,
+  "language": "java",
+  "groups": [
+    {
+      "id": "java-messagedigest",
+      "title": "MessageDigest.getInstance",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-java-security-MessageDigest-getInstance"
+      ],
+      "positive": {
+        "file": "java-messagedigest.pos.java.txt",
+        "hits": [
+          "java-java-security-MessageDigest-getInstance=MD5",
+          "java-java-security-MessageDigest-getInstance=SHA-1",
+          "java-java-security-MessageDigest-getInstance=SHA-256",
+          "java-java-security-MessageDigest-getInstance=SHA-512",
+          "java-java-security-MessageDigest-getInstance=SHA-512/256",
+          "java-java-security-MessageDigest-getInstance=SHA3-256"
+        ]
+      },
+      "negative": {
+        "file": "java-messagedigest.neg.java.txt",
+        "hits": [
+          "java-java-security-MessageDigest-getInstance=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-cipher",
+      "title": "Cipher.getInstance transformation strings",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-javax-crypto-Cipher-getInstance"
+      ],
+      "positive": {
+        "file": "java-cipher.pos.java.txt",
+        "hits": [
+          "java-javax-crypto-Cipher-getInstance=3DES",
+          "java-javax-crypto-Cipher-getInstance=AES",
+          "java-javax-crypto-Cipher-getInstance=AES-CBC",
+          "java-javax-crypto-Cipher-getInstance=AES-ECB",
+          "java-javax-crypto-Cipher-getInstance=AES-GCM",
+          "java-javax-crypto-Cipher-getInstance=ChaCha20-Poly1305",
+          "java-javax-crypto-Cipher-getInstance=RSAES-OAEP",
+          "java-javax-crypto-Cipher-getInstance=RSAES-PKCS1-v1_5"
+        ]
+      },
+      "negative": {
+        "file": "java-cipher.neg.java.txt",
+        "hits": [
+          "java-javax-crypto-Cipher-getInstance=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-mac",
+      "title": "Mac.getInstance",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-javax-crypto-Mac-getInstance"
+      ],
+      "positive": {
+        "file": "java-mac.pos.java.txt",
+        "hits": [
+          "java-javax-crypto-Mac-getInstance=HMAC-MD5",
+          "java-javax-crypto-Mac-getInstance=HMAC-SHA-1",
+          "java-javax-crypto-Mac-getInstance=HMAC-SHA-256",
+          "java-javax-crypto-Mac-getInstance=HMAC-SHA-512"
+        ]
+      },
+      "negative": {
+        "file": "java-mac.neg.java.txt",
+        "hits": [
+          "java-javax-crypto-Mac-getInstance=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-signature",
+      "title": "Signature.getInstance",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-java-security-Signature-getInstance"
+      ],
+      "positive": {
+        "file": "java-signature.pos.java.txt",
+        "hits": [
+          "java-java-security-Signature-getInstance=Ed25519",
+          "java-java-security-Signature-getInstance=ML-DSA",
+          "java-java-security-Signature-getInstance=RSASSA-PSS",
+          "java-java-security-Signature-getInstance=SHA1withRSA",
+          "java-java-security-Signature-getInstance=SHA256withECDSA",
+          "java-java-security-Signature-getInstance=SHA256withRSA"
+        ]
+      },
+      "negative": {
+        "file": "java-signature.neg.java.txt",
+        "hits": [
+          "java-java-security-Signature-getInstance=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-keygen",
+      "title": "KeyGenerator, KeyPairGenerator, KeyFactory, KeyAgreement",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-javax-crypto-KeyGenerator-getInstance",
+        "java-java-security-KeyPairGenerator-getInstance",
+        "java-java-security-KeyFactory-getInstance",
+        "java-javax-crypto-KeyAgreement-getInstance"
+      ],
+      "positive": {
+        "file": "java-keygen.pos.java.txt",
+        "hits": [
+          "java-java-security-KeyFactory-getInstance=ECC",
+          "java-java-security-KeyFactory-getInstance=RSA",
+          "java-java-security-KeyPairGenerator-getInstance=DH",
+          "java-java-security-KeyPairGenerator-getInstance=ECC",
+          "java-java-security-KeyPairGenerator-getInstance=Ed25519",
+          "java-java-security-KeyPairGenerator-getInstance=RSA",
+          "java-java-security-KeyPairGenerator-getInstance=X25519",
+          "java-javax-crypto-KeyAgreement-getInstance=DH",
+          "java-javax-crypto-KeyAgreement-getInstance=ECDH",
+          "java-javax-crypto-KeyAgreement-getInstance=X25519",
+          "java-javax-crypto-KeyGenerator-getInstance=AES"
+        ]
+      },
+      "negative": {
+        "file": "java-keygen.neg.java.txt",
+        "hits": [
+          "java-java-security-KeyPairGenerator-getInstance=?",
+          "java-javax-crypto-KeyAgreement-getInstance=?",
+          "java-javax-crypto-KeyGenerator-getInstance=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-skf-spec",
+      "title": "SecretKeyFactory, SecretKeySpec and key spec classes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-javax-crypto-SecretKeyFactory-getInstance",
+        "java-javax-crypto-spec-SecretKeySpec",
+        "java-javax-crypto-spec-GCMParameterSpec",
+        "java-javax-crypto-spec-DESKeySpec",
+        "java-javax-crypto-spec-DESedeKeySpec",
+        "java-javax-crypto-spec-OAEPParameterSpec",
+        "java-java-security-spec-PSSParameterSpec",
+        "java-java-security-spec-ECGenParameterSpec",
+        "java-java-security-spec-RSAKeyGenParameterSpec"
+      ],
+      "positive": {
+        "file": "java-skf-spec.pos.java.txt",
+        "hits": [
+          "java-java-security-spec-ECGenParameterSpec=P-256",
+          "java-java-security-spec-ECGenParameterSpec=P-384",
+          "java-java-security-spec-ECGenParameterSpec=secp256k1",
+          "java-java-security-spec-PSSParameterSpec=SHA-256",
+          "java-java-security-spec-RSAKeyGenParameterSpec=RSA",
+          "java-javax-crypto-SecretKeyFactory-getInstance=3DES",
+          "java-javax-crypto-SecretKeyFactory-getInstance=PBKDF2-HMAC-SHA-1",
+          "java-javax-crypto-SecretKeyFactory-getInstance=PBKDF2-HMAC-SHA-256",
+          "java-javax-crypto-spec-DESKeySpec=DES",
+          "java-javax-crypto-spec-DESedeKeySpec=3DES",
+          "java-javax-crypto-spec-GCMParameterSpec=GCM",
+          "java-javax-crypto-spec-OAEPParameterSpec=SHA-256",
+          "java-javax-crypto-spec-SecretKeySpec=AES",
+          "java-javax-crypto-spec-SecretKeySpec=DES",
+          "java-javax-crypto-spec-SecretKeySpec=HMAC-SHA-256"
+        ]
+      },
+      "negative": {
+        "file": "java-skf-spec.neg.java.txt",
+        "hits": [
+          "java-java-security-spec-ECGenParameterSpec=?",
+          "java-javax-crypto-spec-SecretKeySpec=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-random",
+      "title": "SecureRandom, java.util.Random, Math.random",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-java-security-SecureRandom",
+        "java-java-security-SecureRandom-getInstance",
+        "java-java-security-SecureRandom-getInstanceStrong",
+        "java-java-util-Random",
+        "java-java-lang-Math-random-unqualified",
+        "java-java-lang-Math-random"
+      ],
+      "positive": {
+        "file": "java-random.pos.java.txt",
+        "hits": [
+          "java-java-lang-Math-random-unqualified=LCG",
+          "java-java-lang-Math-random=LCG",
+          "java-java-security-SecureRandom-getInstance=Java-SecureRandom",
+          "java-java-security-SecureRandom-getInstanceStrong=Java-SecureRandom",
+          "java-java-security-SecureRandom=Java-SecureRandom",
+          "java-java-util-Random=LCG"
+        ]
+      },
+      "negative": {
+        "file": "java-random.neg.java.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-ssl",
+      "title": "SSLContext.getInstance protocol",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-javax-net-ssl-SSLContext-getInstance"
+      ],
+      "positive": {
+        "file": "java-ssl.pos.java.txt",
+        "hits": [
+          "java-javax-net-ssl-SSLContext-getInstance=?",
+          "java-javax-net-ssl-SSLContext-getInstance=SSL-3.0",
+          "java-javax-net-ssl-SSLContext-getInstance=TLS-1.0",
+          "java-javax-net-ssl-SSLContext-getInstance=TLS-1.2",
+          "java-javax-net-ssl-SSLContext-getInstance=TLS-1.3"
+        ]
+      },
+      "negative": {
+        "file": "java-ssl.neg.java.txt",
+        "hits": [
+          "java-javax-net-ssl-SSLContext-getInstance=?"
+        ],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-bc-digests",
+      "title": "BouncyCastle lightweight digests",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-org-bouncycastle-crypto-digests-MD2Digest",
+        "java-org-bouncycastle-crypto-digests-MD4Digest",
+        "java-org-bouncycastle-crypto-digests-MD5Digest",
+        "java-org-bouncycastle-crypto-digests-SHA1Digest",
+        "java-org-bouncycastle-crypto-digests-SHA224Digest",
+        "java-org-bouncycastle-crypto-digests-SHA256Digest",
+        "java-org-bouncycastle-crypto-digests-SHA384Digest",
+        "java-org-bouncycastle-crypto-digests-SHA512Digest",
+        "java-org-bouncycastle-crypto-digests-SHA3Digest",
+        "java-org-bouncycastle-crypto-digests-RIPEMD160Digest",
+        "java-org-bouncycastle-crypto-digests-Blake2bDigest",
+        "java-org-bouncycastle-crypto-digests-Blake2sDigest",
+        "java-org-bouncycastle-crypto-digests-Blake3Digest",
+        "java-org-bouncycastle-crypto-digests-SM3Digest"
+      ],
+      "positive": {
+        "file": "java-bc-digests.pos.java.txt",
+        "hits": [
+          "java-org-bouncycastle-crypto-digests-Blake2bDigest=BLAKE2b",
+          "java-org-bouncycastle-crypto-digests-Blake2sDigest=BLAKE2s",
+          "java-org-bouncycastle-crypto-digests-Blake3Digest=BLAKE3",
+          "java-org-bouncycastle-crypto-digests-MD2Digest=MD2",
+          "java-org-bouncycastle-crypto-digests-MD4Digest=MD4",
+          "java-org-bouncycastle-crypto-digests-MD5Digest=MD5",
+          "java-org-bouncycastle-crypto-digests-RIPEMD160Digest=RIPEMD-160",
+          "java-org-bouncycastle-crypto-digests-SHA1Digest=SHA-1",
+          "java-org-bouncycastle-crypto-digests-SHA224Digest=SHA-224",
+          "java-org-bouncycastle-crypto-digests-SHA256Digest=SHA-256",
+          "java-org-bouncycastle-crypto-digests-SHA384Digest=SHA-384",
+          "java-org-bouncycastle-crypto-digests-SHA3Digest=SHA-3",
+          "java-org-bouncycastle-crypto-digests-SHA512Digest=SHA-512",
+          "java-org-bouncycastle-crypto-digests-SM3Digest=SM3"
+        ]
+      },
+      "negative": {
+        "file": "java-bc-digests.neg.java.txt",
+        "hits": [],
+        "forbid_entities": [
+          "SHA-256",
+          "SHA-512"
+        ]
+      }
+    },
+    {
+      "id": "java-bc-engines",
+      "title": "BouncyCastle lightweight cipher engines",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-org-bouncycastle-crypto-engines-AESEngine",
+        "java-org-bouncycastle-crypto-engines-AESLightEngine",
+        "java-org-bouncycastle-crypto-engines-DESEngine",
+        "java-org-bouncycastle-crypto-engines-DESedeEngine",
+        "java-org-bouncycastle-crypto-engines-RC2Engine",
+        "java-org-bouncycastle-crypto-engines-RC4Engine",
+        "java-org-bouncycastle-crypto-engines-BlowfishEngine",
+        "java-org-bouncycastle-crypto-engines-CamelliaEngine",
+        "java-org-bouncycastle-crypto-engines-ARIAEngine",
+        "java-org-bouncycastle-crypto-engines-SM4Engine",
+        "java-org-bouncycastle-crypto-engines-ChaChaEngine",
+        "java-org-bouncycastle-crypto-engines-ChaCha7539Engine",
+        "java-org-bouncycastle-crypto-engines-RSAEngine",
+        "java-org-bouncycastle-crypto-engines-ElGamalEngine"
+      ],
+      "positive": {
+        "file": "java-bc-engines.pos.java.txt",
+        "hits": [
+          "java-org-bouncycastle-crypto-engines-AESEngine=AES",
+          "java-org-bouncycastle-crypto-engines-AESLightEngine=AES",
+          "java-org-bouncycastle-crypto-engines-ARIAEngine=ARIA",
+          "java-org-bouncycastle-crypto-engines-BlowfishEngine=Blowfish",
+          "java-org-bouncycastle-crypto-engines-CamelliaEngine=Camellia",
+          "java-org-bouncycastle-crypto-engines-ChaCha7539Engine=ChaCha20",
+          "java-org-bouncycastle-crypto-engines-ChaChaEngine=ChaCha20",
+          "java-org-bouncycastle-crypto-engines-DESEngine=DES",
+          "java-org-bouncycastle-crypto-engines-DESedeEngine=3DES",
+          "java-org-bouncycastle-crypto-engines-ElGamalEngine=ElGamal",
+          "java-org-bouncycastle-crypto-engines-RC2Engine=RC2",
+          "java-org-bouncycastle-crypto-engines-RC4Engine=RC4",
+          "java-org-bouncycastle-crypto-engines-RSAEngine=RSA",
+          "java-org-bouncycastle-crypto-engines-SM4Engine=SM4"
+        ]
+      },
+      "negative": {
+        "file": "java-bc-engines.neg.java.txt",
+        "hits": [],
+        "forbid_entities": [
+          "AES",
+          "DES"
+        ]
+      }
+    },
+    {
+      "id": "java-bc-modes",
+      "title": "BouncyCastle block-cipher modes",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-org-bouncycastle-crypto-modes-CBCBlockCipher",
+        "java-org-bouncycastle-crypto-modes-GCMBlockCipher",
+        "java-org-bouncycastle-crypto-modes-CCMBlockCipher",
+        "java-org-bouncycastle-crypto-modes-CFBBlockCipher",
+        "java-org-bouncycastle-crypto-modes-OFBBlockCipher",
+        "java-org-bouncycastle-crypto-modes-SICBlockCipher",
+        "java-org-bouncycastle-crypto-modes-OCBBlockCipher",
+        "java-org-bouncycastle-crypto-modes-GCMSIVBlockCipher",
+        "java-org-bouncycastle-crypto-modes-ChaCha20Poly1305",
+        "java-org-bouncycastle-crypto-modes-XChaCha20Poly1305"
+      ],
+      "positive": {
+        "file": "java-bc-modes.pos.java.txt",
+        "hits": [
+          "java-org-bouncycastle-crypto-modes-CBCBlockCipher=CBC",
+          "java-org-bouncycastle-crypto-modes-CCMBlockCipher=CCM",
+          "java-org-bouncycastle-crypto-modes-CFBBlockCipher=CFB",
+          "java-org-bouncycastle-crypto-modes-ChaCha20Poly1305=ChaCha20-Poly1305",
+          "java-org-bouncycastle-crypto-modes-GCMBlockCipher=GCM",
+          "java-org-bouncycastle-crypto-modes-GCMSIVBlockCipher=GCM-SIV",
+          "java-org-bouncycastle-crypto-modes-OCBBlockCipher=OCB",
+          "java-org-bouncycastle-crypto-modes-OFBBlockCipher=OFB",
+          "java-org-bouncycastle-crypto-modes-SICBlockCipher=CTR",
+          "java-org-bouncycastle-crypto-modes-XChaCha20Poly1305=XChaCha20-Poly1305"
+        ]
+      },
+      "negative": {
+        "file": "java-bc-modes.neg.java.txt",
+        "hits": [],
+        "forbid_entities": [
+          "CBC",
+          "GCM"
+        ]
+      }
+    },
+    {
+      "id": "java-bc-macs",
+      "title": "BouncyCastle MACs",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-org-bouncycastle-crypto-macs-HMac",
+        "java-org-bouncycastle-crypto-macs-CMac",
+        "java-org-bouncycastle-crypto-macs-GMac",
+        "java-org-bouncycastle-crypto-macs-Poly1305"
+      ],
+      "positive": {
+        "file": "java-bc-macs.pos.java.txt",
+        "hits": [
+          "java-org-bouncycastle-crypto-macs-CMac=CMAC",
+          "java-org-bouncycastle-crypto-macs-GMac=GMAC",
+          "java-org-bouncycastle-crypto-macs-HMac=HMAC",
+          "java-org-bouncycastle-crypto-macs-Poly1305=Poly1305"
+        ]
+      },
+      "negative": {
+        "file": "java-bc-macs.neg.java.txt",
+        "hits": [],
+        "forbid_entities": [
+          "HMAC"
+        ]
+      }
+    },
+    {
+      "id": "java-bc-generators",
+      "title": "BouncyCastle key and KDF generators",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-org-bouncycastle-crypto-generators-RSAKeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-ECKeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-Ed25519KeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-Ed448KeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-X25519KeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-X448KeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-DHKeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-DSAKeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-ElGamalKeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-PKCS5S2ParametersGenerator",
+        "java-org-bouncycastle-crypto-generators-PKCS5S1ParametersGenerator",
+        "java-org-bouncycastle-crypto-generators-HKDFBytesGenerator",
+        "java-org-bouncycastle-crypto-generators-Argon2BytesGenerator",
+        "java-org-bouncycastle-crypto-generators-MLKEMKeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-MLDSAKeyPairGenerator",
+        "java-org-bouncycastle-crypto-generators-SCrypt-generate",
+        "java-org-bouncycastle-crypto-generators-BCrypt-generate"
+      ],
+      "positive": {
+        "file": "java-bc-generators.pos.java.txt",
+        "hits": [
+          "java-org-bouncycastle-crypto-generators-Argon2BytesGenerator=Argon2",
+          "java-org-bouncycastle-crypto-generators-BCrypt-generate=bcrypt",
+          "java-org-bouncycastle-crypto-generators-DHKeyPairGenerator=DH",
+          "java-org-bouncycastle-crypto-generators-DSAKeyPairGenerator=DSA",
+          "java-org-bouncycastle-crypto-generators-ECKeyPairGenerator=ECC",
+          "java-org-bouncycastle-crypto-generators-Ed25519KeyPairGenerator=Ed25519",
+          "java-org-bouncycastle-crypto-generators-Ed448KeyPairGenerator=Ed448",
+          "java-org-bouncycastle-crypto-generators-ElGamalKeyPairGenerator=ElGamal",
+          "java-org-bouncycastle-crypto-generators-HKDFBytesGenerator=HKDF",
+          "java-org-bouncycastle-crypto-generators-MLDSAKeyPairGenerator=ML-DSA",
+          "java-org-bouncycastle-crypto-generators-MLKEMKeyPairGenerator=ML-KEM",
+          "java-org-bouncycastle-crypto-generators-PKCS5S1ParametersGenerator=PBKDF1",
+          "java-org-bouncycastle-crypto-generators-PKCS5S2ParametersGenerator=PBKDF2",
+          "java-org-bouncycastle-crypto-generators-RSAKeyPairGenerator=RSA",
+          "java-org-bouncycastle-crypto-generators-SCrypt-generate=scrypt",
+          "java-org-bouncycastle-crypto-generators-X25519KeyPairGenerator=X25519",
+          "java-org-bouncycastle-crypto-generators-X448KeyPairGenerator=X448"
+        ]
+      },
+      "negative": {
+        "file": "java-bc-generators.neg.java.txt",
+        "hits": [],
+        "forbid_entities": [
+          "RSA",
+          "scrypt"
+        ]
+      }
+    },
+    {
+      "id": "java-bc-signers-provider",
+      "title": "BouncyCastle signers, RSA encodings and the provider",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-org-bouncycastle-crypto-signers-RSADigestSigner",
+        "java-org-bouncycastle-crypto-signers-PSSSigner",
+        "java-org-bouncycastle-crypto-signers-ECDSASigner",
+        "java-org-bouncycastle-crypto-signers-DSASigner",
+        "java-org-bouncycastle-crypto-signers-Ed25519Signer",
+        "java-org-bouncycastle-crypto-signers-Ed448Signer",
+        "java-org-bouncycastle-crypto-signers-MLDSASigner",
+        "java-org-bouncycastle-crypto-signers-SLHDSASigner",
+        "java-org-bouncycastle-crypto-encodings-PKCS1Encoding",
+        "java-org-bouncycastle-crypto-encodings-OAEPEncoding",
+        "java-org-bouncycastle-jce-provider-BouncyCastleProvider"
+      ],
+      "positive": {
+        "file": "java-bc-signers-provider.pos.java.txt",
+        "hits": [
+          "java-org-bouncycastle-crypto-encodings-OAEPEncoding=RSAES-OAEP",
+          "java-org-bouncycastle-crypto-encodings-PKCS1Encoding=RSAES-PKCS1-v1_5",
+          "java-org-bouncycastle-crypto-signers-DSASigner=DSA",
+          "java-org-bouncycastle-crypto-signers-ECDSASigner=ECDSA",
+          "java-org-bouncycastle-crypto-signers-Ed25519Signer=Ed25519",
+          "java-org-bouncycastle-crypto-signers-Ed448Signer=Ed448",
+          "java-org-bouncycastle-crypto-signers-MLDSASigner=ML-DSA",
+          "java-org-bouncycastle-crypto-signers-PSSSigner=RSASSA-PSS",
+          "java-org-bouncycastle-crypto-signers-RSADigestSigner=RSASSA-PKCS1-v1_5",
+          "java-org-bouncycastle-crypto-signers-SLHDSASigner=SLH-DSA",
+          "java-org-bouncycastle-jce-provider-BouncyCastleProvider=BouncyCastle"
+        ]
+      },
+      "negative": {
+        "file": "java-bc-signers-provider.neg.java.txt",
+        "hits": [],
+        "forbid_entities": [
+          "RSASSA-PSS",
+          "BouncyCastle"
+        ]
+      }
+    },
+    {
+      "id": "java-keygen-init",
+      "title": "KeyPairGenerator.initialize and KeyGenerator.init (size only)",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-java-security-KeyPairGenerator-initialize",
+        "java-javax-crypto-KeyGenerator-init"
+      ],
+      "positive": {
+        "file": "java-keygen-init.pos.java.txt",
+        "hits": [
+          "java-java-security-KeyPairGenerator-getInstance=RSA",
+          "java-java-security-KeyPairGenerator-initialize=",
+          "java-javax-crypto-KeyGenerator-getInstance=AES",
+          "java-javax-crypto-KeyGenerator-init="
+        ]
+      },
+      "negative": {
+        "file": "java-keygen-init.neg.java.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "java-pbe-spec",
+      "title": "javax.crypto.spec password-based parameters",
+      "lookup_library": "",
+      "kinds": [
+        "call",
+        "config-key"
+      ],
+      "bindings": [
+        "java-javax-crypto-spec-PBEKeySpec",
+        "java-javax-crypto-spec-PBEParameterSpec"
+      ],
+      "positive": {
+        "file": "java-pbe-spec.pos.java.txt",
+        "hits": [
+          "java-javax-crypto-spec-PBEKeySpec=PBE",
+          "java-javax-crypto-spec-PBEParameterSpec=PBE"
+        ]
+      },
+      "negative": {
+        "file": "java-pbe-spec.neg.java.txt",
+        "hits": [],
+        "forbid_entities": [
+          "PBE"
+        ]
+      }
+    }
+  ]
+}

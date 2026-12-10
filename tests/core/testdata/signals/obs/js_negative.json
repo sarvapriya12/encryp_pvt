@@ -1,0 +1,13 @@
+[
+ {"kind":"config-key","lang":"javascript","line":3,"function":"goodTls","symbol":"rejectUnauthorized","value":"true","raw":"rejectUnauthorized: true"},
+ {"kind":"call","lang":"javascript","line":5,"function":"agent","symbol":"https.Agent","args":[{"kind":"literal","value":"true","lit_type":"bool","name":"rejectUnauthorized"}],"raw":"new https.Agent({ rejectUnauthorized: true })"},
+ {"kind":"call","lang":"typescript","line":7,"function":"req","symbol":"https.request","args":[{"kind":"expression","value":"{ host: 'x', rejectUnauthorized: true }"}],"raw":"https.request({ host: 'x', rejectUnauthorized: true })"},
+ {"kind":"config-key","lang":"javascript","line":9,"function":"env","symbol":"process.env.NODE_TLS_REJECT_UNAUTHORIZED","value":"1","raw":"process.env.NODE_TLS_REJECT_UNAUTHORIZED = '1'"},
+ {"kind":"config-key","lang":"javascript","line":11,"function":"modern","symbol":"minVersion","value":"TLSv1.2","raw":"minVersion: 'TLSv1.2'"},
+ {"kind":"call","lang":"typescript","line":13,"function":"modern2","symbol":"tls.connect","args":[{"kind":"expression","value":"{ secureProtocol: 'TLSv1_2_method' }"}],"raw":"tls.connect({ secureProtocol: 'TLSv1_2_method' })"},
+ {"kind":"config-key","lang":"javascript","line":15,"function":"compress","symbol":"algorithm","value":"none","raw":"algorithm: 'none'"},
+ {"kind":"call","lang":"typescript","line":17,"function":"compress2","symbol":"zip.create","args":[{"kind":"expression","value":"{ algorithm: \"none\" }"}],"raw":"zip.create({ algorithm: \"none\" })"},
+ {"kind":"call","lang":"javascript","line":19,"function":"shuffleDeck","symbol":"Math.random","raw":"Math.random()"},
+ {"kind":"literal","lang":"javascript","line":21,"function":"urls","value":"https://api.corp.net/v1","raw":"\"https://api.corp.net/v1\""},
+ {"kind":"literal","lang":"typescript","line":22,"function":"urls","value":"http://localhost:3000/health","raw":"\"http://localhost:3000/health\""}
+]

@@ -1,0 +1,33 @@
+package fixture
+
+import (
+	"crypto/tls"
+	mytls "example.com/mytls"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	c := &mytls.Config{MinVersion: tls.VersionTLS10}
+}
+
+func f2() {
+	c := &tls.Config{MinVersions: tls.VersionTLS10}
+}
+
+func f3() {
+	c := &tls.Config{ServerName: "MinVersion"}
+}
+
+func f4() {
+	c := &mytls.Config{MinVersion: v}
+}
+
+func f5() {
+	c := &mytls.Config{MaxVersion: v}
+}
+
+func f6() {
+	// c := &tls.Config{MinVersion: tls.VersionTLS10}
+	MinVersion := 1
+	_ = "c := &tls.Config{MinVersion: tls.VersionTLS10}"
+}

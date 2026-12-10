@@ -1,0 +1,867 @@
+{
+  "files": [
+    {
+      "file": "go/positive.go",
+      "hits": [
+        {
+          "line": 12,
+          "signal": "signal-plaintext-http",
+          "pattern": "http-value-code"
+        },
+        {
+          "line": 14,
+          "signal": "signal-plaintext-ftp",
+          "pattern": "ftp-value-code"
+        },
+        {
+          "line": 19,
+          "signal": "signal-plaintext-http",
+          "pattern": "http-arg-code"
+        },
+        {
+          "line": 20,
+          "signal": "signal-plaintext-ldap",
+          "pattern": "ldap-value-code"
+        },
+        {
+          "line": 21,
+          "signal": "signal-plaintext-telnet",
+          "pattern": "telnet-value-code"
+        },
+        {
+          "line": 25,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "go-field"
+        },
+        {
+          "line": 25,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "go-version-field"
+        },
+        {
+          "line": 30,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "go-field"
+        },
+        {
+          "line": 35,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "go-field"
+        },
+        {
+          "line": 36,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "go-version-field"
+        },
+        {
+          "line": 40,
+          "signal": "signal-weak-randomness",
+          "pattern": "go-math-rand"
+        },
+        {
+          "line": 44,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "go-method"
+        },
+        {
+          "line": 48,
+          "signal": "signal-plaintext-ldap",
+          "pattern": "ldap-arg-code"
+        },
+        {
+          "line": 49,
+          "signal": "signal-plaintext-telnet",
+          "pattern": "telnet-arg-code"
+        }
+      ]
+    },
+    {
+      "file": "go/negative.go",
+      "hits": [],
+      "negative_for": [
+        "signal-plaintext-http",
+        "signal-plaintext-ftp",
+        "signal-plaintext-telnet",
+        "signal-plaintext-ldap",
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version",
+        "signal-jwt-alg-none",
+        "signal-weak-randomness"
+      ]
+    },
+    {
+      "file": "python/positive.py",
+      "hits": [
+        {
+          "line": 9,
+          "signal": "signal-plaintext-http",
+          "pattern": "http-value-code"
+        },
+        {
+          "line": 10,
+          "signal": "signal-plaintext-ftp",
+          "pattern": "ftp-value-code"
+        },
+        {
+          "line": 14,
+          "signal": "signal-plaintext-http",
+          "pattern": "http-arg-code"
+        },
+        {
+          "line": 14,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "python-verify-false"
+        },
+        {
+          "line": 19,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "python-verify-false"
+        },
+        {
+          "line": 23,
+          "signal": "signal-plaintext-ftp",
+          "pattern": "ftp-client"
+        },
+        {
+          "line": 24,
+          "signal": "signal-plaintext-telnet",
+          "pattern": "telnet-client"
+        },
+        {
+          "line": 25,
+          "signal": "signal-plaintext-ldap",
+          "pattern": "ldap-value-code"
+        },
+        {
+          "line": 29,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "python-unverified-context"
+        },
+        {
+          "line": 30,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "python-version-arg"
+        },
+        {
+          "line": 31,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "python-cert-none"
+        },
+        {
+          "line": 36,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "python-algorithm"
+        },
+        {
+          "line": 40,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "python-algorithms-list"
+        },
+        {
+          "line": 44,
+          "signal": "signal-weak-randomness",
+          "pattern": "python-random"
+        }
+      ]
+    },
+    {
+      "file": "python/negative.py",
+      "hits": [],
+      "negative_for": [
+        "signal-plaintext-http",
+        "signal-plaintext-ftp",
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version",
+        "signal-jwt-alg-none",
+        "signal-weak-randomness"
+      ]
+    },
+    {
+      "file": "java/Positive.java",
+      "hits": [
+        {
+          "line": 14,
+          "signal": "signal-plaintext-http",
+          "pattern": "http-value-code"
+        },
+        {
+          "line": 17,
+          "signal": "signal-plaintext-ftp",
+          "pattern": "ftp-arg-code"
+        },
+        {
+          "line": 18,
+          "signal": "signal-plaintext-ldap",
+          "pattern": "ldap-value-code"
+        },
+        {
+          "line": 19,
+          "signal": "signal-plaintext-ftp",
+          "pattern": "ftp-client"
+        },
+        {
+          "line": 20,
+          "signal": "signal-plaintext-telnet",
+          "pattern": "telnet-client"
+        },
+        {
+          "line": 24,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "java-get-instance"
+        },
+        {
+          "line": 28,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "java-enabled-protocols"
+        },
+        {
+          "line": 32,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "java-lambda-verifier"
+        },
+        {
+          "line": 36,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "java-allow-all-arg"
+        },
+        {
+          "line": 37,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "java-allow-all-ctor"
+        },
+        {
+          "line": 41,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "java-trust-manager-inline"
+        },
+        {
+          "line": 46,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "java-hostname-verifier-inline"
+        },
+        {
+          "line": 52,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "java-none"
+        },
+        {
+          "line": 53,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "java-none-arg"
+        },
+        {
+          "line": 57,
+          "signal": "signal-weak-randomness",
+          "pattern": "java-random"
+        },
+        {
+          "line": 43,
+          "signal": "trust-all-certificates",
+          "pattern": "java-empty-server-check"
+        },
+        {
+          "line": 47,
+          "signal": "hostname-check-bypass",
+          "pattern": "java-empty-verify"
+        }
+      ]
+    },
+    {
+      "file": "java/Negative.java",
+      "hits": [],
+      "negative_for": [
+        "signal-plaintext-http",
+        "signal-plaintext-ldap",
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version",
+        "signal-weak-randomness"
+      ]
+    },
+    {
+      "file": "obs/c.json",
+      "hits": [
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "c-set-verify-none"
+        },
+        {
+          "line": 5,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "c-curl-verify-off"
+        },
+        {
+          "line": 7,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "c-method"
+        },
+        {
+          "line": 9,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "c-min-version"
+        },
+        {
+          "line": 11,
+          "signal": "signal-weak-randomness",
+          "pattern": "c-rand"
+        }
+      ]
+    },
+    {
+      "file": "obs/c_negative.json",
+      "hits": [],
+      "negative_for": [
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version",
+        "signal-weak-randomness"
+      ]
+    },
+    {
+      "file": "obs/config.json",
+      "hits": [
+        {
+          "line": 3,
+          "signal": "signal-plaintext-http",
+          "pattern": "http-value-config"
+        },
+        {
+          "line": 4,
+          "signal": "signal-plaintext-ftp",
+          "pattern": "ftp-value-config"
+        },
+        {
+          "line": 5,
+          "signal": "signal-plaintext-telnet",
+          "pattern": "telnet-value-config"
+        },
+        {
+          "line": 6,
+          "signal": "signal-plaintext-ldap",
+          "pattern": "ldap-value-config"
+        },
+        {
+          "line": 7,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "config-verify-off"
+        },
+        {
+          "line": 8,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "config-skip-verify"
+        },
+        {
+          "line": 9,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "config-protocol-list"
+        },
+        {
+          "line": 10,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "config-generic-version"
+        },
+        {
+          "line": 11,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "config-generic-version"
+        },
+        {
+          "line": 12,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "config-min-version"
+        },
+        {
+          "line": 13,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "config-algorithm"
+        },
+        {
+          "line": 14,
+          "signal": "signal-cleartext-listener-config",
+          "pattern": "listen-80"
+        },
+        {
+          "line": 15,
+          "signal": "signal-cleartext-listener-config",
+          "pattern": "tls-enabled-off"
+        },
+        {
+          "line": 16,
+          "signal": "signal-cleartext-listener-config",
+          "pattern": "use-tls-off"
+        },
+        {
+          "line": 17,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "js-env-flag"
+        },
+        {
+          "line": 18,
+          "signal": "signal-cleartext-listener-config",
+          "pattern": "listen-80"
+        }
+      ]
+    },
+    {
+      "file": "obs/config_negative.json",
+      "hits": [],
+      "negative_for": [
+        "signal-plaintext-http",
+        "signal-plaintext-ftp",
+        "signal-plaintext-telnet",
+        "signal-plaintext-ldap",
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version",
+        "signal-jwt-alg-none",
+        "signal-cleartext-listener-config"
+      ]
+    },
+    {
+      "file": "obs/csharp.json",
+      "hits": [
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "csharp-callback-field"
+        },
+        {
+          "line": 5,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "csharp-callback-arg"
+        },
+        {
+          "line": 7,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "csharp-protocol"
+        },
+        {
+          "line": 9,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "csharp-field"
+        },
+        {
+          "line": 11,
+          "signal": "signal-weak-randomness",
+          "pattern": "csharp-random"
+        }
+      ]
+    },
+    {
+      "file": "obs/csharp_negative.json",
+      "hits": [],
+      "negative_for": [
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version",
+        "signal-weak-randomness"
+      ]
+    },
+    {
+      "file": "obs/js.json",
+      "hits": [
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "js-reject-unauthorized-field"
+        },
+        {
+          "line": 5,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "js-reject-unauthorized-arg"
+        },
+        {
+          "line": 7,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "js-reject-unauthorized-object"
+        },
+        {
+          "line": 9,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "js-env-flag"
+        },
+        {
+          "line": 11,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "js-version-field"
+        },
+        {
+          "line": 13,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "js-version-object"
+        },
+        {
+          "line": 15,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "js-algorithm-field"
+        },
+        {
+          "line": 17,
+          "signal": "signal-jwt-alg-none",
+          "pattern": "js-algorithm-object"
+        },
+        {
+          "line": 19,
+          "signal": "signal-weak-randomness",
+          "pattern": "js-math-random"
+        }
+      ]
+    },
+    {
+      "file": "obs/js_negative.json",
+      "hits": [],
+      "negative_for": [
+        "signal-plaintext-http",
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version",
+        "signal-jwt-alg-none",
+        "signal-weak-randomness"
+      ]
+    },
+    {
+      "file": "obs/python_attrs.json",
+      "hits": [
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "python-check-hostname"
+        },
+        {
+          "line": 4,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "python-verify-mode"
+        },
+        {
+          "line": 5,
+          "signal": "signal-deprecated-tls-version",
+          "pattern": "python-version-attr"
+        }
+      ]
+    },
+    {
+      "file": "obs/python_attrs_negative.json",
+      "hits": [],
+      "negative_for": [
+        "signal-tls-verification-disabled",
+        "signal-deprecated-tls-version"
+      ]
+    },
+    {
+      "file": "obs/rust.json",
+      "hits": [
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "rust-accept-invalid"
+        },
+        {
+          "line": 5,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "rust-accept-invalid"
+        }
+      ]
+    },
+    {
+      "file": "obs/rust_negative.json",
+      "hits": [],
+      "negative_for": [
+        "signal-tls-verification-disabled"
+      ]
+    },
+    {
+      "file": "java/Misuse.java",
+      "hits": [
+        {
+          "line": 11,
+          "signal": "hard-coded-key",
+          "pattern": "java-secret-key-spec"
+        },
+        {
+          "line": 12,
+          "signal": "hard-coded-key",
+          "pattern": "java-des-key-spec"
+        },
+        {
+          "line": 16,
+          "signal": "hard-coded-password",
+          "pattern": "java-pbe-password"
+        },
+        {
+          "line": 17,
+          "signal": "hard-coded-password",
+          "pattern": "java-keystore-password"
+        },
+        {
+          "line": 18,
+          "signal": "hard-coded-password",
+          "pattern": "java-keymanager-password"
+        },
+        {
+          "line": 19,
+          "signal": "hard-coded-password",
+          "pattern": "java-keystore-get-key"
+        },
+        {
+          "line": 23,
+          "signal": "static-iv",
+          "pattern": "java-iv-spec"
+        },
+        {
+          "line": 24,
+          "signal": "static-iv",
+          "pattern": "java-gcm-spec"
+        },
+        {
+          "line": 25,
+          "signal": "static-salt",
+          "pattern": "java-pbe-parameter-salt"
+        },
+        {
+          "line": 26,
+          "signal": "static-salt",
+          "pattern": "java-pbe-key-salt"
+        },
+        {
+          "line": 28,
+          "signal": "predictable-seed",
+          "pattern": "java-secure-random-set-seed"
+        },
+        {
+          "line": 29,
+          "signal": "predictable-seed",
+          "pattern": "java-secure-random-seeded"
+        },
+        {
+          "line": 35,
+          "signal": "trust-all-certificates",
+          "pattern": "java-empty-server-check"
+        },
+        {
+          "line": 40,
+          "signal": "hostname-check-bypass",
+          "pattern": "java-empty-verify"
+        }
+      ]
+    },
+    {
+      "file": "java/MisuseNegative.java",
+      "hits": [],
+      "negative_for": [
+        "hard-coded-key",
+        "hard-coded-password",
+        "static-iv",
+        "static-salt",
+        "predictable-seed",
+        "trust-all-certificates",
+        "hostname-check-bypass"
+      ]
+    },
+    {
+      "file": "python/misuse.py",
+      "hits": [
+        {
+          "line": 14,
+          "signal": "hard-coded-key",
+          "pattern": "python-pycryptodome-key"
+        },
+        {
+          "line": 15,
+          "signal": "hard-coded-key",
+          "pattern": "python-pycryptodome-key-kw"
+        },
+        {
+          "line": 16,
+          "signal": "static-iv",
+          "pattern": "python-pycryptodome-iv"
+        },
+        {
+          "line": 17,
+          "signal": "static-iv",
+          "pattern": "python-pycryptodome-iv-kw"
+        },
+        {
+          "line": 18,
+          "signal": "static-iv",
+          "pattern": "python-pycryptodome-nonce-kw"
+        },
+        {
+          "line": 19,
+          "signal": "hard-coded-key",
+          "pattern": "python-cryptography-key"
+        },
+        {
+          "line": 20,
+          "signal": "hard-coded-key",
+          "pattern": "python-hmac-key"
+        },
+        {
+          "line": 21,
+          "signal": "hard-coded-key",
+          "pattern": "python-jwt-key"
+        },
+        {
+          "line": 22,
+          "signal": "hard-coded-key",
+          "pattern": "python-jwt-key-kw"
+        },
+        {
+          "line": 23,
+          "signal": "hard-coded-password",
+          "pattern": "python-pbkdf2-password"
+        },
+        {
+          "line": 24,
+          "signal": "static-salt",
+          "pattern": "python-pbkdf2-salt"
+        },
+        {
+          "line": 25,
+          "signal": "static-salt",
+          "pattern": "python-pbkdf2hmac-salt"
+        },
+        {
+          "line": 26,
+          "signal": "static-iv",
+          "pattern": "python-cryptography-iv"
+        }
+      ]
+    },
+    {
+      "file": "python/misuse_negative.py",
+      "hits": [],
+      "negative_for": [
+        "hard-coded-key",
+        "hard-coded-password",
+        "static-iv",
+        "static-salt"
+      ]
+    },
+    {
+      "file": "go/misuse.go",
+      "hits": [
+        {
+          "line": 16,
+          "signal": "hard-coded-key",
+          "pattern": "go-block-key"
+        },
+        {
+          "line": 17,
+          "signal": "hard-coded-key",
+          "pattern": "go-hmac-key"
+        },
+        {
+          "line": 18,
+          "signal": "static-iv",
+          "pattern": "go-iv"
+        },
+        {
+          "line": 19,
+          "signal": "hard-coded-password",
+          "pattern": "go-std-pbkdf2-password"
+        },
+        {
+          "line": 20,
+          "signal": "static-salt",
+          "pattern": "go-std-pbkdf2-salt"
+        },
+        {
+          "line": 21,
+          "signal": "hard-coded-password",
+          "pattern": "go-x-pbkdf2-password"
+        },
+        {
+          "line": 22,
+          "signal": "hard-coded-password",
+          "pattern": "go-x-kdf-password"
+        },
+        {
+          "line": 23,
+          "signal": "static-salt",
+          "pattern": "go-x-kdf-salt"
+        }
+      ]
+    },
+    {
+      "file": "go/misuse_negative.go",
+      "hits": [],
+      "negative_for": [
+        "hard-coded-key",
+        "hard-coded-password",
+        "static-iv",
+        "static-salt"
+      ]
+    },
+    {
+      "file": "javascript/misuse.js",
+      "hits": [
+        {
+          "line": 7,
+          "signal": "hard-coded-key",
+          "pattern": "node-cipher-key"
+        },
+        {
+          "line": 7,
+          "signal": "static-iv",
+          "pattern": "node-iv"
+        },
+        {
+          "line": 8,
+          "signal": "hard-coded-key",
+          "pattern": "node-hmac-key"
+        },
+        {
+          "line": 9,
+          "signal": "hard-coded-key",
+          "pattern": "node-secret-key"
+        },
+        {
+          "line": 10,
+          "signal": "hard-coded-key",
+          "pattern": "node-jwt-key"
+        },
+        {
+          "line": 11,
+          "signal": "hard-coded-password",
+          "pattern": "node-kdf-password"
+        },
+        {
+          "line": 12,
+          "signal": "static-salt",
+          "pattern": "node-kdf-salt"
+        }
+      ]
+    },
+    {
+      "file": "javascript/misuse_negative.js",
+      "hits": [],
+      "negative_for": [
+        "hard-coded-key",
+        "hard-coded-password",
+        "static-iv",
+        "static-salt"
+      ]
+    },
+    {
+      "file": "csharp/Misuse.cs",
+      "hits": [
+        {
+          "line": 6,
+          "signal": "hard-coded-password",
+          "pattern": "csharp-kdf-password"
+        },
+        {
+          "line": 7,
+          "signal": "static-salt",
+          "pattern": "csharp-kdf-salt"
+        }
+      ]
+    },
+    {
+      "file": "c/misuse.c",
+      "hits": [
+        {
+          "line": 5,
+          "signal": "hard-coded-key",
+          "pattern": "c-aes-key"
+        }
+      ]
+    }
+  ]
+}

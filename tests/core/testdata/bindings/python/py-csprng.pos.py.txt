@@ -1,0 +1,33 @@
+import secrets
+import os
+import random
+
+def f1():
+    secrets.token_bytes(32)
+
+def f2():
+    secrets.token_hex(32)
+
+def f3():
+    secrets.token_urlsafe(32)
+
+def f4():
+    secrets.randbelow(10)
+
+def f5():
+    secrets.randbits(64)
+
+def f6():
+    secrets.choice(items)
+
+def f7():
+    secrets.SystemRandom()
+
+def f8():
+    random.SystemRandom()
+
+def f9():
+    os.urandom(32)
+
+def f10():
+    os.getrandom(32)

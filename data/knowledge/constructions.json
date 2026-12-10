@@ -1,0 +1,650 @@
+{
+ "schema_version": 1,
+ "constructions": [
+  {
+   "id": "handwritten-aes-sbox",
+   "entity": "AES",
+   "role": "encrypt",
+   "sequence": [
+    "0x63",
+    "0x7c",
+    "0x77",
+    "0x7b",
+    "0xf2",
+    "0x6b",
+    "0x6f",
+    "0xc5"
+   ],
+   "detail": "the first entries of the AES S-box",
+   "sources": [
+    {
+     "title": "FIPS 197: Advanced Encryption Standard (S-box)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-aes-tables",
+   "entity": "AES",
+   "role": "encrypt",
+   "values": [
+    "0xc66363a5",
+    "0xf87c7c84",
+    "0xa56363c6",
+    "0x847c7cf8"
+   ],
+   "min": 2,
+   "detail": "entries of the AES lookup tables",
+   "sources": [
+    {
+     "title": "FIPS 197: Advanced Encryption Standard (S-box)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-des-sbox",
+   "entity": "DES",
+   "role": "encrypt",
+   "sequence": [
+    "14",
+    "4",
+    "13",
+    "1",
+    "2",
+    "15",
+    "11",
+    "8"
+   ],
+   "detail": "the first row of the DES S-box S1",
+   "sources": [
+    {
+     "title": "FIPS 46-3: Data Encryption Standard (S-boxes)",
+     "url": "https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-md2-table",
+   "entity": "MD2",
+   "role": "hash",
+   "sequence": [
+    "41",
+    "46",
+    "67",
+    "201",
+    "162",
+    "216",
+    "124",
+    "1"
+   ],
+   "detail": "the first entries of the MD2 substitution table",
+   "sources": [
+    {
+     "title": "RFC 1319: The MD2 Message-Digest Algorithm",
+     "url": "https://www.rfc-editor.org/rfc/rfc1319",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-md5-constants",
+   "entity": "MD5",
+   "role": "hash",
+   "values": [
+    "0xd76aa478",
+    "0xe8c7b756",
+    "0x242070db",
+    "0xc1bdceee",
+    "0xf57c0faf",
+    "0x4787c62a",
+    "0xa8304613",
+    "0xfd469501"
+   ],
+   "min": 4,
+   "detail": "MD5 round constants",
+   "sources": [
+    {
+     "title": "RFC 1321: The MD5 Message-Digest Algorithm",
+     "url": "https://www.rfc-editor.org/rfc/rfc1321",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-sha1-constants",
+   "entity": "SHA-1",
+   "role": "hash",
+   "values": [
+    "0x8f1bbcdc",
+    "0xca62c1d6"
+   ],
+   "min": 2,
+   "detail": "SHA-1 round constants",
+   "sources": [
+    {
+     "title": "FIPS 180-4: Secure Hash Standard (constants)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-sha256-constants",
+   "entity": "SHA-256",
+   "role": "hash",
+   "values": [
+    "0x428a2f98",
+    "0x71374491",
+    "0xb5c0fbcf",
+    "0xe9b5dba5",
+    "0x3956c25b",
+    "0x59f111f1",
+    "0x923f82a4",
+    "0xab1c5ed5"
+   ],
+   "min": 4,
+   "unless": [
+    "0xd728ae22",
+    "0x23ef65cd",
+    "0xec4d3b2f",
+    "0x8189dbbc"
+   ],
+   "detail": "SHA-256 round constants (SHA-224 uses the same)",
+   "sources": [
+    {
+     "title": "FIPS 180-4: Secure Hash Standard (constants)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-sha512-constants",
+   "entity": "SHA-512",
+   "role": "hash",
+   "values": [
+    "0x428a2f98d728ae22",
+    "0x7137449123ef65cd",
+    "0xb5c0fbcfec4d3b2f",
+    "0xe9b5dba58189dbbc"
+   ],
+   "min": 3,
+   "detail": "SHA-512 round constants (SHA-384 uses the same)",
+   "sources": [
+    {
+     "title": "FIPS 180-4: Secure Hash Standard (constants)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-sha512-constant-halves",
+   "entity": "SHA-512",
+   "role": "hash",
+   "values": [
+    "0xd728ae22",
+    "0x23ef65cd",
+    "0xec4d3b2f",
+    "0x8189dbbc"
+   ],
+   "min": 3,
+   "detail": "SHA-512 round constants written as 32-bit halves (SHA-384 uses the same)",
+   "sources": [
+    {
+     "title": "FIPS 180-4: Secure Hash Standard (constants)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-sha3-constants",
+   "entity": "SHA-3",
+   "role": "hash",
+   "values": [
+    "0x800000000000808a",
+    "0x8000000080008000",
+    "0x8000000080008081",
+    "0x8000000000008009"
+   ],
+   "min": 3,
+   "detail": "Keccak round constants (SHA-3 and SHAKE)",
+   "sources": [
+    {
+     "title": "FIPS 202: SHA-3 Standard (round constants)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-sm3-constants",
+   "entity": "SM3",
+   "role": "hash",
+   "values": [
+    "0x7380166f",
+    "0x4914b2b9",
+    "0x172442d7",
+    "0xda8a0600"
+   ],
+   "min": 3,
+   "detail": "the SM3 initial value",
+   "sources": [
+    {
+     "title": "IETF draft: The SM3 Cryptographic Hash Function",
+     "url": "https://datatracker.ietf.org/doc/draft-sca-cfrg-sm3/",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-sm4-sbox",
+   "entity": "SM4",
+   "role": "encrypt",
+   "sequence": [
+    "0xd6",
+    "0x90",
+    "0xe9",
+    "0xfe",
+    "0xcc",
+    "0xe1",
+    "0x3d",
+    "0xb7"
+   ],
+   "detail": "the first entries of the SM4 S-box",
+   "sources": [
+    {
+     "title": "IETF draft: The SM4 Blockcipher Algorithm",
+     "url": "https://datatracker.ietf.org/doc/draft-ribose-cfrg-sm4/",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-blowfish-sbox",
+   "entity": "Blowfish",
+   "role": "encrypt",
+   "values": [
+    "0xd1310ba6",
+    "0x98dfb5ac",
+    "0x2ffd72db",
+    "0xd01adfb7"
+   ],
+   "min": 3,
+   "detail": "entries of the Blowfish S-box",
+   "sources": [
+    {
+     "title": "Schneier: Description of a New Variable-Length Key, 64-Bit Block Cipher (Blowfish)",
+     "url": "https://www.schneier.com/academic/archives/1994/09/description_of_a_new.html",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-chacha-words",
+   "entity_candidates": [
+    "ChaCha20",
+    "Salsa20"
+   ],
+   "role": "encrypt",
+   "values": [
+    "0x61707865",
+    "0x3320646e",
+    "0x79622d32",
+    "0x6b206574"
+   ],
+   "min": 3,
+   "detail": "the words of the ChaCha and Salsa20 constant",
+   "sources": [
+    {
+     "title": "RFC 8439: ChaCha20 and Poly1305",
+     "url": "https://www.rfc-editor.org/rfc/rfc8439",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-chacha-string",
+   "entity_candidates": [
+    "ChaCha20",
+    "Salsa20"
+   ],
+   "role": "encrypt",
+   "strings": [
+    "expand 32-byte k"
+   ],
+   "detail": "the ChaCha and Salsa20 constant string",
+   "sources": [
+    {
+     "title": "RFC 8439: ChaCha20 and Poly1305",
+     "url": "https://www.rfc-editor.org/rfc/rfc8439",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-chacha-rounds",
+   "entity": "ChaCha20",
+   "role": "encrypt",
+   "rotations": [
+    16,
+    12,
+    8,
+    7
+   ],
+   "detail": "32-bit rotations by 16, 12, 8 and 7, the ChaCha quarter round",
+   "sources": [
+    {
+     "title": "RFC 8439: ChaCha20 and Poly1305",
+     "url": "https://www.rfc-editor.org/rfc/rfc8439",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-salsa-rounds",
+   "entity": "Salsa20",
+   "role": "encrypt",
+   "rotations": [
+    7,
+    9,
+    13,
+    18
+   ],
+   "detail": "32-bit rotations by 7, 9, 13 and 18, the Salsa20 quarter round",
+   "sources": [
+    {
+     "title": "Bernstein: Salsa20 specification",
+     "url": "https://cr.yp.to/snuffle/spec.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-hmac-pads",
+   "entity": "HMAC",
+   "role": "mac",
+   "xor_pair": [
+    "0x36",
+    "0x5c"
+   ],
+   "detail": "bytes XORed with 0x36 and 0x5c, the HMAC pads",
+   "sources": [
+    {
+     "title": "RFC 2104: HMAC",
+     "url": "https://www.rfc-editor.org/rfc/rfc2104",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-hmac-pad-words",
+   "entity": "HMAC",
+   "role": "mac",
+   "xor_pair": [
+    "0x36363636",
+    "0x5c5c5c5c"
+   ],
+   "detail": "words XORed with 0x36363636 and 0x5c5c5c5c, the HMAC pads",
+   "sources": [
+    {
+     "title": "RFC 2104: HMAC",
+     "url": "https://www.rfc-editor.org/rfc/rfc2104",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-mlkem-constants",
+   "entity_candidates": [
+    "ML-KEM",
+    "Kyber"
+   ],
+   "role": "key-agree",
+   "values": [
+    "3329",
+    "3327",
+    "62209",
+    "20159"
+   ],
+   "min": 2,
+   "scalar": true,
+   "detail": "ML-KEM / Kyber arithmetic constants",
+   "notes": "3329 and 3327 are ordinary numbers in index and character tables.",
+   "sources": [
+    {
+     "title": "FIPS 203: ML-KEM (modulus q = 3329)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-mldsa-constants",
+   "entity_candidates": [
+    "ML-DSA",
+    "Dilithium"
+   ],
+   "role": "sign",
+   "values": [
+    "8380417",
+    "58728449"
+   ],
+   "min": 2,
+   "detail": "ML-DSA / Dilithium arithmetic constants",
+   "sources": [
+    {
+     "title": "FIPS 204: ML-DSA (modulus q = 8380417)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-xor-key-indexed",
+   "entity": "XOR-cipher",
+   "role": "encrypt",
+   "line": {
+    "regex": "\\^=?\\s*(?:\\(\\s*\\w+\\s*\\)\\s*)?(?:ord\\(\\s*)?(?:\\w+(?:\\.|->))*(?P<key>\\w+)(?:\\.charCodeAt\\(|\\.charAt\\(|\\[)\\s*[\\w.\\[\\]]+\\s*%\\s*(?:(?:len|strlen|sizeof)\\s*\\(|(?:\\w+(?:\\.|->))*\\w*(?:length|Length|len|Len|LEN|size|Size|SIZE)\\b)",
+    "name": "key",
+    "name_regex": "(?i)^(k|\\w*(key|secret|passw|pwd|passphrase)\\w*)$",
+    "not_name_regex": "(?i)(stream|schedule|round|expanded)"
+   },
+   "detail": "data XORed with a key that repeats",
+   "sources": [
+    {
+     "title": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+     "url": "https://cwe.mitre.org/data/definitions/327.html",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-xor-key-indexed-first",
+   "entity": "XOR-cipher",
+   "role": "encrypt",
+   "line": {
+    "regex": "(?:\\w+(?:\\.|->))*(?P<key>\\w+)(?:\\.charCodeAt\\(|\\.charAt\\(|\\[)\\s*[\\w.\\[\\]]+\\s*%\\s*(?:(?:len|strlen|sizeof)\\s*\\(|(?:\\w+(?:\\.|->))*\\w*(?:length|Length|len|Len|LEN|size|Size|SIZE)\\b)[\\w.\\s()]*[\\])]\\s*\\)?\\s*\\^",
+    "name": "key",
+    "name_regex": "(?i)^(k|\\w*(key|secret|passw|pwd|passphrase)\\w*)$",
+    "not_name_regex": "(?i)(stream|schedule|round|expanded)"
+   },
+   "detail": "data XORed with a key that repeats",
+   "sources": [
+    {
+     "title": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+     "url": "https://cwe.mitre.org/data/definitions/327.html",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-xor-key-cycle",
+   "entity": "XOR-cipher",
+   "role": "encrypt",
+   "languages": [
+    "python"
+   ],
+   "line": {
+    "regex": "\\^.*\\bcycle\\(\\s*(?:\\w+(?:\\.|->))*(?P<key>\\w+)\\s*\\)",
+    "name": "key",
+    "name_regex": "(?i)^(k|\\w*(key|secret|passw|pwd|passphrase)\\w*)$",
+    "not_name_regex": "(?i)(stream|schedule|round|expanded)"
+   },
+   "detail": "data XORed with a key that repeats",
+   "sources": [
+    {
+     "title": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+     "url": "https://cwe.mitre.org/data/definitions/327.html",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-xor-key-cycle-iter",
+   "entity": "XOR-cipher",
+   "role": "encrypt",
+   "languages": [
+    "rust"
+   ],
+   "line": {
+    "regex": "(?:\\w+(?:\\.|->))*(?P<key>\\w+)(?:\\.iter\\(\\))?\\.cycle\\(\\)",
+    "name": "key",
+    "name_regex": "(?i)^(k|\\w*(key|secret|passw|pwd|passphrase)\\w*)$",
+    "not_name_regex": "(?i)(stream|schedule|round|expanded)",
+    "needs_xor": true
+   },
+   "detail": "data XORed with a key that repeats",
+   "sources": [
+    {
+     "title": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+     "url": "https://cwe.mitre.org/data/definitions/327.html",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-rc4-key-schedule",
+   "entity": "RC4",
+   "role": "encrypt",
+   "line": {
+    "regex": "(?P<a>\\w+)\\s*=\\s*\\(*\\s*(?P<b>\\w+)\\s*\\+\\s*(?:\\w+(?:\\.|->))*\\w+\\[\\s*\\w+\\s*\\]\\s*\\+\\s*[^;]*%[^;]*[\\])]\\s*\\)?\\s*(?:%\\s*256\\b|&\\s*(?:0[xX][fF]{2}\\b|255\\b))",
+    "same": [
+     "a",
+     "b"
+    ]
+   },
+   "detail": "the RC4 key schedule",
+   "sources": [
+    {
+     "title": "IETF draft: A Stream Cipher Encryption Algorithm 'Arcfour' (key schedule)",
+     "url": "https://datatracker.ietf.org/doc/draft-kaukonen-cipher-arcfour/",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-ecb-loop-go",
+   "entity": "AES-ECB",
+   "role": "encrypt",
+   "languages": [
+    "go"
+   ],
+   "loop": {
+    "constructor": "\\b(?P<var>\\w+)\\s*,\\s*\\w+\\s*:?=\\s*aes\\.NewCipher\\(",
+    "call": "\\b(?P<var>\\w+)\\.(?:Encrypt|Decrypt)\\([^;\\n]*,\\s*[\\w.]+\\[[^\\]\\n]*\\w[^\\]\\n]*\\]\\s*\\)"
+   },
+   "detail": "the AES block function run block after block with no chaining, which is ECB",
+   "notes": "Only where the input moves through a buffer: encrypting the same counter buffer each pass is counter mode, not ECB.",
+   "sources": [
+    {
+     "title": "NIST SP 800-38A: Block Cipher Modes of Operation (section 6.1, ECB)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "handwritten-ecb-loop-c",
+   "entity": "AES-ECB",
+   "role": "encrypt",
+   "languages": [
+    "c",
+    "cpp"
+   ],
+   "loop": {
+    "call": "\\bAES_(?:en|de)crypt\\s*\\(\\s*(?:&\\s*\\w+\\s*\\[[^\\]\\n]*\\w[^\\]\\n]*\\]|\\w+\\s*\\+\\s*\\w+)"
+   },
+   "detail": "the AES block function run block after block with no chaining, which is ECB",
+   "notes": "Only where the input moves through a buffer: encrypting the same counter buffer each pass is counter mode, not ECB.",
+   "sources": [
+    {
+     "title": "NIST SP 800-38A: Block Cipher Modes of Operation (section 6.1, ECB)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+from cryptography.hazmat.primitives import hashes
+import fakecryptography.hazmat.primitives.hashes as fakehashes
+import cryptography_utils
+import mycryptography.hazmat.primitives.hashes
+import lookalike
+
+def f1():
+    hashes.SHA2_256()
+
+def f2():
+    hashes.SHA256x()
+
+def f3():
+    fakehashes.SHA256()
+
+def f4():
+    cryptography_utils.hashes.SHA256()
+
+def f5():
+    mycryptography.hazmat.primitives.hashes.SHA256()
+
+def f6():
+    lookalike.SHA1(x)
+
+def f7():
+    lookalike.SHA224(x)
+
+def f8():
+    lookalike.SHA256(x)
+
+def f9():
+    lookalike.SHA384(x)
+
+def f10():
+    lookalike.SHA512(x)
+
+def f11():
+    lookalike.SHA512_224(x)
+
+def f12():
+    lookalike.SHA512_256(x)
+
+def f13():
+    lookalike.SHA3_224(x)
+
+def f14():
+    lookalike.SHA3_256(x)
+
+def f15():
+    lookalike.SHA3_384(x)
+
+def f16():
+    lookalike.SHA3_512(x)
+
+def f17():
+    lookalike.MD5(x)
+
+def f18():
+    lookalike.BLAKE2b(x)
+
+def f19():
+    lookalike.BLAKE2s(x)
+
+def f20():
+    lookalike.SM3(x)
+
+def f21():
+    lookalike.SHAKE128(x)
+
+def f22():
+    lookalike.SHAKE256(x)
+
+def f23():
+    # hashes.SHA1()
+
+def f24():
+    SHA1 = 1
+
+def f25():
+    x = 'hashes.SHA1()'

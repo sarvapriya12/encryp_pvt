@@ -1,0 +1,73 @@
+package fixture
+
+import (
+	"golang.org/x/crypto/md4"
+	"golang.org/x/crypto/ripemd160"
+	"golang.org/x/crypto/blake2b"
+	"golang.org/x/crypto/blake2s"
+	"crypto/md5"
+	blake3 "example.com/blake3"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	_ = blake2b.Sum255(d)
+}
+
+func f2() {
+	_ = blake3.Sum256(d)
+}
+
+func f3() {
+	h := md5.New()
+}
+
+func f4() {
+	lookalike.New()
+}
+
+func f5() {
+	lookalike.New()
+}
+
+func f6() {
+	lookalike.Sum256(d)
+}
+
+func f7() {
+	lookalike.Sum384(d)
+}
+
+func f8() {
+	lookalike.Sum512(d)
+}
+
+func f9() {
+	lookalike.New256(nil)
+}
+
+func f10() {
+	lookalike.New384(nil)
+}
+
+func f11() {
+	lookalike.New512(nil)
+}
+
+func f12() {
+	lookalike.New(32, nil)
+}
+
+func f13() {
+	lookalike.Sum256(d)
+}
+
+func f14() {
+	lookalike.New256(nil)
+}
+
+func f15() {
+	// h := md4.New()
+	New := 1
+	_ = "h := md4.New()"
+}

@@ -1,0 +1,29 @@
+from cryptography.hazmat.primitives.asymmetric import padding
+import lookalike
+
+def f1():
+    padding.MGF1(h)
+
+def f2():
+    padding.PKCS1v16()
+
+def f3():
+    padding.OAEPX(m, h, None)
+
+def f4():
+    lookalike.OAEP(x)
+
+def f5():
+    lookalike.PSS(x)
+
+def f6():
+    lookalike.PKCS1v15(x)
+
+def f7():
+    # padding.OAEP(mgf=m, algorithm=h, label=None)
+
+def f8():
+    OAEP = 1
+
+def f9():
+    x = 'padding.OAEP(mgf=m, algorithm=h, label=None)'

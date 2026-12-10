@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "id": "SSL-2.0",
+      "type": "protocol",
+      "aliases": ["SSLv2", "SSL2", "SSL-2", "SSLv2.0", "SSL2.0", "SSL-v2"],
+      "names": {
+        "dotnet": ["SslProtocols.Ssl2"]
+      },
+      "quantum": "not-applicable",
+      "status": ["deprecated", "broken"],
+      "notes": "RFC 6176 prohibits negotiating SSL 2.0 (MUST NOT).",
+      "sources": [
+        {"title": "RFC 6176: Prohibiting Secure Sockets Layer (SSL) Version 2.0", "url": "https://www.rfc-editor.org/rfc/rfc6176", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SSL-3.0",
+      "type": "protocol",
+      "aliases": ["SSLv3", "SSL3", "SSL-3", "SSLv3.0", "SSL3.0", "SSL-v3"],
+      "names": {
+        "jca": ["SSLv3"],
+        "dotnet": ["SslProtocols.Ssl3"],
+        "openssl": ["SSLv3"]
+      },
+      "quantum": "not-applicable",
+      "status": ["deprecated"],
+      "notes": "RFC 7568 deprecates SSL 3.0 (MUST NOT negotiate).",
+      "sources": [
+        {"title": "RFC 7568: Deprecating Secure Sockets Layer Version 3.0", "url": "https://www.rfc-editor.org/rfc/rfc7568", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS-1.0",
+      "type": "protocol",
+      "aliases": ["TLSv1", "TLS1.0", "TLSv1.0", "TLS-1-0", "TLS1", "TLS-v1", "TLS-v1.0", "TLSv1-0"],
+      "names": {
+        "jca": ["TLSv1"],
+        "dotnet": ["SslProtocols.Tls"],
+        "go": ["tls.VersionTLS10"],
+        "node": ["TLSv1"],
+        "openssl": ["TLSv1"],
+        "python": ["ssl.PROTOCOL_TLSv1", "ssl.TLSVersion.TLSv1"]
+      },
+      "quantum": "not-applicable",
+      "status": ["deprecated"],
+      "notes": "RFC 8996 deprecates TLS 1.0 (MUST NOT be used).",
+      "sources": [
+        {"title": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1", "url": "https://www.rfc-editor.org/rfc/rfc8996", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS-1.1",
+      "type": "protocol",
+      "aliases": ["TLSv1.1", "TLS1.1", "TLS-1-1", "TLSv1-1", "TLS-v1.1"],
+      "names": {
+        "jca": ["TLSv1.1"],
+        "dotnet": ["SslProtocols.Tls11"],
+        "go": ["tls.VersionTLS11"],
+        "node": ["TLSv1.1"],
+        "openssl": ["TLSv1.1"],
+        "python": ["ssl.PROTOCOL_TLSv1_1", "ssl.TLSVersion.TLSv1_1"]
+      },
+      "quantum": "not-applicable",
+      "status": ["deprecated"],
+      "notes": "RFC 8996 deprecates TLS 1.1 (MUST NOT be used).",
+      "sources": [
+        {"title": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1", "url": "https://www.rfc-editor.org/rfc/rfc8996", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS-1.2",
+      "type": "protocol",
+      "aliases": ["TLSv1.2", "TLS1.2", "TLS-1-2", "TLSv1-2", "TLS-v1.2"],
+      "names": {
+        "jca": ["TLSv1.2"],
+        "dotnet": ["SslProtocols.Tls12"],
+        "go": ["tls.VersionTLS12"],
+        "node": ["TLSv1.2"],
+        "openssl": ["TLSv1.2"],
+        "python": ["ssl.PROTOCOL_TLSv1_2", "ssl.TLSVersion.TLSv1_2"]
+      },
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "RFC 5246: The TLS Protocol Version 1.2", "url": "https://www.rfc-editor.org/rfc/rfc5246", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS-1.3",
+      "type": "protocol",
+      "aliases": ["TLSv1.3", "TLS1.3", "TLS-1-3", "TLSv1-3", "TLS-v1.3"],
+      "names": {
+        "jca": ["TLSv1.3"],
+        "dotnet": ["SslProtocols.Tls13"],
+        "go": ["tls.VersionTLS13"],
+        "node": ["TLSv1.3"],
+        "openssl": ["TLSv1.3"],
+        "python": ["ssl.TLSVersion.TLSv1_3"]
+      },
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SSH-2",
+      "type": "protocol",
+      "aliases": ["SSH2", "SSHv2", "SSH-2.0", "SSH-protocol-2"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "RFC 4253: The Secure Shell (SSH) Transport Layer Protocol", "url": "https://www.rfc-editor.org/rfc/rfc4253", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "DTLS-1.2",
+      "type": "protocol",
+      "aliases": ["DTLSv1.2", "DTLS1.2", "DTLS-v1.2"],
+      "names": {
+        "jca": ["DTLSv1.2"]
+      },
+      "quantum": "not-applicable",
+      "notes": "DTLS 1.2 is the datagram variant of TLS 1.2 (see RFC 9325 for recommendations).",
+      "sources": [
+        {"title": "RFC 9325: Recommendations for Secure Use of TLS and DTLS", "url": "https://www.rfc-editor.org/rfc/rfc9325", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_AES_128_GCM_SHA256",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_AES_128_GCM_SHA256"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "TLS cipher suite; parts follow the suite name. TLS 1.3 suites name only the AEAD and hash; key exchange is negotiated separately.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_AES_256_GCM_SHA384",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_AES_256_GCM_SHA384"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "TLS cipher suite; parts follow the suite name. TLS 1.3 suites name only the AEAD and hash; key exchange is negotiated separately.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_CHACHA20_POLY1305_SHA256",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_CHACHA20_POLY1305_SHA256"]
+      },
+      "quantum": "grover-reduced",
+      "notes": "TLS cipher suite; parts follow the suite name. TLS 1.3 suites name only the AEAD and hash; key exchange is negotiated separately.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"],
+        "openssl": ["ECDHE-RSA-AES128-GCM-SHA256"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"],
+        "openssl": ["ECDHE-RSA-AES256-GCM-SHA384"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"],
+        "openssl": ["ECDHE-ECDSA-AES128-GCM-SHA256"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"],
+        "openssl": ["ECDHE-ECDSA-AES256-GCM-SHA384"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"],
+        "openssl": ["ECDHE-RSA-CHACHA20-POLY1305"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"],
+        "openssl": ["ECDHE-RSA-AES128-SHA"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_RSA_WITH_AES_128_GCM_SHA256",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_RSA_WITH_AES_128_GCM_SHA256"],
+        "openssl": ["AES128-GCM-SHA256"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_RSA_WITH_AES_128_CBC_SHA",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_RSA_WITH_AES_128_CBC_SHA"],
+        "openssl": ["AES128-SHA"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_RSA_WITH_AES_256_CBC_SHA",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_RSA_WITH_AES_256_CBC_SHA"],
+        "openssl": ["AES256-SHA"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_RSA_WITH_3DES_EDE_CBC_SHA"],
+        "openssl": ["DES-CBC3-SHA"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["deprecated"],
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_RSA_WITH_RC4_128_SHA",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_RSA_WITH_RC4_128_SHA"],
+        "openssl": ["RC4-SHA"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["prohibited-in-tls"],
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 7465: Prohibiting RC4 Cipher Suites", "url": "https://www.rfc-editor.org/rfc/rfc7465", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "TLS_RSA_WITH_RC4_128_MD5",
+      "type": "composite-cipher",
+      "names": {
+        "tls": ["TLS_RSA_WITH_RC4_128_MD5"],
+        "openssl": ["RC4-MD5"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["prohibited-in-tls"],
+      "notes": "TLS cipher suite; parts follow the suite name.",
+      "sources": [
+        {
+          "title": "IANA: Transport Layer Security (TLS) Parameters",
+          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 7465: Prohibiting RC4 Cipher Suites", "url": "https://www.rfc-editor.org/rfc/rfc7465", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "pycrypto",
+      "type": "library",
+      "aliases": ["PyCrypto", "Crypto-pycrypto"],
+      "quantum": "not-applicable",
+      "status": ["unmaintained"],
+      "notes": "PyPI shows the last release (2.6.1) on 2014-06-20. A different project from pycryptodome (a fork with a compatible import name).",
+      "sources": [
+        {"title": "PyPI: pycrypto (release history)", "url": "https://pypi.org/project/pycrypto/", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "pycryptodome",
+      "type": "library",
+      "aliases": ["PyCryptodome", "pycryptodomex"],
+      "quantum": "not-applicable",
+      "notes": "Maintained fork that keeps the Crypto package name; not pycrypto.",
+      "sources": [
+        {"title": "PyPI: pycryptodome", "url": "https://pypi.org/project/pycryptodome/", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "cryptography",
+      "type": "library",
+      "aliases": ["pyca-cryptography", "python-cryptography"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "PyPI: cryptography", "url": "https://pypi.org/project/cryptography/", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "OpenSSL",
+      "type": "library",
+      "aliases": ["openssl", "libssl", "libcrypto"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "OpenSSL 3.0 documentation", "url": "https://docs.openssl.org/3.0/", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "BouncyCastle",
+      "type": "library",
+      "aliases": ["Bouncy-Castle", "BouncyCastle-Java", "bcprov", "org.bouncycastle", "org.bouncycastle:bcprov-jdk18on", "BouncyCastle.Cryptography"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "Legion of the Bouncy Castle", "url": "https://www.bouncycastle.org/", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "libsodium",
+      "type": "library",
+      "aliases": ["sodium", "NaCl-libsodium"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "libsodium documentation", "url": "https://doc.libsodium.org/", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "golang.org/x/crypto",
+      "type": "library",
+      "aliases": ["x/crypto"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "Go package golang.org/x/crypto", "url": "https://pkg.go.dev/golang.org/x/crypto", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "circl",
+      "type": "library",
+      "aliases": ["CIRCL", "cloudflare/circl", "github.com/cloudflare/circl"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "cloudflare/circl", "url": "https://github.com/cloudflare/circl", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "liboqs",
+      "type": "library",
+      "aliases": ["Open-Quantum-Safe", "oqs", "liboqs-python"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "open-quantum-safe/liboqs", "url": "https://github.com/open-quantum-safe/liboqs", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "crypto-js",
+      "type": "library",
+      "aliases": ["CryptoJS"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "brix/crypto-js", "url": "https://github.com/brix/crypto-js", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "node-forge",
+      "type": "library",
+      "aliases": ["forge"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "digitalbazaar/forge (node-forge)", "url": "https://github.com/digitalbazaar/forge", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "jsonwebtoken",
+      "type": "library",
+      "aliases": ["node-jsonwebtoken"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "auth0/node-jsonwebtoken", "url": "https://github.com/auth0/node-jsonwebtoken", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ring",
+      "type": "library",
+      "aliases": ["rust-ring", "ring-crypto"],
+      "quantum": "not-applicable",
+      "sources": [
+        {"title": "briansmith/ring", "url": "https://github.com/briansmith/ring", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

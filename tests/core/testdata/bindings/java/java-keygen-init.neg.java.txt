@@ -1,0 +1,8 @@
+package fx;
+
+public class Fixture {
+    void f1() throws Exception {
+        lookalike.initialize(1024);
+        lookalike.init(1024);
+    }
+}

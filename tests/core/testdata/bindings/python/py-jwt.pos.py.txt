@@ -1,0 +1,12 @@
+import jwt
+from jose import jwt as josejwt
+
+def f1():
+    jwt.encode(payload, key, algorithm="HS256")
+    jwt.encode(payload, key, "RS256")
+    jwt.encode(payload, None, algorithm="none")
+    jwt.encode(payload, key, algorithm=algo)
+
+def f2():
+    josejwt.encode(claims, key, algorithm="HS256")
+    josejwt.encode(claims, key, algorithm="ES256")

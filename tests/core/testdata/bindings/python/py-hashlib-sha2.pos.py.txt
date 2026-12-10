@@ -1,0 +1,19 @@
+import hashlib
+
+def f1():
+    hashlib.md5(b"x")
+
+def f2():
+    hashlib.sha1(b"x")
+
+def f3():
+    hashlib.sha224(b"x")
+
+def f4():
+    hashlib.sha256(b"x")
+
+def f5():
+    hashlib.sha384(b"x")
+
+def f6():
+    hashlib.sha512(b"x")

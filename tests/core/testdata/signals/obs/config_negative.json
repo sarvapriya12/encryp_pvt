@@ -1,0 +1,23 @@
+[
+ {"kind":"config-key","lang":"config","line":3,"symbol":"endpoints.audit","value":"https://audit.example.invalid/api"},
+ {"kind":"config-key","lang":"config","line":4,"symbol":"endpoints.local","value":"http://localhost:8080/health"},
+ {"kind":"config-key","lang":"config","line":5,"symbol":"endpoints.docs","value":"http://payments.example.com/api"},
+ {"kind":"config-key","lang":"config","line":6,"symbol":"directory.url","value":"ldaps://dir.corp.net:636"},
+ {"kind":"config-key","lang":"config","line":22,"symbol":"files.url","value":"sftp://files.corp.net/pub"},
+ {"kind":"config-key","lang":"config","line":23,"symbol":"console.url","value":"ssh://box.corp.net"},
+ {"kind":"config-key","lang":"config","line":7,"symbol":"tls.verify_certificates","value":"true"},
+ {"kind":"config-key","lang":"config","line":8,"symbol":"tls.insecure_skip_verify","value":"false"},
+ {"kind":"config-key","lang":"config","line":9,"symbol":"ssl_protocols","value":"TLSv1.2 TLSv1.3 -SSLv3"},
+ {"kind":"config-key","lang":"config","line":10,"symbol":"server.ssl.protocol","value":"TLSv1.3"},
+ {"kind":"config-key","lang":"config","line":11,"symbol":"tls.min_version","value":"1.2"},
+ {"kind":"config-key","lang":"config","line":12,"symbol":"python.min_version","value":"1.0"},
+ {"kind":"config-key","lang":"config","line":13,"symbol":"jwt.algorithm","value":"RS256"},
+ {"kind":"config-key","lang":"config","line":14,"symbol":"compression.algorithm","value":"none"},
+ {"kind":"config-key","lang":"config","line":15,"symbol":"listen","value":"443 ssl"},
+ {"kind":"config-key","lang":"config","line":16,"symbol":"listen","value":"8080"},
+ {"kind":"config-key","lang":"config","line":17,"symbol":"listen","value":"[::]:443 ssl http2"},
+ {"kind":"config-key","lang":"config","line":18,"symbol":"server.ssl.enabled","value":"true"},
+ {"kind":"config-key","lang":"config","line":19,"symbol":"return","value":"301 https://example.invalid$request_uri"},
+ {"kind":"config-key","lang":"config","line":20,"symbol":"NODE_TLS_REJECT_UNAUTHORIZED","value":"1"},
+ {"kind":"config-key","lang":"config","line":21,"symbol":"listen","value":"80 ssl"}
+]

@@ -1,0 +1,938 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "id": "ML-KEM",
+      "type": "kem",
+      "aliases": ["Kyber-FIPS"],
+      "names": {
+        "go": ["crypto/mlkem"],
+        "rustcrypto": ["ml-kem"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_MLKEM_ALGORITHM"]
+      },
+      "quantum": "pq-safe",
+      "notes": "Family: ML-KEM-512, ML-KEM-768, ML-KEM-1024 (FIPS 203). Not interchangeable with round-3 Kyber.",
+      "sources": [
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ML-KEM-512",
+      "type": "kem",
+      "parent": "ML-KEM",
+      "aliases": ["MLKEM512"],
+      "oids": ["2.16.840.1.101.3.4.4.1"],
+      "names": {
+        "dotnet": ["MLKemAlgorithm.MLKem512", "System.Security.Cryptography.MLKemAlgorithm.MLKem512"]
+      },
+      "quantum": "pq-safe",
+      "sources": [
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 9935: Internet X.509 PKI: Algorithm Identifiers for ML-KEM", "url": "https://www.rfc-editor.org/rfc/rfc9935", "accessed": "2026-12-09"},
+        {"title": "Microsoft Learn: MLKemAlgorithm properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkemalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ML-KEM-768",
+      "type": "kem",
+      "parent": "ML-KEM",
+      "aliases": ["MLKEM768", "Kyber768-FIPS"],
+      "oids": ["2.16.840.1.101.3.4.4.2"],
+      "names": {
+        "dotnet": ["MLKemAlgorithm.MLKem768", "System.Security.Cryptography.MLKemAlgorithm.MLKem768"]
+      },
+      "quantum": "pq-safe",
+      "notes": "NIST recommends ML-KEM-768 as the default parameter set (IR 8547).",
+      "sources": [
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 9935: Internet X.509 PKI: Algorithm Identifiers for ML-KEM", "url": "https://www.rfc-editor.org/rfc/rfc9935", "accessed": "2026-12-09"},
+        {"title": "Microsoft Learn: MLKemAlgorithm properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkemalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ML-KEM-1024",
+      "type": "kem",
+      "parent": "ML-KEM",
+      "aliases": ["MLKEM1024"],
+      "oids": ["2.16.840.1.101.3.4.4.3"],
+      "names": {
+        "dotnet": ["MLKemAlgorithm.MLKem1024", "System.Security.Cryptography.MLKemAlgorithm.MLKem1024"]
+      },
+      "quantum": "pq-safe",
+      "sources": [
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 9935: Internet X.509 PKI: Algorithm Identifiers for ML-KEM", "url": "https://www.rfc-editor.org/rfc/rfc9935", "accessed": "2026-12-09"},
+        {"title": "Microsoft Learn: MLKemAlgorithm properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkemalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ML-DSA",
+      "type": "signature",
+      "scoped_names": {
+        "cng": ["BCRYPT_MLDSA_ALGORITHM"]
+      },
+      "quantum": "pq-safe",
+      "notes": "Family: ML-DSA-44, ML-DSA-65, ML-DSA-87 (FIPS 204). Not interchangeable with round-3 Dilithium.",
+      "sources": [
+        {
+          "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ML-DSA-44",
+      "type": "signature",
+      "parent": "ML-DSA",
+      "aliases": ["MLDSA44"],
+      "names": {
+        "openssl": ["ML-DSA-44"],
+        "dotnet": ["MLDsaAlgorithm.MLDsa44", "System.Security.Cryptography.MLDsaAlgorithm.MLDsa44"]
+      },
+      "oids": ["2.16.840.1.101.3.4.3.17"],
+      "quantum": "pq-safe",
+      "sources": [
+        {
+          "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 9881: Internet X.509 PKI: Algorithm Identifiers for ML-DSA", "url": "https://www.rfc-editor.org/rfc/rfc9881", "accessed": "2026-12-09"},
+        {"title": "Microsoft Learn: MLDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ML-DSA-65",
+      "type": "signature",
+      "parent": "ML-DSA",
+      "aliases": ["MLDSA65"],
+      "names": {
+        "openssl": ["ML-DSA-65"],
+        "dotnet": ["MLDsaAlgorithm.MLDsa65", "System.Security.Cryptography.MLDsaAlgorithm.MLDsa65"]
+      },
+      "oids": ["2.16.840.1.101.3.4.3.18"],
+      "quantum": "pq-safe",
+      "sources": [
+        {
+          "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 9881: Internet X.509 PKI: Algorithm Identifiers for ML-DSA", "url": "https://www.rfc-editor.org/rfc/rfc9881", "accessed": "2026-12-09"},
+        {"title": "Microsoft Learn: MLDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ML-DSA-87",
+      "type": "signature",
+      "parent": "ML-DSA",
+      "aliases": ["MLDSA87"],
+      "names": {
+        "openssl": ["ML-DSA-87"],
+        "dotnet": ["MLDsaAlgorithm.MLDsa87", "System.Security.Cryptography.MLDsaAlgorithm.MLDsa87"]
+      },
+      "oids": ["2.16.840.1.101.3.4.3.19"],
+      "quantum": "pq-safe",
+      "sources": [
+        {
+          "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 9881: Internet X.509 PKI: Algorithm Identifiers for ML-DSA", "url": "https://www.rfc-editor.org/rfc/rfc9881", "accessed": "2026-12-09"},
+        {"title": "Microsoft Learn: MLDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA",
+      "type": "signature",
+      "aliases": ["SPHINCS+-FIPS205"],
+      "scoped_names": {
+        "cng": ["BCRYPT_SLHDSA_ALGORITHM"]
+      },
+      "quantum": "pq-safe",
+      "notes": "Family of 12 parameter sets (FIPS 205). Not interchangeable with round-3 SPHINCS+.",
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHA2-128s",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.20"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaSha2_128s", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaSha2_128s"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 128,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHA2-128f",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.21"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaSha2_128f", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaSha2_128f"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 128,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHA2-192s",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.22"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaSha2_192s", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaSha2_192s"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 192,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHA2-192f",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.23"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaSha2_192f", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaSha2_192f"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 192,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHA2-256s",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.24"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaSha2_256s", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaSha2_256s"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 256,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHA2-256f",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.25"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaSha2_256f", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaSha2_256f"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 256,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHAKE-128s",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.26"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaShake128s", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaShake128s"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 128,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHAKE-128f",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.27"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaShake128f", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaShake128f"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 128,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHAKE-192s",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.28"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaShake192s", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaShake192s"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 192,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHAKE-192f",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.29"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaShake192f", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaShake192f"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 192,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHAKE-256s",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.30"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaShake256s", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaShake256s"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 256,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SLH-DSA-SHAKE-256f",
+      "type": "signature",
+      "parent": "SLH-DSA",
+      "oids": ["2.16.840.1.101.3.4.3.31"],
+      "names": {
+        "dotnet": ["SlhDsaAlgorithm.SlhDsaShake256f", "System.Security.Cryptography.SlhDsaAlgorithm.SlhDsaShake256f"]
+      },
+      "quantum": "pq-safe",
+      "security_bits": 256,
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 9909: Internet X.509 PKI: Algorithm Identifiers for SLH-DSA",
+          "url": "https://www.rfc-editor.org/rfc/rfc9909",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Microsoft Learn: SlhDsaAlgorithm", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.slhdsaalgorithm", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "FN-DSA",
+      "type": "signature",
+      "aliases": ["Falcon-FIPS206", "FIPS-206"],
+      "names": {
+        "other": ["Falcon-512", "Falcon-1024"]
+      },
+      "quantum": "pq-safe",
+      "status": ["draft"],
+      "notes": "Selected by NIST for standardisation (Falcon); the NIST PQC page lists it as in progress, no final FIPS 206 was seen at the access date. The liboqs names Falcon-512 and Falcon-1024 are the submission FIPS 206 is based on; the final standard may differ from it.",
+      "sources": [
+        {"title": "NIST Post-Quantum Cryptography project page", "url": "https://csrc.nist.gov/projects/post-quantum-cryptography", "accessed": "2026-12-09"},
+        {"title": "liboqs 0.8.0 src/sig/sig.h algorithm names", "url": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.8.0/src/sig/sig.h", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-01-31"
+    },
+    {
+      "id": "HQC",
+      "type": "kem",
+      "names": {
+        "other": ["HQC-128", "HQC-192", "HQC-256", "hqc1", "hqc3", "hqc5"]
+      },
+      "quantum": "pq-safe",
+      "status": ["draft"],
+      "notes": "Selected by NIST on 2025-03-11 for standardisation; IR 8547 says it will be approved after publication.",
+      "sources": [
+        {"title": "NIST Post-Quantum Cryptography project page", "url": "https://csrc.nist.gov/projects/post-quantum-cryptography", "accessed": "2026-12-09"},
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "liboqs 0.8.0 src/kem/kem.h algorithm names", "url": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.8.0/src/kem/kem.h", "accessed": "2026-12-10"},
+        {"title": "oqs-provider ALGORITHMS.md: TLS group names", "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-01-31"
+    },
+    {
+      "id": "LMS",
+      "type": "signature",
+      "aliases": ["HSS-LMS", "HSS", "LMS-HSS", "Leighton-Micali"],
+      "oids": ["1.2.840.113549.1.9.16.3.17"],
+      "scoped_names": {
+        "cng": ["BCRYPT_LMS_ALGORITHM"]
+      },
+      "quantum": "pq-safe",
+      "notes": "Stateful hash-based signatures: a one-time key reused breaks security.",
+      "sources": [
+        {
+          "title": "NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 8554: Leighton-Micali Hash-Based Signatures", "url": "https://www.rfc-editor.org/rfc/rfc8554", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "XMSS",
+      "type": "signature",
+      "aliases": ["XMSSMT", "XMSS-MT"],
+      "scoped_names": {
+        "cng": ["BCRYPT_XMSS_ALGORITHM"]
+      },
+      "oids": ["1.3.6.1.5.5.7.6.34", "1.3.6.1.5.5.7.6.35"],
+      "quantum": "pq-safe",
+      "notes": "Stateful hash-based signatures.",
+      "sources": [
+        {"title": "RFC 9802: HSS/LMS, XMSS and XMSS^MT in X.509", "url": "https://www.rfc-editor.org/rfc/rfc9802", "accessed": "2026-12-10"},
+        {
+          "title": "NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 8391: XMSS: eXtended Merkle Signature Scheme", "url": "https://www.rfc-editor.org/rfc/rfc8391", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Kyber",
+      "type": "kem",
+      "aliases": ["CRYSTALS-Kyber", "Kyber512", "Kyber768", "Kyber1024", "Kyber-round3"],
+      "quantum": "pq-safe",
+      "status": ["draft"],
+      "notes": "The pre-standard round-3 submission. FIPS 203 (ML-KEM) changed the construction, so Kyber and ML-KEM outputs are not interoperable.",
+      "sources": [
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "FIPS 203 Appendix C: differences from the CRYSTALS-Kyber submission", "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "Dilithium",
+      "type": "signature",
+      "aliases": ["CRYSTALS-Dilithium", "Dilithium2", "Dilithium3", "Dilithium5"],
+      "quantum": "pq-safe",
+      "status": ["draft"],
+      "notes": "The pre-standard submission. FIPS 204 (ML-DSA) differs, so the two are not interoperable.",
+      "sources": [
+        {
+          "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "FIPS 204 Appendix D: differences from the CRYSTALS-Dilithium submission", "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SPHINCS+",
+      "type": "signature",
+      "aliases": ["SPHINCSPlus", "SPHINCS-plus"],
+      "names": {
+        "other": ["SPHINCS+-SHA2-128f-simple", "SPHINCS+-SHA2-128s-simple", "SPHINCS+-SHA2-192f-simple", "SPHINCS+-SHA2-192s-simple", "SPHINCS+-SHA2-256f-simple", "SPHINCS+-SHA2-256s-simple", "SPHINCS+-SHAKE-128f-simple", "SPHINCS+-SHAKE-128s-simple", "SPHINCS+-SHAKE-192f-simple", "SPHINCS+-SHAKE-192s-simple", "SPHINCS+-SHAKE-256f-simple", "SPHINCS+-SHAKE-256s-simple"]
+      },
+      "quantum": "pq-safe",
+      "status": ["draft"],
+      "notes": "The pre-standard submission; FIPS 205 (SLH-DSA) differs.",
+      "sources": [
+        {
+          "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "liboqs 0.8.0 src/sig/sig.h algorithm names", "url": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.8.0/src/sig/sig.h", "accessed": "2026-12-10"},
+        {"title": "FIPS 205 Appendix A: differences from the SPHINCS+ submission", "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "Classic-McEliece",
+      "type": "kem",
+      "aliases": ["Classic McEliece", "ClassicMcEliece", "mceliece"],
+      "names": {
+        "other": ["Classic-McEliece-348864", "Classic-McEliece-348864f", "Classic-McEliece-460896", "Classic-McEliece-460896f", "Classic-McEliece-6688128", "Classic-McEliece-6688128f", "Classic-McEliece-6960119", "Classic-McEliece-6960119f", "Classic-McEliece-8192128", "Classic-McEliece-8192128f"]
+      },
+      "quantum": "pq-safe",
+      "status": ["caution"],
+      "notes": "A NIST round-4 candidate, standardised by ISO/IEC in June 2026. On 29 September 2026 BSI advised against using it in new developments.",
+      "sources": [
+        {
+          "title": "NIST PQC Round 4 Submissions page (SIKE note)",
+          "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/round-4-submissions",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "BSI: Notes on recent developments concerning Classic McEliece (29 September 2026)",
+          "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf?__blob=publicationFile&v=2",
+          "accessed": "2026-12-10"
+        },
+        {"title": "liboqs 0.8.0 src/kem/kem.h algorithm names", "url": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.8.0/src/kem/kem.h", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-01-31"
+    },
+    {
+      "id": "FrodoKEM",
+      "type": "kem",
+      "aliases": ["Frodo-KEM"],
+      "names": {
+        "other": ["FrodoKEM-640-AES", "FrodoKEM-640-SHAKE", "FrodoKEM-976-AES", "FrodoKEM-976-SHAKE", "FrodoKEM-1344-AES", "FrodoKEM-1344-SHAKE", "frodo640aes", "frodo640shake", "frodo976aes", "frodo976shake", "frodo1344aes", "frodo1344shake", "efrodo640aes", "efrodo640shake", "efrodo976aes", "efrodo976shake", "efrodo1344aes", "efrodo1344shake"]
+      },
+      "quantum": "pq-safe",
+      "notes": "Not standardised by NIST. BSI TR-02102-1 lists it as suitable for long-term confidentiality, used in hybrid form.",
+      "sources": [
+        {"title": "NIST Post-Quantum Cryptography project page", "url": "https://csrc.nist.gov/projects/post-quantum-cryptography", "accessed": "2026-12-09"},
+        {"title": "liboqs 0.8.0 src/kem/kem.h algorithm names", "url": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.8.0/src/kem/kem.h", "accessed": "2026-12-10"},
+        {"title": "oqs-provider ALGORITHMS.md: TLS group names", "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md", "accessed": "2026-12-10"},
+        {"title": "BSI TR-02102-1 version 2026-01, section 2.4.1: FrodoKEM", "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-01-31"
+    },
+    {
+      "id": "sntrup761",
+      "type": "kem",
+      "aliases": ["Streamlined-NTRU-Prime", "NTRU-Prime"],
+      "quantum": "pq-safe",
+      "notes": "Used in OpenSSH sntrup761x25519-sha512. Source for the algorithm itself not read.",
+      "sources": [
+        {"title": "NTRU Prime project page (not read)", "url": "https://ntruprime.cr.yp.to/", "accessed": "2026-12-09", "verify": true}
+      ],
+      "verify": true,
+      "review_by": "2027-01-31"
+    },
+    {
+      "id": "SIKE",
+      "type": "kem",
+      "aliases": ["SIDH", "SIKEp434", "SIKEp503", "SIKEp610", "SIKEp751"],
+      "names": {
+        "other": ["SIKE-p434", "SIKE-p434-compressed", "SIKE-p503", "SIKE-p503-compressed", "SIKE-p610", "SIKE-p610-compressed", "SIKE-p751", "SIKE-p751-compressed"]
+      },
+      "quantum": "not-applicable",
+      "status": ["broken"],
+      "notes": "NIST round-4 page: the SIKE teams acknowledge that SIKE and SIDH are insecure and should not be used. Key-recovery attack: ePrint 2022/975.",
+      "sources": [
+        {
+          "title": "NIST PQC Round 4 Submissions page (SIKE note)",
+          "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/round-4-submissions",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "Castryck and Decru: An efficient key recovery attack on SIDH (ePrint 2022/975)",
+          "url": "https://eprint.iacr.org/2022/975",
+          "accessed": "2026-12-09"
+        },
+        {"title": "liboqs 0.7.0 src/kem/kem.h algorithm names", "url": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.7.0/src/kem/kem.h", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Rainbow",
+      "type": "signature",
+      "aliases": ["Rainbow-signature", "RainbowI"],
+      "names": {
+        "other": ["Rainbow-I-Classic", "Rainbow-I-Circumzenithal", "Rainbow-I-Compressed", "Rainbow-III-Classic", "Rainbow-III-Circumzenithal", "Rainbow-III-Compressed", "Rainbow-V-Classic", "Rainbow-V-Circumzenithal", "Rainbow-V-Compressed"]
+      },
+      "quantum": "not-applicable",
+      "status": ["broken"],
+      "notes": "Practical key recovery on the round-3 parameters (ePrint 2022/214).",
+      "sources": [
+        {
+          "title": "Beullens: Breaking Rainbow Takes a Weekend on a Laptop (ePrint 2022/214)",
+          "url": "https://eprint.iacr.org/2022/214",
+          "accessed": "2026-12-09"
+        },
+        {"title": "liboqs 0.7.0 src/sig/sig.h algorithm names", "url": "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.7.0/src/sig/sig.h", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "X25519MLKEM768",
+      "type": "composite-kem",
+      "aliases": ["X25519-MLKEM768"],
+      "names": {
+        "tls": ["X25519MLKEM768"]
+      },
+      "quantum": "pq-safe",
+      "notes": "TLS 1.3 hybrid named group (RFC 10024): ML-KEM-768 plus X25519.",
+      "sources": [
+        {
+          "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc10024",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SecP256r1MLKEM768",
+      "type": "composite-kem",
+      "names": {
+        "tls": ["SecP256r1MLKEM768"]
+      },
+      "quantum": "pq-safe",
+      "notes": "TLS 1.3 hybrid named group (RFC 10024): ML-KEM-768 plus ECDHE on secp256r1.",
+      "sources": [
+        {
+          "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc10024",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SecP384r1MLKEM1024",
+      "type": "composite-kem",
+      "names": {
+        "tls": ["SecP384r1MLKEM1024"]
+      },
+      "quantum": "pq-safe",
+      "notes": "TLS 1.3 hybrid named group (RFC 10024): ML-KEM-1024 plus ECDHE on secp384r1.",
+      "sources": [
+        {
+          "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc10024",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "mlkem768x25519-sha256",
+      "type": "composite-kem",
+      "names": {
+        "ssh": ["mlkem768x25519-sha256"]
+      },
+      "quantum": "pq-safe",
+      "notes": "SSH hybrid key exchange (name listed in the IANA SSH registry; the specification was not read).",
+      "sources": [
+        {
+          "title": "IANA: Secure Shell (SSH) Protocol Parameters",
+          "url": "https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "verify": true,
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "sntrup761x25519-sha512",
+      "type": "composite-kem",
+      "names": {
+        "ssh": ["sntrup761x25519-sha512", "sntrup761x25519-sha512@openssh.com"]
+      },
+      "quantum": "pq-safe",
+      "notes": "SSH hybrid key exchange (name listed in the IANA SSH registry; the specification was not read).",
+      "sources": [
+        {
+          "title": "IANA: Secure Shell (SSH) Protocol Parameters",
+          "url": "https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml",
+          "accessed": "2026-12-09"
+        },
+        {"title": "OpenBSD sshd_config(5), KexAlgorithms", "url": "https://man.openbsd.org/sshd_config", "accessed": "2026-12-10"}
+      ],
+      "verify": true,
+      "review_by": "2027-03-01"
+    }
+  ]
+}

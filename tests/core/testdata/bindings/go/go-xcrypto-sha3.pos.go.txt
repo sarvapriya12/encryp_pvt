@@ -1,0 +1,69 @@
+package fixture
+
+import (
+	xsha3 "golang.org/x/crypto/sha3"
+)
+
+func f1() {
+	_ = xsha3.Sum224(d)
+}
+
+func f2() {
+	_ = xsha3.Sum256(d)
+}
+
+func f3() {
+	_ = xsha3.Sum384(d)
+}
+
+func f4() {
+	_ = xsha3.Sum512(d)
+}
+
+func f5() {
+	h := xsha3.New224()
+}
+
+func f6() {
+	h := xsha3.New256()
+}
+
+func f7() {
+	h := xsha3.New384()
+}
+
+func f8() {
+	h := xsha3.New512()
+}
+
+func f9() {
+	xsha3.ShakeSum128(out, d)
+}
+
+func f10() {
+	xsha3.ShakeSum256(out, d)
+}
+
+func f11() {
+	h := xsha3.NewShake128()
+}
+
+func f12() {
+	h := xsha3.NewShake256()
+}
+
+func f13() {
+	h := xsha3.NewCShake128(n, s)
+}
+
+func f14() {
+	h := xsha3.NewCShake256(n, s)
+}
+
+func f15() {
+	h := xsha3.NewLegacyKeccak256()
+}
+
+func f16() {
+	h := xsha3.NewLegacyKeccak512()
+}

@@ -1,0 +1,98 @@
+package fixture
+
+import (
+	"math/rand"
+	crand "crypto/rand"
+	randv2 "math/rand/v2"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	_, _ = crand.Read(b)
+}
+
+func f2() {
+	n := rand.Intx()
+}
+
+func f3() {
+	n := randv2.IntN(10)
+}
+
+func f4() {
+	lookalike.Int()
+}
+
+func f5() {
+	lookalike.Intn(10)
+}
+
+func f6() {
+	lookalike.Int31()
+}
+
+func f7() {
+	lookalike.Int31n(10)
+}
+
+func f8() {
+	lookalike.Int63()
+}
+
+func f9() {
+	lookalike.Int63n(10)
+}
+
+func f10() {
+	lookalike.Uint32()
+}
+
+func f11() {
+	lookalike.Uint64()
+}
+
+func f12() {
+	lookalike.Float32()
+}
+
+func f13() {
+	lookalike.Float64()
+}
+
+func f14() {
+	lookalike.ExpFloat64()
+}
+
+func f15() {
+	lookalike.NormFloat64()
+}
+
+func f16() {
+	lookalike.Perm(10)
+}
+
+func f17() {
+	lookalike.Shuffle(n, swap)
+}
+
+func f18() {
+	lookalike.Seed(42)
+}
+
+func f19() {
+	lookalike.NewSource(42)
+}
+
+func f20() {
+	lookalike.Read(b)
+}
+
+func f21() {
+	lookalike.New(src)
+}
+
+func f22() {
+	// x := rand.Int()
+	Int := 1
+	_ = "x := rand.Int()"
+}

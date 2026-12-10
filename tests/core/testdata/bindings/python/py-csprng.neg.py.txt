@@ -1,0 +1,55 @@
+import secrets
+import os
+import random
+import lookalike
+
+def f1():
+    random.random()
+
+def f2():
+    random.randint(0, 9)
+
+def f3():
+    secrets.compare_digest(a, b)
+
+def f4():
+    secrets.token_hexa(8)
+
+def f5():
+    lookalike.token_bytes(x)
+
+def f6():
+    lookalike.token_hex(x)
+
+def f7():
+    lookalike.token_urlsafe(x)
+
+def f8():
+    lookalike.randbelow(x)
+
+def f9():
+    lookalike.randbits(x)
+
+def f10():
+    lookalike.choice(x)
+
+def f11():
+    lookalike.SystemRandom(x)
+
+def f12():
+    lookalike.SystemRandom(x)
+
+def f13():
+    lookalike.urandom(x)
+
+def f14():
+    lookalike.getrandom(x)
+
+def f15():
+    # secrets.token_bytes(32)
+
+def f16():
+    token_bytes = 1
+
+def f17():
+    x = 'secrets.token_bytes(32)'

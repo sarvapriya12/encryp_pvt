@@ -1,0 +1,59 @@
+package fx;
+
+import org.bouncycastle.crypto.modes.CBCBlockCipher;
+import org.bouncycastle.crypto.modes.GCMBlockCipher;
+import org.bouncycastle.crypto.modes.CCMBlockCipher;
+import org.bouncycastle.crypto.modes.CFBBlockCipher;
+import org.bouncycastle.crypto.modes.OFBBlockCipher;
+import org.bouncycastle.crypto.modes.SICBlockCipher;
+import org.bouncycastle.crypto.modes.OCBBlockCipher;
+import org.bouncycastle.crypto.modes.GCMSIVBlockCipher;
+import org.bouncycastle.crypto.modes.ChaCha20Poly1305;
+import org.bouncycastle.crypto.modes.XChaCha20Poly1305;
+import org.bouncycastle.crypto.modes.EAXBlockCipher;
+import org.bouncycastle.crypto.modes.PaddedBlockCipher;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new CBCBlockCipher();
+    }
+
+    void f2() throws Exception {
+        Object o = new GCMBlockCipher();
+    }
+
+    void f3() throws Exception {
+        Object o = new CCMBlockCipher();
+    }
+
+    void f4() throws Exception {
+        Object o = new CFBBlockCipher();
+    }
+
+    void f5() throws Exception {
+        Object o = new OFBBlockCipher();
+    }
+
+    void f6() throws Exception {
+        Object o = new SICBlockCipher();
+    }
+
+    void f7() throws Exception {
+        Object o = new OCBBlockCipher();
+    }
+
+    void f8() throws Exception {
+        Object o = new GCMSIVBlockCipher();
+    }
+
+    void f9() throws Exception {
+        Object o = new ChaCha20Poly1305();
+    }
+
+    void f10() throws Exception {
+        Object o = new XChaCha20Poly1305();
+    }
+
+}

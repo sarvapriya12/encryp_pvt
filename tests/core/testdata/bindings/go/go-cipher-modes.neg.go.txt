@@ -1,0 +1,65 @@
+package fixture
+
+import (
+	"crypto/cipher"
+	cipherx "example.com/cipherx"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	g, _ := cipher.NewGCMSIV(b)
+}
+
+func f2() {
+	m := cipher.NewECBEncrypter(b)
+}
+
+func f3() {
+	m := cipherx.NewCBCEncrypter(b, iv)
+}
+
+func f4() {
+	lookalike.NewGCM(b)
+}
+
+func f5() {
+	lookalike.NewGCMWithNonceSize(b, 16)
+}
+
+func f6() {
+	lookalike.NewGCMWithTagSize(b, 12)
+}
+
+func f7() {
+	lookalike.NewGCMWithRandomNonce(b)
+}
+
+func f8() {
+	lookalike.NewCBCEncrypter(b, iv)
+}
+
+func f9() {
+	lookalike.NewCBCDecrypter(b, iv)
+}
+
+func f10() {
+	lookalike.NewCFBEncrypter(b, iv)
+}
+
+func f11() {
+	lookalike.NewCFBDecrypter(b, iv)
+}
+
+func f12() {
+	lookalike.NewCTR(b, iv)
+}
+
+func f13() {
+	lookalike.NewOFB(b, iv)
+}
+
+func f14() {
+	// g, _ := cipher.NewGCM(b)
+	NewGCM := 1
+	_ = "g, _ := cipher.NewGCM(b)"
+}

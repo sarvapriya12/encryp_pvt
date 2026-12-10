@@ -1,0 +1,39 @@
+package fixture
+
+import (
+	"crypto/md5"
+	"crypto/sha1"
+	"crypto/sha256"
+	md5x "example.com/md5x"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	_ = sha256.Sum256(d)
+}
+
+func f2() {
+	_ = md5x.Sum(d)
+}
+
+func f3() {
+	lookalike.Sum(d)
+}
+
+func f4() {
+	lookalike.New()
+}
+
+func f5() {
+	lookalike.Sum(d)
+}
+
+func f6() {
+	lookalike.New()
+}
+
+func f7() {
+	// _ = md5.Sum(d)
+	Sum := 1
+	_ = "_ = md5.Sum(d)"
+}

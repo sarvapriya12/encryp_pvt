@@ -1,0 +1,56 @@
+from passlib.hash import bcrypt, argon2, scrypt, pbkdf2_sha1, pbkdf2_sha256, pbkdf2_sha512
+import lookalike
+
+def f1():
+    bcrypt.identify(h)
+
+def f2():
+    md5_crypt.hash(pw)
+
+def f3():
+    bcrypt.hasher(pw)
+
+def f4():
+    lookalike.hash(x)
+
+def f5():
+    lookalike.verify(x)
+
+def f6():
+    lookalike.hash(x)
+
+def f7():
+    lookalike.verify(x)
+
+def f8():
+    lookalike.hash(x)
+
+def f9():
+    lookalike.verify(x)
+
+def f10():
+    lookalike.hash(x)
+
+def f11():
+    lookalike.verify(x)
+
+def f12():
+    lookalike.hash(x)
+
+def f13():
+    lookalike.verify(x)
+
+def f14():
+    lookalike.hash(x)
+
+def f15():
+    lookalike.verify(x)
+
+def f16():
+    # bcrypt.hash(pw)
+
+def f17():
+    hash = 1
+
+def f18():
+    x = 'bcrypt.hash(pw)'

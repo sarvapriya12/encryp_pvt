@@ -1,0 +1,1027 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "id": "RSA",
+      "type": "public-key",
+      "names": {
+        "jca": ["RSA"],
+        "go": ["crypto/rsa"],
+        "dotnet": ["System.Security.Cryptography.RSA"],
+        "rustcrypto": ["rsa"],
+        "webcrypto": [],
+        "openssl": ["RSA"],
+        "node": []
+      },
+      "oids": ["1.2.840.113549.1.1.1"],
+      "scoped_names": {
+        "cng": ["BCRYPT_RSA_ALGORITHM", "BCRYPT_RSA_SIGN_ALGORITHM", "RSA_SIGN"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "Security depends on the modulus size; see policy for floors. Used for encryption, key transport and signatures.",
+      "sources": [
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "RSAES-PKCS1-v1_5",
+      "type": "padding",
+      "parent": "RSA",
+      "aliases": ["RSA-PKCS1-v1_5-encryption", "RSA/ECB/PKCS1Padding", "RSA_PKCS1_PADDING", "PKCS1-v1_5-encryption", "RSA-PKCS1-padding", "RSA1_5"],
+      "quantum": "shor-vulnerable",
+      "status": ["legacy"],
+      "notes": "RFC 8017: use with arbitrary messages is NOT RECOMMENDED; vulnerable to chosen-ciphertext attack (Bleichenbacher) without countermeasures. SP 800-131A Rev. 2: PKCS #1 v1.5 key transport deprecated, disallowed after 2023.",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"},
+        {
+          "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RSAES-OAEP",
+      "type": "padding",
+      "parent": "RSA",
+      "aliases": ["RSA-OAEP", "OAEP", "RSA/ECB/OAEPPadding", "RSA_PKCS1_OAEP_PADDING", "RSA-OAEP-256", "RSA/ECB/OAEPWithSHA-256AndMGF1Padding", "RSA/ECB/OAEPWithSHA-1AndMGF1Padding"],
+      "oids": ["1.2.840.113549.1.1.7"],
+      "quantum": "shor-vulnerable",
+      "notes": "The hash and MGF are parameters, not part of the name.",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RSASSA-PKCS1-v1_5",
+      "type": "signature",
+      "parent": "RSA",
+      "aliases": ["RSA-PKCS1-v1_5-signature", "RSASSA-PKCS1-v1.5"],
+      "quantum": "shor-vulnerable",
+      "notes": "RFC 8017: included only for compatibility; RSASSA-PSS is required in new applications.",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RSASSA-PSS",
+      "type": "signature",
+      "parent": "RSA",
+      "aliases": ["RSA-PSS", "RSA-PSS-signature"],
+      "names": {
+        "webcrypto": ["RSA-PSS"]
+      },
+      "oids": ["1.2.840.113549.1.1.10"],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RSA-key-transport",
+      "type": "key-agreement",
+      "parent": "RSA",
+      "aliases": ["RSA-key-exchange", "static-RSA", "RSA-key-transport", "RSA-KEX", "RSA-key-agreement"],
+      "quantum": "shor-vulnerable",
+      "notes": "The client encrypts a secret to the server's RSA key (as in TLS static-RSA suites). Provides no forward secrecy.",
+      "sources": [
+        {
+          "title": "NIST SP 800-56B Rev. 2: Pair-Wise Key-Establishment Using Integer Factorization Cryptography",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Br2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "MD5withRSA",
+      "type": "composite-signature",
+      "aliases": ["MD5WithRSAEncryption", "md5WithRSAEncryption"],
+      "names": {
+        "jca": ["MD5withRSA"]
+      },
+      "oids": ["1.2.840.113549.1.1.4"],
+      "quantum": "shor-vulnerable",
+      "status": ["broken-collision"],
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA1withRSA",
+      "type": "composite-signature",
+      "aliases": ["SHA1WithRSAEncryption", "sha1WithRSAEncryption", "ssh-rsa", "RSA-SHA1"],
+      "names": {
+        "jca": ["SHA1withRSA"],
+        "ssh": ["ssh-rsa"]
+      },
+      "oids": ["1.2.840.113549.1.1.5"],
+      "quantum": "shor-vulnerable",
+      "status": ["deprecated"],
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA256withRSA",
+      "type": "composite-signature",
+      "aliases": ["SHA256WithRSAEncryption", "RS256"],
+      "names": {
+        "jca": ["SHA256withRSA"],
+        "jose": ["RS256"],
+        "ssh": ["rsa-sha2-256"]
+      },
+      "oids": ["1.2.840.113549.1.1.11"],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA384withRSA",
+      "type": "composite-signature",
+      "aliases": ["SHA384WithRSAEncryption", "RS384", "sha384WithRSAEncryption"],
+      "names": {
+        "jca": ["SHA384withRSA"],
+        "jose": ["RS384"]
+      },
+      "oids": ["1.2.840.113549.1.1.12"],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA512withRSA",
+      "type": "composite-signature",
+      "aliases": ["SHA512WithRSAEncryption", "RS512", "sha512WithRSAEncryption"],
+      "names": {
+        "jca": ["SHA512withRSA"],
+        "jose": ["RS512"],
+        "ssh": ["rsa-sha2-512"]
+      },
+      "oids": ["1.2.840.113549.1.1.13"],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RSASSA-PSS-SHA256",
+      "type": "composite-signature",
+      "aliases": ["SHA256withRSAandMGF1", "SHA256withRSA/PSS"],
+      "names": {
+        "jose": ["PS256"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"},
+        {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RSASSA-PSS-SHA384",
+      "type": "composite-signature",
+      "aliases": ["SHA384withRSAandMGF1", "SHA384withRSA/PSS"],
+      "names": {
+        "jose": ["PS384"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"},
+        {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RSASSA-PSS-SHA512",
+      "type": "composite-signature",
+      "aliases": ["SHA512withRSAandMGF1", "SHA512withRSA/PSS"],
+      "names": {
+        "jose": ["PS512"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2", "url": "https://www.rfc-editor.org/rfc/rfc8017", "accessed": "2026-12-09"},
+        {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "DSA",
+      "type": "signature",
+      "aliases": ["Digital-Signature-Algorithm"],
+      "names": {
+        "jca": ["DSA"],
+        "go": ["crypto/dsa"],
+        "dotnet": ["System.Security.Cryptography.DSA"],
+        "ssh": ["ssh-dss"]
+      },
+      "oids": ["1.2.840.10040.4.1"],
+      "scoped_names": {
+        "cng": ["BCRYPT_DSA_ALGORITHM"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["legacy"],
+      "notes": "FIPS 186-5: no longer approved for signature generation; may verify signatures generated earlier. RFC 9580: DSA keys deprecated and MUST NOT be generated.",
+      "sources": [
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 9580: OpenPGP", "url": "https://www.rfc-editor.org/rfc/rfc9580", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA256withDSA",
+      "type": "composite-signature",
+      "names": {
+        "jca": ["SHA256withDSA"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["legacy"],
+      "sources": [
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "DH",
+      "type": "key-agreement",
+      "aliases": ["Diffie-Hellman", "DiffieHellman", "FFDH", "DHE", "Finite-Field-DH"],
+      "names": {
+        "ssh": ["diffie-hellman-group-exchange-sha256", "diffie-hellman-group16-sha512", "diffie-hellman-group18-sha512"],
+        "jca": ["DiffieHellman", "DH"],
+        "dotnet": [],
+        "openssl": ["DH", "DHX"]
+      },
+      "oids": ["1.2.840.10046.2.1"],
+      "scoped_names": {
+        "cng": ["BCRYPT_DH_ALGORITHM"]
+      },
+      "quantum": "shor-vulnerable",
+      "notes": "Finite-field Diffie-Hellman. Security depends on the group size; see the group entities and policy.",
+      "sources": [
+        {"title": "OpenBSD sshd_config(5), KexAlgorithms", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
+        {
+          "title": "NIST SP 800-56A Rev. 3: Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"},
+        {"title": "OpenSSL manual: EVP_PKEY-DH (DH and DHX key types)", "url": "https://docs.openssl.org/master/man7/EVP_PKEY-DH/", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "DH-group1",
+      "type": "key-agreement",
+      "parent": "DH",
+      "aliases": ["Diffie-Hellman-group1", "Oakley-Group-2", "MODP-1024", "modp1024", "dh-group1", "diffie-hellman-group1"],
+      "names": {
+        "node": ["modp2"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["deprecated"],
+      "notes": "The 1024-bit MODP group (Oakley Group 2) used by SSH diffie-hellman-group1-sha1. RFC 9142: group1 SHOULD NOT be implemented, 1024-bit group too weak; RFC 8270: 2048 bits is the minimum for SSH.",
+      "sources": [
+        {"title": "RFC 4253: The Secure Shell (SSH) Transport Layer Protocol", "url": "https://www.rfc-editor.org/rfc/rfc4253", "accessed": "2026-12-09"},
+        {
+          "title": "RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9142",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 8270: Increase the Secure Shell Minimum Modulus Size to 2048 Bits",
+          "url": "https://www.rfc-editor.org/rfc/rfc8270",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Node.js crypto.getDiffieHellman group, prime size read from a local run", "url": "https://nodejs.org/api/crypto.html", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "DH-group14",
+      "type": "key-agreement",
+      "parent": "DH",
+      "aliases": ["Diffie-Hellman-group14", "MODP-2048", "modp2048", "dh-group14"],
+      "names": {
+        "node": ["modp14"]
+      },
+      "quantum": "shor-vulnerable",
+      "security_bits": 112,
+      "notes": "2048-bit MODP group 14 (RFC 3526).",
+      "sources": [
+        {"title": "RFC 3526: More MODP Diffie-Hellman groups for IKE", "url": "https://www.rfc-editor.org/rfc/rfc3526", "accessed": "2026-12-09"},
+        {
+          "title": "RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9142",
+          "accessed": "2026-12-09"
+        },
+        {"title": "Node.js crypto.getDiffieHellman group, prime size read from a local run", "url": "https://nodejs.org/api/crypto.html", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ffdhe2048",
+      "type": "key-agreement",
+      "parent": "DH",
+      "names": {
+        "tls": ["ffdhe2048"]
+      },
+      "quantum": "shor-vulnerable",
+      "security_bits": 112,
+      "notes": "RFC 7919 named group for TLS.",
+      "sources": [
+        {
+          "title": "RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7919",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ffdhe3072",
+      "type": "key-agreement",
+      "parent": "DH",
+      "names": {
+        "tls": ["ffdhe3072"]
+      },
+      "quantum": "shor-vulnerable",
+      "security_bits": 128,
+      "notes": "RFC 7919 named group for TLS.",
+      "sources": [
+        {
+          "title": "RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7919",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ffdhe4096",
+      "type": "key-agreement",
+      "parent": "DH",
+      "names": {
+        "tls": ["ffdhe4096"]
+      },
+      "quantum": "shor-vulnerable",
+      "security_bits": 152,
+      "notes": "RFC 7919 named group for TLS.",
+      "sources": [
+        {
+          "title": "RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7919",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ffdhe6144",
+      "type": "key-agreement",
+      "parent": "DH",
+      "names": {
+        "tls": ["ffdhe6144"]
+      },
+      "quantum": "shor-vulnerable",
+      "security_bits": 176,
+      "notes": "RFC 7919 named group for TLS.",
+      "sources": [
+        {
+          "title": "RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7919",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ffdhe8192",
+      "type": "key-agreement",
+      "parent": "DH",
+      "names": {
+        "tls": ["ffdhe8192"]
+      },
+      "quantum": "shor-vulnerable",
+      "security_bits": 200,
+      "notes": "RFC 7919 named group for TLS.",
+      "sources": [
+        {
+          "title": "RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc7919",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ElGamal",
+      "type": "public-key",
+      "aliases": ["El-Gamal", "Elgamal"],
+      "quantum": "shor-vulnerable",
+      "status": ["deprecated"],
+      "notes": "RFC 9580: Elgamal keys are deprecated and MUST NOT be generated (OpenPGP).",
+      "sources": [
+        {"title": "RFC 9580: OpenPGP", "url": "https://www.rfc-editor.org/rfc/rfc9580", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ECC",
+      "type": "public-key",
+      "aliases": ["Elliptic-Curve", "Elliptic-Curve-Cryptography"],
+      "names": {
+        "jca": ["EC"],
+        "openssl": ["EC"]
+      },
+      "oids": ["1.2.840.10045.2.1"],
+      "quantum": "shor-vulnerable",
+      "notes": "Family: ECDSA, ECDH, EdDSA, X25519/X448. The OID is id-ecPublicKey (the key type, not a scheme).",
+      "sources": [
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 5480: Elliptic Curve Cryptography Subject Public Key Information",
+          "url": "https://www.rfc-editor.org/rfc/rfc5480",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ECDSA",
+      "type": "signature",
+      "parent": "ECC",
+      "names": {
+        "ssh": ["ecdsa-sk", "ecdsa384-sk"],
+        "jca": ["ECDSA"],
+        "go": ["crypto/ecdsa"],
+        "dotnet": ["System.Security.Cryptography.ECDsa"],
+        "rustcrypto": ["ecdsa"],
+        "webcrypto": ["ECDSA"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_ECDSA_ALGORITHM", "BCRYPT_ECDSA_P256_ALGORITHM", "ECDSA_P256", "BCRYPT_ECDSA_P384_ALGORITHM", "ECDSA_P384", "BCRYPT_ECDSA_P521_ALGORITHM", "ECDSA_P521"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "OpenBSD ssh-keygen(1), -t", "url": "https://man.openbsd.org/ssh-keygen.1", "accessed": "2026-12-10"},
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "ECDH",
+      "type": "key-agreement",
+      "parent": "ECC",
+      "aliases": ["ECDHE", "Elliptic-Curve-Diffie-Hellman"],
+      "names": {
+        "ssh": ["ecdh-sha2-nistp256", "ecdh-sha2-nistp384", "ecdh-sha2-nistp521"],
+        "jca": ["ECDH"],
+        "go": ["crypto/ecdh"],
+        "dotnet": ["System.Security.Cryptography.ECDiffieHellman"],
+        "webcrypto": ["ECDH"]
+      },
+      "scoped_names": {
+        "jose": ["ECDH-ES", "ECDH-ES+A128KW", "ECDH-ES+A192KW", "ECDH-ES+A256KW"],
+        "cng": ["BCRYPT_ECDH_ALGORITHM", "BCRYPT_ECDH_P256_ALGORITHM", "ECDH_P256", "BCRYPT_ECDH_P384_ALGORITHM", "ECDH_P384", "BCRYPT_ECDH_P521_ALGORITHM", "ECDH_P521"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "OpenBSD sshd_config(5), KexAlgorithms", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
+        {
+          "title": "NIST SP 800-56A Rev. 3: Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "SHA256withECDSA",
+      "type": "composite-signature",
+      "names": {
+        "jca": ["SHA256withECDSA"],
+        "jose": ["ES256"],
+        "ssh": ["ecdsa-sha2-nistp256", "sk-ecdsa-sha2-nistp256@openssh.com"]
+      },
+      "oids": ["1.2.840.10045.4.3.2"],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "OpenBSD ssh_config(5), HostKeyAlgorithms", "url": "https://man.openbsd.org/ssh_config.5", "accessed": "2026-12-10"},
+        {"title": "RFC 5758, section 3.2: ECDSA signature identifiers", "url": "https://www.rfc-editor.org/rfc/rfc5758", "accessed": "2026-12-10"},
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"},
+        {
+          "title": "RFC 5656: Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer",
+          "url": "https://www.rfc-editor.org/rfc/rfc5656",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA384withECDSA",
+      "type": "composite-signature",
+      "names": {
+        "jca": ["SHA384withECDSA"],
+        "jose": ["ES384"],
+        "ssh": ["ecdsa-sha2-nistp384", "sk-ecdsa-sha2-nistp384@openssh.com"]
+      },
+      "oids": ["1.2.840.10045.4.3.3"],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "OpenBSD ssh_config(5), HostKeyAlgorithms", "url": "https://man.openbsd.org/ssh_config.5", "accessed": "2026-12-10"},
+        {"title": "RFC 5758, section 3.2: ECDSA signature identifiers", "url": "https://www.rfc-editor.org/rfc/rfc5758", "accessed": "2026-12-10"},
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"},
+        {
+          "title": "RFC 5656: Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer",
+          "url": "https://www.rfc-editor.org/rfc/rfc5656",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA512withECDSA",
+      "type": "composite-signature",
+      "names": {
+        "jca": ["SHA512withECDSA"],
+        "jose": ["ES512"],
+        "ssh": ["ecdsa-sha2-nistp521"]
+      },
+      "oids": ["1.2.840.10045.4.3.4"],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 5758, section 3.2: ECDSA signature identifiers", "url": "https://www.rfc-editor.org/rfc/rfc5758", "accessed": "2026-12-10"},
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"},
+        {
+          "title": "RFC 5656: Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer",
+          "url": "https://www.rfc-editor.org/rfc/rfc5656",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SHA1withECDSA",
+      "type": "composite-signature",
+      "names": {
+        "jca": ["SHA1withECDSA"]
+      },
+      "oids": ["1.2.840.10045.4.1"],
+      "quantum": "shor-vulnerable",
+      "status": ["deprecated"],
+      "sources": [
+        {"title": "RFC 3279, section 2.2.3: ecdsa-with-SHA1", "url": "https://www.rfc-editor.org/rfc/rfc3279", "accessed": "2026-12-10"},
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "EdDSA",
+      "type": "signature",
+      "parent": "ECC",
+      "names": {
+        "jca": ["EdDSA"]
+      },
+      "scoped_names": {
+        "jose": ["EdDSA"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)", "url": "https://www.rfc-editor.org/rfc/rfc8032", "accessed": "2026-12-09"},
+        {
+          "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-03-01"
+    },
+    {
+      "id": "Ed25519",
+      "type": "signature",
+      "parent": "EdDSA",
+      "aliases": ["ed25519"],
+      "names": {
+        "jca": ["Ed25519"],
+        "go": ["crypto/ed25519"],
+        "openssl": ["ED25519"],
+        "ssh": ["ssh-ed25519", "ed25519-sk", "sk-ssh-ed25519@openssh.com"],
+        "dotnet": [],
+        "webcrypto": ["Ed25519"],
+        "rustcrypto": []
+      },
+      "oids": ["1.3.101.112"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 128,
+      "sources": [
+        {"title": "OpenBSD ssh_config(5), HostKeyAlgorithms", "url": "https://man.openbsd.org/ssh_config.5", "accessed": "2026-12-10"},
+        {"title": "OpenBSD ssh-keygen(1), -t", "url": "https://man.openbsd.org/ssh-keygen.1", "accessed": "2026-12-10"},
+        {"title": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)", "url": "https://www.rfc-editor.org/rfc/rfc8032", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Ed448",
+      "type": "signature",
+      "parent": "EdDSA",
+      "aliases": ["ed448"],
+      "names": {
+        "jca": ["Ed448"],
+        "openssl": ["ED448"]
+      },
+      "oids": ["1.3.101.113"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 224,
+      "sources": [
+        {"title": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)", "url": "https://www.rfc-editor.org/rfc/rfc8032", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "X25519",
+      "type": "key-agreement",
+      "parent": "ECDH",
+      "aliases": ["Curve25519-ECDH", "x25519"],
+      "names": {
+        "jca": ["X25519"],
+        "openssl": ["X25519"],
+        "ssh": [],
+        "tls": ["x25519"]
+      },
+      "oids": ["1.3.101.110"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 128,
+      "sources": [
+        {"title": "RFC 7748: Elliptic Curves for Security", "url": "https://www.rfc-editor.org/rfc/rfc7748", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "X448",
+      "type": "key-agreement",
+      "parent": "ECDH",
+      "aliases": ["x448"],
+      "names": {
+        "jca": ["X448"],
+        "openssl": ["X448"],
+        "tls": ["x448"]
+      },
+      "oids": ["1.3.101.111"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 224,
+      "sources": [
+        {"title": "RFC 7748: Elliptic Curves for Security", "url": "https://www.rfc-editor.org/rfc/rfc7748", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "P-256",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": ["NIST-P-256", "prime256v1", "secp256r1", "P256"],
+      "names": {
+        "dotnet": ["System.Security.Cryptography.ECCurve.NamedCurves.nistP256", "ECCurve.NamedCurves.nistP256"],
+        "tls": ["secp256r1"],
+        "jose": ["P-256"],
+        "ssh": ["nistp256"]
+      },
+      "oids": ["1.2.840.10045.3.1.7"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 128,
+      "sources": [
+        {"title": ".NET ECCurve.NamedCurves properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.eccurve.namedcurves", "accessed": "2026-12-10"},
+        {
+          "title": "RFC 5480: Elliptic Curve Cryptography Subject Public Key Information",
+          "url": "https://www.rfc-editor.org/rfc/rfc5480",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: General",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 5656: Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer",
+          "url": "https://www.rfc-editor.org/rfc/rfc5656",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "P-384",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": ["NIST-P-384", "secp384r1", "P384"],
+      "names": {
+        "dotnet": ["System.Security.Cryptography.ECCurve.NamedCurves.nistP384", "ECCurve.NamedCurves.nistP384"],
+        "tls": ["secp384r1"],
+        "jose": ["P-384"],
+        "ssh": ["nistp384"]
+      },
+      "oids": ["1.3.132.0.34"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 192,
+      "sources": [
+        {"title": ".NET ECCurve.NamedCurves properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.eccurve.namedcurves", "accessed": "2026-12-10"},
+        {
+          "title": "RFC 5480: Elliptic Curve Cryptography Subject Public Key Information",
+          "url": "https://www.rfc-editor.org/rfc/rfc5480",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: General",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 5656: Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer",
+          "url": "https://www.rfc-editor.org/rfc/rfc5656",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "P-521",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": ["NIST-P-521", "secp521r1", "P521"],
+      "names": {
+        "dotnet": ["System.Security.Cryptography.ECCurve.NamedCurves.nistP521", "ECCurve.NamedCurves.nistP521"],
+        "tls": ["secp521r1"],
+        "jose": ["P-521"],
+        "ssh": ["nistp521"]
+      },
+      "oids": ["1.3.132.0.35"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 256,
+      "sources": [
+        {"title": ".NET ECCurve.NamedCurves properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.eccurve.namedcurves", "accessed": "2026-12-10"},
+        {
+          "title": "RFC 5480: Elliptic Curve Cryptography Subject Public Key Information",
+          "url": "https://www.rfc-editor.org/rfc/rfc5480",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: General",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "RFC 5656: Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer",
+          "url": "https://www.rfc-editor.org/rfc/rfc5656",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "P-224",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": ["NIST-P-224", "secp224r1", "P224"],
+      "oids": ["1.3.132.0.33"],
+      "quantum": "shor-vulnerable",
+      "security_bits": 112,
+      "sources": [
+        {
+          "title": "RFC 5480: Elliptic Curve Cryptography Subject Public Key Information",
+          "url": "https://www.rfc-editor.org/rfc/rfc5480",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: General",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "secp256k1",
+      "type": "curve",
+      "parent": "ECC",
+      "names": {
+        "tls": ["secp256k1"],
+        "jose": ["secp256k1"]
+      },
+      "quantum": "shor-vulnerable",
+      "security_bits": 128,
+      "sources": [
+        {
+          "title": "RFC 8812: CBOR Object Signing and Encryption (COSE) and JOSE Registration of WebAuthn Algorithms",
+          "url": "https://www.rfc-editor.org/rfc/rfc8812",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: General",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "brainpoolP256r1",
+      "type": "curve",
+      "parent": "ECC",
+      "oids": ["1.3.36.3.3.2.8.1.1.7"],
+      "names": {
+        "dotnet": ["System.Security.Cryptography.ECCurve.NamedCurves.brainpoolP256r1", "ECCurve.NamedCurves.brainpoolP256r1"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": ".NET ECCurve.NamedCurves properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.eccurve.namedcurves", "accessed": "2026-12-10"},
+        {"title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation", "url": "https://www.rfc-editor.org/rfc/rfc5639", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "brainpoolP384r1",
+      "type": "curve",
+      "parent": "ECC",
+      "oids": ["1.3.36.3.3.2.8.1.1.11"],
+      "names": {
+        "dotnet": ["System.Security.Cryptography.ECCurve.NamedCurves.brainpoolP384r1", "ECCurve.NamedCurves.brainpoolP384r1"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": ".NET ECCurve.NamedCurves properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.eccurve.namedcurves", "accessed": "2026-12-10"},
+        {"title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation", "url": "https://www.rfc-editor.org/rfc/rfc5639", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "brainpoolP512r1",
+      "type": "curve",
+      "parent": "ECC",
+      "oids": ["1.3.36.3.3.2.8.1.1.13"],
+      "names": {
+        "dotnet": ["System.Security.Cryptography.ECCurve.NamedCurves.brainpoolP512r1", "ECCurve.NamedCurves.brainpoolP512r1"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": ".NET ECCurve.NamedCurves properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.eccurve.namedcurves", "accessed": "2026-12-10"},
+        {"title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation", "url": "https://www.rfc-editor.org/rfc/rfc5639", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ssh-dh-group1-sha1",
+      "type": "composite-kem",
+      "names": {
+        "ssh": ["diffie-hellman-group1-sha1"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["deprecated"],
+      "sources": [
+        {"title": "RFC 4253: The Secure Shell (SSH) Transport Layer Protocol", "url": "https://www.rfc-editor.org/rfc/rfc4253", "accessed": "2026-12-09"},
+        {
+          "title": "RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9142",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ssh-dh-group14-sha1",
+      "type": "composite-kem",
+      "names": {
+        "ssh": ["diffie-hellman-group14-sha1"]
+      },
+      "quantum": "shor-vulnerable",
+      "status": ["deprecated"],
+      "sources": [
+        {"title": "RFC 4253: The Secure Shell (SSH) Transport Layer Protocol", "url": "https://www.rfc-editor.org/rfc/rfc4253", "accessed": "2026-12-09"},
+        {
+          "title": "RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9142",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ssh-dh-group14-sha256",
+      "type": "composite-kem",
+      "names": {
+        "ssh": ["diffie-hellman-group14-sha256"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9142",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "ssh-curve25519-sha256",
+      "type": "composite-kem",
+      "names": {
+        "ssh": ["curve25519-sha256", "curve25519-sha256@libssh.org"]
+      },
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {"title": "OpenBSD sshd_config(5), KexAlgorithms", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
+        {
+          "title": "RFC 8731: Secure Shell (SSH) Key Exchange Method Using Curve25519 and Curve448",
+          "url": "https://www.rfc-editor.org/rfc/rfc8731",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

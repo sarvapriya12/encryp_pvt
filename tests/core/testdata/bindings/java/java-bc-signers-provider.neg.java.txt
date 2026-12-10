@@ -1,0 +1,86 @@
+package fx;
+
+import org.bouncycastle.crypto.signers.RSADigestSigner;
+import org.bouncycastle.crypto.signers.PSSSigner;
+import org.bouncycastle.crypto.signers.ECDSASigner;
+import org.bouncycastle.crypto.signers.DSASigner;
+import org.bouncycastle.crypto.signers.Ed25519Signer;
+import org.bouncycastle.crypto.signers.Ed448Signer;
+import org.bouncycastle.crypto.signers.MLDSASigner;
+import org.bouncycastle.crypto.signers.SLHDSASigner;
+import org.bouncycastle.crypto.encodings.PKCS1Encoding;
+import org.bouncycastle.crypto.encodings.OAEPEncoding;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.crypto.signers.GenericSigner;
+import org.bouncycastle.crypto.signers.X931Signer;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new GenericSigner(e, d);
+    }
+
+    void f2() throws Exception {
+        Object o = new X931Signer(e, d);
+    }
+
+    void f3() throws Exception {
+        Object o = new BouncyCastleProviderX();
+    }
+
+    void f4() throws Exception {
+        Object o = new PSSSignerX();
+    }
+
+    void f5() throws Exception {
+        Object o = new lookalike.RSADigestSigner(x);
+    }
+
+    void f6() throws Exception {
+        Object o = new lookalike.PSSSigner(x);
+    }
+
+    void f7() throws Exception {
+        Object o = new lookalike.ECDSASigner(x);
+    }
+
+    void f8() throws Exception {
+        Object o = new lookalike.DSASigner(x);
+    }
+
+    void f9() throws Exception {
+        Object o = new lookalike.Ed25519Signer(x);
+    }
+
+    void f10() throws Exception {
+        Object o = new lookalike.Ed448Signer(x);
+    }
+
+    void f11() throws Exception {
+        Object o = new lookalike.MLDSASigner(x);
+    }
+
+    void f12() throws Exception {
+        Object o = new lookalike.SLHDSASigner(x);
+    }
+
+    void f13() throws Exception {
+        Object o = new lookalike.PKCS1Encoding(x);
+    }
+
+    void f14() throws Exception {
+        Object o = new lookalike.OAEPEncoding(x);
+    }
+
+    void f15() throws Exception {
+        Object o = new lookalike.BouncyCastleProvider(x);
+    }
+
+    void f16() throws Exception {
+        // Object o = new RSADigestSigner();
+        int RSADigestSigner = 1;
+        String s = "Object o = new RSADigestSigner();";
+    }
+
+}

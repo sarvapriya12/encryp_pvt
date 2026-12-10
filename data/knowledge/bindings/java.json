@@ -1,0 +1,3265 @@
+{
+ "schema_version": 1,
+ "bindings": [
+  {
+   "id": "java-java-security-MessageDigest-getInstance",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.MessageDigest.getInstance",
+   "role": "hash",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "MessageDigest md = MessageDigest.getInstance(\"SHA-256\");",
+      "expect": "SHA-256"
+     },
+     {
+      "code": "MessageDigest md = MessageDigest.getInstance(\"MD5\");",
+      "expect": "MD5"
+     },
+     {
+      "code": "MessageDigest md = MessageDigest.getInstance(\"SHA-1\");",
+      "expect": "SHA-1"
+     },
+     {
+      "code": "MessageDigest md = MessageDigest.getInstance(\"SHA3-256\");",
+      "expect": "SHA3-256"
+     },
+     {
+      "code": "MessageDigest md = MessageDigest.getInstance(\"SHA-512/256\");",
+      "expect": "SHA-512/256"
+     },
+     {
+      "code": "MessageDigest md = MessageDigest.getInstance(\"SHA-512\");",
+      "expect": "SHA-512"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.MessageDigest.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Algorithm names from the Java Security Standard Algorithm Names page; whole-name lookup only.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.MessageDigest (class page not fetched; algorithm names read in Standard Names)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/MessageDigest.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-Cipher-getInstance",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.Cipher.getInstance",
+   "role": "encrypt",
+   "entity_from": {
+    "arg": 0,
+    "parse": "transformation"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Cipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");",
+      "expect": "AES-GCM"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");",
+      "expect": "AES-ECB"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+      "expect": "AES-CBC"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"AES\");",
+      "expect": "AES"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"AES/\" + MODE + \"/PKCS5Padding\");",
+      "expect": "AES-CBC"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");",
+      "expect": "3DES"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"RSA/ECB/PKCS1Padding\");",
+      "expect": "RSAES-PKCS1-v1_5"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\");",
+      "expect": "RSAES-OAEP"
+     },
+     {
+      "code": "Cipher c = Cipher.getInstance(\"ChaCha20-Poly1305\");",
+      "expect": "ChaCha20-Poly1305"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Cipher.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Whole transformation resolves through entity names; when it does not (DESede/CBC/...) the schema's transformation parse splits on / and resolves the parts. A bare algorithm is a provider default. default_mode: with a bare algorithm name the JCE provider default applies; the JDK SunJCE provider uses ECB (with PKCS5 padding) for the block ciphers it ships. The scanner reports the mode as assumed, never as written. Provider-specific (verify). default_mode: with a bare algorithm name the JCE provider default applies; the JDK SunJCE provider uses ECB (with PKCS5 padding) for the block ciphers it ships. The scanner reports the mode as assumed, never as written. Provider-specific (verify).",
+   "sources": [
+    {
+     "title": "Java SE 21 API: javax.crypto.Cipher",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/Cipher.html",
+     "accessed": "2026-12-09"
+    },
+    {
+     "title": "Java Cryptography Architecture Reference Guide: the Cipher class (transformation without mode and padding uses provider defaults)",
+     "url": "https://docs.oracle.com/en/java/javase/21/security/java-cryptography-architecture-jca-reference-guide.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    },
+    {
+     "title": "Java Cryptography Architecture Reference Guide: the Cipher class (transformation without mode and padding uses provider defaults)",
+     "url": "https://docs.oracle.com/en/java/javase/21/security/java-cryptography-architecture-jca-reference-guide.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01",
+   "default_mode": "ECB"
+  },
+  {
+   "id": "java-javax-crypto-Mac-getInstance",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.Mac.getInstance",
+   "role": "mac",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Mac m = Mac.getInstance(\"HmacSHA256\");",
+      "expect": "HMAC-SHA-256"
+     },
+     {
+      "code": "Mac m = Mac.getInstance(\"HmacSHA1\");",
+      "expect": "HMAC-SHA-1"
+     },
+     {
+      "code": "Mac m = Mac.getInstance(\"HmacMD5\");",
+      "expect": "HMAC-MD5"
+     },
+     {
+      "code": "Mac m = Mac.getInstance(\"HmacSHA512\");",
+      "expect": "HMAC-SHA-512"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Mac.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: javax.crypto.Mac (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/Mac.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-Signature-getInstance",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.Signature.getInstance",
+   "role": "sign",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Signature s = Signature.getInstance(\"SHA256withRSA\");",
+      "expect": "SHA256withRSA"
+     },
+     {
+      "code": "Signature s = Signature.getInstance(\"SHA1withRSA\");",
+      "expect": "SHA1withRSA"
+     },
+     {
+      "code": "Signature s = Signature.getInstance(\"SHA256withECDSA\");",
+      "expect": "SHA256withECDSA"
+     },
+     {
+      "code": "Signature s = Signature.getInstance(\"Ed25519\");",
+      "expect": "Ed25519"
+     },
+     {
+      "code": "Signature s = Signature.getInstance(\"ML-DSA\");",
+      "expect": "ML-DSA"
+     },
+     {
+      "code": "Signature s = Signature.getInstance(\"RSASSA-PSS\");",
+      "expect": "RSASSA-PSS"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Signature.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Composite names (SHA256withRSA) decompose into hash and signature through the relations table.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.Signature (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/Signature.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-KeyGenerator-getInstance",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.KeyGenerator.getInstance",
+   "role": "encrypt",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "KeyGenerator g = KeyGenerator.getInstance(\"AES\");",
+      "expect": "AES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.KeyGenerator.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "The key size set by a later init(int) call is read by the params_only binding java-javax-crypto-KeyGenerator-init.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: javax.crypto.KeyGenerator (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/KeyGenerator.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-KeyPairGenerator-getInstance",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.KeyPairGenerator.getInstance",
+   "role": "encrypt",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"RSA\");",
+      "expect": "RSA"
+     },
+     {
+      "code": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"EC\");",
+      "expect": "ECC"
+     },
+     {
+      "code": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"Ed25519\");",
+      "expect": "Ed25519"
+     },
+     {
+      "code": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"DiffieHellman\");",
+      "expect": "DH"
+     },
+     {
+      "code": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"X25519\");",
+      "expect": "X25519"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.KeyPairGenerator.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default (RSA: encrypt or sign). Key size comes from a later initialize(int) call. The size set by initialize(int) is read by the params_only binding java-java-security-KeyPairGenerator-initialize. The size set by initialize(int) is read by the params_only binding java-java-security-KeyPairGenerator-initialize.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.KeyPairGenerator (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyPairGenerator.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-KeyFactory-getInstance",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.KeyFactory.getInstance",
+   "role": "encrypt",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "KeyFactory f = KeyFactory.getInstance(\"RSA\");",
+      "expect": "RSA"
+     },
+     {
+      "code": "KeyFactory f = KeyFactory.getInstance(\"EC\");",
+      "expect": "ECC"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.KeyFactory.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.KeyFactory (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyFactory.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-KeyAgreement-getInstance",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.KeyAgreement.getInstance",
+   "role": "key-agree",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "KeyAgreement a = KeyAgreement.getInstance(\"ECDH\");",
+      "expect": "ECDH"
+     },
+     {
+      "code": "KeyAgreement a = KeyAgreement.getInstance(\"DiffieHellman\");",
+      "expect": "DH"
+     },
+     {
+      "code": "KeyAgreement a = KeyAgreement.getInstance(\"X25519\");",
+      "expect": "X25519"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.KeyAgreement.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: javax.crypto.KeyAgreement (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/KeyAgreement.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-SecretKeyFactory-getInstance",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.SecretKeyFactory.getInstance",
+   "role": "kdf",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "SecretKeyFactory f = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");",
+      "expect": "PBKDF2-HMAC-SHA-256"
+     },
+     {
+      "code": "SecretKeyFactory f = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA1\");",
+      "expect": "PBKDF2-HMAC-SHA-1"
+     },
+     {
+      "code": "SecretKeyFactory f = SecretKeyFactory.getInstance(\"DESede\");",
+      "expect": "3DES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.SecretKeyFactory.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "PBKDF2With<prf> names are registered on new child entities of PBKDF2 (library-bindings-extra.json).",
+   "sources": [
+    {
+     "title": "Java Security Standard Algorithm Names (Java SE 21)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-SecretKeySpec",
+   "language": "java",
+   "library": "javax.crypto.spec",
+   "symbol": "javax.crypto.spec.SecretKeySpec",
+   "role": "encrypt",
+   "entity_from": {
+    "arg": 1,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Object k = new SecretKeySpec(b, \"AES\");",
+      "expect": "AES"
+     },
+     {
+      "code": "Object k = new SecretKeySpec(b, \"DES\");",
+      "expect": "DES"
+     },
+     {
+      "code": "Object k = new SecretKeySpec(b, \"HmacSHA256\");",
+      "expect": "HMAC-SHA-256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SecretKeySpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default: the algorithm name may be a cipher or a MAC.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: javax.crypto.spec.SecretKeySpec (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/spec/SecretKeySpec.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-GCMParameterSpec",
+   "language": "java",
+   "library": "javax.crypto.spec",
+   "symbol": "javax.crypto.spec.GCMParameterSpec",
+   "role": "encrypt",
+   "entity": "GCM",
+   "params": [
+    {
+     "arg": 0,
+     "as": "tag-bits"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new GCMParameterSpec(128, iv);",
+      "expect": "GCM"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.GCMParameterSpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: javax.crypto.spec.GCMParameterSpec (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/spec/GCMParameterSpec.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-DESKeySpec",
+   "language": "java",
+   "library": "javax.crypto.spec",
+   "symbol": "javax.crypto.spec.DESKeySpec",
+   "role": "encrypt",
+   "entity": "DES",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new DESKeySpec(b);",
+      "expect": "DES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.DESKeySpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-DESedeKeySpec",
+   "language": "java",
+   "library": "javax.crypto.spec",
+   "symbol": "javax.crypto.spec.DESedeKeySpec",
+   "role": "encrypt",
+   "entity": "3DES",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new DESedeKeySpec(b);",
+      "expect": "3DES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.DESedeKeySpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-OAEPParameterSpec",
+   "language": "java",
+   "library": "javax.crypto.spec",
+   "symbol": "javax.crypto.spec.OAEPParameterSpec",
+   "role": "hash",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new OAEPParameterSpec(\"SHA-256\", \"MGF1\", p, src);",
+      "expect": "SHA-256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.OAEPParameterSpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Argument 0 names the OAEP digest, not the RSA key.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-spec-PSSParameterSpec",
+   "language": "java",
+   "library": "java.security.spec",
+   "symbol": "java.security.spec.PSSParameterSpec",
+   "role": "hash",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new PSSParameterSpec(\"SHA-256\", \"MGF1\", p, 32, 1);",
+      "expect": "SHA-256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.PSSParameterSpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Argument 0 names the PSS digest.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-spec-ECGenParameterSpec",
+   "language": "java",
+   "library": "java.security.spec",
+   "symbol": "java.security.spec.ECGenParameterSpec",
+   "role": "key-agree",
+   "entity_from": {
+    "arg": 0,
+    "parse": "curve"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new ECGenParameterSpec(\"secp256r1\");",
+      "expect": "P-256"
+     },
+     {
+      "code": "Object s = new ECGenParameterSpec(\"secp384r1\");",
+      "expect": "P-384"
+     },
+     {
+      "code": "Object s = new ECGenParameterSpec(\"secp256k1\");",
+      "expect": "secp256k1"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ECGenParameterSpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-spec-RSAKeyGenParameterSpec",
+   "language": "java",
+   "library": "java.security.spec",
+   "symbol": "java.security.spec.RSAKeyGenParameterSpec",
+   "role": "encrypt",
+   "entity": "RSA",
+   "params": [
+    {
+     "arg": 0,
+     "as": "key-bits"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new RSAKeyGenParameterSpec(2048, e);",
+      "expect": "RSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.RSAKeyGenParameterSpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-SecureRandom",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.SecureRandom",
+   "role": "rng",
+   "entity": "Java-SecureRandom",
+   "tests": {
+    "positive": [
+     {
+      "code": "SecureRandom r = new SecureRandom();",
+      "expect": "Java-SecureRandom"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SecureRandom(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.SecureRandom (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-SecureRandom-getInstance",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.SecureRandom.getInstance",
+   "role": "rng",
+   "tests": {
+    "positive": [
+     {
+      "code": "java.security.SecureRandom.getInstance(\"DRBG\");",
+      "expect": "DRBG"
+     },
+     {
+      "code": "java.security.SecureRandom.getInstance(name);",
+      "expect": "Java-SecureRandom"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.SecureRandom.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "A named generator (DRBG, NativePRNG) is reported as itself; any other value as the class.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.SecureRandom (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name",
+    "fallback": "Java-SecureRandom"
+   }
+  },
+  {
+   "id": "java-java-security-SecureRandom-getInstanceStrong",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.SecureRandom.getInstanceStrong",
+   "role": "rng",
+   "entity": "Java-SecureRandom",
+   "tests": {
+    "positive": [
+     {
+      "code": "SecureRandom r = SecureRandom.getInstanceStrong();",
+      "expect": "Java-SecureRandom"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.SecureRandom.getInstanceStrong(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.SecureRandom (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-util-Random",
+   "language": "java",
+   "library": "java.util",
+   "symbol": "java.util.Random",
+   "role": "rng",
+   "entity": "LCG",
+   "tests": {
+    "positive": [
+     {
+      "code": "Random r = new Random();",
+      "expect": "LCG"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Random(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Docs: 48-bit seed, linear congruential formula, not cryptographically secure.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.util.Random",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-lang-Math-random-unqualified",
+   "language": "java",
+   "library": "java.lang",
+   "symbol": "Math.random",
+   "role": "rng",
+   "entity": "LCG",
+   "tests": {
+    "positive": [
+     {
+      "code": "double d = Math.random();",
+      "expect": "LCG"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Math.random(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "java.lang names stay unqualified in the Java reader. Docs: uses a single new java.util.Random.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.lang.Math (random())",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-lang-Math-random",
+   "language": "java",
+   "library": "java.lang",
+   "symbol": "java.lang.Math.random",
+   "role": "rng",
+   "entity": "LCG",
+   "tests": {
+    "positive": [
+     {
+      "code": "double d = java.lang.Math.random();",
+      "expect": "LCG"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Math.random(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.lang.Math (random())",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-net-ssl-SSLContext-getInstance",
+   "language": "java",
+   "library": "javax.net.ssl",
+   "symbol": "javax.net.ssl.SSLContext.getInstance",
+   "role": "encrypt",
+   "entity_from": {
+    "arg": 0,
+    "parse": "protocol"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "SSLContext c = SSLContext.getInstance(\"TLSv1\");",
+      "expect": "TLS-1.0"
+     },
+     {
+      "code": "SSLContext c = SSLContext.getInstance(\"TLSv1.2\");",
+      "expect": "TLS-1.2"
+     },
+     {
+      "code": "SSLContext c = SSLContext.getInstance(\"TLSv1.3\");",
+      "expect": "TLS-1.3"
+     },
+     {
+      "code": "SSLContext c = SSLContext.getInstance(\"SSLv3\");",
+      "expect": "SSL-3.0"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.SSLContext.getInstance(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "The generic name TLS selects no fixed version and stays unresolved.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: javax.net.ssl.SSLContext (class page not fetched; protocol names read in Standard Names)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/net/ssl/SSLContext.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-MD2Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.MD2Digest",
+   "role": "hash",
+   "entity": "MD2",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new MD2Digest();",
+      "expect": "MD2"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.MD2Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-MD4Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.MD4Digest",
+   "role": "hash",
+   "entity": "MD4",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new MD4Digest();",
+      "expect": "MD4"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.MD4Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-MD5Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.MD5Digest",
+   "role": "hash",
+   "entity": "MD5",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new MD5Digest();",
+      "expect": "MD5"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.MD5Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-SHA1Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.SHA1Digest",
+   "role": "hash",
+   "entity": "SHA-1",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SHA1Digest();",
+      "expect": "SHA-1"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SHA1Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-SHA224Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.SHA224Digest",
+   "role": "hash",
+   "entity": "SHA-224",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SHA224Digest();",
+      "expect": "SHA-224"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SHA224Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-SHA256Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.SHA256Digest",
+   "role": "hash",
+   "entity": "SHA-256",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SHA256Digest();",
+      "expect": "SHA-256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SHA256Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-SHA384Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.SHA384Digest",
+   "role": "hash",
+   "entity": "SHA-384",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SHA384Digest();",
+      "expect": "SHA-384"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SHA384Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-SHA512Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.SHA512Digest",
+   "role": "hash",
+   "entity": "SHA-512",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SHA512Digest();",
+      "expect": "SHA-512"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SHA512Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-SHA3Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.SHA3Digest",
+   "role": "hash",
+   "entity": "SHA-3",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SHA3Digest();",
+      "expect": "SHA-3"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SHA3Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Variable output size (constructor argument) is not read.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-RIPEMD160Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.RIPEMD160Digest",
+   "role": "hash",
+   "entity": "RIPEMD-160",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new RIPEMD160Digest();",
+      "expect": "RIPEMD-160"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.RIPEMD160Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-Blake2bDigest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.Blake2bDigest",
+   "role": "hash",
+   "entity": "BLAKE2b",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Blake2bDigest();",
+      "expect": "BLAKE2b"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Blake2bDigest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-Blake2sDigest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.Blake2sDigest",
+   "role": "hash",
+   "entity": "BLAKE2s",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Blake2sDigest();",
+      "expect": "BLAKE2s"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Blake2sDigest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-Blake3Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.Blake3Digest",
+   "role": "hash",
+   "entity": "BLAKE3",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Blake3Digest();",
+      "expect": "BLAKE3"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Blake3Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-digests-SM3Digest",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.digests.SM3Digest",
+   "role": "hash",
+   "entity": "SM3",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SM3Digest();",
+      "expect": "SM3"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SM3Digest(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/digests directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/digests",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-AESEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.AESEngine",
+   "role": "encrypt",
+   "entity": "AES",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new AESEngine();",
+      "expect": "AES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.AESEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-AESLightEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.AESLightEngine",
+   "role": "encrypt",
+   "entity": "AES",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new AESLightEngine();",
+      "expect": "AES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.AESLightEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-DESEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.DESEngine",
+   "role": "encrypt",
+   "entity": "DES",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new DESEngine();",
+      "expect": "DES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.DESEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-DESedeEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.DESedeEngine",
+   "role": "encrypt",
+   "entity": "3DES",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new DESedeEngine();",
+      "expect": "3DES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.DESedeEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-RC2Engine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.RC2Engine",
+   "role": "encrypt",
+   "entity": "RC2",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new RC2Engine();",
+      "expect": "RC2"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.RC2Engine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-RC4Engine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.RC4Engine",
+   "role": "encrypt",
+   "entity": "RC4",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new RC4Engine();",
+      "expect": "RC4"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.RC4Engine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-BlowfishEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.BlowfishEngine",
+   "role": "encrypt",
+   "entity": "Blowfish",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new BlowfishEngine();",
+      "expect": "Blowfish"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.BlowfishEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-CamelliaEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.CamelliaEngine",
+   "role": "encrypt",
+   "entity": "Camellia",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new CamelliaEngine();",
+      "expect": "Camellia"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.CamelliaEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-ARIAEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.ARIAEngine",
+   "role": "encrypt",
+   "entity": "ARIA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ARIAEngine();",
+      "expect": "ARIA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ARIAEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-SM4Engine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.SM4Engine",
+   "role": "encrypt",
+   "entity": "SM4",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SM4Engine();",
+      "expect": "SM4"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SM4Engine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-ChaChaEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.ChaChaEngine",
+   "role": "encrypt",
+   "entity": "ChaCha20",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ChaChaEngine();",
+      "expect": "ChaCha20"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ChaChaEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-ChaCha7539Engine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.ChaCha7539Engine",
+   "role": "encrypt",
+   "entity": "ChaCha20",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ChaCha7539Engine();",
+      "expect": "ChaCha20"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ChaCha7539Engine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-RSAEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.RSAEngine",
+   "role": "encrypt",
+   "entity": "RSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new RSAEngine();",
+      "expect": "RSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.RSAEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-engines-ElGamalEngine",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.engines.ElGamalEngine",
+   "role": "encrypt",
+   "entity": "ElGamal",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ElGamalEngine();",
+      "expect": "ElGamal"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ElGamalEngine(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/engines directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/engines",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-CBCBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.CBCBlockCipher",
+   "role": "encrypt",
+   "entity": "CBC",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new CBCBlockCipher();",
+      "expect": "CBC"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.CBCBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-GCMBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.GCMBlockCipher",
+   "role": "encrypt",
+   "entity": "GCM",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new GCMBlockCipher();",
+      "expect": "GCM"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.GCMBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-CCMBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.CCMBlockCipher",
+   "role": "encrypt",
+   "entity": "CCM",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new CCMBlockCipher();",
+      "expect": "CCM"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.CCMBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-CFBBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.CFBBlockCipher",
+   "role": "encrypt",
+   "entity": "CFB",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new CFBBlockCipher();",
+      "expect": "CFB"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.CFBBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-OFBBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.OFBBlockCipher",
+   "role": "encrypt",
+   "entity": "OFB",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new OFBBlockCipher();",
+      "expect": "OFB"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.OFBBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-SICBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.SICBlockCipher",
+   "role": "encrypt",
+   "entity": "CTR",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SICBlockCipher();",
+      "expect": "CTR"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SICBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "SIC is the segmented integer counter mode, i.e. CTR.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-OCBBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.OCBBlockCipher",
+   "role": "encrypt",
+   "entity": "OCB",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new OCBBlockCipher();",
+      "expect": "OCB"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.OCBBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-GCMSIVBlockCipher",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.GCMSIVBlockCipher",
+   "role": "encrypt",
+   "entity": "GCM-SIV",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new GCMSIVBlockCipher();",
+      "expect": "GCM-SIV"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.GCMSIVBlockCipher(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-ChaCha20Poly1305",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.ChaCha20Poly1305",
+   "role": "encrypt",
+   "entity": "ChaCha20-Poly1305",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ChaCha20Poly1305();",
+      "expect": "ChaCha20-Poly1305"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ChaCha20Poly1305(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-modes-XChaCha20Poly1305",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.modes.XChaCha20Poly1305",
+   "role": "encrypt",
+   "entity": "XChaCha20-Poly1305",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new XChaCha20Poly1305();",
+      "expect": "XChaCha20-Poly1305"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.XChaCha20Poly1305(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/modes directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/modes",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-macs-HMac",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.macs.HMac",
+   "role": "mac",
+   "entity": "HMAC",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new HMac();",
+      "expect": "HMAC"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.HMac(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/macs directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/macs",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-macs-CMac",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.macs.CMac",
+   "role": "mac",
+   "entity": "CMAC",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new CMac();",
+      "expect": "CMAC"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.CMac(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/macs directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/macs",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-macs-GMac",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.macs.GMac",
+   "role": "mac",
+   "entity": "GMAC",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new GMac();",
+      "expect": "GMAC"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.GMac(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/macs directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/macs",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-macs-Poly1305",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.macs.Poly1305",
+   "role": "mac",
+   "entity": "Poly1305",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Poly1305();",
+      "expect": "Poly1305"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Poly1305(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/macs directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/macs",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-RSAKeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.RSAKeyPairGenerator",
+   "role": "encrypt",
+   "entity": "RSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new RSAKeyPairGenerator();",
+      "expect": "RSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.RSAKeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-ECKeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.ECKeyPairGenerator",
+   "role": "sign",
+   "entity": "ECC",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ECKeyPairGenerator();",
+      "expect": "ECC"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ECKeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-Ed25519KeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.Ed25519KeyPairGenerator",
+   "role": "sign",
+   "entity": "Ed25519",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Ed25519KeyPairGenerator();",
+      "expect": "Ed25519"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Ed25519KeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-Ed448KeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.Ed448KeyPairGenerator",
+   "role": "sign",
+   "entity": "Ed448",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Ed448KeyPairGenerator();",
+      "expect": "Ed448"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Ed448KeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-X25519KeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.X25519KeyPairGenerator",
+   "role": "key-agree",
+   "entity": "X25519",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new X25519KeyPairGenerator();",
+      "expect": "X25519"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.X25519KeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-X448KeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.X448KeyPairGenerator",
+   "role": "key-agree",
+   "entity": "X448",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new X448KeyPairGenerator();",
+      "expect": "X448"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.X448KeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-DHKeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.DHKeyPairGenerator",
+   "role": "key-agree",
+   "entity": "DH",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new DHKeyPairGenerator();",
+      "expect": "DH"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.DHKeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-DSAKeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.DSAKeyPairGenerator",
+   "role": "sign",
+   "entity": "DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new DSAKeyPairGenerator();",
+      "expect": "DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.DSAKeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-ElGamalKeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.ElGamalKeyPairGenerator",
+   "role": "encrypt",
+   "entity": "ElGamal",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ElGamalKeyPairGenerator();",
+      "expect": "ElGamal"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ElGamalKeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-PKCS5S2ParametersGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator",
+   "role": "kdf",
+   "entity": "PBKDF2",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new PKCS5S2ParametersGenerator();",
+      "expect": "PBKDF2"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.PKCS5S2ParametersGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-PKCS5S1ParametersGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.PKCS5S1ParametersGenerator",
+   "role": "kdf",
+   "entity": "PBKDF1",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new PKCS5S1ParametersGenerator();",
+      "expect": "PBKDF1"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.PKCS5S1ParametersGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-HKDFBytesGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.HKDFBytesGenerator",
+   "role": "kdf",
+   "entity": "HKDF",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new HKDFBytesGenerator();",
+      "expect": "HKDF"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.HKDFBytesGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-Argon2BytesGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.Argon2BytesGenerator",
+   "role": "kdf",
+   "entity": "Argon2",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Argon2BytesGenerator();",
+      "expect": "Argon2"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Argon2BytesGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-MLKEMKeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.MLKEMKeyPairGenerator",
+   "role": "key-agree",
+   "entity": "ML-KEM",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new MLKEMKeyPairGenerator();",
+      "expect": "ML-KEM"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.MLKEMKeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-MLDSAKeyPairGenerator",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.MLDSAKeyPairGenerator",
+   "role": "sign",
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new MLDSAKeyPairGenerator();",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.MLDSAKeyPairGenerator(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Role is a default; curve or size comes from the parameters object.",
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-SCrypt-generate",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.SCrypt.generate",
+   "role": "kdf",
+   "entity": "scrypt",
+   "params": [
+    {
+     "arg": 2,
+     "as": "cost"
+    },
+    {
+     "arg": 4,
+     "as": "parallelism"
+    },
+    {
+     "arg": 5,
+     "as": "output-bytes"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "byte[] k = SCrypt.generate(pw, salt, 16384, 8, 1, 32);",
+      "expect": "scrypt"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.SCrypt.generate(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-generators-BCrypt-generate",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.generators.BCrypt.generate",
+   "role": "kdf",
+   "entity": "bcrypt",
+   "params": [
+    {
+     "arg": 2,
+     "as": "cost"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "byte[] k = BCrypt.generate(pw, salt, 12);",
+      "expect": "bcrypt"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.BCrypt.generate(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/generators directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/generators",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-RSADigestSigner",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.RSADigestSigner",
+   "role": "sign",
+   "entity": "RSASSA-PKCS1-v1_5",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new RSADigestSigner();",
+      "expect": "RSASSA-PKCS1-v1_5"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.RSADigestSigner(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-PSSSigner",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.PSSSigner",
+   "role": "sign",
+   "entity": "RSASSA-PSS",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new PSSSigner();",
+      "expect": "RSASSA-PSS"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.PSSSigner(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-ECDSASigner",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.ECDSASigner",
+   "role": "sign",
+   "entity": "ECDSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new ECDSASigner();",
+      "expect": "ECDSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ECDSASigner(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-DSASigner",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.DSASigner",
+   "role": "sign",
+   "entity": "DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new DSASigner();",
+      "expect": "DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.DSASigner(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-Ed25519Signer",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.Ed25519Signer",
+   "role": "sign",
+   "entity": "Ed25519",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Ed25519Signer();",
+      "expect": "Ed25519"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Ed25519Signer(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-Ed448Signer",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.Ed448Signer",
+   "role": "sign",
+   "entity": "Ed448",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new Ed448Signer();",
+      "expect": "Ed448"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.Ed448Signer(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-MLDSASigner",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.MLDSASigner",
+   "role": "sign",
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new MLDSASigner();",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.MLDSASigner(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-signers-SLHDSASigner",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.signers.SLHDSASigner",
+   "role": "sign",
+   "entity": "SLH-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new SLHDSASigner();",
+      "expect": "SLH-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.SLHDSASigner(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle source: crypto/signers directory listing",
+     "url": "https://github.com/bcgit/bc-java/tree/main/core/src/main/java/org/bouncycastle/crypto/signers",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-encodings-PKCS1Encoding",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.encodings.PKCS1Encoding",
+   "role": "encrypt",
+   "entity": "RSAES-PKCS1-v1_5",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new PKCS1Encoding();",
+      "expect": "RSAES-PKCS1-v1_5"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.PKCS1Encoding(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle: org.bouncycastle.crypto.encodings and jce.provider (class names from memory, not fetched)",
+     "url": "https://www.bouncycastle.org/documentation/documentation-java/",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-crypto-encodings-OAEPEncoding",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.crypto.encodings.OAEPEncoding",
+   "role": "encrypt",
+   "entity": "RSAES-OAEP",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object o = new OAEPEncoding();",
+      "expect": "RSAES-OAEP"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.OAEPEncoding(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Bouncy Castle: org.bouncycastle.crypto.encodings and jce.provider (class names from memory, not fetched)",
+     "url": "https://www.bouncycastle.org/documentation/documentation-java/",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-org-bouncycastle-jce-provider-BouncyCastleProvider",
+   "language": "java",
+   "library": "org.bouncycastle",
+   "symbol": "org.bouncycastle.jce.provider.BouncyCastleProvider",
+   "role": "encrypt",
+   "entity": "BouncyCastle",
+   "tests": {
+    "positive": [
+     {
+      "code": "Object p = new BouncyCastleProvider();",
+      "expect": "BouncyCastle"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.BouncyCastleProvider(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Registers the provider; the library entity is bound, no algorithm is implied. Role is a default.",
+   "sources": [
+    {
+     "title": "Bouncy Castle: org.bouncycastle.crypto.encodings and jce.provider (class names from memory, not fetched)",
+     "url": "https://www.bouncycastle.org/documentation/documentation-java/",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-KeyPairGenerator-initialize",
+   "language": "java",
+   "library": "java.security",
+   "symbol": "java.security.KeyPairGenerator.initialize",
+   "role": "encrypt",
+   "params_only": true,
+   "params": [
+    {
+     "arg": 0,
+     "as": "key-bits"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"RSA\"); g.initialize(2048);",
+      "expect": "RSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.initialize(1024);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Names no algorithm: the scanner applies the size to the earlier getInstance of the same receiver type in the same function (a size that is not an int literal is noted, not read).",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.KeyPairGenerator (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyPairGenerator.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-KeyGenerator-init",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.KeyGenerator.init",
+   "role": "encrypt",
+   "params_only": true,
+   "params": [
+    {
+     "arg": 0,
+     "as": "key-bits"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "KeyGenerator g = KeyGenerator.getInstance(\"AES\"); g.init(128);",
+      "expect": "AES"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.init(1024);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Names no algorithm: the scanner applies the size to the earlier getInstance of the same receiver type in the same function (a size that is not an int literal is noted, not read).",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.KeyPairGenerator (class page not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyPairGenerator.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-PBEKeySpec",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.spec.PBEKeySpec",
+   "role": "kdf",
+   "entity": "PBE",
+   "params": [
+    {
+     "arg": 2,
+     "as": "iterations"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "new javax.crypto.spec.PBEKeySpec(pw, salt, 600000, 256);",
+      "expect": "PBE"
+     }
+    ],
+    "negative": [
+     {
+      "code": "new MyKeySpec(pw, salt, 20);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 17 API: PBEKeySpec and PBEParameterSpec",
+     "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/spec/PBEKeySpec.html",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-PBEParameterSpec",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.spec.PBEParameterSpec",
+   "role": "kdf",
+   "entity": "PBE",
+   "params": [
+    {
+     "arg": 1,
+     "as": "iterations"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "new javax.crypto.spec.PBEParameterSpec(salt, 600000);",
+      "expect": "PBE"
+     }
+    ],
+    "negative": [
+     {
+      "code": "new MyParameterSpec(salt, 20);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 17 API: PBEKeySpec and PBEParameterSpec",
+     "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/spec/PBEKeySpec.html",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  }
+ ]
+}

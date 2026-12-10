@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "profiles": [
+  {
+   "id": "uk",
+   "title": "UK NCSC PQC timelines",
+   "description": "The NCSC target date for completing post-quantum migration. Covers quantum-vulnerable public-key mechanisms only.",
+   "rules": [
+    {
+     "id": "uk-rsa-migrate-2035",
+     "subject": "RSA",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "By 2035: complete migration to PQC of all your systems, services and products",
+     "status": "verified",
+     "notes": "An indicative target for organisations, not a prohibition. 'By 2035' is read as by the end of 2035. The 2028 and 2031 milestones are planning steps and set no rule about an algorithm.",
+     "sources": [
+      {
+       "title": "NCSC: Timelines for migration to post-quantum cryptography (20 March 2025, version 1.0)",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "uk-dsa-migrate-2035",
+     "subject": "DSA",
+     "role": "sign",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "By 2035: complete migration to PQC of all your systems, services and products",
+     "status": "verified",
+     "notes": "An indicative target for organisations, not a prohibition. 'By 2035' is read as by the end of 2035. The 2028 and 2031 milestones are planning steps and set no rule about an algorithm.",
+     "sources": [
+      {
+       "title": "NCSC: Timelines for migration to post-quantum cryptography (20 March 2025, version 1.0)",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "uk-ecdsa-migrate-2035",
+     "subject": "ECDSA",
+     "role": "sign",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "By 2035: complete migration to PQC of all your systems, services and products",
+     "status": "verified",
+     "notes": "An indicative target for organisations, not a prohibition. 'By 2035' is read as by the end of 2035. The 2028 and 2031 milestones are planning steps and set no rule about an algorithm.",
+     "sources": [
+      {
+       "title": "NCSC: Timelines for migration to post-quantum cryptography (20 March 2025, version 1.0)",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "uk-eddsa-migrate-2035",
+     "subject": "EdDSA",
+     "role": "sign",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "By 2035: complete migration to PQC of all your systems, services and products",
+     "status": "verified",
+     "notes": "An indicative target for organisations, not a prohibition. 'By 2035' is read as by the end of 2035. The 2028 and 2031 milestones are planning steps and set no rule about an algorithm.",
+     "sources": [
+      {
+       "title": "NCSC: Timelines for migration to post-quantum cryptography (20 March 2025, version 1.0)",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "uk-dh-migrate-2035",
+     "subject": "DH",
+     "role": "key-agree",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "By 2035: complete migration to PQC of all your systems, services and products",
+     "status": "verified",
+     "notes": "An indicative target for organisations, not a prohibition. 'By 2035' is read as by the end of 2035. The 2028 and 2031 milestones are planning steps and set no rule about an algorithm.",
+     "sources": [
+      {
+       "title": "NCSC: Timelines for migration to post-quantum cryptography (20 March 2025, version 1.0)",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    },
+    {
+     "id": "uk-ecdh-migrate-2035",
+     "subject": "ECDH",
+     "role": "key-agree",
+     "kind": "deprecated",
+     "effective": "2036-01-01",
+     "as_stated": "By 2035: complete migration to PQC of all your systems, services and products",
+     "status": "verified",
+     "notes": "An indicative target for organisations, not a prohibition. 'By 2035' is read as by the end of 2035. The 2028 and 2031 milestones are planning steps and set no rule about an algorithm.",
+     "sources": [
+      {
+       "title": "NCSC: Timelines for migration to post-quantum cryptography (20 March 2025, version 1.0)",
+       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "review_by": "2027-03-01"
+    }
+   ]
+  }
+ ]
+}

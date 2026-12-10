@@ -1,0 +1,37 @@
+package fixture
+
+import (
+	"crypto/elliptic"
+	"crypto/ecdh"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	c := elliptic.P255()
+}
+
+func f2() {
+	c := ecdh.P256()
+}
+
+func f3() {
+	lookalike.P224()
+}
+
+func f4() {
+	lookalike.P256()
+}
+
+func f5() {
+	lookalike.P384()
+}
+
+func f6() {
+	lookalike.P521()
+}
+
+func f7() {
+	// c := elliptic.P224()
+	P224 := 1
+	_ = "c := elliptic.P224()"
+}

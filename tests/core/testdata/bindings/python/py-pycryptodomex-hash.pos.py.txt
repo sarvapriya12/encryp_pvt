@@ -1,0 +1,71 @@
+from Cryptodome.Hash import MD2, MD4, MD5, SHA256, SHA384, SHA512, SHA1, SHA224, SHA3_224, SHA3_256, SHA3_384, SHA3_512, RIPEMD160, BLAKE2b, BLAKE2s, SHAKE128, SHAKE256, HMAC, CMAC, Poly1305
+from Cryptodome.Hash import keccak, cSHAKE128, cSHAKE256
+
+def f1():
+    MD2.new(b'x')
+
+def f2():
+    MD4.new(b'x')
+
+def f3():
+    MD5.new(b'x')
+
+def f4():
+    SHA256.new(b'x')
+
+def f5():
+    SHA384.new(b'x')
+
+def f6():
+    SHA512.new(b'x')
+
+def f7():
+    SHA1.new(b'x')
+
+def f8():
+    SHA224.new(b'x')
+
+def f9():
+    SHA3_224.new(b'x')
+
+def f10():
+    SHA3_256.new(b'x')
+
+def f11():
+    SHA3_384.new(b'x')
+
+def f12():
+    SHA3_512.new(b'x')
+
+def f13():
+    RIPEMD160.new(b'x')
+
+def f14():
+    BLAKE2b.new(b'x')
+
+def f15():
+    BLAKE2s.new(b'x')
+
+def f16():
+    SHAKE128.new(b'x')
+
+def f17():
+    SHAKE256.new(b'x')
+
+def f18():
+    HMAC.new(key, msg, SHA256)
+
+def f19():
+    CMAC.new(key, ciphermod=AES)
+
+def f20():
+    Poly1305.new(key=key, cipher=AES)
+
+def f21():
+    keccak.new(digest_bits=256)
+
+def f22():
+    cSHAKE128.new()
+
+def f23():
+    cSHAKE256.new()

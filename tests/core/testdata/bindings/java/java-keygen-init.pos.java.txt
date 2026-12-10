@@ -1,0 +1,16 @@
+package fx;
+
+import java.security.KeyPairGenerator;
+import javax.crypto.KeyGenerator;
+
+public class Fixture {
+    void f1() throws Exception {
+        KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
+        g.initialize(2048);
+    }
+
+    void f2() throws Exception {
+        KeyGenerator k = KeyGenerator.getInstance("AES");
+        k.init(128);
+    }
+}

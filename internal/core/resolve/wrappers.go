@@ -1,0 +1,215 @@
+package resolve
+
+import (
+	"fmt"
+	"strings"
+
+	"encrypinv/internal/core/observe"
+)
+
+// declaredMatches reports whether a call symbol is the declared callee: equal,
+// or one is a dotted tail of the other (a declaration may give the module path
+// the call omits, or the reverse).
+func declaredMatches(decl, sym string) bool {
+	return sym == decl || strings.HasSuffix(sym, "."+decl) || strings.HasSuffix(decl, "."+sym)
+}
+
+// wrapperCall rewrites a call to a wrapper into the sink calls it stands for.
+// It returns false when the call is not a call to a wrapper; a call that
+// cannot be decided (a name several definitions share) is left as it is and a
+// note is recorded.
+func (f *fileCtx) wrapperCall(o observe.Observation) ([]observe.Observation, bool) {
+	r := f.r
+	var out []observe.Observation
+	for _, d := range r.opts.Declared {
+		if d.Lang == f.lang && declaredMatches(d.Call, o.Symbol) {
+			out = append(out, f.synthDeclared(o, d))
+		}
+	}
+	if len(out) > 0 {
+		r.nCalls.Add(1)
+		return out, true
+	}
+	var cands []*Def
+	for _, d := range r.match(f.lang, f.file, o.Symbol, o.Class) {
+		if d.File == f.file && d.Function == o.Function && d.Class == o.Class {
+			continue // a call from inside the definition itself
+		}
+		cands = append(cands, d)
+	}
+	var wrappers []*Def
+	for _, d := range cands {
+		if d.IsWrapper() {
+			wrappers = append(wrappers, d)
+		}
+	}
+	if len(wrappers) == 0 {
+		return nil, false
+	}
+	if len(cands) > 1 {
+		r.nAmbig.Add(1)
+		simple := len(wrappers) == len(cands)
+		for _, d := range wrappers {
+			if len(d.Sinks) != 1 {
+				simple = false
+			}
+		}
+		var names []string
+		for _, d := range cands {
+			kind := "not a wrapper"
+			if d.IsWrapper() {
+				kind = "a wrapper"
+			}
+			names = append(names, d.label()+" ("+kind+")")
+		}
+		if !simple {
+			f.notes = append(f.notes, Note{
+				File: o.File, Line: o.Line, Col: o.Col, Function: o.Function, Rule: RuleAmbiguousCallee,
+				Detail: fmt.Sprintf("the call %s may reach a wrapper of a sink, but the name belongs to several definitions: %s; not guessed",
+					o.Symbol, strings.Join(names, ", ")),
+			})
+			return nil, false
+		}
+		group := fmt.Sprintf("wrap:%s:%d:%d", o.File, o.Line, o.Col)
+		for _, d := range wrappers {
+			s := f.synth(o, d, d.Sinks[0])
+			s.Group = group
+			out = append(out, s)
+		}
+		r.nCalls.Add(1)
+		return out, true
+	}
+	d := wrappers[0]
+	for _, sc := range d.Sinks {
+		out = append(out, f.synth(o, d, sc))
+	}
+	r.nCalls.Add(1)
+	return out, true
+}
+
+func clipText(s string, n int) string {
+	if len(s) <= n {
+		return s
+	}
+	return s[:n] + "..."
+}
+
+// callArg finds the argument of the call o that feeds parameter p of the
+// wrapper definition d. ok is false when it cannot be told (a starred
+// argument in front, a parameter the call does not pass).
+func callArg(o observe.Observation, d *Def, pi int) (observe.Arg, string, bool) {
+	name := d.Params[pi]
+	for _, a := range o.Args {
+		if a.Name == name {
+			return a, "", true
+		}
+	}
+	shift := 0
+	if d.Lang == "python" && d.Method && len(d.Params) > 0 && (d.Params[0] == "self" || d.Params[0] == "cls") {
+		shift = 1
+		// Class.method(obj, ...) passes the receiver explicitly
+		if i := strings.LastIndexByte(o.Symbol, '.'); i > 0 && d.Class != "" && lastSegment(o.Symbol[:i]) == lastSegment(d.Class) {
+			shift = 0
+		}
+	}
+	idx := pi - shift
+	if idx < 0 {
+		return observe.Arg{}, "the parameter is the receiver", false
+	}
+	pos := 0
+	for _, a := range o.Args {
+		if a.Name != "" {
+			continue
+		}
+		if strings.HasPrefix(a.Value, "*") && a.Kind != observe.ArgLiteral {
+			return observe.Arg{}, "a starred argument comes before it", false
+		}
+		if pos == idx {
+			return a, "", true
+		}
+		pos++
+	}
+	return observe.Arg{}, "the call does not pass it (the definition's default is not followed)", false
+}
+
+// synth builds the sink call that the call o of wrapper d stands for.
+func (f *fileCtx) synth(o observe.Observation, d *Def, sc SinkCall) observe.Observation {
+	s := sc.Obs
+	s.File, s.Line, s.Col, s.Function, s.Class, s.Raw = o.File, o.Line, o.Col, o.Function, o.Class, o.Raw
+	s.Args = append([]observe.Arg(nil), sc.Obs.Args...)
+	var notes []string
+	for _, fl := range sc.Flows {
+		sinkArg := s.Args[fl.ArgIdx]
+		a, why, ok := callArg(o, d, fl.ParamIdx)
+		if !ok {
+			s.Args[fl.ArgIdx] = observe.Arg{Kind: observe.ArgUnknown, Value: d.Params[fl.ParamIdx], Name: sinkArg.Name}
+			notes = append(notes, fmt.Sprintf("parameter %q is not mapped onto the call: %s", d.Params[fl.ParamIdx], why))
+			continue
+		}
+		a.Name = sinkArg.Name
+		s.Args[fl.ArgIdx] = a
+		if n := f.secondHop(o, a); n != "" {
+			notes = append(notes, n)
+		}
+	}
+	s.MaxConfidence = capConf(s.MaxConfidence, "medium") // derived through a name match, not read at the call
+	s.Via = fmt.Sprintf("through wrapper %s, which passes its parameter to %s", d.label(), sc.Obs.Symbol)
+	if len(notes) > 0 {
+		s.Via += "; " + strings.Join(notes, "; ")
+	}
+	return s
+}
+
+// secondHop explains an unresolved argument that is itself a parameter of the
+// function the call sits in: a wrapper of a wrapper, which is not followed.
+func (f *fileCtx) secondHop(o observe.Observation, a observe.Arg) string {
+	if a.Kind != observe.ArgIdentifier || a.Resolved != "" || o.Function == "" {
+		return ""
+	}
+	def, ok := f.defs[o.Function+"\x00"+o.Class]
+	if !ok {
+		return ""
+	}
+	for _, p := range def.Args {
+		if p.Value == a.Value {
+			return fmt.Sprintf("%s is a parameter of %s, so this would be a second wrapper hop: deeper chains are not followed", a.Value, o.Function)
+		}
+	}
+	return ""
+}
+
+// synthDeclared builds the sink call a declared wrapper stands for.
+func (f *fileCtx) synthDeclared(o observe.Observation, d DeclaredWrapper) observe.Observation {
+	s := observe.Observation{
+		Kind: observe.KindCall, Lang: o.Lang, File: o.File, Line: o.Line, Col: o.Col,
+		Function: o.Function, Class: o.Class, Symbol: d.Sink, Raw: o.Raw,
+	}
+	var pos []observe.Arg
+	for _, a := range o.Args {
+		if a.Name == "" {
+			pos = append(pos, a)
+		}
+	}
+	for _, ci := range d.Args {
+		switch {
+		case ci < 0:
+			s.Args = append(s.Args, observe.Arg{Kind: observe.ArgUnknown, Value: "(not passed)"})
+		case ci < len(pos):
+			s.Args = append(s.Args, pos[ci])
+		default:
+			s.Args = append(s.Args, observe.Arg{Kind: observe.ArgUnknown, Value: fmt.Sprintf("(argument %d is not passed)", ci)})
+		}
+	}
+	s.MaxConfidence = "medium"
+	s.Via = fmt.Sprintf("through the wrapper %s declared in %s, which passes its arguments to %s", d.Call, d.Source, d.Sink)
+	return s
+}
+
+// capConf returns the weaker of two confidence caps ("" means no cap).
+func capConf(cur, limit string) string {
+	rank := map[string]int{"": 3, "high": 2, "medium": 1, "low": 0}
+	if rank[limit] < rank[cur] {
+		return limit
+	}
+	return cur
+}

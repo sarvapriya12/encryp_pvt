@@ -1,0 +1,13 @@
+# Third-party notices
+
+`encryp-inv` is licensed under Apache-2.0 (see `LICENSE`). Release binaries also contain:
+
+| Component | Version | Licence | Text |
+|---|---|---|---|
+| Go standard library and runtime | the toolchain that built the binary | BSD-3-Clause | `third_party_notices/go-LICENSE.txt` |
+| github.com/odvcencio/gotreesitter | v0.59.0 | MIT | `third_party_notices/gotreesitter-LICENSE.txt` |
+| tree-sitter grammars vendored by gotreesitter | pinned by gotreesitter | mostly MIT, see list | `third_party_notices/gotreesitter-grammar-notices.txt` |
+
+gotreesitter is linked only in builds with the tag `gotreesitter_no_copyleft`, which is the tag release builds use. The tag leaves out the grammars with GPL-3.0 and MPL-2.0 upstream licences that the notice file lists. Do not build releases with gotreesitter imported without this tag (see `docs/decisions/0001-parser.md`).
+
+The CycloneDX and SARIF schema copies in `docs/third_party/` are used by tests only and are not part of the binary; see `docs/third_party/PROVENANCE.md`.

@@ -1,0 +1,10 @@
+from cryptography.hazmat.primitives.asymmetric import padding
+
+def f1():
+    padding.OAEP(mgf=m, algorithm=h, label=None)
+
+def f2():
+    padding.PSS(m, 32)
+
+def f3():
+    padding.PKCS1v15()

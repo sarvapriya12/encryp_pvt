@@ -1,0 +1,42 @@
+package fixture
+
+import (
+	"crypto/ed25519"
+	"crypto/ecdsa"
+	ed448 "example.com/ed448"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	s, _ := ecdsa.SignASN1(r, priv, h)
+}
+
+func f2() {
+	k := ed448.NewKeyFromSeed(seed)
+}
+
+func f3() {
+	lookalike.GenerateKey(r)
+}
+
+func f4() {
+	lookalike.Sign(priv, m)
+}
+
+func f5() {
+	lookalike.Verify(pub, m, sig)
+}
+
+func f6() {
+	lookalike.VerifyWithOptions(pub, m, sig, opts)
+}
+
+func f7() {
+	lookalike.NewKeyFromSeed(seed)
+}
+
+func f8() {
+	// pub, priv, _ := ed25519.GenerateKey(r)
+	GenerateKey := 1
+	_ = "pub, priv, _ := ed25519.GenerateKey(r)"
+}

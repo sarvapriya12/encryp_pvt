@@ -1,0 +1,44 @@
+# Binding data: schema gaps, conventions and unconfirmed facts
+
+Written by the bindings step (stage 06, step 1 and 6). The loader was not changed. Where the schema cannot say something, the closest honest binding was written or the idiom was left out and is listed here.
+
+## Conventions the engine must follow
+
+- `library` is the Go import path, the Python distribution or stdlib module (`hashlib`, `cryptography`, `pycrypto`, `pycryptodome`, `pycryptodomex`, ...) or the Java package. `symbol` is exactly what the stage 05 readers emit. Lookup: `BindingsFor(lang, library, symbol)` with an empty library returns every library's binding for that symbol.
+- **Same symbol, several libraries.** `Crypto.Cipher.AES.new` is bound twice (`pycrypto`, `pycryptodome`); `Cryptodome.*` is a third library (`pycryptodomex`). An empty library filter returns both `Crypto.*` candidates. The engine must pick the library from the dependency observations (`requirements.txt`, `pyproject`) or report ambiguous with both candidates. Modern-only APIs (`ChaCha20`, `SHA3_*`, `scrypt`, ...) exist only under `pycryptodome`/`pycryptodomex`.
+- **Evidence is not a binding field.** A call observation is `called`; an import observation is `mentioned`. The Go import bindings (symbol = import path) exist for that. For Python and Java a from-import of a bound name has the same symbol as the call, so the same binding serves both.
+- **Go composite literals.** `tls.Config{MinVersion: ...}` yields a call and a config-key observation; the bindings use the config-key symbol `crypto/tls.Config.MinVersion` and read its `Value` as argument 0. Match on one, not both.
+- **Java wildcard imports.** The reader leaves `Cipher.getInstance` unqualified after `import javax.crypto.*;`. All Java symbols are the qualified names. The engine has to try each wildcard import prefix plus the written name. Same for `java.lang` names (`Math.random` has its own unqualified binding).
+- **Roles are defaults where the API does not decide.** Key generation (RSA, EC, Ed25519), curve constructors, protocol versions and `SecretKeySpec` carry a default role; the schema has no protocol/config role and no "unknown" role. Protocol bindings use `encrypt`.
+- `transformation` parse: `DESede/CBC/PKCS5Padding` does not resolve as a whole name; the tests decompose it on `/` and resolve the first part (3DES). A first part that resolves with a bad padding (`AES/GCM/NoPaddingX`) therefore also gives AES; the engine should check the remaining parts before reporting resolved.
+- Identifier arguments (`ssl.PROTOCOL_TLSv1`, `tls.VersionTLS10`) resolve through names already in the data (`ssl.protocol-tlsv1`, `tls.versiontls10`). `ssl.PROTOCOL_SSLv3` and `ssl.PROTOCOL_TLS_CLIENT` are not registered, so they stay unresolved (data gap in stage 01 entities; no name was added here).
+
+## Schema gaps (capability missing, binding is the closest honest one or left out)
+
+1. **Keyword arguments.** `ParamRule`/`ArgRef` take a positional index only. `rsa.generate_private_key(key_size=2048)`, `jwt.encode(algorithm="HS256")` in a different order, `hashlib.scrypt(n=..., r=..., p=...)` (keyword-only) cannot be read by name. Bindings use the documented positional index and say so in `notes`. Needed: `name` (keyword) on `ArgRef` and `ParamRule`.
+2. **Param-only bindings (no entity).** `KeyPairGenerator.initialize(1024)`, `KeyGenerator.init(128)`, `PBEKeySpec(pw, salt, iterations, keyLength)`, `Cipher.init`, `Signature.initSign` carry parameters but name no algorithm; a binding needs `entity` or `entity_from`. They were left out. The corpus case `java-rsa-1024` (key size on a separate line from `getInstance("RSA")`) needs this plus receiver correlation in the engine.
+3. **Several entities for one symbol.** `cryptography ... padding.PKCS1v15` serves encryption and signatures; `Signature.getInstance("ECDSA")` is ambiguous; `ec.generate_private_key` may be ECDSA or ECDH. One entity per binding was written (RSAES-PKCS1-v1_5, ECC) with a note. Needed: a candidate list or a role decided by the consuming call.
+4. **Function-valued and constant arguments.** `hmac.New(sha256.New, key)`, `pbkdf2.Key(..., sha1.New)`, `hmac.new(k, m, hashlib.sha256)`, `rsa.SignPKCS1v15(r, k, crypto.SHA256, h)`, `AES.new(key, AES.MODE_ECB)` pass the algorithm as an identifier. The `hash` and `mode` param rules exist but cannot resolve (no names such as `crypto/sha256.New` or `AES.MODE_ECB` in the data). The nested call (`sha256.New()`, `hashes.SHA256()`) is a separate observation that does resolve. Possible fix is data (names on the hash and mode entities) or an engine rule.
+5. **List-valued arguments.** `jwt.decode(token, key, algorithms=["HS256"])`, `SSLSocket.setEnabledProtocols(new String[]{"TLSv1"})`, `CryptContext(schemes=[...])`: the schema has no way to read one element of a list. `jwt.decode` is not bound.
+6. **Absent argument / default value.** `jwt.encode(payload, key)` means HS256, `Cipher.getInstance("AES")` means a provider default mode, `ssl.SSLContext()` means PROTOCOL_TLS. Nothing says what an omitted argument stands for.
+7. **Missing-crypto signals are not expressible.** `InsecureSkipVerify: true`, `ssl.CERT_NONE`, `check_hostname = False`, `ssl._create_unverified_context`, an allow-all `HostnameVerifier`, a trust-all `X509TrustManager`, `jwt.decode(..., options={"verify_signature": False})`. A binding needs an entity; `signals.json` has only free-text indicators. None is bound.
+8. **Assignments on locals.** `cfg.MinVersion = tls.VersionTLS10` is a config-key whose symbol is not import-qualified (the reader has no types), so no symbol can be bound.
+9. **Bytes-valued sizes.** `cipher.NewGCMWithTagSize(b, 12)` is in bytes; there is no `tag-bytes` kind. No param rule written. AES key size is `len(key)` and not a literal, so `aes.NewCipher` has no key-bits rule.
+10. **Variable-size digests.** BouncyCastle `SHA3Digest(256)`, `SHAKEDigest(128)`, `KeccakDigest(256)`, `SHA512tDigest(256)`: the size is an argument but no param kind maps bits to a different entity (`SHA3-256` vs `SHA3-512`). `SHA3Digest` is bound to the family `SHA-3`; the others are left out (`SHA512tDigest` is the near-miss negative).
+11. **A symbol match does not prove the library is imported.** A local variable named `cryptography` followed by `cryptography.hazmat.primitives.hashes.SHA256()` reads, as written, exactly like the bound symbol (no import, so nothing is qualified). The engine must require an import observation for the library root, or the binding lookup alone gives a false positive.
+
+## Libraries and idioms not covered (no entity, or out of scope)
+
+crypt(3) schemes in passlib (`md5_crypt`, `sha256_crypt`, `sha512_crypt`, `des_crypt`), `bcrypt.kdf` (bcrypt_pbkdf, a different KDF), `cryptography` ConcatKDF, X963KDF, `AESSIV`, SECT curves, `SECP192R1`; PyCryptodome `CAST`, `Salsa20`, `DSS`; Go `nacl/box`, `nacl/secretbox`, `x/crypto/ssh`, `crypto/subtle` (not a primitive), `x509` signature-algorithm constants; Java `PBEKeySpec`, `ThreadLocalRandom`, `KeyStore`, `HostnameVerifier`, `TrustManager`, `AlgorithmParameters`; BouncyCastle `SHAKEDigest`, `KeccakDigest`, KMAC, Twofish, Serpent, CAST5, IDEA, SEED (no entities), PQC classes outside `crypto.generators` / `crypto.signers` (the older `org.bouncycastle.pqc.crypto.crystals.*` names were not checked).
+
+## New entities (`data/knowledge/entities/library-bindings-extra.json`)
+
+`XChaCha20-Poly1305` (child of ChaCha20-Poly1305; draft source flagged verify), `Fernet` (spec source flagged verify), `Keccak-512` (Keccak Team source flagged verify, same as Keccak-256), `PBKDF2-HMAC-SHA-1|224|256|384|512` (children of PBKDF2, JCA names `PBKDF2WithHmacSHA*`, from the Java Standard Names page). No existing alias or name was changed and `Normalize` is untouched.
+
+## Facts flagged `verify`
+
+A binding source is flagged `verify` when the page was not read in primary form: the Java class pages other than `Cipher`, `Math` and `Random` (algorithm names were read in Standard Names), `docs.python.org` `random` and `os`, cryptography DSA/Ed25519/X25519/CMAC/keywrap pages, PyCryptodome `Crypto.Random`, PyPI/API pages for the legacy `pycrypto` (the API frameset did not load), the Passlib scheme method names, python-jose, `crypto/x509`, `x/crypto/blake2s`, and the Bouncy Castle `crypto.encodings` and `jce.provider` class names (written from memory). Counts: Go 9, Python 84, Java 22 bindings carry at least one flagged source. Also unconfirmed: `CFB8` mapped to the `CFB` entity, `SICBlockCipher` as CTR, `AESOCB3` as the `OCB` entity.
+
+## Observed data gaps in existing entities
+
+`ssl.PROTOCOL_SSLv3` is not a registered name of SSL-3.0; `Signature.getInstance("ECDSA")` resolves to ECDSA although the Java page says the bare name is ambiguous; `SHA1PRNG` and the other SecureRandom algorithm names are not entities (the binding uses the `Java-SecureRandom` class entity).

@@ -1,0 +1,32 @@
+from Crypto.PublicKey import DSA, ElGamal, RSA
+import lookalike
+
+def f1():
+    RSA.generate_key(2048)
+
+def f2():
+    DSS.generate(2048)
+
+def f3():
+    lookalike.generate(x)
+
+def f4():
+    lookalike.construct(x)
+
+def f5():
+    lookalike.generate(x)
+
+def f6():
+    lookalike.generate(x)
+
+def f7():
+    lookalike.importKey(x)
+
+def f8():
+    # RSA.generate(2048)
+
+def f9():
+    generate = 1
+
+def f10():
+    x = 'RSA.generate(2048)'

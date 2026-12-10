@@ -1,0 +1,29 @@
+package fixture
+
+import (
+	"crypto/mlkem"
+)
+
+func f1() {
+	k, _ := mlkem.GenerateKey768()
+}
+
+func f2() {
+	k, _ := mlkem.GenerateKey1024()
+}
+
+func f3() {
+	k, _ := mlkem.NewDecapsulationKey768(seed)
+}
+
+func f4() {
+	k, _ := mlkem.NewDecapsulationKey1024(seed)
+}
+
+func f5() {
+	k, _ := mlkem.NewEncapsulationKey768(b)
+}
+
+func f6() {
+	k, _ := mlkem.NewEncapsulationKey1024(b)
+}

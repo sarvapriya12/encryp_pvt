@@ -1,0 +1,1270 @@
+{
+ "schema_version": 1,
+ "entities": [
+  {
+   "id": "IDEA",
+   "type": "block-cipher",
+   "status": [
+    "deprecated"
+   ],
+   "key_bits": [
+    128
+   ],
+   "notes": "RFC 5469: no longer recommended for general use in TLS. 64-bit block.",
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "RFC 5469: DES and IDEA Cipher Suites for TLS",
+     "url": "https://www.rfc-editor.org/rfc/rfc5469",
+     "accessed": "2026-12-10"
+    },
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-IDEA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-IDEA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM2",
+   "type": "public-key",
+   "notes": "Chinese national elliptic-curve signature and encryption algorithms.",
+   "quantum": "shor-vulnerable",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_PKEY-SM2",
+     "url": "https://docs.openssl.org/master/man7/EVP_PKEY-SM2/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "BIKE",
+   "type": "kem",
+   "names": {
+    "other": [
+     "bikel1",
+     "bikel3",
+     "bikel5"
+    ]
+   },
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Composite-ML-DSA",
+   "type": "signature",
+   "status": [
+    "draft"
+   ],
+   "notes": "ML-DSA combined with a classical signature; the .NET class name does not say which pair.",
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "Microsoft Learn: CompositeMLDsa",
+     "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.compositemldsa",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "ARIA-CBC",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aria-128-cbc"
+    ],
+    "192": [
+     "aria-192-cbc"
+    ],
+    "256": [
+     "aria-256-cbc"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-ARIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-ARIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "ARIA-CTR",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aria-128-ctr"
+    ],
+    "192": [
+     "aria-192-ctr"
+    ],
+    "256": [
+     "aria-256-ctr"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-ARIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-ARIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "ARIA-ECB",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aria-128-ecb"
+    ],
+    "192": [
+     "aria-192-ecb"
+    ],
+    "256": [
+     "aria-256-ecb"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-ARIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-ARIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "ARIA-OFB",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aria-128-ofb"
+    ],
+    "192": [
+     "aria-192-ofb"
+    ],
+    "256": [
+     "aria-256-ofb"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-ARIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-ARIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "ARIA-CCM",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aria-128-ccm"
+    ],
+    "192": [
+     "aria-192-ccm"
+    ],
+    "256": [
+     "aria-256-ccm"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-ARIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-ARIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "ARIA-GCM",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aria-128-gcm"
+    ],
+    "192": [
+     "aria-192-gcm"
+    ],
+    "256": [
+     "aria-256-gcm"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-ARIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-ARIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "ARIA-CFB",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aria-128-cfb",
+     "aria-128-cfb1",
+     "aria-128-cfb8"
+    ],
+    "192": [
+     "aria-192-cfb",
+     "aria-192-cfb1",
+     "aria-192-cfb8"
+    ],
+    "256": [
+     "aria-256-cfb",
+     "aria-256-cfb1",
+     "aria-256-cfb8"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-ARIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-ARIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Camellia-CBC",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "camellia-128-cbc"
+    ],
+    "192": [
+     "camellia-192-cbc"
+    ],
+    "256": [
+     "camellia-256-cbc"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-CAMELLIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-CAMELLIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Camellia-CTR",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "camellia-128-ctr"
+    ],
+    "192": [
+     "camellia-192-ctr"
+    ],
+    "256": [
+     "camellia-256-ctr"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-CAMELLIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-CAMELLIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Camellia-ECB",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "camellia-128-ecb"
+    ],
+    "192": [
+     "camellia-192-ecb"
+    ],
+    "256": [
+     "camellia-256-ecb"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-CAMELLIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-CAMELLIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Camellia-OFB",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "camellia-128-ofb"
+    ],
+    "192": [
+     "camellia-192-ofb"
+    ],
+    "256": [
+     "camellia-256-ofb"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-CAMELLIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-CAMELLIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Camellia-CFB",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "camellia-128-cfb",
+     "camellia-128-cfb1",
+     "camellia-128-cfb8"
+    ],
+    "192": [
+     "camellia-192-cfb",
+     "camellia-192-cfb1",
+     "camellia-192-cfb8"
+    ],
+    "256": [
+     "camellia-256-cfb",
+     "camellia-256-cfb1",
+     "camellia-256-cfb8"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-CAMELLIA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-CAMELLIA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-CBC",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-CBC"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-CTR",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-CTR"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-ECB",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-ECB"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-GCM",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-GCM"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-CCM",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-CCM"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-XTS",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-XTS"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-OFB",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-OFB",
+    "SM4-OFB128"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SM4-CFB",
+   "type": "composite-cipher",
+   "aliases": [
+    "SM4-CFB",
+    "SM4-CFB128"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-SM4 algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-SM4/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "IDEA-ECB",
+   "type": "composite-cipher",
+   "aliases": [
+    "IDEA-ECB"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-IDEA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-IDEA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "IDEA-CBC",
+   "type": "composite-cipher",
+   "aliases": [
+    "IDEA-CBC"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-IDEA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-IDEA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "IDEA-OFB",
+   "type": "composite-cipher",
+   "aliases": [
+    "IDEA-OFB",
+    "IDEA-OFB64"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-IDEA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-IDEA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "IDEA-CFB",
+   "type": "composite-cipher",
+   "aliases": [
+    "IDEA-CFB",
+    "IDEA-CFB64"
+   ],
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-IDEA algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-IDEA/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "AES-OCB",
+   "type": "composite-cipher",
+   "sized_names": {
+    "128": [
+     "aes-128-ocb"
+    ],
+    "192": [
+     "aes-192-ocb"
+    ],
+    "256": [
+     "aes-256-ocb"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-AES algorithm names",
+     "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-AES/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "mlkem768nistp256-sha256",
+   "type": "composite-kem",
+   "names": {
+    "ssh": [
+     "mlkem768nistp256-sha256"
+    ]
+   },
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "RFC 10042: PQ/T Hybrid Key Exchange with ML-KEM for SSH",
+     "url": "https://www.rfc-editor.org/rfc/rfc10042",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "mlkem1024nistp384-sha384",
+   "type": "composite-kem",
+   "names": {
+    "ssh": [
+     "mlkem1024nistp384-sha384"
+    ]
+   },
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "RFC 10042: PQ/T Hybrid Key Exchange with ML-KEM for SSH",
+     "url": "https://www.rfc-editor.org/rfc/rfc10042",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "SecP256r1MLKEM512",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x25519_mlkem512",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "bp256_mlkem512",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p384_mlkem768",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x448_mlkem768",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "bp384_mlkem768",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p521_mlkem1024",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "bp512_mlkem1024",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p256_frodo640aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p256_efrodo640aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p256_frodo640shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p256_efrodo640shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x25519_frodo640aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x25519_efrodo640aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x25519_frodo640shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x25519_efrodo640shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p384_frodo976aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p384_efrodo976aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p384_frodo976shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p384_efrodo976shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x448_frodo976aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x448_efrodo976aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x448_frodo976shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x448_efrodo976shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p521_frodo1344aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p521_efrodo1344aes",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p521_frodo1344shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p521_efrodo1344shake",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p256_bikel1",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p256_hqc1",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x25519_bikel1",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x25519_hqc1",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p384_bikel3",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p384_hqc3",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x448_bikel3",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "x448_hqc3",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p521_bikel5",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "p521_hqc5",
+   "type": "composite-kem",
+   "status": [
+    "experimental"
+   ],
+   "quantum": "pq-safe",
+   "sources": [
+    {
+     "title": "oqs-provider ALGORITHMS.md: TLS group names",
+     "url": "https://raw.githubusercontent.com/open-quantum-safe/oqs-provider/main/ALGORITHMS.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "PBE",
+   "type": "kdf",
+   "aliases": [
+    "password-based-derivation"
+   ],
+   "quantum": "grover-reduced",
+   "notes": "Parameters of a password-based derivation where the call does not name the scheme.",
+   "sources": [
+    {
+     "title": "Java SE 17 API: PBEKeySpec and PBEParameterSpec",
+     "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/spec/PBEKeySpec.html",
+     "accessed": "2026-12-10"
+    },
+    {
+     "title": "NIST SP 800-132: Recommendation for Password-Based Key Derivation (section 5.2)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+package fx;
+
+import java.security.SecureRandom;
+import java.util.Random;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        SecureRandom r = new SecureRandom();
+    }
+
+    void f2() throws Exception {
+        SecureRandom r = SecureRandom.getInstance("SHA1PRNG");
+    }
+
+    void f3() throws Exception {
+        SecureRandom r = SecureRandom.getInstanceStrong();
+    }
+
+    void f4() throws Exception {
+        Random r = new Random();
+    }
+
+    void f5() throws Exception {
+        double d = Math.random();
+    }
+
+    void f6() throws Exception {
+        double d = java.lang.Math.random();
+    }
+
+}

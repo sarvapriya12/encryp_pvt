@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "id": "DES",
+      "type": "block-cipher",
+      "names": {
+        "jca": ["DES"],
+        "dotnet": ["System.Security.Cryptography.DES"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_DES_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["broken", "withdrawn"],
+      "security_bits": 56,
+      "notes": "56-bit key (FIPS 46-3). The standard was withdrawn on 19 May 2005. 64-bit block.",
+      "sources": [
+        {
+          "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "FIPS 46-3: Data Encryption Standard (DES), page read for scope only",
+          "url": "https://csrc.nist.gov/pubs/fips/46-3/final",
+          "accessed": "2026-12-10"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"},
+        {"title": "FIPS 46-3 Data Encryption Standard: 56 random key bits", "url": "https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf", "accessed": "2026-12-10"},
+        {"title": "BSI TR-02102-1 version 2026-01, section 1.1: block ciphers narrower than 128 bits are not recommended", "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "3DES",
+      "type": "block-cipher",
+      "aliases": ["TripleDES", "Triple-DES", "3-DES", "TDEA", "TDES", "DES3", "DES-EDE3", "3DES-EDE", "DESede3"],
+      "names": {
+        "ssh": ["3des-cbc"],
+        "jca": ["DESede"],
+        "dotnet": ["System.Security.Cryptography.TripleDES"],
+        "openssl": ["DES-EDE3"]
+      },
+      "oids": ["1.2.840.113549.3.7"],
+      "scoped_names": {
+        "cng": ["BCRYPT_3DES_ALGORITHM", "BCRYPT_3DES_112_ALGORITHM", "3DES_112"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["deprecated", "withdrawn"],
+      "security_bits": 112,
+      "notes": "SP 800-67 Rev. 2 was withdrawn 2024-01-01: TDEA is no longer an approved block cipher; decryption of already-protected data remains allowed (withdrawal notice).",
+      "sources": [
+        {"title": "RFC 4253 section 6.3: SSH encryption algorithm names", "url": "https://www.rfc-editor.org/rfc/rfc4253", "accessed": "2026-12-10"},
+        {
+          "title": "NIST SP 800-67 Rev. 2 (withdrawn 2024-01-01): Triple Data Encryption Algorithm (TDEA) Block Cipher",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-67r2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: General",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RC2",
+      "type": "block-cipher",
+      "names": {
+        "jca": ["RC2"],
+        "dotnet": ["System.Security.Cryptography.RC2"],
+        "rustcrypto": ["rc2"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_RC2_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["legacy"],
+      "notes": "Variable effective key length and a 64-bit block (RFC 2268). Legacy: BSI does not recommend block ciphers narrower than 128 bits.",
+      "sources": [
+        {"title": "RFC 2268: A Description of the RC2(r) Encryption Algorithm", "url": "https://www.rfc-editor.org/rfc/rfc2268", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"},
+        {"title": "BSI TR-02102-1 version 2026-01, section 1.1: block ciphers narrower than 128 bits are not recommended", "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "RC4",
+      "type": "stream-cipher",
+      "aliases": ["ARCFOUR", "ARC4"],
+      "names": {
+        "ssh": ["arcfour", "arcfour128", "arcfour256"],
+        "jca": ["ARCFOUR", "RC4"],
+        "openssl": ["RC4"],
+        "go": ["crypto/rc4"]
+      },
+      "scoped_names": {
+        "cng": ["BCRYPT_RC4_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["broken", "prohibited-in-tls"],
+      "notes": "RFC 7465 prohibits RC4 cipher suites in TLS and cites practical attacks on the keystream.",
+      "sources": [
+        {"title": "RFC 4253 section 6.3: SSH encryption algorithm names", "url": "https://www.rfc-editor.org/rfc/rfc4253", "accessed": "2026-12-10"},
+        {"title": "RFC 4345: arcfour modes for SSH", "url": "https://www.rfc-editor.org/rfc/rfc4345", "accessed": "2026-12-10"},
+        {"title": "RFC 7465: Prohibiting RC4 Cipher Suites", "url": "https://www.rfc-editor.org/rfc/rfc7465", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Blowfish",
+      "type": "block-cipher",
+      "names": {
+        "ssh": ["blowfish-cbc"],
+        "jca": ["Blowfish"],
+        "rustcrypto": ["blowfish"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["legacy"],
+      "notes": "64-bit block. Legacy: BSI does not recommend block ciphers narrower than 128 bits.",
+      "sources": [
+        {"title": "RFC 4253 section 6.3: SSH encryption algorithm names", "url": "https://www.rfc-editor.org/rfc/rfc4253", "accessed": "2026-12-10"},
+        {
+          "title": "Schneier: Description of a New Variable-Length Key, 64-Bit Block Cipher (Blowfish)",
+          "url": "https://www.schneier.com/academic/archives/1994/09/description_of_a_new.html",
+          "accessed": "2026-12-09"
+        },
+        {"title": "BSI TR-02102-1 version 2026-01, section 1.1: block ciphers narrower than 128 bits are not recommended", "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "XOR-cipher",
+      "type": "stream-cipher",
+      "aliases": ["XOR-repeating-key", "repeating-key-XOR", "Vigenere-XOR", "XOR-obfuscation"],
+      "quantum": "not-applicable",
+      "status": ["insecure-by-design"],
+      "notes": "Home-made XOR with a repeating key: obfuscation, not encryption.",
+      "sources": [
+        {"title": "Wikipedia: XOR cipher (secondary source)", "url": "https://en.wikipedia.org/wiki/XOR_cipher", "accessed": "2026-12-09", "verify": true}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "MD2",
+      "type": "hash",
+      "names": {
+        "jca": ["MD2"]
+      },
+      "oids": ["1.2.840.113549.2.2"],
+      "scoped_names": {
+        "cng": ["BCRYPT_MD2_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["broken"],
+      "output_bits": 128,
+      "notes": "RFC 6149 moved MD2 to Historic status: it has been shown not to be collision-free.",
+      "sources": [
+        {"title": "RFC 1319: The MD2 Message-Digest Algorithm", "url": "https://www.rfc-editor.org/rfc/rfc1319", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"},
+        {"title": "RFC 6149: MD2 to Historic Status", "url": "https://www.rfc-editor.org/rfc/rfc6149", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "MD4",
+      "type": "hash",
+      "names": {
+        "openssl": ["MD4"]
+      },
+      "oids": ["1.2.840.113549.2.4"],
+      "scoped_names": {
+        "cng": ["BCRYPT_MD4_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["broken-collision", "broken"],
+      "output_bits": 128,
+      "notes": "RFC 6150 moved MD4 to Historic status; practical collision attacks are known.",
+      "sources": [
+        {"title": "RFC 1320: The MD4 Message-Digest Algorithm", "url": "https://www.rfc-editor.org/rfc/rfc1320", "accessed": "2026-12-09"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"},
+        {"title": "RFC 6150: MD4 to Historic Status", "url": "https://www.rfc-editor.org/rfc/rfc6150", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "MD5",
+      "type": "hash",
+      "aliases": ["MD-5"],
+      "names": {
+        "jca": ["MD5"],
+        "hashlib": ["md5"],
+        "openssl": ["MD5", "md5"],
+        "go": ["crypto/md5", "crypto/md5.New"],
+        "node": ["md5"],
+        "dotnet": ["System.Security.Cryptography.MD5", "System.Security.Cryptography.HashAlgorithmName.MD5", "HashAlgorithmName.MD5"],
+        "rustcrypto": ["md-5"]
+      },
+      "oids": ["1.2.840.113549.2.5"],
+      "scoped_names": {
+        "cng": ["BCRYPT_MD5_ALGORITHM"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["broken-collision"],
+      "security_bits": 0,
+      "output_bits": 128,
+      "notes": "RFC 6151: collision attacks are practical; do not use where collision resistance matters.",
+      "sources": [
+        {"title": ".NET HashAlgorithmName properties", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.hashalgorithmname", "accessed": "2026-12-10"},
+        {
+          "title": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+          "url": "https://www.rfc-editor.org/rfc/rfc6151",
+          "accessed": "2026-12-09"
+        },
+        {"title": "RFC 1321: The MD5 Message-Digest Algorithm", "url": "https://www.rfc-editor.org/rfc/rfc1321", "accessed": "2026-12-09"},
+        {"title": "Go 1.26.7 standard library source, func New in crypto/md5", "url": "https://pkg.go.dev/crypto/md5", "accessed": "2026-12-10"},
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "HMAC-MD5",
+      "type": "mac",
+      "names": {
+        "jca": ["HmacMD5"],
+        "ssh": ["hmac-md5", "hmac-md5-etm@openssh.com"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["legacy"],
+      "notes": "RFC 6151: no collision attack on HMAC-MD5 is known, but MD5 should not be used in new protocols. A different entity from MD5.",
+      "sources": [
+        {"title": "OpenBSD sshd_config(5), MACs", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
+        {
+          "title": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+          "url": "https://www.rfc-editor.org/rfc/rfc6151",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Dual_EC_DRBG",
+      "type": "rng",
+      "aliases": ["Dual-EC-DRBG", "DUAL_EC_DRBG", "Dual-EC"],
+      "scoped_names": {
+        "cng": ["BCRYPT_RNG_DUAL_EC_ALGORITHM", "DUALECRNG"]
+      },
+      "quantum": "not-applicable",
+      "status": ["backdoored", "withdrawn"],
+      "notes": "Removed from SP 800-90A Rev. 1; SP 800-131A Rev. 2 lists it as disallowed. 'backdoored' reflects the documented possibility of a trapdoor in the standard's constants (secondary reporting); see open questions.",
+      "sources": [
+        {
+          "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+          "accessed": "2026-12-09"
+        },
+        {
+          "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf",
+          "accessed": "2026-12-09"
+        },
+        {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"},
+        {"title": "NIST: removal of Dual_EC_DRBG from SP 800-90A (21 April 2014); the page does not use the word backdoor", "url": "https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-random-number-generator-recommendations", "accessed": "2026-12-10"}
+      ],
+      "verify": true,
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "MT19937",
+      "type": "rng",
+      "aliases": ["Mersenne-Twister", "Mersenne-Twister-PRNG", "MT"],
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "Python's random module uses the Mersenne Twister and is 'completely unsuitable for cryptographic purposes' (Python docs).",
+      "sources": [
+        {"title": "Python docs: random (Mersenne Twister)", "url": "https://docs.python.org/3/library/random.html", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "math/rand",
+      "type": "rng",
+      "aliases": ["Go-math-rand", "math/rand-PRNG"],
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "Go docs: 'should not be used for security-sensitive work'.",
+      "sources": [
+        {"title": "Go package math/rand", "url": "https://pkg.go.dev/math/rand", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "Math.random",
+      "type": "rng",
+      "aliases": ["JavaScript-Math.random", "Math.random-PRNG"],
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "MDN: does not provide cryptographically secure random numbers.",
+      "sources": [
+        {
+          "title": "MDN: Math.random()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "System.Random",
+      "type": "rng",
+      "aliases": ["dotnet-System.Random", "System.Random-PRNG"],
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "Microsoft Learn: use RandomNumberGenerator for cryptographically secure values.",
+      "sources": [
+        {"title": "Microsoft Learn: System.Random", "url": "https://learn.microsoft.com/en-us/dotnet/api/system.random", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "SmallRng",
+      "type": "rng",
+      "aliases": ["rand::SmallRng", "SmallRng-PRNG"],
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "rand crate docs: non-cryptographic, output is easy to predict.",
+      "sources": [
+        {"title": "rand crate docs: SmallRng", "url": "https://docs.rs/rand/latest/rand/rngs/struct.SmallRng.html", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "libc-rand",
+      "type": "rng",
+      "aliases": ["rand()", "srand", "libc-rand-PRNG", "C-rand"],
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "C library rand(). The Linux man page says not to use it in portable applications when good randomness is needed; the C standard makes no security promise.",
+      "sources": [
+        {"title": "Linux man-pages: rand(3)", "url": "https://man7.org/linux/man-pages/man3/rand.3.html", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "LCG",
+      "type": "rng",
+      "aliases": ["Linear-Congruential-Generator", "LCG-PRNG", "linear-congruential"],
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "Linear congruential generators are predictable from a few outputs.",
+      "sources": [
+        {
+          "title": "Wikipedia: Linear congruential generator (secondary source)",
+          "url": "https://en.wikipedia.org/wiki/Linear_congruential_generator",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "PBKDF1",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "status": ["legacy"],
+      "notes": "RFC 8018 section 5: included only for compatibility with existing applications and not recommended for new ones.",
+      "sources": [
+        {
+          "title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8018",
+          "accessed": "2026-12-09"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "EVP_BytesToKey",
+      "type": "kdf",
+      "aliases": ["EVP-BytesToKey"],
+      "quantum": "grover-reduced",
+      "status": ["legacy"],
+      "notes": "OpenSSL's legacy password-to-key function (single MD5 pass by default in command-line tools). Weakness claim not re-read.",
+      "sources": [
+        {"title": "OpenSSL 3.0 docs: EVP_BytesToKey", "url": "https://docs.openssl.org/3.0/man3/EVP_BytesToKey/", "accessed": "2026-12-09"}
+      ],
+      "verify": true,
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "JWS-none",
+      "type": "signature",
+      "aliases": ["JWT-alg-none", "unsecured-JWS"],
+      "scoped_names": {
+        "jose": ["none"]
+      },
+      "quantum": "not-applicable",
+      "status": ["insecure-by-design"],
+      "notes": "RFC 7518 section 3.6: the 'none' algorithm means an unsecured JWS (no signature). Accepting it where a signature is expected lets anyone forge tokens.",
+      "sources": [
+        {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"}
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

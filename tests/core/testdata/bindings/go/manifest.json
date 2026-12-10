@@ -1,0 +1,1097 @@
+{
+ "schema": 1,
+ "language": "go",
+ "groups": [
+  {
+   "id": "go-md5-sha1",
+   "title": "crypto/md5 and crypto/sha1",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-md5-Sum",
+    "go-crypto-md5-New",
+    "go-crypto-sha1-Sum",
+    "go-crypto-sha1-New"
+   ],
+   "positive": {
+    "file": "go-md5-sha1.pos.go.txt",
+    "hits": [
+     "go-crypto-md5-New=MD5",
+     "go-crypto-md5-Sum=MD5",
+     "go-crypto-sha1-New=SHA-1",
+     "go-crypto-sha1-Sum=SHA-1"
+    ]
+   },
+   "negative": {
+    "file": "go-md5-sha1.neg.go.txt",
+    "hits": [
+     "go-crypto-sha256-Sum256=SHA-256"
+    ],
+    "forbid_entities": [
+     "MD5",
+     "SHA-1"
+    ]
+   }
+  },
+  {
+   "id": "go-sha256",
+   "title": "crypto/sha256 (not sha512/256, not sha3)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-sha256-Sum256",
+    "go-crypto-sha256-Sum224",
+    "go-crypto-sha256-New",
+    "go-crypto-sha256-New224"
+   ],
+   "positive": {
+    "file": "go-sha256.pos.go.txt",
+    "hits": [
+     "go-crypto-sha256-New224=SHA-224",
+     "go-crypto-sha256-New=SHA-256",
+     "go-crypto-sha256-Sum224=SHA-224",
+     "go-crypto-sha256-Sum256=SHA-256"
+    ]
+   },
+   "negative": {
+    "file": "go-sha256.neg.go.txt",
+    "hits": [
+     "go-crypto-sha3-Sum256=SHA3-256",
+     "go-crypto-sha512-New512-256=SHA-512/256",
+     "go-crypto-sha512-Sum512-256=SHA-512/256"
+    ],
+    "forbid_entities": [
+     "SHA-256",
+     "SHA-224"
+    ]
+   }
+  },
+  {
+   "id": "go-sha512",
+   "title": "crypto/sha512 (SHA-384, SHA-512/224, SHA-512/256 are separate)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-sha512-Sum512",
+    "go-crypto-sha512-Sum384",
+    "go-crypto-sha512-Sum512-224",
+    "go-crypto-sha512-Sum512-256",
+    "go-crypto-sha512-New",
+    "go-crypto-sha512-New384",
+    "go-crypto-sha512-New512-224",
+    "go-crypto-sha512-New512-256"
+   ],
+   "positive": {
+    "file": "go-sha512.pos.go.txt",
+    "hits": [
+     "go-crypto-sha512-New384=SHA-384",
+     "go-crypto-sha512-New512-224=SHA-512/224",
+     "go-crypto-sha512-New512-256=SHA-512/256",
+     "go-crypto-sha512-New=SHA-512",
+     "go-crypto-sha512-Sum384=SHA-384",
+     "go-crypto-sha512-Sum512-224=SHA-512/224",
+     "go-crypto-sha512-Sum512-256=SHA-512/256",
+     "go-crypto-sha512-Sum512=SHA-512"
+    ]
+   },
+   "negative": {
+    "file": "go-sha512.neg.go.txt",
+    "hits": [
+     "go-crypto-sha256-Sum256=SHA-256",
+     "go-crypto-sha3-Sum512=SHA3-512"
+    ],
+    "forbid_entities": [
+     "SHA-512",
+     "SHA-384",
+     "SHA-512/224",
+     "SHA-512/256"
+    ]
+   }
+  },
+  {
+   "id": "go-sha3-stdlib",
+   "title": "crypto/sha3 (SHA3 is not SHA-2)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-sha3-Sum224",
+    "go-crypto-sha3-Sum256",
+    "go-crypto-sha3-Sum384",
+    "go-crypto-sha3-Sum512",
+    "go-crypto-sha3-New224",
+    "go-crypto-sha3-New256",
+    "go-crypto-sha3-New384",
+    "go-crypto-sha3-New512",
+    "go-crypto-sha3-SumSHAKE128",
+    "go-crypto-sha3-SumSHAKE256",
+    "go-crypto-sha3-NewSHAKE128",
+    "go-crypto-sha3-NewSHAKE256",
+    "go-crypto-sha3-NewCSHAKE128",
+    "go-crypto-sha3-NewCSHAKE256"
+   ],
+   "positive": {
+    "file": "go-sha3-stdlib.pos.go.txt",
+    "hits": [
+     "go-crypto-sha3-New224=SHA3-224",
+     "go-crypto-sha3-New256=SHA3-256",
+     "go-crypto-sha3-New384=SHA3-384",
+     "go-crypto-sha3-New512=SHA3-512",
+     "go-crypto-sha3-NewCSHAKE128=cSHAKE128",
+     "go-crypto-sha3-NewCSHAKE256=cSHAKE256",
+     "go-crypto-sha3-NewSHAKE128=SHAKE128",
+     "go-crypto-sha3-NewSHAKE256=SHAKE256",
+     "go-crypto-sha3-Sum224=SHA3-224",
+     "go-crypto-sha3-Sum256=SHA3-256",
+     "go-crypto-sha3-Sum384=SHA3-384",
+     "go-crypto-sha3-Sum512=SHA3-512",
+     "go-crypto-sha3-SumSHAKE128=SHAKE128",
+     "go-crypto-sha3-SumSHAKE256=SHAKE256"
+    ]
+   },
+   "negative": {
+    "file": "go-sha3-stdlib.neg.go.txt",
+    "hits": [
+     "go-crypto-sha256-Sum256=SHA-256",
+     "go-crypto-sha512-Sum512=SHA-512"
+    ],
+    "forbid_entities": [
+     "SHA3-224",
+     "SHA3-256",
+     "SHA3-384",
+     "SHA3-512"
+    ]
+   }
+  },
+  {
+   "id": "go-xcrypto-sha3",
+   "title": "golang.org/x/crypto/sha3 (module-path import)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-golang-org-x-crypto-sha3-Sum224",
+    "go-golang-org-x-crypto-sha3-Sum256",
+    "go-golang-org-x-crypto-sha3-Sum384",
+    "go-golang-org-x-crypto-sha3-Sum512",
+    "go-golang-org-x-crypto-sha3-New224",
+    "go-golang-org-x-crypto-sha3-New256",
+    "go-golang-org-x-crypto-sha3-New384",
+    "go-golang-org-x-crypto-sha3-New512",
+    "go-golang-org-x-crypto-sha3-ShakeSum128",
+    "go-golang-org-x-crypto-sha3-ShakeSum256",
+    "go-golang-org-x-crypto-sha3-NewShake128",
+    "go-golang-org-x-crypto-sha3-NewShake256",
+    "go-golang-org-x-crypto-sha3-NewCShake128",
+    "go-golang-org-x-crypto-sha3-NewCShake256",
+    "go-golang-org-x-crypto-sha3-NewLegacyKeccak256",
+    "go-golang-org-x-crypto-sha3-NewLegacyKeccak512"
+   ],
+   "positive": {
+    "file": "go-xcrypto-sha3.pos.go.txt",
+    "hits": [
+     "go-golang-org-x-crypto-sha3-New224=SHA3-224",
+     "go-golang-org-x-crypto-sha3-New256=SHA3-256",
+     "go-golang-org-x-crypto-sha3-New384=SHA3-384",
+     "go-golang-org-x-crypto-sha3-New512=SHA3-512",
+     "go-golang-org-x-crypto-sha3-NewCShake128=cSHAKE128",
+     "go-golang-org-x-crypto-sha3-NewCShake256=cSHAKE256",
+     "go-golang-org-x-crypto-sha3-NewLegacyKeccak256=Keccak-256",
+     "go-golang-org-x-crypto-sha3-NewLegacyKeccak512=Keccak-512",
+     "go-golang-org-x-crypto-sha3-NewShake128=SHAKE128",
+     "go-golang-org-x-crypto-sha3-NewShake256=SHAKE256",
+     "go-golang-org-x-crypto-sha3-ShakeSum128=SHAKE128",
+     "go-golang-org-x-crypto-sha3-ShakeSum256=SHAKE256",
+     "go-golang-org-x-crypto-sha3-Sum224=SHA3-224",
+     "go-golang-org-x-crypto-sha3-Sum256=SHA3-256",
+     "go-golang-org-x-crypto-sha3-Sum384=SHA3-384",
+     "go-golang-org-x-crypto-sha3-Sum512=SHA3-512"
+    ]
+   },
+   "negative": {
+    "file": "go-xcrypto-sha3.neg.go.txt",
+    "hits": [
+     "go-crypto-sha256-Sum256=SHA-256",
+     "go-crypto-sha3-Sum256=SHA3-256"
+    ],
+    "forbid_entities": [
+     "Keccak-256",
+     "Keccak-512"
+    ]
+   }
+  },
+  {
+   "id": "go-xcrypto-hashes",
+   "title": "x/crypto md4, ripemd160, blake2b, blake2s",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-golang-org-x-crypto-md4-New",
+    "go-golang-org-x-crypto-ripemd160-New",
+    "go-golang-org-x-crypto-blake2b-Sum256",
+    "go-golang-org-x-crypto-blake2b-Sum384",
+    "go-golang-org-x-crypto-blake2b-Sum512",
+    "go-golang-org-x-crypto-blake2b-New256",
+    "go-golang-org-x-crypto-blake2b-New384",
+    "go-golang-org-x-crypto-blake2b-New512",
+    "go-golang-org-x-crypto-blake2b-New",
+    "go-golang-org-x-crypto-blake2s-Sum256",
+    "go-golang-org-x-crypto-blake2s-New256"
+   ],
+   "positive": {
+    "file": "go-xcrypto-hashes.pos.go.txt",
+    "hits": [
+     "go-golang-org-x-crypto-blake2b-New256=BLAKE2b",
+     "go-golang-org-x-crypto-blake2b-New384=BLAKE2b",
+     "go-golang-org-x-crypto-blake2b-New512=BLAKE2b",
+     "go-golang-org-x-crypto-blake2b-New=BLAKE2b",
+     "go-golang-org-x-crypto-blake2b-Sum256=BLAKE2b",
+     "go-golang-org-x-crypto-blake2b-Sum384=BLAKE2b",
+     "go-golang-org-x-crypto-blake2b-Sum512=BLAKE2b",
+     "go-golang-org-x-crypto-blake2s-New256=BLAKE2s",
+     "go-golang-org-x-crypto-blake2s-Sum256=BLAKE2s",
+     "go-golang-org-x-crypto-md4-New=MD4",
+     "go-golang-org-x-crypto-ripemd160-New=RIPEMD-160"
+    ]
+   },
+   "negative": {
+    "file": "go-xcrypto-hashes.neg.go.txt",
+    "hits": [
+     "go-crypto-md5-New=MD5"
+    ],
+    "forbid_entities": [
+     "MD4",
+     "BLAKE3"
+    ]
+   }
+  },
+  {
+   "id": "go-block-ciphers",
+   "title": "aes, des, rc4, blowfish constructors",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-aes-NewCipher",
+    "go-crypto-des-NewCipher",
+    "go-crypto-des-NewTripleDESCipher",
+    "go-crypto-rc4-NewCipher",
+    "go-golang-org-x-crypto-blowfish-NewCipher",
+    "go-golang-org-x-crypto-blowfish-NewSaltedCipher"
+   ],
+   "positive": {
+    "file": "go-block-ciphers.pos.go.txt",
+    "hits": [
+     "go-crypto-aes-NewCipher=AES",
+     "go-crypto-des-NewCipher=DES",
+     "go-crypto-des-NewTripleDESCipher=3DES",
+     "go-crypto-rc4-NewCipher=RC4",
+     "go-golang-org-x-crypto-blowfish-NewCipher=Blowfish",
+     "go-golang-org-x-crypto-blowfish-NewSaltedCipher=Blowfish"
+    ]
+   },
+   "negative": {
+    "file": "go-block-ciphers.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "AES",
+     "DES",
+     "3DES",
+     "RC4"
+    ]
+   }
+  },
+  {
+   "id": "go-cipher-modes",
+   "title": "crypto/cipher mode constructors",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-cipher-NewGCM",
+    "go-crypto-cipher-NewGCMWithNonceSize",
+    "go-crypto-cipher-NewGCMWithTagSize",
+    "go-crypto-cipher-NewGCMWithRandomNonce",
+    "go-crypto-cipher-NewCBCEncrypter",
+    "go-crypto-cipher-NewCBCDecrypter",
+    "go-crypto-cipher-NewCFBEncrypter",
+    "go-crypto-cipher-NewCFBDecrypter",
+    "go-crypto-cipher-NewCTR",
+    "go-crypto-cipher-NewOFB"
+   ],
+   "positive": {
+    "file": "go-cipher-modes.pos.go.txt",
+    "hits": [
+     "go-crypto-cipher-NewCBCDecrypter=CBC",
+     "go-crypto-cipher-NewCBCEncrypter=CBC",
+     "go-crypto-cipher-NewCFBDecrypter=CFB",
+     "go-crypto-cipher-NewCFBEncrypter=CFB",
+     "go-crypto-cipher-NewCTR=CTR",
+     "go-crypto-cipher-NewGCM=GCM",
+     "go-crypto-cipher-NewGCMWithNonceSize=GCM",
+     "go-crypto-cipher-NewGCMWithRandomNonce=GCM",
+     "go-crypto-cipher-NewGCMWithTagSize=GCM",
+     "go-crypto-cipher-NewOFB=OFB"
+    ]
+   },
+   "negative": {
+    "file": "go-cipher-modes.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "GCM",
+     "CBC",
+     "CTR"
+    ]
+   }
+  },
+  {
+   "id": "go-xcrypto-chacha",
+   "title": "x/crypto chacha20poly1305 and chacha20",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-golang-org-x-crypto-chacha20poly1305-New",
+    "go-golang-org-x-crypto-chacha20poly1305-NewX",
+    "go-golang-org-x-crypto-chacha20-NewUnauthenticatedCipher"
+   ],
+   "positive": {
+    "file": "go-xcrypto-chacha.pos.go.txt",
+    "hits": [
+     "go-golang-org-x-crypto-chacha20-NewUnauthenticatedCipher=ChaCha20",
+     "go-golang-org-x-crypto-chacha20poly1305-New=ChaCha20-Poly1305",
+     "go-golang-org-x-crypto-chacha20poly1305-NewX=XChaCha20-Poly1305"
+    ]
+   },
+   "negative": {
+    "file": "go-xcrypto-chacha.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "ChaCha20-Poly1305",
+     "XChaCha20-Poly1305",
+     "ChaCha20"
+    ]
+   }
+  },
+  {
+   "id": "go-rsa",
+   "title": "crypto/rsa",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-rsa-GenerateKey",
+    "go-crypto-rsa-GenerateMultiPrimeKey",
+    "go-crypto-rsa-EncryptPKCS1v15",
+    "go-crypto-rsa-DecryptPKCS1v15",
+    "go-crypto-rsa-DecryptPKCS1v15SessionKey",
+    "go-crypto-rsa-EncryptOAEP",
+    "go-crypto-rsa-EncryptOAEPWithOptions",
+    "go-crypto-rsa-DecryptOAEP",
+    "go-crypto-rsa-SignPKCS1v15",
+    "go-crypto-rsa-VerifyPKCS1v15",
+    "go-crypto-rsa-SignPSS",
+    "go-crypto-rsa-VerifyPSS"
+   ],
+   "positive": {
+    "file": "go-rsa.pos.go.txt",
+    "hits": [
+     "go-crypto-rsa-DecryptOAEP=RSAES-OAEP",
+     "go-crypto-rsa-DecryptPKCS1v15=RSAES-PKCS1-v1_5",
+     "go-crypto-rsa-DecryptPKCS1v15SessionKey=RSAES-PKCS1-v1_5",
+     "go-crypto-rsa-EncryptOAEP=RSAES-OAEP",
+     "go-crypto-rsa-EncryptOAEPWithOptions=RSAES-OAEP",
+     "go-crypto-rsa-EncryptPKCS1v15=RSAES-PKCS1-v1_5",
+     "go-crypto-rsa-GenerateKey=RSA",
+     "go-crypto-rsa-GenerateMultiPrimeKey=RSA",
+     "go-crypto-rsa-SignPKCS1v15=RSASSA-PKCS1-v1_5",
+     "go-crypto-rsa-SignPSS=RSASSA-PSS",
+     "go-crypto-rsa-VerifyPKCS1v15=RSASSA-PKCS1-v1_5",
+     "go-crypto-rsa-VerifyPSS=RSASSA-PSS"
+    ]
+   },
+   "negative": {
+    "file": "go-rsa.neg.go.txt",
+    "hits": [
+     "go-crypto-ecdsa-SignASN1=ECDSA"
+    ],
+    "forbid_entities": [
+     "RSA",
+     "RSAES-OAEP",
+     "RSAES-PKCS1-v1_5",
+     "RSASSA-PSS",
+     "RSASSA-PKCS1-v1_5"
+    ]
+   }
+  },
+  {
+   "id": "go-ecdsa",
+   "title": "crypto/ecdsa",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-ecdsa-GenerateKey",
+    "go-crypto-ecdsa-SignASN1",
+    "go-crypto-ecdsa-Sign",
+    "go-crypto-ecdsa-VerifyASN1",
+    "go-crypto-ecdsa-Verify"
+   ],
+   "positive": {
+    "file": "go-ecdsa.pos.go.txt",
+    "hits": [
+     "go-crypto-ecdsa-GenerateKey=ECDSA",
+     "go-crypto-ecdsa-Sign=ECDSA",
+     "go-crypto-ecdsa-SignASN1=ECDSA",
+     "go-crypto-ecdsa-Verify=ECDSA",
+     "go-crypto-ecdsa-VerifyASN1=ECDSA"
+    ]
+   },
+   "negative": {
+    "file": "go-ecdsa.neg.go.txt",
+    "hits": [
+     "go-crypto-ed25519-GenerateKey=Ed25519"
+    ],
+    "forbid_entities": [
+     "ECDSA"
+    ]
+   }
+  },
+  {
+   "id": "go-ed25519",
+   "title": "crypto/ed25519",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-ed25519-GenerateKey",
+    "go-crypto-ed25519-Sign",
+    "go-crypto-ed25519-Verify",
+    "go-crypto-ed25519-VerifyWithOptions",
+    "go-crypto-ed25519-NewKeyFromSeed"
+   ],
+   "positive": {
+    "file": "go-ed25519.pos.go.txt",
+    "hits": [
+     "go-crypto-ed25519-GenerateKey=Ed25519",
+     "go-crypto-ed25519-NewKeyFromSeed=Ed25519",
+     "go-crypto-ed25519-Sign=Ed25519",
+     "go-crypto-ed25519-Verify=Ed25519",
+     "go-crypto-ed25519-VerifyWithOptions=Ed25519"
+    ]
+   },
+   "negative": {
+    "file": "go-ed25519.neg.go.txt",
+    "hits": [
+     "go-crypto-ecdsa-SignASN1=ECDSA"
+    ],
+    "forbid_entities": [
+     "Ed25519"
+    ]
+   }
+  },
+  {
+   "id": "go-dsa",
+   "title": "crypto/dsa (deprecated package)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-dsa-GenerateKey",
+    "go-crypto-dsa-GenerateParameters",
+    "go-crypto-dsa-Sign",
+    "go-crypto-dsa-Verify"
+   ],
+   "positive": {
+    "file": "go-dsa.pos.go.txt",
+    "hits": [
+     "go-crypto-dsa-GenerateKey=DSA",
+     "go-crypto-dsa-GenerateParameters=DSA",
+     "go-crypto-dsa-Sign=DSA",
+     "go-crypto-dsa-Verify=DSA"
+    ]
+   },
+   "negative": {
+    "file": "go-dsa.neg.go.txt",
+    "hits": [
+     "go-crypto-ecdsa-Verify=ECDSA"
+    ],
+    "forbid_entities": [
+     "DSA"
+    ]
+   }
+  },
+  {
+   "id": "go-elliptic",
+   "title": "crypto/elliptic curve constructors",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-elliptic-P224",
+    "go-crypto-elliptic-P256",
+    "go-crypto-elliptic-P384",
+    "go-crypto-elliptic-P521"
+   ],
+   "positive": {
+    "file": "go-elliptic.pos.go.txt",
+    "hits": [
+     "go-crypto-elliptic-P224=P-224",
+     "go-crypto-elliptic-P256=P-256",
+     "go-crypto-elliptic-P384=P-384",
+     "go-crypto-elliptic-P521=P-521"
+    ]
+   },
+   "negative": {
+    "file": "go-elliptic.neg.go.txt",
+    "hits": [
+     "go-crypto-ecdh-P256=P-256"
+    ],
+    "forbid_entities": [
+     "P-224",
+     "P-384",
+     "P-521"
+    ]
+   }
+  },
+  {
+   "id": "go-ecdh",
+   "title": "crypto/ecdh curve constructors",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-ecdh-P256",
+    "go-crypto-ecdh-P384",
+    "go-crypto-ecdh-P521",
+    "go-crypto-ecdh-X25519"
+   ],
+   "positive": {
+    "file": "go-ecdh.pos.go.txt",
+    "hits": [
+     "go-crypto-ecdh-P256=P-256",
+     "go-crypto-ecdh-P384=P-384",
+     "go-crypto-ecdh-P521=P-521",
+     "go-crypto-ecdh-X25519=X25519"
+    ]
+   },
+   "negative": {
+    "file": "go-ecdh.neg.go.txt",
+    "hits": [
+     "go-crypto-elliptic-P384=P-384"
+    ],
+    "forbid_entities": [
+     "P-256",
+     "P-521",
+     "X25519"
+    ]
+   }
+  },
+  {
+   "id": "go-xcrypto-curve25519",
+   "title": "x/crypto curve25519",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-golang-org-x-crypto-curve25519-X25519",
+    "go-golang-org-x-crypto-curve25519-ScalarMult",
+    "go-golang-org-x-crypto-curve25519-ScalarBaseMult"
+   ],
+   "positive": {
+    "file": "go-xcrypto-curve25519.pos.go.txt",
+    "hits": [
+     "go-golang-org-x-crypto-curve25519-ScalarBaseMult=X25519",
+     "go-golang-org-x-crypto-curve25519-ScalarMult=X25519",
+     "go-golang-org-x-crypto-curve25519-X25519=X25519"
+    ]
+   },
+   "negative": {
+    "file": "go-xcrypto-curve25519.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "X25519"
+    ]
+   }
+  },
+  {
+   "id": "go-mlkem",
+   "title": "crypto/mlkem",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-mlkem-GenerateKey768",
+    "go-crypto-mlkem-GenerateKey1024",
+    "go-crypto-mlkem-NewDecapsulationKey768",
+    "go-crypto-mlkem-NewDecapsulationKey1024",
+    "go-crypto-mlkem-NewEncapsulationKey768",
+    "go-crypto-mlkem-NewEncapsulationKey1024"
+   ],
+   "positive": {
+    "file": "go-mlkem.pos.go.txt",
+    "hits": [
+     "go-crypto-mlkem-GenerateKey1024=ML-KEM-1024",
+     "go-crypto-mlkem-GenerateKey768=ML-KEM-768",
+     "go-crypto-mlkem-NewDecapsulationKey1024=ML-KEM-1024",
+     "go-crypto-mlkem-NewDecapsulationKey768=ML-KEM-768",
+     "go-crypto-mlkem-NewEncapsulationKey1024=ML-KEM-1024",
+     "go-crypto-mlkem-NewEncapsulationKey768=ML-KEM-768"
+    ]
+   },
+   "negative": {
+    "file": "go-mlkem.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "ML-KEM-768",
+     "ML-KEM-1024"
+    ]
+   }
+  },
+  {
+   "id": "go-hmac",
+   "title": "crypto/hmac",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-hmac-New"
+   ],
+   "positive": {
+    "file": "go-hmac.pos.go.txt",
+    "hits": [
+     "go-crypto-hmac-New=HMAC"
+    ]
+   },
+   "negative": {
+    "file": "go-hmac.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "HMAC"
+    ]
+   }
+  },
+  {
+   "id": "go-kdf-stdlib",
+   "title": "crypto/pbkdf2 and crypto/hkdf (standard library)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-pbkdf2-Key",
+    "go-crypto-hkdf-Key",
+    "go-crypto-hkdf-Extract",
+    "go-crypto-hkdf-Expand"
+   ],
+   "positive": {
+    "file": "go-kdf-stdlib.pos.go.txt",
+    "hits": [
+     "go-crypto-hkdf-Expand=HKDF",
+     "go-crypto-hkdf-Extract=HKDF",
+     "go-crypto-hkdf-Key=HKDF",
+     "go-crypto-pbkdf2-Key=PBKDF2"
+    ]
+   },
+   "negative": {
+    "file": "go-kdf-stdlib.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "PBKDF2",
+     "HKDF"
+    ]
+   }
+  },
+  {
+   "id": "go-xcrypto-kdf",
+   "title": "x/crypto pbkdf2, hkdf, scrypt, argon2, bcrypt",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-golang-org-x-crypto-pbkdf2-Key",
+    "go-golang-org-x-crypto-hkdf-New",
+    "go-golang-org-x-crypto-hkdf-Extract",
+    "go-golang-org-x-crypto-hkdf-Expand",
+    "go-golang-org-x-crypto-scrypt-Key",
+    "go-golang-org-x-crypto-argon2-Key",
+    "go-golang-org-x-crypto-argon2-IDKey",
+    "go-golang-org-x-crypto-bcrypt-GenerateFromPassword",
+    "go-golang-org-x-crypto-bcrypt-CompareHashAndPassword"
+   ],
+   "positive": {
+    "file": "go-xcrypto-kdf.pos.go.txt",
+    "hits": [
+     "go-golang-org-x-crypto-argon2-IDKey=Argon2id",
+     "go-golang-org-x-crypto-argon2-Key=Argon2i",
+     "go-golang-org-x-crypto-bcrypt-CompareHashAndPassword=bcrypt",
+     "go-golang-org-x-crypto-bcrypt-GenerateFromPassword=bcrypt",
+     "go-golang-org-x-crypto-hkdf-Expand=HKDF",
+     "go-golang-org-x-crypto-hkdf-Extract=HKDF",
+     "go-golang-org-x-crypto-hkdf-New=HKDF",
+     "go-golang-org-x-crypto-pbkdf2-Key=PBKDF2",
+     "go-golang-org-x-crypto-scrypt-Key=scrypt"
+    ]
+   },
+   "negative": {
+    "file": "go-xcrypto-kdf.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "Argon2i",
+     "Argon2id",
+     "scrypt",
+     "bcrypt"
+    ]
+   }
+  },
+  {
+   "id": "go-crypto-rand",
+   "title": "crypto/rand (the CSPRNG)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-rand-Read",
+    "go-crypto-rand-Int",
+    "go-crypto-rand-Prime",
+    "go-crypto-rand-Text"
+   ],
+   "positive": {
+    "file": "go-crypto-rand.pos.go.txt",
+    "hits": [
+     "go-crypto-rand-Int=OS-CSPRNG",
+     "go-crypto-rand-Prime=OS-CSPRNG",
+     "go-crypto-rand-Read=OS-CSPRNG",
+     "go-crypto-rand-Text=OS-CSPRNG"
+    ]
+   },
+   "negative": {
+    "file": "go-crypto-rand.neg.go.txt",
+    "hits": [
+     "go-math-rand-Int=math/rand",
+     "go-math-rand-Read=math/rand"
+    ],
+    "forbid_entities": [
+     "OS-CSPRNG"
+    ]
+   }
+  },
+  {
+   "id": "go-math-rand",
+   "title": "math/rand (not suitable for security)",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-math-rand-Int",
+    "go-math-rand-Intn",
+    "go-math-rand-Int31",
+    "go-math-rand-Int31n",
+    "go-math-rand-Int63",
+    "go-math-rand-Int63n",
+    "go-math-rand-Uint32",
+    "go-math-rand-Uint64",
+    "go-math-rand-Float32",
+    "go-math-rand-Float64",
+    "go-math-rand-ExpFloat64",
+    "go-math-rand-NormFloat64",
+    "go-math-rand-Perm",
+    "go-math-rand-Shuffle",
+    "go-math-rand-Seed",
+    "go-math-rand-NewSource",
+    "go-math-rand-Read",
+    "go-math-rand-New"
+   ],
+   "positive": {
+    "file": "go-math-rand.pos.go.txt",
+    "hits": [
+     "go-math-rand-ExpFloat64=math/rand",
+     "go-math-rand-Float32=math/rand",
+     "go-math-rand-Float64=math/rand",
+     "go-math-rand-Int31=math/rand",
+     "go-math-rand-Int31n=math/rand",
+     "go-math-rand-Int63=math/rand",
+     "go-math-rand-Int63n=math/rand",
+     "go-math-rand-Int=math/rand",
+     "go-math-rand-Intn=math/rand",
+     "go-math-rand-New=math/rand",
+     "go-math-rand-NewSource=math/rand",
+     "go-math-rand-NormFloat64=math/rand",
+     "go-math-rand-Perm=math/rand",
+     "go-math-rand-Read=math/rand",
+     "go-math-rand-Seed=math/rand",
+     "go-math-rand-Shuffle=math/rand",
+     "go-math-rand-Uint32=math/rand",
+     "go-math-rand-Uint64=math/rand"
+    ]
+   },
+   "negative": {
+    "file": "go-math-rand.neg.go.txt",
+    "hits": [
+     "go-crypto-rand-Read=OS-CSPRNG",
+     "go-math-rand-v2-IntN=math/rand"
+    ],
+    "forbid_entities": []
+   }
+  },
+  {
+   "id": "go-math-rand-v2",
+   "title": "math/rand/v2",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-math-rand-v2-Int",
+    "go-math-rand-v2-IntN",
+    "go-math-rand-v2-Int32",
+    "go-math-rand-v2-Int32N",
+    "go-math-rand-v2-Int64",
+    "go-math-rand-v2-Int64N",
+    "go-math-rand-v2-Uint",
+    "go-math-rand-v2-UintN",
+    "go-math-rand-v2-Uint32",
+    "go-math-rand-v2-Uint32N",
+    "go-math-rand-v2-Uint64",
+    "go-math-rand-v2-Uint64N",
+    "go-math-rand-v2-Float32",
+    "go-math-rand-v2-Float64",
+    "go-math-rand-v2-ExpFloat64",
+    "go-math-rand-v2-NormFloat64",
+    "go-math-rand-v2-Perm",
+    "go-math-rand-v2-N",
+    "go-math-rand-v2-Shuffle"
+   ],
+   "positive": {
+    "file": "go-math-rand-v2.pos.go.txt",
+    "hits": [
+     "go-math-rand-v2-ExpFloat64=math/rand",
+     "go-math-rand-v2-Float32=math/rand",
+     "go-math-rand-v2-Float64=math/rand",
+     "go-math-rand-v2-Int32=math/rand",
+     "go-math-rand-v2-Int32N=math/rand",
+     "go-math-rand-v2-Int64=math/rand",
+     "go-math-rand-v2-Int64N=math/rand",
+     "go-math-rand-v2-Int=math/rand",
+     "go-math-rand-v2-IntN=math/rand",
+     "go-math-rand-v2-N=math/rand",
+     "go-math-rand-v2-NormFloat64=math/rand",
+     "go-math-rand-v2-Perm=math/rand",
+     "go-math-rand-v2-Shuffle=math/rand",
+     "go-math-rand-v2-Uint32=math/rand",
+     "go-math-rand-v2-Uint32N=math/rand",
+     "go-math-rand-v2-Uint64=math/rand",
+     "go-math-rand-v2-Uint64N=math/rand",
+     "go-math-rand-v2-Uint=math/rand",
+     "go-math-rand-v2-UintN=math/rand"
+    ]
+   },
+   "negative": {
+    "file": "go-math-rand-v2.neg.go.txt",
+    "hits": [
+     "go-crypto-rand-Read=OS-CSPRNG"
+    ],
+    "forbid_entities": []
+   }
+  },
+  {
+   "id": "go-tls-config",
+   "title": "crypto/tls Config version fields",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-tls-Config-MinVersion",
+    "go-crypto-tls-Config-MaxVersion"
+   ],
+   "positive": {
+    "file": "go-tls-config.pos.go.txt",
+    "hits": [
+     "go-crypto-tls-Config-MaxVersion=TLS-1.0",
+     "go-crypto-tls-Config-MinVersion=TLS-1.0"
+    ]
+   },
+   "negative": {
+    "file": "go-tls-config.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "TLS-1.0"
+    ]
+   }
+  },
+  {
+   "id": "go-x509-keys",
+   "title": "crypto/x509 key encoding",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-x509-ParsePKCS1PrivateKey",
+    "go-crypto-x509-MarshalPKCS1PrivateKey",
+    "go-crypto-x509-ParsePKCS1PublicKey",
+    "go-crypto-x509-MarshalPKCS1PublicKey",
+    "go-crypto-x509-ParseECPrivateKey",
+    "go-crypto-x509-MarshalECPrivateKey"
+   ],
+   "positive": {
+    "file": "go-x509-keys.pos.go.txt",
+    "hits": [
+     "go-crypto-x509-MarshalECPrivateKey=ECC",
+     "go-crypto-x509-MarshalPKCS1PrivateKey=RSA",
+     "go-crypto-x509-MarshalPKCS1PublicKey=RSA",
+     "go-crypto-x509-ParseECPrivateKey=ECC",
+     "go-crypto-x509-ParsePKCS1PrivateKey=RSA",
+     "go-crypto-x509-ParsePKCS1PublicKey=RSA"
+    ]
+   },
+   "negative": {
+    "file": "go-x509-keys.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "RSA",
+     "ECC"
+    ]
+   }
+  },
+  {
+   "id": "go-imports",
+   "title": "import of a crypto package (mentioned)",
+   "lookup_library": "",
+   "kinds": [
+    "import"
+   ],
+   "bindings": [
+    "go-crypto-md5",
+    "go-crypto-sha1",
+    "go-crypto-sha256",
+    "go-crypto-sha512",
+    "go-crypto-sha3",
+    "go-crypto-des",
+    "go-crypto-rc4",
+    "go-crypto-aes",
+    "go-crypto-rsa",
+    "go-crypto-ecdsa",
+    "go-crypto-ed25519",
+    "go-crypto-ecdh",
+    "go-crypto-dsa",
+    "go-crypto-hmac",
+    "go-crypto-mlkem",
+    "go-crypto-pbkdf2",
+    "go-crypto-hkdf",
+    "go-crypto-rand",
+    "go-math-rand",
+    "go-math-rand-v2",
+    "go-golang-org-x-crypto-bcrypt",
+    "go-golang-org-x-crypto-scrypt",
+    "go-golang-org-x-crypto-argon2",
+    "go-golang-org-x-crypto-pbkdf2",
+    "go-golang-org-x-crypto-hkdf",
+    "go-golang-org-x-crypto-chacha20poly1305",
+    "go-golang-org-x-crypto-chacha20",
+    "go-golang-org-x-crypto-blowfish",
+    "go-golang-org-x-crypto-md4",
+    "go-golang-org-x-crypto-ripemd160",
+    "go-golang-org-x-crypto-blake2b",
+    "go-golang-org-x-crypto-blake2s",
+    "go-golang-org-x-crypto-curve25519",
+    "go-golang-org-x-crypto-sha3"
+   ],
+   "positive": {
+    "file": "go-imports.pos.go.txt",
+    "hits": [
+     "go-crypto-aes=AES",
+     "go-crypto-des=DES",
+     "go-crypto-dsa=DSA",
+     "go-crypto-ecdh=ECDH",
+     "go-crypto-ecdsa=ECDSA",
+     "go-crypto-ed25519=Ed25519",
+     "go-crypto-hkdf=HKDF",
+     "go-crypto-hmac=HMAC",
+     "go-crypto-md5=MD5",
+     "go-crypto-mlkem=ML-KEM",
+     "go-crypto-pbkdf2=PBKDF2",
+     "go-crypto-rand=OS-CSPRNG",
+     "go-crypto-rc4=RC4",
+     "go-crypto-rsa=RSA",
+     "go-crypto-sha1=SHA-1",
+     "go-crypto-sha256=SHA-2",
+     "go-crypto-sha3=SHA-3",
+     "go-crypto-sha512=SHA-2",
+     "go-golang-org-x-crypto-argon2=Argon2",
+     "go-golang-org-x-crypto-bcrypt=bcrypt",
+     "go-golang-org-x-crypto-blake2b=BLAKE2b",
+     "go-golang-org-x-crypto-blake2s=BLAKE2s",
+     "go-golang-org-x-crypto-blowfish=Blowfish",
+     "go-golang-org-x-crypto-chacha20=ChaCha20",
+     "go-golang-org-x-crypto-chacha20poly1305=ChaCha20-Poly1305",
+     "go-golang-org-x-crypto-curve25519=X25519",
+     "go-golang-org-x-crypto-hkdf=HKDF",
+     "go-golang-org-x-crypto-md4=MD4",
+     "go-golang-org-x-crypto-pbkdf2=PBKDF2",
+     "go-golang-org-x-crypto-ripemd160=RIPEMD-160",
+     "go-golang-org-x-crypto-scrypt=scrypt",
+     "go-golang-org-x-crypto-sha3=SHA-3",
+     "go-math-rand-v2=math/rand",
+     "go-math-rand=math/rand"
+    ]
+   },
+   "negative": {
+    "file": "go-imports.neg.go.txt",
+    "hits": [],
+    "forbid_entities": []
+   }
+  }
+ ]
+}

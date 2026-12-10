@@ -1,0 +1,9 @@
+import javax.crypto.spec.PBEKeySpec;
+import javax.crypto.spec.PBEParameterSpec;
+
+class Pos {
+    void f(char[] pw, byte[] salt) {
+        new PBEKeySpec(pw, salt, 600000, 256);
+        new PBEParameterSpec(salt, 600000);
+    }
+}

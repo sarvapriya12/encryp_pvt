@@ -1,0 +1,7 @@
+from Crypto.Protocol.KDF import PBKDF2, PBKDF1
+
+def f1():
+    PBKDF2(pw, salt, 32, 600000)
+
+def f2():
+    PBKDF1(pw, salt, 16, 1000)

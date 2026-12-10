@@ -1,0 +1,10 @@
+#!/bin/sh
+# Entry-point wrapper. Runs the built binary if present, otherwise builds it first.
+# Usage: bin/encryp-inv <command> [flags]
+set -e
+root="$(cd "$(dirname "$0")/.." && pwd)"
+exe="$root/bin/encryp-inv-bin"
+if [ ! -x "$exe" ] || [ -n "$(find "$root" -name '*.go' -newer "$exe" -print -quit 2>/dev/null)" ]; then
+  (cd "$root" && CGO_ENABLED=0 go build -trimpath -o "$exe" .)
+fi
+exec "$exe" "$@"

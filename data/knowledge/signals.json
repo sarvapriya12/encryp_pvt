@@ -1,0 +1,3263 @@
+{
+  "schema_version": 1,
+  "host_classes": [
+    {
+      "id": "loopback",
+      "description": "Loopback and unspecified addresses: traffic that never leaves the machine.",
+      "names": [
+        "localhost"
+      ],
+      "cidrs": [
+        "127.0.0.0/8",
+        "::1/128",
+        "0.0.0.0/32",
+        "::/128"
+      ],
+      "sources": [
+        {
+          "title": "RFC 1122: Requirements for Internet Hosts (loopback 127/8)",
+          "url": "https://www.rfc-editor.org/rfc/rfc1122",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 4291: IP Version 6 Addressing Architecture (::1, ::)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4291",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 6761: Special-Use Domain Names",
+          "url": "https://www.rfc-editor.org/rfc/rfc6761",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09"
+    },
+    {
+      "id": "documentation",
+      "description": "Names and addresses reserved for documentation, examples and tests (RFC 2606, 6761, 5737, 3849). The invalid top-level name is a separate class.",
+      "names": [
+        "example",
+        "example.com",
+        "example.net",
+        "example.org",
+        "test"
+      ],
+      "cidrs": [
+        "192.0.2.0/24",
+        "198.51.100.0/24",
+        "203.0.113.0/24",
+        "2001:db8::/32"
+      ],
+      "sources": [
+        {
+          "title": "RFC 2606: Reserved Top Level DNS Names",
+          "url": "https://www.rfc-editor.org/rfc/rfc2606",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 6761: Special-Use Domain Names",
+          "url": "https://www.rfc-editor.org/rfc/rfc6761",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 5737: IPv4 Address Blocks Reserved for Documentation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5737",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 3849: IPv6 Address Prefix Reserved for Documentation",
+          "url": "https://www.rfc-editor.org/rfc/rfc3849",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09"
+    },
+    {
+      "id": "invalid",
+      "description": "The invalid top-level name, reserved so that it never resolves (RFC 2606, 6761). Patterns for configuration values do not exclude it: see docs/history/stages/10-missing-crypto-signals/answers/decisions.md.",
+      "names": [
+        "invalid"
+      ],
+      "sources": [
+        {
+          "title": "RFC 2606: Reserved Top Level DNS Names",
+          "url": "https://www.rfc-editor.org/rfc/rfc2606",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 6761: Special-Use Domain Names",
+          "url": "https://www.rfc-editor.org/rfc/rfc6761",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09"
+    },
+    {
+      "id": "xml-namespaces",
+      "description": "Hosts that XML, schema and licence identifiers conventionally use as names, not as endpoints (a heuristic list, not exhaustive).",
+      "names": [
+        "www.w3.org",
+        "schemas.xmlsoap.org",
+        "schemas.microsoft.com",
+        "schemas.openxmlformats.org",
+        "xmlns.com",
+        "purl.org",
+        "java.sun.com",
+        "xml.apache.org",
+        "maven.apache.org",
+        "www.springframework.org",
+        "ns.adobe.com",
+        "json-schema.org",
+        "www.opengis.net",
+        "www.apache.org",
+        "www.eclipse.org",
+        "xmlpull.org",
+        "docbook.org"
+      ],
+      "sources": [
+        {
+          "title": "Namespaces in XML 1.0 (a namespace name is an identifier, not an address to fetch)",
+          "url": "https://www.w3.org/TR/xml-names/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09"
+    }
+  ],
+  "fixed_forms": [
+    {
+      "languages": [
+        "java"
+      ],
+      "regex": "^\"(?:[^\"\\\\]|\\\\.)+\"\\.(?:getBytes|toCharArray)\\([^()]*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "java"
+      ],
+      "regex": "^([A-Za-z_]\\w*)\\.(?:getBytes|toCharArray)\\([^()]*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "java"
+      ],
+      "regex": "^(?:java\\s*\\.\\s*util\\s*\\.\\s*)?Arrays\\.copyOf(?:Range)?\\(\\s*([A-Za-z_]\\w*)\\s*(?:,[^()]*)\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "java"
+      ],
+      "regex": "^(?:new\\s+(?:byte|char)\\s*\\[\\s*\\]\\s*)?\\{(?:\\s*(?:\\(\\s*byte\\s*\\)\\s*)?-?(?:0[xX][0-9a-fA-F]+|\\d+|'(?:[^'\\\\]|\\\\.)+')\\s*,?)+\\}$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "java"
+      ],
+      "regex": "^new\\s+byte\\s*\\[\\s*\\d+\\s*\\]$",
+      "mutable": true,
+      "inline_only": true
+    },
+    {
+      "languages": [
+        "python"
+      ],
+      "regex": "^[bB][rR]?(?:\"(?:[^\"\\\\]|\\\\.)+\"|'(?:[^'\\\\]|\\\\.)+')(?:\\s*\\*\\s*\\d+)?$"
+    },
+    {
+      "languages": [
+        "python"
+      ],
+      "regex": "^(?:\"(?:[^\"\\\\]|\\\\.)+\"|'(?:[^'\\\\]|\\\\.)+')\\.encode\\([^()]*\\)$"
+    },
+    {
+      "languages": [
+        "python"
+      ],
+      "regex": "^([A-Za-z_]\\w*)\\.encode\\([^()]*\\)$"
+    },
+    {
+      "languages": [
+        "python"
+      ],
+      "regex": "^bytes\\(\\s*(?:\\d+|\\[[\\s0-9a-fA-FxX,]+\\])\\s*\\)$"
+    },
+    {
+      "languages": [
+        "python"
+      ],
+      "regex": "^bytes\\.fromhex\\(\\s*(?:\"(?:[^\"\\\\]|\\\\.)+\"|'(?:[^'\\\\]|\\\\.)+')\\s*\\)$"
+    },
+    {
+      "languages": [
+        "go"
+      ],
+      "regex": "^\\[\\]byte\\(\\s*\"(?:[^\"\\\\]|\\\\.)+\"\\s*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "go"
+      ],
+      "regex": "^\\[\\]byte\\(\\s*([A-Za-z_]\\w*)\\s*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "go"
+      ],
+      "regex": "^\\[\\]byte\\{(?:\\s*(?:\\(\\s*byte\\s*\\)\\s*)?-?(?:0[xX][0-9a-fA-F]+|\\d+|'(?:[^'\\\\]|\\\\.)+')\\s*,?)+\\}$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "go"
+      ],
+      "regex": "^make\\(\\[\\]byte,\\s*\\d+\\)$",
+      "mutable": true,
+      "inline_only": true
+    },
+    {
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "regex": "^Buffer\\.from\\(\\s*(?:\"(?:[^\"\\\\]|\\\\.)+\"|'(?:[^'\\\\]|\\\\.)+')(?:\\s*,\\s*(?:\"(?:[^\"\\\\]|\\\\.)+\"|'(?:[^'\\\\]|\\\\.)+'))?\\s*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "regex": "^Buffer\\.from\\(\\s*([A-Za-z_]\\w*)(?:\\s*,\\s*(?:\"(?:[^\"\\\\]|\\\\.)+\"|'(?:[^'\\\\]|\\\\.)+'))?\\s*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "regex": "^(?:Buffer\\.from|new\\s*Uint8Array)\\(\\s*\\[[\\s0-9a-fA-FxX,]+\\]\\s*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "regex": "^Buffer\\.alloc\\(\\s*\\d+\\s*(?:,\\s*\\d+\\s*)?\\)$",
+      "mutable": true,
+      "inline_only": true
+    },
+    {
+      "languages": [
+        "csharp"
+      ],
+      "regex": "^(?:System\\.Text\\.)?Encoding\\.\\w+\\.GetBytes\\(\\s*\"(?:[^\"\\\\]|\\\\.)+\"\\s*\\)$",
+      "mutable": true
+    },
+    {
+      "languages": [
+        "csharp"
+      ],
+      "regex": "^new\\s*byte\\s*\\[\\s*\\]\\s*\\{(?:\\s*(?:\\(\\s*byte\\s*\\)\\s*)?-?(?:0[xX][0-9a-fA-F]+|\\d+|'(?:[^'\\\\]|\\\\.)+')\\s*,?)+\\}$",
+      "mutable": true
+    }
+  ],
+  "signals": [
+    {
+      "id": "signal-plaintext-http",
+      "title": "Plain http:// endpoint",
+      "description": "A string that is one whole http:// URL (not loopback, not a reserved example or documentation host, not an XML namespace) is given to a call or stored as a value. The traffic may be unprotected in transit; whether it carries sensitive data is not knowable from the code.",
+      "kind": "plaintext-transport",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp",
+        "config"
+      ],
+      "indicators": [
+        "http:// URL literal",
+        "http:// URL in a configuration value"
+      ],
+      "candidate": true,
+      "notes": "A redirect to https or a local reverse proxy can make a plain http:// URL harmless; the scanner cannot see that.",
+      "sources": [
+        {
+          "title": "CWE-319: Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "missing-crypto"
+      ],
+      "severity": "medium",
+      "confidence": "medium",
+      "message": "possible missing protection: an http:// endpoint sends data without TLS",
+      "patterns": [
+        {
+          "id": "http-arg-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+              "url_schemes": [
+                "http"
+              ]
+            }
+          ],
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a call is given a string that is a plain http:// URL"
+        },
+        {
+          "id": "http-value-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "config-key",
+            "literal",
+            "constant"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "http"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a string value is a plain http:// URL"
+        },
+        {
+          "id": "http-value-config",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "http"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a configuration value is a plain http:// URL"
+        }
+      ]
+    },
+    {
+      "id": "signal-plaintext-ftp",
+      "title": "Plain FTP endpoint or client",
+      "description": "An ftp:// URL, or a plain FTP client class that does not use TLS, is used. FTP sends credentials and data in clear unless it is wrapped in TLS.",
+      "kind": "plaintext-transport",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp",
+        "config"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-319: Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 4217: Securing FTP with TLS",
+          "url": "https://www.rfc-editor.org/rfc/rfc4217",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "missing-crypto"
+      ],
+      "severity": "medium",
+      "confidence": "medium",
+      "message": "possible missing protection: plain FTP sends credentials and data without TLS",
+      "patterns": [
+        {
+          "id": "ftp-arg-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+              "url_schemes": [
+                "ftp"
+              ]
+            }
+          ],
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a call is given a string that is a plain ftp:// URL"
+        },
+        {
+          "id": "ftp-value-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "config-key",
+            "literal",
+            "constant"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "ftp"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a string value is a plain ftp:// URL"
+        },
+        {
+          "id": "ftp-value-config",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "ftp"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a configuration value is a plain ftp:// URL"
+        },
+        {
+          "id": "ftp-client",
+          "languages": [
+            "python",
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "ftplib.FTP",
+            "org.apache.commons.net.ftp.FTPClient"
+          ],
+          "confidence": "low",
+          "detail": "a plain FTP client is created (the TLS variants are ftplib.FTP_TLS and FTPSClient)"
+        }
+      ]
+    },
+    {
+      "id": "signal-plaintext-telnet",
+      "title": "Telnet endpoint or client",
+      "description": "A telnet:// URL or a Telnet client class is used. Telnet has no encryption.",
+      "kind": "plaintext-transport",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp",
+        "config"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-319: Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "missing-crypto"
+      ],
+      "severity": "medium",
+      "confidence": "medium",
+      "message": "possible missing protection: telnet sends everything, including credentials, without encryption",
+      "patterns": [
+        {
+          "id": "telnet-arg-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+              "url_schemes": [
+                "telnet"
+              ]
+            }
+          ],
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a call is given a string that is a plain telnet:// URL"
+        },
+        {
+          "id": "telnet-value-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "config-key",
+            "literal",
+            "constant"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "telnet"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a string value is a plain telnet:// URL"
+        },
+        {
+          "id": "telnet-value-config",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "telnet"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "xml-namespaces"
+          ],
+          "confidence": "medium",
+          "detail": "a configuration value is a plain telnet:// URL"
+        },
+        {
+          "id": "telnet-client",
+          "languages": [
+            "python",
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "telnetlib.Telnet",
+            "org.apache.commons.net.telnet.TelnetClient"
+          ],
+          "confidence": "medium",
+          "detail": "a Telnet client is created"
+        }
+      ]
+    },
+    {
+      "id": "signal-plaintext-ldap",
+      "title": "Plain ldap:// endpoint",
+      "description": "An ldap:// URL is used. Plain LDAP sends bind credentials and results in clear unless StartTLS is issued afterwards; ldaps:// is the protected form.",
+      "kind": "plaintext-transport",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp",
+        "config"
+      ],
+      "candidate": true,
+      "notes": "StartTLS on an ldap:// connection is a valid protected setup; the scanner cannot see it, so confidence stays low.",
+      "sources": [
+        {
+          "title": "RFC 4513: LDAP Authentication Methods and Security Mechanisms",
+          "url": "https://www.rfc-editor.org/rfc/rfc4513",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "CWE-319: Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "missing-crypto"
+      ],
+      "severity": "low",
+      "confidence": "low",
+      "message": "possible missing protection: an ldap:// endpoint may send bind credentials without TLS",
+      "patterns": [
+        {
+          "id": "ldap-arg-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+              "url_schemes": [
+                "ldap"
+              ]
+            }
+          ],
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "low",
+          "detail": "a call is given a string that is a plain ldap:// URL"
+        },
+        {
+          "id": "ldap-value-code",
+          "languages": [
+            "go",
+            "python",
+            "java",
+            "c",
+            "cpp",
+            "javascript",
+            "typescript",
+            "rust",
+            "csharp"
+          ],
+          "on": [
+            "config-key",
+            "literal",
+            "constant"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "ldap"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "invalid",
+            "xml-namespaces"
+          ],
+          "confidence": "low",
+          "detail": "a string value is a plain ldap:// URL"
+        },
+        {
+          "id": "ldap-value-config",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "value": {
+            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
+            "url_schemes": [
+              "ldap"
+            ]
+          },
+          "exclude_hosts": [
+            "loopback",
+            "documentation",
+            "xml-namespaces"
+          ],
+          "confidence": "low",
+          "detail": "a configuration value is a plain ldap:// URL"
+        }
+      ]
+    },
+    {
+      "id": "signal-tls-verification-disabled",
+      "title": "TLS certificate or hostname verification disabled",
+      "description": "A setting or call switches off certificate or hostname verification of a TLS connection (verify=False, InsecureSkipVerify, CERT_NONE, trust-all managers, allow-all hostname verifiers). The peer is then not authenticated.",
+      "kind": "missing-validation",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp",
+        "config"
+      ],
+      "candidate": true,
+      "notes": "Test code and local development often disable verification on purpose; the finding carries the file context (test, vendored).",
+      "sources": [
+        {
+          "title": "CWE-295: Improper Certificate Validation",
+          "url": "https://cwe.mitre.org/data/definitions/295.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "severity": "high",
+      "confidence": "high",
+      "message": "possible insecure configuration: TLS certificate verification may be disabled",
+      "patterns": [
+        {
+          "id": "go-field",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "InsecureSkipVerify"
+          ],
+          "value": {
+            "equals": [
+              "true"
+            ]
+          },
+          "detail": "InsecureSkipVerify is true"
+        },
+        {
+          "id": "python-verify-false",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "keys": [
+            "get",
+            "post",
+            "put",
+            "patch",
+            "delete",
+            "head",
+            "options",
+            "request",
+            "send",
+            "Session",
+            "Client",
+            "AsyncClient",
+            "PoolManager",
+            "ProxyManager",
+            "urlopen"
+          ],
+          "args": [
+            {
+              "name": "verify",
+              "equals": [
+                "false"
+              ]
+            }
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "urllib3",
+            "aiohttp"
+          ],
+          "detail": "verify=False"
+        },
+        {
+          "id": "python-unverified-context",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "ssl._create_unverified_context"
+          ],
+          "detail": "an unverified SSL context is created"
+        },
+        {
+          "id": "python-cert-none",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "equals": [
+                "*.CERT_NONE",
+                "CERT_NONE"
+              ]
+            }
+          ],
+          "detail": "CERT_NONE is passed: the peer certificate is not checked"
+        },
+        {
+          "id": "python-check-hostname",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "check_hostname"
+          ],
+          "value": {
+            "equals": [
+              "false"
+            ]
+          },
+          "detail": "check_hostname is set to False"
+        },
+        {
+          "id": "python-verify-mode",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "verify_mode"
+          ],
+          "value": {
+            "equals": [
+              "*.CERT_NONE",
+              "CERT_NONE"
+            ]
+          },
+          "detail": "verify_mode is set to CERT_NONE"
+        },
+        {
+          "id": "java-lambda-verifier",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "literal"
+          ],
+          "value": {
+            "equals": [
+              "true"
+            ]
+          },
+          "raw_regex": "^\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*->\\s*true$",
+          "requires_import": [
+            "javax.net.ssl.HostnameVerifier",
+            "javax.net.ssl.HttpsURLConnection",
+            "javax.net.ssl.*",
+            "org.apache.http",
+            "okhttp3"
+          ],
+          "confidence": "medium",
+          "evidence": "called",
+          "detail": "a lambda that accepts every host name"
+        },
+        {
+          "id": "java-allow-all-ctor",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.NoopHostnameVerifier",
+            "*.AllowAllHostnameVerifier"
+          ],
+          "detail": "an allow-all hostname verifier is created"
+        },
+        {
+          "id": "java-allow-all-arg",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "equals": [
+                "*.NoopHostnameVerifier.INSTANCE",
+                "*.ALLOW_ALL_HOSTNAME_VERIFIER",
+                "*.TrustAllStrategy.INSTANCE"
+              ]
+            }
+          ],
+          "detail": "an allow-all verifier or trust strategy is passed"
+        },
+        {
+          "id": "java-trust-manager-inline",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "javax.net.ssl.X509TrustManager",
+            "javax.net.ssl.X509ExtendedTrustManager"
+          ],
+          "confidence": "low",
+          "detail": "an X509TrustManager is implemented inline; a trust-all manager looks like this, a pinning one may too"
+        },
+        {
+          "id": "java-hostname-verifier-inline",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "javax.net.ssl.HostnameVerifier"
+          ],
+          "confidence": "low",
+          "detail": "a HostnameVerifier is implemented inline; an allow-all one looks like this, a strict one may too"
+        },
+        {
+          "id": "js-reject-unauthorized-field",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "rejectUnauthorized"
+          ],
+          "value": {
+            "equals": [
+              "false",
+              "0"
+            ]
+          },
+          "detail": "rejectUnauthorized is false"
+        },
+        {
+          "id": "js-reject-unauthorized-arg",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "rejectUnauthorized",
+              "equals": [
+                "false",
+                "0"
+              ]
+            }
+          ],
+          "detail": "rejectUnauthorized is false"
+        },
+        {
+          "id": "js-reject-unauthorized-object",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "regex": "rejectUnauthorized['\"]?\\s*:\\s*(false|0|!1)\\b"
+            }
+          ],
+          "detail": "an options object sets rejectUnauthorized to false"
+        },
+        {
+          "id": "js-env-flag",
+          "languages": [
+            "javascript",
+            "typescript",
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "NODE_TLS_REJECT_UNAUTHORIZED"
+          ],
+          "value": {
+            "equals": [
+              "0"
+            ]
+          },
+          "detail": "NODE_TLS_REJECT_UNAUTHORIZED is 0"
+        },
+        {
+          "id": "csharp-callback-field",
+          "languages": [
+            "csharp"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "ServerCertificateCustomValidationCallback",
+            "ServerCertificateValidationCallback",
+            "RemoteCertificateValidationCallback"
+          ],
+          "value": {
+            "regex": "=>\\s*(\\{\\s*return\\s+)?true\\b|DangerousAcceptAnyServerCertificateValidator"
+          },
+          "detail": "a certificate validation callback accepts every certificate"
+        },
+        {
+          "id": "csharp-callback-arg",
+          "languages": [
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "regex": "=>\\s*(\\{\\s*return\\s+)?true\\b|DangerousAcceptAnyServerCertificateValidator"
+            }
+          ],
+          "confidence": "medium",
+          "detail": "a certificate validation callback that accepts every certificate is passed"
+        },
+        {
+          "id": "c-set-verify-none",
+          "languages": [
+            "c",
+            "cpp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "SSL_CTX_set_verify",
+            "SSL_set_verify"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "equals": [
+                "SSL_VERIFY_NONE",
+                "0"
+              ]
+            }
+          ],
+          "detail": "SSL_VERIFY_NONE: the peer certificate is not required"
+        },
+        {
+          "id": "c-curl-verify-off",
+          "languages": [
+            "c",
+            "cpp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "curl_easy_setopt"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "equals": [
+                "CURLOPT_SSL_VERIFYPEER",
+                "CURLOPT_SSL_VERIFYHOST"
+              ]
+            },
+            {
+              "index": 2,
+              "regex": "^\\s*(0[lL]?|false)\\s*$"
+            }
+          ],
+          "detail": "libcurl peer or host verification is set to 0"
+        },
+        {
+          "id": "rust-accept-invalid",
+          "languages": [
+            "rust"
+          ],
+          "on": [
+            "call"
+          ],
+          "keys": [
+            "danger_accept_invalid_certs",
+            "danger_accept_invalid_hostnames"
+          ],
+          "args": [
+            {
+              "equals": [
+                "true"
+              ]
+            }
+          ],
+          "detail": "invalid certificates or host names are accepted"
+        },
+        {
+          "id": "config-verify-off",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "verify_certificates",
+            "verify_certs",
+            "verify_certificate",
+            "verify_ssl",
+            "ssl_verify",
+            "tls_verify",
+            "verify_tls",
+            "verify_peer",
+            "ssl_verify_peer",
+            "verify_hostname",
+            "check_hostname",
+            "reject_unauthorized",
+            "ssl_verify_certificate"
+          ],
+          "fold": true,
+          "value": {
+            "equals": [
+              "false",
+              "0",
+              "no",
+              "off"
+            ]
+          },
+          "detail": "a verification setting is switched off"
+        },
+        {
+          "id": "config-skip-verify",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "insecure_skip_verify",
+            "skip_verify",
+            "skip_tls_verify",
+            "tls_skip_verify",
+            "tls_insecure_skip_verify",
+            "insecure_skip_tls_verify",
+            "ssl_no_verify"
+          ],
+          "fold": true,
+          "value": {
+            "equals": [
+              "true",
+              "1",
+              "yes",
+              "on"
+            ]
+          },
+          "detail": "a setting skips verification"
+        }
+      ]
+    },
+    {
+      "id": "signal-deprecated-tls-version",
+      "title": "Deprecated TLS or SSL protocol version enabled",
+      "description": "SSL 2.0, SSL 3.0, TLS 1.0 or TLS 1.1 is selected as a protocol or as a minimum or maximum version (RFC 7568, RFC 8996). Where a library binding already reports the same use as an algorithm finding on the same line, the signal defers to it.",
+      "kind": "other",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp",
+        "config"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc8996",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "RFC 7568: Deprecating Secure Sockets Layer Version 3.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc7568",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "insecure-config",
+        "deprecated"
+      ],
+      "severity": "medium",
+      "confidence": "high",
+      "message": "possible insecure configuration: a deprecated TLS or SSL protocol version may be enabled",
+      "defer_to_algorithm": true,
+      "patterns": [
+        {
+          "id": "go-version-field",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "MinVersion",
+            "MaxVersion"
+          ],
+          "value": {
+            "equals": [
+              "*.VersionTLS10",
+              "*.VersionTLS11",
+              "*.VersionSSL30"
+            ]
+          },
+          "detail": "a deprecated version constant is set"
+        },
+        {
+          "id": "python-version-arg",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "equals": [
+                "*.PROTOCOL_SSLv2",
+                "*.PROTOCOL_SSLv3",
+                "*.PROTOCOL_TLSv1",
+                "*.PROTOCOL_TLSv1_1",
+                "*.TLSVersion.SSLv3",
+                "*.TLSVersion.TLSv1",
+                "*.TLSVersion.TLSv1_1"
+              ]
+            }
+          ],
+          "detail": "a deprecated protocol constant is passed"
+        },
+        {
+          "id": "python-version-attr",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "minimum_version",
+            "maximum_version"
+          ],
+          "value": {
+            "equals": [
+              "*.TLSVersion.SSLv3",
+              "*.TLSVersion.TLSv1",
+              "*.TLSVersion.TLSv1_1"
+            ]
+          },
+          "detail": "a deprecated version is set"
+        },
+        {
+          "id": "java-get-instance",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "javax.net.ssl.SSLContext.getInstance"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "equals": [
+                "SSL",
+                "SSLv2",
+                "SSLv3",
+                "TLSv1",
+                "TLSv1.1"
+              ]
+            }
+          ],
+          "detail": "SSLContext.getInstance names a deprecated protocol"
+        },
+        {
+          "id": "java-enabled-protocols",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "keys": [
+            "setEnabledProtocols",
+            "setProtocols"
+          ],
+          "args": [
+            {
+              "regex": "\"(SSLv2|SSLv3|TLSv1|TLSv1\\.1)\""
+            }
+          ],
+          "detail": "a deprecated protocol is enabled"
+        },
+        {
+          "id": "js-version-field",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "minVersion",
+            "maxVersion",
+            "secureProtocol"
+          ],
+          "value": {
+            "equals": [
+              "TLSv1",
+              "TLSv1.1",
+              "SSLv3",
+              "SSLv2",
+              "TLSv1_method",
+              "TLSv1_1_method",
+              "SSLv3_method",
+              "SSLv2_method"
+            ]
+          },
+          "detail": "a deprecated version is set"
+        },
+        {
+          "id": "js-version-object",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "regex": "(minVersion|maxVersion|secureProtocol)['\"]?\\s*:\\s*['\"](TLSv1|TLSv1\\.1|SSLv3|SSLv2|TLSv1_method|TLSv1_1_method|SSLv3_method)['\"]"
+            }
+          ],
+          "detail": "an options object sets a deprecated version"
+        },
+        {
+          "id": "c-method",
+          "languages": [
+            "c",
+            "cpp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "SSLv2_method",
+            "SSLv3_method",
+            "TLSv1_method",
+            "TLSv1_1_method",
+            "SSLv2_client_method",
+            "SSLv3_client_method",
+            "TLSv1_client_method",
+            "TLSv1_1_client_method",
+            "SSLv3_server_method",
+            "TLSv1_server_method",
+            "TLSv1_1_server_method"
+          ],
+          "detail": "a method for a deprecated protocol is requested"
+        },
+        {
+          "id": "c-min-version",
+          "languages": [
+            "c",
+            "cpp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "SSL_CTX_set_min_proto_version",
+            "SSL_set_min_proto_version",
+            "SSL_CTX_set_max_proto_version"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "equals": [
+                "SSL3_VERSION",
+                "TLS1_VERSION",
+                "TLS1_1_VERSION"
+              ]
+            }
+          ],
+          "detail": "a deprecated protocol version bound is set"
+        },
+        {
+          "id": "csharp-protocol",
+          "languages": [
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "equals": [
+                "*.SslProtocols.Ssl2",
+                "*.SslProtocols.Ssl3",
+                "*.SslProtocols.Tls",
+                "*.SslProtocols.Tls11",
+                "*.SecurityProtocolType.Ssl3",
+                "*.SecurityProtocolType.Tls",
+                "*.SecurityProtocolType.Tls11"
+              ]
+            }
+          ],
+          "detail": "a deprecated protocol is passed"
+        },
+        {
+          "id": "csharp-field",
+          "languages": [
+            "csharp"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "SslProtocols",
+            "SecurityProtocol",
+            "EnabledSslProtocols"
+          ],
+          "value": {
+            "equals": [
+              "*.SslProtocols.Ssl2",
+              "*.SslProtocols.Ssl3",
+              "*.SslProtocols.Tls",
+              "*.SslProtocols.Tls11",
+              "*.SecurityProtocolType.Ssl3",
+              "*.SecurityProtocolType.Tls",
+              "*.SecurityProtocolType.Tls11"
+            ]
+          },
+          "detail": "a deprecated protocol is set"
+        },
+        {
+          "id": "config-protocol-list",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "ssl_protocols",
+            "sslprotocol",
+            "ssl_enabled_protocols",
+            "enabled_protocols",
+            "https_protocols",
+            "ssl_protocol_list"
+          ],
+          "fold": true,
+          "value": {
+            "tokens": [
+              "SSLv2",
+              "SSLv3",
+              "TLSv1",
+              "TLSv1.0",
+              "TLSv1.1",
+              "+SSLv2",
+              "+SSLv3",
+              "+TLSv1",
+              "+TLSv1.1",
+              "TLS1.0",
+              "TLS1.1",
+              "TLS1",
+              "SSL3",
+              "SSL2"
+            ]
+          },
+          "detail": "a deprecated protocol is in the enabled list"
+        },
+        {
+          "id": "config-min-version",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "ssl_min_protocol_version",
+            "minprotocol",
+            "tls_min_version",
+            "minimum_tls_version",
+            "min_tls_version",
+            "ssl_protocol",
+            "tls_version",
+            "ssl_version"
+          ],
+          "fold": true,
+          "value": {
+            "equals": [
+              "SSLv2",
+              "SSLv3",
+              "TLSv1",
+              "TLSv1.0",
+              "TLSv1.1",
+              "TLS1.0",
+              "TLS1.1",
+              "TLS_1_0",
+              "TLS_1_1",
+              "TLSv1_0",
+              "TLSv1_1",
+              "1.0",
+              "1.1",
+              "TLS1",
+              "SSL3",
+              "tls10",
+              "tls11"
+            ]
+          },
+          "detail": "a deprecated version is the configured protocol or minimum"
+        },
+        {
+          "id": "config-generic-version",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "protocol",
+            "min_version",
+            "minimum_version",
+            "max_version",
+            "maximum_version",
+            "version",
+            "protocols"
+          ],
+          "symbol_regex": "(?i)(ssl|tls)",
+          "fold": true,
+          "value": {
+            "tokens": [
+              "SSLv2",
+              "SSLv3",
+              "TLSv1",
+              "TLSv1.0",
+              "TLSv1.1",
+              "TLS1.0",
+              "TLS1.1",
+              "TLS_1_0",
+              "TLS_1_1",
+              "1.0",
+              "1.1",
+              "TLS1",
+              "SSL3"
+            ]
+          },
+          "detail": "a deprecated version is the configured protocol or minimum"
+        }
+      ]
+    },
+    {
+      "id": "signal-jwt-alg-none",
+      "title": "JWT with algorithm none",
+      "description": "A JWT library is asked to sign or accept tokens with the algorithm none, which means unsigned tokens (RFC 8725 section 3.1). Where a library binding already reports the same call on the same line, the signal defers to it.",
+      "kind": "missing-integrity",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp",
+        "config"
+      ],
+      "candidate": true,
+      "notes": "Algorithm-confusion risks (an RS256 public key used as an HS256 secret) are not nominated: the corpus has no label for them and the call alone does not show them.",
+      "sources": [
+        {
+          "title": "RFC 8725: JSON Web Token Best Current Practices",
+          "url": "https://www.rfc-editor.org/rfc/rfc8725",
+          "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "CWE-347: Improper Verification of Cryptographic Signature",
+          "url": "https://cwe.mitre.org/data/definitions/347.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "insecure-config",
+        "weak"
+      ],
+      "severity": "high",
+      "primitive": "signature",
+      "confidence": "high",
+      "message": "possible insecure configuration: JWT algorithm none produces or accepts unsigned tokens",
+      "defer_to_algorithm": true,
+      "patterns": [
+        {
+          "id": "python-algorithm",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "algorithm",
+              "equals": [
+                "none"
+              ]
+            }
+          ],
+          "requires_import": [
+            "jwt",
+            "jose",
+            "authlib",
+            "jwcrypto",
+            "python_jwt"
+          ],
+          "detail": "algorithm is none"
+        },
+        {
+          "id": "python-algorithms-list",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "algorithms",
+              "regex": "(?i)['\"]none['\"]"
+            }
+          ],
+          "requires_import": [
+            "jwt",
+            "jose",
+            "authlib",
+            "jwcrypto",
+            "python_jwt"
+          ],
+          "detail": "none is an accepted algorithm"
+        },
+        {
+          "id": "js-algorithm-field",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "algorithm",
+            "alg"
+          ],
+          "value": {
+            "equals": [
+              "none"
+            ]
+          },
+          "requires_import": [
+            "jsonwebtoken",
+            "jose",
+            "jws",
+            "jwt-simple",
+            "njwt",
+            "fast-jwt"
+          ],
+          "detail": "algorithm is none"
+        },
+        {
+          "id": "js-algorithm-object",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "regex": "(?i)\\balg(orithm)?s?['\"]?\\s*:\\s*\\[?\\s*['\"]none['\"]"
+            }
+          ],
+          "requires_import": [
+            "jsonwebtoken",
+            "jose",
+            "jws",
+            "jwt-simple",
+            "njwt",
+            "fast-jwt"
+          ],
+          "detail": "an options object sets the algorithm to none"
+        },
+        {
+          "id": "go-method",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "equals": [
+                "*.SigningMethodNone",
+                "*.UnsafeAllowNoneSignatureType"
+              ]
+            }
+          ],
+          "detail": "the none signing method is used"
+        },
+        {
+          "id": "java-none",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "com.auth0.jwt.algorithms.Algorithm.none"
+          ],
+          "detail": "Algorithm.none() is used"
+        },
+        {
+          "id": "java-none-arg",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "equals": [
+                "*.SignatureAlgorithm.NONE"
+              ]
+            }
+          ],
+          "detail": "SignatureAlgorithm.NONE is used"
+        },
+        {
+          "id": "config-algorithm",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "algorithm",
+            "alg",
+            "jwt_algorithm",
+            "signing_algorithm",
+            "signature_algorithm",
+            "jws_algorithm"
+          ],
+          "symbol_regex": "(?i)(jwt|jws|jose|token)",
+          "fold": true,
+          "value": {
+            "equals": [
+              "none"
+            ]
+          },
+          "detail": "the configured algorithm is none"
+        }
+      ]
+    },
+    {
+      "id": "signal-weak-randomness",
+      "title": "Non-cryptographic random generator in security-looking code",
+      "description": "A call to a general-purpose random generator (math/rand, random, java.util.Random, Math.random, rand) sits in code whose function name or source text looks security related (token, nonce, secret, password, salt, session, key, iv). Only the name hint ties the call to a security use: the data flow is not followed. Where a library binding already reports the same call as a weak algorithm finding, the signal defers to it.",
+      "kind": "weak-randomness",
+      "languages": [
+        "go",
+        "python",
+        "java",
+        "c",
+        "cpp",
+        "javascript",
+        "typescript",
+        "rust",
+        "csharp"
+      ],
+      "candidate": true,
+      "notes": "Conservative on purpose: it needs both a generator call and a security-looking name, never rises above low confidence, and is dropped where the algorithm engine already flags the generator.",
+      "sources": [
+        {
+          "title": "CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)",
+          "url": "https://cwe.mitre.org/data/definitions/338.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "missing-crypto",
+        "weak"
+      ],
+      "severity": "low",
+      "primitive": "drbg",
+      "confidence": "low",
+      "message": "possible missing protection: a non-cryptographic random generator may produce a security value",
+      "defer_to_algorithm": true,
+      "patterns": [
+        {
+          "id": "python-random",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "random.random",
+            "random.randint",
+            "random.randrange",
+            "random.choice",
+            "random.choices",
+            "random.getrandbits",
+            "random.randbytes",
+            "random.sample",
+            "random.shuffle",
+            "random.uniform"
+          ],
+          "hint": {
+            "function_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]",
+            "raw_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]"
+          },
+          "detail": "the random module is not a cryptographic generator"
+        },
+        {
+          "id": "go-math-rand",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbol_regex": "^math/rand(/v2)?\\.[A-Z]",
+          "hint": {
+            "function_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]",
+            "raw_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]"
+          },
+          "detail": "math/rand is not a cryptographic generator"
+        },
+        {
+          "id": "java-random",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "java.util.Random",
+            "java.lang.Math.random",
+            "Math.random",
+            "java.util.concurrent.ThreadLocalRandom.current"
+          ],
+          "hint": {
+            "function_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]",
+            "raw_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]"
+          },
+          "detail": "java.util.Random and Math.random are not cryptographic generators"
+        },
+        {
+          "id": "js-math-random",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "Math.random"
+          ],
+          "hint": {
+            "function_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]",
+            "raw_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]"
+          },
+          "detail": "Math.random is not a cryptographic generator"
+        },
+        {
+          "id": "c-rand",
+          "languages": [
+            "c",
+            "cpp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "rand",
+            "srand",
+            "random",
+            "drand48",
+            "lrand48",
+            "mrand48",
+            "std::rand"
+          ],
+          "hint": {
+            "function_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]",
+            "raw_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]"
+          },
+          "detail": "the C library generator is not cryptographic"
+        },
+        {
+          "id": "csharp-random",
+          "languages": [
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "System.Random",
+            "Random"
+          ],
+          "hint": {
+            "function_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]",
+            "raw_regex": "(?i:token|nonce|secret|passw|salt|session|csrf|apikey|api_key|secretkey|cipherkey)|(^|_)(?i:iv|key)(_|$)|[a-z](Key|IV|Iv)([A-Z_]|$)|^(?i:key|iv)[A-Z_]"
+          },
+          "detail": "System.Random is not a cryptographic generator"
+        }
+      ]
+    },
+    {
+      "id": "signal-cleartext-listener-config",
+      "title": "Plain HTTP listener or TLS switched off in configuration",
+      "description": "A server configuration listens on port 80 without TLS, or switches TLS off (ssl.enabled=false and similar). A listener that only redirects to https is low risk.",
+      "kind": "plaintext-transport",
+      "languages": [
+        "config"
+      ],
+      "candidate": true,
+      "notes": "A plain listener that only redirects to https is a common, safe setup; the scanner cannot tell, so confidence stays low.",
+      "sources": [
+        {
+          "title": "CWE-319: Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-12-09",
+      "flags": [
+        "missing-crypto"
+      ],
+      "severity": "low",
+      "confidence": "low",
+      "message": "possible missing protection: a configured listener may serve cleartext HTTP",
+      "patterns": [
+        {
+          "id": "listen-80",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "listen"
+          ],
+          "value": {
+            "regex": "(^|:|\\s)80(\\s|;|$)",
+            "not_regex": "(?i)\\b(ssl|quic|http3)\\b"
+          },
+          "detail": "a listener on port 80 without ssl"
+        },
+        {
+          "id": "tls-enabled-off",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "enabled"
+          ],
+          "symbol_regex": "(?i)(^|\\.)(ssl|tls|https)\\.enabled$",
+          "fold": true,
+          "value": {
+            "equals": [
+              "false",
+              "0",
+              "no",
+              "off"
+            ]
+          },
+          "detail": "ssl or tls is switched off"
+        },
+        {
+          "id": "use-tls-off",
+          "languages": [
+            "config"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "use_ssl",
+            "use_tls",
+            "enable_ssl",
+            "enable_tls",
+            "ssl_enabled",
+            "tls_enabled",
+            "require_ssl",
+            "require_tls",
+            "force_ssl",
+            "force_https",
+            "https_only",
+            "ssl_required",
+            "tls_required"
+          ],
+          "fold": true,
+          "value": {
+            "equals": [
+              "false",
+              "0",
+              "no",
+              "off"
+            ]
+          },
+          "detail": "a setting that turns TLS on is switched off"
+        }
+      ]
+    },
+    {
+      "id": "hard-coded-key",
+      "title": "Key written in the source",
+      "description": "A cryptographic key that the source text decides.",
+      "kind": "other",
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-321: Use of Hard-coded Cryptographic Key",
+          "url": "https://cwe.mitre.org/data/definitions/321.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "high",
+      "primitive": "protocol",
+      "confidence": "medium",
+      "message": "possible insecure configuration: a key written in the source",
+      "patterns": [
+        {
+          "id": "java-secret-key-spec",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.SecretKeySpec"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "java-des-key-spec",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.DESKeySpec",
+            "*.DESedeKeySpec"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pycryptodome-key",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "Crypto.Cipher.AES.new",
+            "Cryptodome.Cipher.AES.new",
+            "Crypto.Cipher.DES.new",
+            "Crypto.Cipher.DES3.new"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pycryptodome-key-kw",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "Crypto.Cipher.AES.new",
+            "Cryptodome.Cipher.AES.new",
+            "Crypto.Cipher.DES.new",
+            "Crypto.Cipher.DES3.new"
+          ],
+          "args": [
+            {
+              "name": "key",
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-cryptography-key",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+            "cryptography.hazmat.primitives.ciphers.algorithms.TripleDES",
+            "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+            "cryptography.hazmat.primitives.ciphers.aead.ChaCha20Poly1305",
+            "cryptography.fernet.Fernet"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-hmac-key",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "hmac.new"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-jwt-key",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "jwt.encode",
+            "jose.jwt.encode"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-jwt-key-kw",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "jwt.encode",
+            "jose.jwt.encode"
+          ],
+          "args": [
+            {
+              "name": "key",
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-block-key",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto/aes.NewCipher",
+            "crypto/des.NewCipher",
+            "crypto/des.NewTripleDESCipher",
+            "crypto/rc4.NewCipher"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-hmac-key",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto/hmac.New"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "node-cipher-key",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto.createCipheriv",
+            "crypto.createDecipheriv"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "node-hmac-key",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto.createHmac"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "node-secret-key",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto.createSecretKey"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "node-jwt-key",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "jsonwebtoken.sign"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "c-aes-key",
+          "languages": [
+            "c",
+            "cpp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "AES_set_encrypt_key",
+            "AES_set_decrypt_key"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hard-coded-password",
+      "title": "Password written in the source",
+      "description": "A password for key derivation or a key store that the source text decides.",
+      "kind": "other",
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-259: Use of Hard-coded Password",
+          "url": "https://cwe.mitre.org/data/definitions/259.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "high",
+      "primitive": "protocol",
+      "confidence": "medium",
+      "message": "possible insecure configuration: a password written in the source",
+      "patterns": [
+        {
+          "id": "java-pbe-password",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.PBEKeySpec"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "java-keystore-password",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "java.security.KeyStore.load"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "java-keymanager-password",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "javax.net.ssl.KeyManagerFactory.init"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "java-keystore-get-key",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "java.security.KeyStore.getKey"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pbkdf2-password",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "hashlib.pbkdf2_hmac"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-x-kdf-password",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "golang.org/x/crypto/scrypt.Key",
+            "golang.org/x/crypto/argon2.IDKey",
+            "golang.org/x/crypto/argon2.Key"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "node-kdf-password",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto.pbkdf2",
+            "crypto.pbkdf2Sync",
+            "crypto.scrypt",
+            "crypto.scryptSync"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "csharp-kdf-password",
+          "languages": [
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.Rfc2898DeriveBytes",
+            "Rfc2898DeriveBytes.Pbkdf2"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-std-pbkdf2-password",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto/pbkdf2.Key"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-x-pbkdf2-password",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "golang.org/x/crypto/pbkdf2.Key"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "static-iv",
+      "title": "Fixed initialisation vector or nonce",
+      "description": "An initialisation vector or nonce that the source text decides.",
+      "kind": "other",
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-329: Generation of Predictable IV with CBC Mode",
+          "url": "https://cwe.mitre.org/data/definitions/329.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "medium",
+      "primitive": "protocol",
+      "confidence": "medium",
+      "message": "possible insecure configuration: a fixed initialisation vector or nonce",
+      "patterns": [
+        {
+          "id": "java-iv-spec",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.IvParameterSpec"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "java-gcm-spec",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.GCMParameterSpec"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pycryptodome-iv",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "Crypto.Cipher.AES.new",
+            "Cryptodome.Cipher.AES.new",
+            "Crypto.Cipher.DES.new",
+            "Crypto.Cipher.DES3.new"
+          ],
+          "args": [
+            {
+              "index": 2,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pycryptodome-iv-kw",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "Crypto.Cipher.AES.new",
+            "Cryptodome.Cipher.AES.new",
+            "Crypto.Cipher.DES.new",
+            "Crypto.Cipher.DES3.new"
+          ],
+          "args": [
+            {
+              "name": "iv",
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pycryptodome-nonce-kw",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "Crypto.Cipher.AES.new",
+            "Cryptodome.Cipher.AES.new",
+            "Crypto.Cipher.DES.new",
+            "Crypto.Cipher.DES3.new"
+          ],
+          "args": [
+            {
+              "name": "nonce",
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-cryptography-iv",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "cryptography.hazmat.primitives.ciphers.modes.CBC",
+            "cryptography.hazmat.primitives.ciphers.modes.CTR",
+            "cryptography.hazmat.primitives.ciphers.modes.GCM",
+            "cryptography.hazmat.primitives.ciphers.modes.CFB",
+            "cryptography.hazmat.primitives.ciphers.modes.OFB"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-iv",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto/cipher.NewCBCEncrypter",
+            "crypto/cipher.NewCTR",
+            "crypto/cipher.NewCFBEncrypter",
+            "crypto/cipher.NewOFB"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "node-iv",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto.createCipheriv"
+          ],
+          "args": [
+            {
+              "index": 2,
+              "fixed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "static-salt",
+      "title": "Fixed salt",
+      "description": "A key-derivation salt that the source text decides.",
+      "kind": "other",
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-760: Use of a One-Way Hash with a Predictable Salt",
+          "url": "https://cwe.mitre.org/data/definitions/760.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "medium",
+      "primitive": "protocol",
+      "confidence": "medium",
+      "message": "possible insecure configuration: a fixed salt",
+      "patterns": [
+        {
+          "id": "java-pbe-parameter-salt",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.PBEParameterSpec"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "java-pbe-key-salt",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.PBEKeySpec"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pbkdf2-salt",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "hashlib.pbkdf2_hmac"
+          ],
+          "args": [
+            {
+              "index": 2,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "python-pbkdf2hmac-salt",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC"
+          ],
+          "args": [
+            {
+              "name": "salt",
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-std-pbkdf2-salt",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto/pbkdf2.Key"
+          ],
+          "args": [
+            {
+              "index": 2,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "go-x-kdf-salt",
+          "languages": [
+            "go"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "golang.org/x/crypto/pbkdf2.Key",
+            "golang.org/x/crypto/scrypt.Key",
+            "golang.org/x/crypto/argon2.IDKey",
+            "golang.org/x/crypto/argon2.Key"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "node-kdf-salt",
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "crypto.pbkdf2",
+            "crypto.pbkdf2Sync",
+            "crypto.scrypt",
+            "crypto.scryptSync"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "csharp-kdf-salt",
+          "languages": [
+            "csharp"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.Rfc2898DeriveBytes",
+            "Rfc2898DeriveBytes.Pbkdf2"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "fixed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predictable-seed",
+      "title": "Fixed random seed",
+      "description": "A cryptographic random generator seeded with a value from the source.",
+      "kind": "weak-randomness",
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-336: Same Seed in Pseudo-Random Number Generator",
+          "url": "https://cwe.mitre.org/data/definitions/336.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "medium",
+      "primitive": "protocol",
+      "confidence": "medium",
+      "message": "possible insecure configuration: a random generator seeded with a fixed value",
+      "patterns": [
+        {
+          "id": "java-secure-random-seeded",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.SecureRandom"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        },
+        {
+          "id": "java-secure-random-set-seed",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "java.security.SecureRandom.setSeed"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "fixed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trust-all-certificates",
+      "title": "Certificate check that checks nothing",
+      "description": "A trust manager whose server check makes no call, so it accepts every certificate.",
+      "kind": "missing-validation",
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-295: Improper Certificate Validation",
+          "url": "https://cwe.mitre.org/data/definitions/295.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "high",
+      "primitive": "protocol",
+      "confidence": "medium",
+      "message": "possible insecure configuration: a certificate check with an empty body",
+      "patterns": [
+        {
+          "id": "java-empty-server-check",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "definition"
+          ],
+          "symbols": [
+            "*.checkServerTrusted"
+          ],
+          "no_calls": true,
+          "params": 2,
+          "requires_import": [
+            "javax.net.ssl",
+            "java.security.cert",
+            "javax.net.ssl.*"
+          ],
+          "detail": "the method calls and throws nothing"
+        }
+      ]
+    },
+    {
+      "id": "hostname-check-bypass",
+      "title": "Hostname check that checks nothing",
+      "description": "A hostname verifier whose check makes no call.",
+      "kind": "missing-validation",
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-297: Improper Validation of Certificate with Host Mismatch",
+          "url": "https://cwe.mitre.org/data/definitions/297.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "high",
+      "primitive": "protocol",
+      "confidence": "medium",
+      "message": "possible insecure configuration: a hostname check that inspects nothing",
+      "patterns": [
+        {
+          "id": "java-empty-verify",
+          "languages": [
+            "java"
+          ],
+          "on": [
+            "definition"
+          ],
+          "symbols": [
+            "*.verify"
+          ],
+          "no_calls": true,
+          "params": 2,
+          "requires_import": [
+            "javax.net.ssl",
+            "java.security.cert",
+            "javax.net.ssl.*"
+          ],
+          "detail": "the method inspects neither the name nor the session"
+        }
+      ]
+    }
+  ]
+}

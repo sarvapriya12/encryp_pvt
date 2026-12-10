@@ -1,0 +1,26 @@
+import hashlib
+import lookalike
+
+def f1():
+    hashlib.file_digest(f, hashlib.sha256)
+
+def f2():
+    hashlib.pbkdf2(pw, salt, 1)
+
+def f3():
+    lookalike.pbkdf2_hmac(x)
+
+def f4():
+    lookalike.scrypt(x)
+
+def f5():
+    lookalike.file_digest(x)
+
+def f6():
+    # hashlib.pbkdf2_hmac("sha256", pw, salt, 600000, 32)
+
+def f7():
+    pbkdf2_hmac = 1
+
+def f8():
+    x = 'hashlib.pbkdf2_hmac("sha256", pw, salt, 600000, 32)'

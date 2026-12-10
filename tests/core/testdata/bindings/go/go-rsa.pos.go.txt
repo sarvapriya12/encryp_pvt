@@ -1,0 +1,53 @@
+package fixture
+
+import (
+	"crypto/rsa"
+)
+
+func f1() {
+	k, _ := rsa.GenerateKey(r, 2048)
+}
+
+func f2() {
+	k, _ := rsa.GenerateMultiPrimeKey(r, 3, 2048)
+}
+
+func f3() {
+	c, _ := rsa.EncryptPKCS1v15(r, pub, m)
+}
+
+func f4() {
+	m, _ := rsa.DecryptPKCS1v15(r, priv, c)
+}
+
+func f5() {
+	_ = rsa.DecryptPKCS1v15SessionKey(r, priv, c, key)
+}
+
+func f6() {
+	c, _ := rsa.EncryptOAEP(h, r, pub, m, nil)
+}
+
+func f7() {
+	c, _ := rsa.EncryptOAEPWithOptions(r, pub, m, opts)
+}
+
+func f8() {
+	m, _ := rsa.DecryptOAEP(h, r, priv, c, nil)
+}
+
+func f9() {
+	s, _ := rsa.SignPKCS1v15(r, priv, crypto.SHA256, hashed)
+}
+
+func f10() {
+	err := rsa.VerifyPKCS1v15(pub, crypto.SHA256, hashed, sig)
+}
+
+func f11() {
+	s, _ := rsa.SignPSS(r, priv, crypto.SHA256, digest, nil)
+}
+
+func f12() {
+	err := rsa.VerifyPSS(pub, crypto.SHA256, digest, sig, nil)
+}

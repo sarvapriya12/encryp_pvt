@@ -1,0 +1,44 @@
+import hashlib
+import lookalike
+
+def f1():
+    hashlib.sha256(b"x")
+
+def f2():
+    hashlib.sha3(b"x")
+
+def f3():
+    hashlib.keccak_256(b"x")
+
+def f4():
+    lookalike.sha3_224(x)
+
+def f5():
+    lookalike.sha3_256(x)
+
+def f6():
+    lookalike.sha3_384(x)
+
+def f7():
+    lookalike.sha3_512(x)
+
+def f8():
+    lookalike.shake_128(x)
+
+def f9():
+    lookalike.shake_256(x)
+
+def f10():
+    lookalike.blake2b(x)
+
+def f11():
+    lookalike.blake2s(x)
+
+def f12():
+    # hashlib.sha3_224(b"x")
+
+def f13():
+    sha3_224 = 1
+
+def f14():
+    x = 'hashlib.sha3_224(b"x")'

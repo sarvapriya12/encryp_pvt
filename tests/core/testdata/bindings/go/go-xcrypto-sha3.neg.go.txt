@@ -1,0 +1,90 @@
+package fixture
+
+import (
+	xsha3 "golang.org/x/crypto/sha3"
+	"crypto/sha256"
+	"crypto/sha3"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	_ = sha256.Sum256(d)
+}
+
+func f2() {
+	_ = sha3.Sum256(d)
+}
+
+func f3() {
+	_ = xsha3.NewLegacyKeccak384(d)
+}
+
+func f4() {
+	lookalike.Sum224(d)
+}
+
+func f5() {
+	lookalike.Sum256(d)
+}
+
+func f6() {
+	lookalike.Sum384(d)
+}
+
+func f7() {
+	lookalike.Sum512(d)
+}
+
+func f8() {
+	lookalike.New224()
+}
+
+func f9() {
+	lookalike.New256()
+}
+
+func f10() {
+	lookalike.New384()
+}
+
+func f11() {
+	lookalike.New512()
+}
+
+func f12() {
+	lookalike.ShakeSum128(out, d)
+}
+
+func f13() {
+	lookalike.ShakeSum256(out, d)
+}
+
+func f14() {
+	lookalike.NewShake128()
+}
+
+func f15() {
+	lookalike.NewShake256()
+}
+
+func f16() {
+	lookalike.NewCShake128(n, s)
+}
+
+func f17() {
+	lookalike.NewCShake256(n, s)
+}
+
+func f18() {
+	lookalike.NewLegacyKeccak256()
+}
+
+func f19() {
+	lookalike.NewLegacyKeccak512()
+}
+
+func f20() {
+	// _ = xsha3.Sum224(d)
+	Sum224 := 1
+	_ = "_ = xsha3.Sum224(d)"
+}

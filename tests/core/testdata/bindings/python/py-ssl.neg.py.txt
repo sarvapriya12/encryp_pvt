@@ -1,0 +1,24 @@
+import ssl
+import myssl
+import lookalike
+
+def f1():
+    ssl.create_default_context()
+
+def f2():
+    ssl.get_default_verify_paths()
+
+def f3():
+    myssl.SSLContext(ssl.PROTOCOL_TLSv1)
+
+def f4():
+    lookalike.SSLContext(x)
+
+def f5():
+    # ssl.SSLContext(ssl.PROTOCOL_TLSv1)
+
+def f6():
+    SSLContext = 1
+
+def f7():
+    x = 'ssl.SSLContext(ssl.PROTOCOL_TLSv1)'
