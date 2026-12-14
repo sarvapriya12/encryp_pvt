@@ -9,3 +9,6 @@ def f(self, verify, verify_ssl):
     opensearchpy.OpenSearch(verify_certs=verify)
     mcp.sse_client('https://api.corp.net', verify_ssl=verify_ssl)
     opensearchpy.OpenSearch(ssl_assert_fingerprint=SSL_FINGERPRINT)
+    aiohttp.ClientSession(ssl=verify)
+    requests.get('https://api.corp.net', verify=verify)
+    opensearchpy.OpenSearch(ssl_assert_fingerprint=verify)

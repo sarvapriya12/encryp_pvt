@@ -70,7 +70,7 @@ func (w *walker) stmt(st *stmt, sc *scope) {
 		}
 		captured := w.constObs(st, sc)
 		if !captured {
-			if st.value != nil && len(st.targets) == 1 && (st.targets[0].kind == eName || st.targets[0].kind == eAttr) {
+			if st.value != nil && len(st.targets) == 1 && (st.targets[0].kind == eName || st.targets[0].kind == eAttr || st.targets[0].kind == eSubscript) {
 				w.assignObs(st, sc)
 			} else if st.value != nil {
 				w.rebound(st.targets, sc) // unpacking or a chain: the values are not read
@@ -192,16 +192,37 @@ func (w *walker) defObs(st *stmt, sc *scope) {
 	w.out = append(w.out, o)
 }
 
-// assignObs reports `name = expression` (one simple name on the left) as an
-// assignment observation. Constants at module or class level are reported by
-// constObs instead. The right-hand side is built like a call argument.
+// assignObs reports `name = expression` (simple name, attribute, or
+// string-keyed subscript on the left) as an assignment observation. Constants
+// at module or class level are reported by constObs instead. The right-hand
+// side is built like a call argument.
 func (w *walker) assignObs(st *stmt, sc *scope) {
-	if st.value == nil || len(st.targets) != 1 || (st.targets[0].kind != eName && st.targets[0].kind != eAttr) {
+	if st.value == nil || len(st.targets) != 1 {
 		return
 	}
 	t := st.targets[0]
-	name, ok := dotted(t)
-	if !ok {
+	var name string
+	switch t.kind {
+	case eName, eAttr:
+		var ok bool
+		name, ok = dotted(t)
+		if !ok {
+			return
+		}
+	case eSubscript:
+		if len(t.kids) != 1 || t.kids[0].kind != eStr {
+			return
+		}
+		key, ok := literalText(t.kids[0])
+		if !ok || key == "" {
+			return
+		}
+		base, ok := dotted(t.a)
+		if !ok {
+			return
+		}
+		name = base + "[" + key + "]"
+	default:
 		return
 	}
 	o := w.newObs(observe.KindAssignment, t.start, sc)
@@ -350,7 +371,8 @@ func dotted(e *expr) (string, bool) {
 
 func (w *walker) buildArg(c *carg, sc *scope) observe.Arg {
 	v := c.val
-	a := observe.Arg{Name: c.name}
+	line, _ := w.li.Position(c.start)
+	a := observe.Arg{Name: c.name, Line: line}
 	exprArg := func() observe.Arg {
 		a.Kind = observe.ArgExpression
 		a.Value = observe.ClipRaw(w.span(c.start, c.end))

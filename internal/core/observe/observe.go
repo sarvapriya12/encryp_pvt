@@ -186,6 +186,8 @@ type Arg struct {
 	// Provenance says where Resolved came from, for example
 	// "const MODE at Ciphers.java:9". Required when Resolved is set.
 	Provenance string `json:"provenance,omitempty"`
+	// Line is the 1-based source line of the argument; 0 means unknown.
+	Line int `json:"line,omitempty"`
 }
 
 // Observation is one thing a reader saw in a file.

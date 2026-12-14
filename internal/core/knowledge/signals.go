@@ -30,7 +30,7 @@ var SignalFlags = map[string]bool{
 }
 
 // SignalOn is the closed vocabulary of observation kinds a pattern can match.
-var SignalOn = map[string]bool{"call": true, "config-key": true, "literal": true, "constant": true, "definition": true}
+var SignalOn = map[string]bool{"call": true, "config-key": true, "literal": true, "constant": true, "definition": true, "assignment": true}
 
 // signalWording are the only openings a signal message may have: a signal
 // nominates a candidate, it never states a fact.
@@ -185,8 +185,11 @@ type Signal struct {
 	Status string `json:"status,omitempty"`
 	// InventoryOnly marks an informational inventory signal that is triaged as
 	// background and requires no defect flags.
-	InventoryOnly bool            `json:"inventory_only,omitempty"`
-	Patterns      []SignalPattern `json:"patterns,omitempty"`
+	InventoryOnly bool `json:"inventory_only,omitempty"`
+	// AtArgument reports the finding on the matched call argument's line
+	// (when the reader recorded it) rather than the first line of the call.
+	AtArgument bool            `json:"at_argument,omitempty"`
+	Patterns   []SignalPattern `json:"patterns,omitempty"`
 }
 
 type signalFile struct {
@@ -365,16 +368,16 @@ func checkPattern(who string, p SignalPattern, hostIDs map[string]bool) []error 
 		}
 	}
 	if len(p.On) == 0 {
-		bad("needs on (call, config-key, literal, constant)")
+		bad("needs on (call, config-key, literal, constant, assignment)")
 	}
-	callOnly := true
+	callOrAssignOnly := true
 	valueKinds := false
 	for _, o := range p.On {
 		if !SignalOn[o] {
 			bad("unknown on %q", o)
 		}
-		if o != "call" {
-			callOnly = false
+		if o != "call" && o != "assignment" {
+			callOrAssignOnly = false
 		}
 		if o == "literal" || o == "constant" {
 			valueKinds = true
@@ -388,11 +391,11 @@ func checkPattern(who string, p SignalPattern, hostIDs map[string]bool) []error 
 	if (p.NoCalls || p.Params != 0) && (len(p.On) != 1 || p.On[0] != "definition" || len(p.Symbols) == 0) {
 		bad("no_calls and params need on [\"definition\"] and symbols")
 	}
-	if len(p.Args) > 0 && !callOnly {
-		bad("args only apply to calls (on must be [\"call\"])")
+	if len(p.Args) > 0 && !callOrAssignOnly {
+		bad("args only apply to calls or assignments")
 	}
-	if p.Value != nil && len(p.On) == 1 && p.On[0] == "call" {
-		bad("value does not apply to calls: use args")
+	if p.Value != nil && callOrAssignOnly {
+		bad("value does not apply to calls or assignments: use args")
 	}
 	if valueKinds && p.Value == nil && p.RawRegex == "" {
 		bad("a literal or constant pattern needs a value test or raw_regex")

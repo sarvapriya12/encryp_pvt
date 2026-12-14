@@ -134,22 +134,27 @@ func (e *Engine) MatchFileHits(obs []observe.Observation, ctxTag string, covered
 	for i, o := range obs {
 		for _, r := range e.rules {
 			for _, p := range r.pats {
-				ev, ok := p.match(fi, i)
+				ev, argLine, ok := p.match(fi, i)
 				if !ok {
 					continue
 				}
 				if r.sig.ID == "signal-plaintext-http" && fi.unixSocketReceiver(o) {
 					continue
 				}
-				if r.sig.DeferToAlgorithm && covered != nil && covered(o.Line) {
+				mo := o
+				if r.sig.AtArgument && argLine > 0 && argLine != mo.Line {
+					mo.Line = argLine
+					mo.Col = 0
+				}
+				if r.sig.DeferToAlgorithm && covered != nil && covered(mo.Line) {
 					continue
 				}
-				key := fmt.Sprintf("%s|%s|%d|%s", r.sig.ID, o.File, o.Line, ev)
+				key := fmt.Sprintf("%s|%s|%d|%s", r.sig.ID, mo.File, mo.Line, ev)
 				if seen[key] {
 					continue
 				}
 				seen[key] = true
-				hits = append(hits, Hit{Finding: r.finding(p, o, ev, cx), Signal: r.sig.ID, Pattern: p.p.ID})
+				hits = append(hits, Hit{Finding: r.finding(p, mo, ev, cx), Signal: r.sig.ID, Pattern: p.p.ID})
 			}
 		}
 	}

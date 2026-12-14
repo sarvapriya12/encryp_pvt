@@ -804,6 +804,7 @@
       ],
       "severity": "high",
       "confidence": "high",
+      "at_argument": true,
       "message": "possible insecure configuration: TLS certificate verification may be disabled",
       "patterns": [
         {
@@ -864,6 +865,30 @@
             "aiohttp"
           ],
           "detail": "verify=False"
+        },
+        {
+          "id": "python-tls-assign-disabled",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "assignment"
+          ],
+          "symbol_regex": "\\.(?:verify)$|\\[(?:ssl|verify)\\]$",
+          "args": [
+            {
+              "equals": [
+                "false"
+              ]
+            }
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "urllib3",
+            "aiohttp"
+          ],
+          "detail": "TLS verification disabled by assignment"
         },
         {
           "id": "python-unverified-context",
@@ -3311,6 +3336,92 @@
       ]
     },
     {
+      "id": "tls-transport-default-off",
+      "title": "TLS transport environment lookup defaults to off",
+      "description": "An environment variable lookup for a TLS transport switch uses a falsy default (false, 0, no, off), so the connection is unencrypted unless the variable is set.",
+      "kind": "plaintext-transport",
+      "languages": [
+        "python"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-319: Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-12-15",
+      "flags": [
+        "missing-crypto"
+      ],
+      "severity": "medium",
+      "confidence": "medium",
+      "message": "possible missing protection: the connection is unencrypted unless the environment variable is set",
+      "patterns": [
+        {
+          "id": "python-env-transport-off",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "os.getenv",
+            "os.environ.get"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "regex": "_(?:SSL|TLS)$",
+              "not_regex": "(?:^|_)(?:SKIP|DISABLE|DISABLED|NO|INSECURE|IGNORE|BYPASS|WITHOUT|OFF|VERIFY|VERIFICATION|VALIDATE|VALIDATION|CERT|CERTS)(?:_|$)"
+            },
+            {
+              "index": 1,
+              "equals": [
+                "false",
+                "0",
+                "no",
+                "off"
+              ]
+            }
+          ],
+          "detail": "environment lookup defaults TLS transport to off"
+        },
+        {
+          "id": "python-env-transport-off-kw",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "os.getenv",
+            "os.environ.get"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "regex": "_(?:SSL|TLS)$",
+              "not_regex": "(?:^|_)(?:SKIP|DISABLE|DISABLED|NO|INSECURE|IGNORE|BYPASS|WITHOUT|OFF|VERIFY|VERIFICATION|VALIDATE|VALIDATION|CERT|CERTS)(?:_|$)"
+            },
+            {
+              "name": "default",
+              "equals": [
+                "false",
+                "0",
+                "no",
+                "off"
+              ]
+            }
+          ],
+          "detail": "environment lookup defaults TLS transport to off"
+        }
+      ]
+    },
+    {
       "id": "tls-setting-runtime-controlled",
       "title": "TLS verification setting controlled at runtime",
       "description": "A TLS client call passes a variable or attribute that holds a TLS verification switch (such as REQUESTS_VERIFY, AIOHTTP_CLIENT_SESSION_SSL, verify, verify_ssl, or self.verify_ssl). Whether verification is enabled or disabled depends on the runtime value.",
@@ -3331,6 +3442,7 @@
       "confidence": "medium",
       "status": "unknown",
       "inventory_only": true,
+      "at_argument": true,
       "message": "TLS verification setting is controlled at runtime",
       "patterns": [
         {
@@ -3355,7 +3467,25 @@
             {
               "name": "ssl",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-ssl-upper",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "ssl",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3383,7 +3513,25 @@
             {
               "name": "verify",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-verify-upper",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "verify",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3411,7 +3559,25 @@
             {
               "name": "verify_certs",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-verify-certs-upper",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "verify_certs",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3439,7 +3605,25 @@
             {
               "name": "verify_ssl",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-verify-ssl-upper",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "verify_ssl",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3467,7 +3651,49 @@
             {
               "name": "ssl_assert_fingerprint",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-ssl-assert-fingerprint-upper",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "ssl_assert_fingerprint",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-assign",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "assignment"
+          ],
+          "symbol_regex": "\\.(?:verify)$|\\[(?:ssl|verify)\\]$",
+          "requires_import": [
+            "requests",
+            "httpx",
+            "urllib3",
+            "aiohttp"
+          ],
+          "args": [
+            {
+              "identifier_only": true,
+              "regex": "^(?:(?:[A-Z][A-Z0-9]*_)*(?:SSL|VERIFY)(?:_[A-Z0-9]+)*|verify|verify_ssl|self\\.verify_ssl)$",
               "not_regex": "(?i)context"
             }
           ],

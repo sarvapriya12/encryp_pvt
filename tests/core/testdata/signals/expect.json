@@ -26,17 +26,66 @@
     {
       "file": "python/tls_runtime_controlled.py",
       "hits": [
-        {"line": 7, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl"},
+        {"line": 7, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-upper"},
         {"line": 8, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify"},
         {"line": 9, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-certs"},
         {"line": 10, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-ssl"},
-        {"line": 11, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-assert-fingerprint"}
+        {"line": 11, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-assert-fingerprint-upper"},
+        {"line": 12, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl"},
+        {"line": 13, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify"},
+        {"line": 14, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-assert-fingerprint"}
       ]
     },
     {
       "file": "python/tls_runtime_controlled_negative.py",
       "hits": [],
       "negative_for": ["tls-setting-runtime-controlled"]
+    },
+    {
+      "file": "python/tls_runtime_controlled_upper_no_import.py",
+      "hits": [
+        {"line": 4, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-upper"},
+        {"line": 5, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-upper"},
+        {"line": 6, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-certs-upper"},
+        {"line": 7, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-ssl-upper"},
+        {"line": 8, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-assert-fingerprint-upper"}
+      ]
+    },
+    {
+      "file": "python/tls_assignments.py",
+      "hits": [
+        {"line": 5, "signal": "signal-tls-verification-disabled", "pattern": "python-tls-assign-disabled"},
+        {"line": 6, "signal": "signal-tls-verification-disabled", "pattern": "python-tls-assign-disabled"},
+        {"line": 7, "signal": "signal-tls-verification-disabled", "pattern": "python-tls-assign-disabled"},
+        {"line": 8, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-assign"},
+        {"line": 9, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-assign"}
+      ]
+    },
+    {
+      "file": "python/tls_assignments_negative.py",
+      "hits": [],
+      "negative_for": ["signal-tls-verification-disabled", "tls-setting-runtime-controlled"]
+    },
+    {
+      "file": "python/tls_transport_default_off.py",
+      "hits": [
+        {"line": 3, "signal": "tls-transport-default-off", "pattern": "python-env-transport-off"},
+        {"line": 4, "signal": "tls-transport-default-off", "pattern": "python-env-transport-off"},
+        {"line": 5, "signal": "tls-transport-default-off", "pattern": "python-env-transport-off"},
+        {"line": 6, "signal": "tls-transport-default-off", "pattern": "python-env-transport-off-kw"}
+      ]
+    },
+    {
+      "file": "python/tls_transport_default_off_negative.py",
+      "hits": [],
+      "negative_for": ["tls-transport-default-off"]
+    },
+    {
+      "file": "python/tls_multiline_arg.py",
+      "hits": [
+        {"line": 7, "signal": "signal-tls-verification-disabled", "pattern": "python-verify-false"},
+        {"line": 10, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-upper"}
+      ]
     },
     {
       "file": "go/positive.go",

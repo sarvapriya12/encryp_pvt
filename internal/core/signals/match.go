@@ -386,54 +386,63 @@ func compileOpt(s string) (*regexp.Regexp, error) {
 // hosts returns the host classes the pattern excludes.
 func (p *pattern) hosts() []knowledge.HostClass { return p.p.HostSets }
 
-// match tests the observation at index i. It returns the evidence text.
-func (p *pattern) match(fi *fileInfo, i int) (string, bool) {
+// match tests the observation at index i. It returns the evidence text and
+// the matched argument's line (0 when not an argument match or unknown).
+func (p *pattern) match(fi *fileInfo, i int) (string, int, bool) {
 	o := fi.obs[i]
 	if !p.langs[o.Lang] || !p.on[o.Kind] {
-		return "", false
+		return "", 0, false
 	}
 	if !p.selects(fi, o) {
-		return "", false
+		return "", 0, false
 	}
 	if len(p.p.RequiresImport) > 0 && !fi.imports2(p.p.RequiresImport) {
-		return "", false
+		return "", 0, false
 	}
 	if p.rawRe != nil && !p.rawRe.MatchString(o.Raw) {
-		return "", false
+		return "", 0, false
 	}
 	if p.hintFn != nil || p.hintRaw != nil {
 		if !((p.hintFn != nil && p.hintFn.MatchString(o.Function)) || (p.hintRaw != nil && p.hintRaw.MatchString(o.Raw))) {
-			return "", false
+			return "", 0, false
 		}
 	}
 	ev := ""
+	argLine := 0
 	switch o.Kind {
 	case observe.KindDefinition:
 		if p.p.Params != 0 && len(o.Args) != p.p.Params {
-			return "", false
+			return "", 0, false
 		}
 		if p.p.NoCalls {
 			for _, c := range fi.obs {
 				if c.Kind == observe.KindCall && c.Function == o.Function && c.Class == o.Class && c.Line >= o.Line {
-					return "", false
+					return "", 0, false
 				}
 			}
 		}
 		ev = symOr(o)
-	case observe.KindCall:
+	case observe.KindCall, observe.KindAssignment:
 		ev = o.Symbol
 		for _, at := range p.args {
-			aev, ok := p.matchArg(fi, i, at)
+			aev, aline, ok := p.matchArg(fi, i, at)
 			if !ok {
-				return "", false
+				return "", 0, false
 			}
-			ev = o.Symbol + "(" + aev + ")"
+			if aline > 0 {
+				argLine = aline
+			}
+			if o.Kind == observe.KindAssignment {
+				ev = o.Symbol + " = " + aev
+			} else {
+				ev = o.Symbol + "(" + aev + ")"
+			}
 		}
 	default:
 		if p.value != nil {
 			vev, ok := p.value.holds(o.Value, true, p.hosts())
 			if !ok {
-				return "", false
+				return "", 0, false
 			}
 			ev = fmt.Sprintf("%s = %s", symOr(o), vev)
 		} else {
@@ -446,7 +455,7 @@ func (p *pattern) match(fi *fileInfo, i int) (string, bool) {
 			ev = o.Raw
 		}
 	}
-	return clean(ev), true
+	return clean(ev), argLine, true
 }
 
 func symOr(o observe.Observation) string {
@@ -505,7 +514,7 @@ func (fi *fileInfo) candidates(a observe.Arg) []string {
 }
 
 // matchArg finds an argument that satisfies the test.
-func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, bool) {
+func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, int, bool) {
 	o := fi.obs[i]
 	for k, a := range o.Args {
 		switch {
@@ -528,9 +537,9 @@ func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, bool) {
 			if _, ok := fi.fixed(a, o, 0, map[string]bool{}); ok {
 				// never the value itself
 				if a.Name != "" {
-					return a.Name + " is written in the source", true
+					return a.Name + " is written in the source", a.Line, true
 				}
-				return fmt.Sprintf("argument %d is written in the source", k), true
+				return fmt.Sprintf("argument %d is written in the source", k), a.Line, true
 			}
 			continue
 		}
@@ -539,11 +548,11 @@ func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, bool) {
 		for _, c := range cands {
 			if ev, ok := at.t.holds(c, urlOK, p.hosts()); ok {
 				if a.Name != "" {
-					return a.Name + "=" + ev, true
+					return a.Name + "=" + ev, a.Line, true
 				}
-				return ev, true
+				return ev, a.Line, true
 			}
 		}
 	}
-	return "", false
+	return "", 0, false
 }

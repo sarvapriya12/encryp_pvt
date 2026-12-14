@@ -87,6 +87,9 @@ func (a Arg) Validate() error {
 	if a.Kind == ArgUnknown && a.Resolved != "" {
 		return fmt.Errorf("unknown arg %q must not be resolved", a.Value)
 	}
+	if a.Line < 0 {
+		return fmt.Errorf("arg %q has negative line %d", a.Value, a.Line)
+	}
 	return nil
 }
 
