@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "java-secret-key-factory-generate-secret-effect",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "javax.crypto.SecretKeyFactory.generateSecret",
+      "role": "unknown",
+      "unknown_reason": "the factory generates or derives a secret from a key specification; its selected algorithm and exact effect are not resolved at this call",
+      "tests": {
+        "positive": [{"code": "import javax.crypto.SecretKeyFactory; class A { void f(SecretKeyFactory f, javax.crypto.spec.PBEKeySpec s) throws Exception { f.generateSecret(s); } }", "expect": "unknown"}],
+        "negative": [{"code": "class A { void f(Lookalike f, Object s) { f.generateSecret(s); } }", "expect": "none"}]
+      },
+      "sources": [{"title": "Java SE 21 SecretKeyFactory API", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/SecretKeyFactory.html", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "java-secure-random-next-bytes-effect",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "java.security.SecureRandom.nextBytes",
+      "role": "rng",
+      "entity": "Java-SecureRandom",
+      "tests": {
+        "positive": [{"code": "import java.security.SecureRandom; class A { void f(byte[] salt) { SecureRandom r = new SecureRandom(); r.nextBytes(salt); } }", "expect": "Java-SecureRandom"}],
+        "negative": [{"code": "class A { void f(byte[] x) { Lookalike r = new Lookalike(); r.nextBytes(x); } }", "expect": "none"}]
+      },
+      "sources": [{"title": "Java SE 21 SecureRandom API", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "go-x509-create-certificate-effect",
+      "language": "go",
+      "library": "crypto/x509",
+      "symbol": "crypto/x509.CreateCertificate",
+      "role": "sign",
+      "unknown_reason": "certificate creation signs with the supplied private key; its key type and signature algorithm depend on the key and template",
+      "tests": {
+        "positive": [{"code": "package p\nimport \"crypto/x509\"\nfunc f() { _, _ = x509.CreateCertificate(nil, nil, nil, nil, nil) }", "expect": "unknown"}],
+        "negative": [{"code": "package p\nfunc f() { lookalike.CreateCertificate(nil) }", "expect": "none"}]
+      },
+      "sources": [{"title": "Go crypto/x509 package", "url": "https://pkg.go.dev/crypto/x509#CreateCertificate", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "go-tls-x509-keypair-effect",
+      "language": "go",
+      "library": "crypto/tls",
+      "symbol": "crypto/tls.X509KeyPair",
+      "role": "unknown",
+      "operation_kind": "security-control",
+      "unknown_reason": "loads a PEM certificate and private-key pair; the key and TLS algorithms are not selected by this call",
+      "tests": {
+        "positive": [{"code": "package p\nimport \"crypto/tls\"\nfunc f(cert, key []byte) { _, _ = tls.X509KeyPair(cert, key) }", "expect": "unknown"}],
+        "negative": [{"code": "package p\nfunc f(cert, key []byte) { _, _ = lookalike.X509KeyPair(cert, key) }", "expect": "none"}]
+      },
+      "sources": [{"title": "Go crypto/tls package", "url": "https://pkg.go.dev/crypto/tls#X509KeyPair", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "java-bouncycastle-concat-kdf-generatebytes-effect",
+      "language": "java",
+      "library": "org.bouncycastle.crypto.agreement.kdf",
+      "symbol": "org.bouncycastle.crypto.agreement.kdf.ConcatenationKDFGenerator.generateBytes",
+      "role": "kdf",
+      "unknown_reason": "the concatenation KDF's digest is supplied to its constructor and is not established by this call",
+      "tests": {
+        "positive": [{"code": "import org.bouncycastle.crypto.agreement.kdf.ConcatenationKDFGenerator; class A { void f(ConcatenationKDFGenerator k, byte[] out) { k.generateBytes(out, 0, 32); } }", "expect": "unknown"}],
+        "negative": [{"code": "class A { void f(Lookalike k, byte[] out) { k.generateBytes(out, 0, 32); } }", "expect": "none"}]
+      },
+      "sources": [{"title": "Bouncy Castle ConcatenationKDFGenerator API", "url": "https://downloads.bouncycastle.org/java/docs/bcprov-jdk14-javadoc/org/bouncycastle/crypto/agreement/kdf/ConcatenationKDFGenerator.html", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "java-cipher-init-control",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "javax.crypto.Cipher.init",
+      "role": "unknown",
+      "operation_kind": "security-control",
+      "unknown_reason": "initializes the cipher's mode, key and parameters for later use; this call does not perform encryption or decryption",
+      "tests": {
+        "positive": [{"code": "import javax.crypto.Cipher; import java.security.Key; class A { void f(Cipher cipher, Key key) throws Exception { cipher.init(Cipher.ENCRYPT_MODE, key); } }", "expect": "unknown"}],
+        "negative": [{"code": "class A { void f(Lookalike cipher, Object key) { cipher.init(1, key); } }", "expect": "none"}]
+      },
+      "sources": [{"title": "Java SE Cipher API", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/Cipher.html", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "java-cipher-dofinal-effect",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "javax.crypto.Cipher.doFinal",
+      "role": "unknown",
+      "unknown_reason": "finishes encryption or decryption according to the cipher's earlier init mode and transformation, neither of which is established by this call alone",
+      "tests": {
+        "positive": [{"code": "import javax.crypto.Cipher; class A { byte[] f(Cipher cipher, byte[] input) throws Exception { return cipher.doFinal(input); } }", "expect": "unknown"}],
+        "negative": [{"code": "class A { byte[] f(Lookalike cipher, byte[] input) { return cipher.doFinal(input); } }", "expect": "none"}]
+      },
+      "sources": [{"title": "Java SE Cipher API", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/Cipher.html", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "go-tls-config-clientauth-effect",
+      "language": "go",
+      "library": "crypto/tls",
+      "symbol": "crypto/tls.Config.ClientAuth",
+      "role": "unknown",
+      "operation_kind": "security-control",
+      "unknown_reason": "sets the TLS server's client-certificate policy; this setting does not name a cryptographic algorithm",
+      "tests": {
+        "positive": [{"code": "package p\nimport \"crypto/tls\"\nfunc f() { _ = &tls.Config{ClientAuth: tls.RequireAndVerifyClientCert} }", "expect": "unknown"}],
+        "negative": [{"code": "package p\nfunc f() { _ = &lookalike.Config{ClientAuth: 1} }", "expect": "none"}]
+      },
+      "sources": [{"title": "Go crypto/tls Config.ClientAuth API", "url": "https://pkg.go.dev/crypto/tls#Config", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "terraform-tls-private-key-resource-effect",
+      "language": "config",
+      "library": "hashicorp/tls",
+      "symbol": "hcl.block.resource.tls_private_key",
+      "role": "unknown",
+      "unknown_reason": "Terraform generates a private key; RSA, ECDSA or Ed25519 and their parameters depend on the resource's algorithm configuration",
+      "tests": {
+        "positive": [{"code": "resource \"tls_private_key\" \"key\" {\n  algorithm = \"ECDSA\"\n}", "expect": "unknown"}],
+        "negative": [{"code": "resource \"tls_public_key\" \"key\" {\n  private_key_pem = var.key\n}", "expect": "none"}]
+      },
+      "sources": [{"title": "HashiCorp TLS private key resource", "url": "https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "vault-cli-ssh-otp-verify-effect",
+      "language": "shell",
+      "library": "vault-cli-ssh-verify",
+      "symbol": "vault.write",
+      "any_arg_equals": "ssh/verify",
+      "role": "verify",
+      "operation_kind": "security-control",
+      "unknown_reason": "Vault SSH endpoint validates a one-time code; the code generation algorithm is not established by this command",
+      "tests": {
+        "positive": [{"code": "vault write -format=json ssh/verify otp=123", "expect": "unknown"}],
+        "negative": [{"code": "vault write ssh/verify-extra otp=123", "expect": "none"}]
+      },
+      "sources": [{"title": "Vault SSH secrets engine HTTP API", "url": "https://developer.hashicorp.com/vault/api-docs/secret/ssh", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "vault-cli-ssh-otp-generate-effect",
+      "language": "shell",
+      "library": "vault-cli-ssh-credentials",
+      "symbol": "vault.write",
+      "any_arg_prefix": "ssh/creds/",
+      "role": "unknown",
+      "operation_kind": "security-control",
+      "unknown_reason": "Vault SSH credentials endpoint may issue a one-time password according to role configuration; this command alone does not prove the role mode or generation algorithm",
+      "tests": {
+        "positive": [{"code": "vault write ssh/creds/otp_role ip=127.0.0.1", "expect": "unknown"}],
+        "negative": [{"code": "vault write auth/userpass/users/alice password=x", "expect": "none"}]
+      },
+      "sources": [{"title": "Vault one-time SSH passwords", "url": "https://developer.hashicorp.com/vault/docs/secrets/ssh/one-time-ssh-passwords", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    }
+  ]
+}

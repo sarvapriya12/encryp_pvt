@@ -218,6 +218,8 @@ type Observation struct {
 	Via           string `json:"via,omitempty"`
 	Group         string `json:"group,omitempty"`
 	MaxConfidence string `json:"max_confidence,omitempty"`
+	// Trace is built by resolution, not by readers. It omits source values.
+	Trace []TraceStep `json:"trace,omitempty"`
 }
 
 // MaxRaw is the longest Raw or expression text a reader should keep.

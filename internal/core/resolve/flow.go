@@ -6,19 +6,20 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/trace"
 )
 
 // Values of variables. A call argument that is a plain name is followed to the
 // values the file gives it: local assignments, field assignments of the class
 // and, behind one of those, the arguments the callers in the same file pass for
-// a parameter. Order of execution is not analysed, so every assignment that can
+// a parameter, up to eight steps. Order of execution is not analysed, so every assignment that can
 // reach the use counts: one distinct value resolves the argument, several give
 // one candidate each (an ambiguous finding), and anything that cannot be read
 // leaves the argument unresolved. A parameter that is passed straight into a
 // sink is not handled here; that is the wrapper rewrite.
 
 const (
-	maxFlowDepth   = 4
+	maxFlowDepth   = 8
 	maxFlowValues  = 4
 	maxFlowSources = 32
 )
@@ -56,10 +57,12 @@ func newFlowSources(obs []observe.Observation) *flowSources {
 }
 
 type flowSearch struct {
-	f     *fileCtx
-	seen  map[string]bool
-	vals  []string
-	froms []string
+	f      *fileCtx
+	seen   map[string]bool
+	vals   []string
+	froms  []string
+	routes [][]trace.Step
+	stack  []trace.Step
 }
 
 func (s *flowSearch) add(value, from string) bool {
@@ -73,6 +76,11 @@ func (s *flowSearch) add(value, from string) bool {
 	}
 	s.vals = append(s.vals, value)
 	s.froms = append(s.froms, from)
+	var route []trace.Step
+	for i := len(s.stack) - 1; i >= 0; i-- {
+		route = trace.Append(route, s.stack[i])
+	}
+	s.routes = append(s.routes, route)
 	return true
 }
 
@@ -94,6 +102,8 @@ func plainName(a observe.Arg) (name string, field, ok bool) {
 // value adds what one expression contributes. ok is false when it cannot be
 // read, which makes the whole search fail.
 func (s *flowSearch) value(a observe.Arg, at observe.Observation, depth int) bool {
+	s.stack = append(s.stack, trace.Step{File: at.File, Line: at.Line, Kind: string(at.Kind), Symbol: at.Symbol})
+	defer func() { s.stack = s.stack[:len(s.stack)-1] }()
 	switch {
 	case a.Kind == observe.ArgLiteral:
 		if a.LitType == observe.LitString || a.LitType == observe.LitNumber {
@@ -124,7 +134,7 @@ func before(a, b observe.Observation) bool {
 func (s *flowSearch) variable(name string, field bool, at observe.Observation, depth int) bool {
 	key := at.Function + "\x00" + at.Class + "\x00" + name
 	if s.seen[key] {
-		return true // a cycle adds nothing new
+		return false // a cycle leaves this value unresolved
 	}
 	s.seen[key] = true
 	defer delete(s.seen, key)
@@ -231,19 +241,22 @@ func (s *flowSearch) callers(def observe.Observation, pi, depth int) bool {
 // in. With several possible values for one argument it returns one observation
 // per value and the group name that ties them together.
 func (f *fileCtx) flow(o observe.Observation) ([]observe.Observation, string) {
-	if f.lang != "java" && f.lang != "python" && f.lang != "go" {
+	if f.lang != "java" && f.lang != "python" && f.lang != "go" && f.lang != "javascript" && f.lang != "typescript" &&
+		f.lang != "c" && f.lang != "cpp" && f.lang != "csharp" && f.lang != "rust" && f.lang != "php" && f.lang != "ruby" {
 		return []observe.Observation{o}, ""
 	}
-	set := func(base observe.Observation, i int, value, from, name string) observe.Observation {
+	set := func(base observe.Observation, i int, value, from, name string, route []trace.Step) observe.Observation {
 		args := append([]observe.Arg(nil), base.Args...)
 		args[i].Resolved = value
 		args[i].Provenance = fmt.Sprintf("variable %s set at %s %s", name, f.file, from)
 		base.Args = args
+		base.Trace = trace.Append(base.Trace, route...)
 		base.MaxConfidence = capConf(base.MaxConfidence, "medium") // order of execution is not analysed
 		return base
 	}
 	many, manyName := -1, ""
 	var manyVals, manyFroms []string
+	var manyRoutes [][]trace.Step
 	for i, a := range o.Args {
 		name, field, ok := plainName(a)
 		if !ok {
@@ -254,11 +267,11 @@ func (f *fileCtx) flow(o observe.Observation) ([]observe.Observation, string) {
 			continue
 		}
 		if len(s.vals) == 1 {
-			o = set(o, i, s.vals[0], s.froms[0], name)
+			o = set(o, i, s.vals[0], s.froms[0], name, s.routes[0])
 			continue
 		}
 		if many < 0 {
-			many, manyName, manyVals, manyFroms = i, name, s.vals, s.froms
+			many, manyName, manyVals, manyFroms, manyRoutes = i, name, s.vals, s.froms, s.routes
 		}
 	}
 	if many < 0 {
@@ -271,7 +284,7 @@ func (f *fileCtx) flow(o observe.Observation) ([]observe.Observation, string) {
 	sort.Slice(order, func(a, b int) bool { return manyVals[order[a]] < manyVals[order[b]] })
 	var out []observe.Observation
 	for _, k := range order {
-		v := set(o, many, manyVals[k], manyFroms[k], manyName)
+		v := set(o, many, manyVals[k], manyFroms[k], manyName, manyRoutes[k])
 		v.Via = joinVia(v.Via, fmt.Sprintf("%s = %s at %s", manyName, clipText(manyVals[k], 60), manyFroms[k]))
 		out = append(out, v)
 	}

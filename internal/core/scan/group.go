@@ -134,11 +134,16 @@ func mergeOne(fs []finding.Finding, members []groupMember) []finding.Finding {
 	}
 	base := finding.Finding{
 		Rule: first.Rule, File: first.File, Line: first.Line, Col: first.Col, Function: first.Function,
-		Role: first.Role, Evidence: first.Evidence, Context: first.Context, Confidence: "low",
+		Kind: first.Kind, Role: first.Role, Evidence: first.Evidence, Context: first.Context, Confidence: "low", Trace: first.Trace,
 	}
 	if reducible && len(cands) >= 2 {
 		base.Status = finding.StatusAmbiguous
 		base.Candidates = cands
+		var sets [][]string
+		for _, m := range members {
+			sets = append(sets, fs[m.lo].Flags)
+		}
+		base.Flags = commonFlags(sets)
 		base.Detail = "the use has several possible values: " + strings.Join(descs, " ")
 		return []finding.Finding{base}
 	}

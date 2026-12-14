@@ -38,7 +38,7 @@ func TestAdviseRSAByRole(t *testing.T) {
 	if sign.Replacement == nil || transport.Replacement == nil || slices.Equal(sign.Replacement.To, transport.Replacement.To) {
 		t.Fatalf("signature and key transport need different replacements: %+v / %+v", sign.Replacement, transport.Replacement)
 	}
-	if sign.Severity != advise.Medium || transport.Severity != advise.High {
+	if sign.Severity != advise.Low || transport.Severity != advise.Medium {
 		t.Errorf("key establishment comes first: sign %s, transport %s", sign.Severity, transport.Severity)
 	}
 	for _, v := range sign.Policy {
@@ -53,7 +53,7 @@ func TestAdviseRSAByRole(t *testing.T) {
 
 func TestAdviseDatesAndKeyFloor(t *testing.T) {
 	t.Parallel()
-	f := finding.Finding{Status: finding.StatusResolved, Algorithm: "RSA", KeyBits: 1024, Role: "sign", Primitive: "signature"}
+	f := finding.Finding{Status: finding.StatusResolved, Algorithm: "RSA", KeyBits: 1024, Role: "sign", Primitive: "signature", Evidence: "called", Triage: "review"}
 	got := adviseOne(t, f, advise.Options{})
 	if !slices.Contains(got.Flags, "weak") || got.Severity != advise.High {
 		t.Errorf("RSA-1024 is below the floor: %+v", got)

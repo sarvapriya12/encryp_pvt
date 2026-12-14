@@ -315,6 +315,17 @@
       "review_by": "2027-06-01"
     },
     {
+      "id": "Lua.math.random",
+      "type": "rng",
+      "quantum": "not-applicable",
+      "status": ["non-cryptographic"],
+      "notes": "Lua's math.random is a pseudorandom generator. Its implementation and output vary by Lua version; this entity does not identify a specific algorithm.",
+      "sources": [
+        {"title": "Lua 5.4 reference manual, math.random", "url": "https://www.lua.org/manual/5.4/manual.html#pdf-math.random", "accessed": "2026-12-14"}
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
       "id": "System.Random",
       "type": "rng",
       "aliases": ["dotnet-System.Random", "System.Random-PRNG"],

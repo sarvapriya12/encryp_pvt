@@ -1,0 +1,9 @@
+import jwt
+import pyotp
+import asyncssh
+
+jwt.decode(token, key, algorithms=["RS256", "ES256"])
+pyotp.TOTP(secret)
+asyncssh.generate_private_key('ssh-ed25519')
+asyncssh.connect(host)
+asyncssh.get_server_host_key(host)

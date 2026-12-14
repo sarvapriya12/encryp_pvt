@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -15,52 +16,84 @@ import (
 	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readers/batch"
 	"encrypinv/internal/core/readers/c"
+	"encrypinv/internal/core/readers/component"
 	"encrypinv/internal/core/readers/config"
 	"encrypinv/internal/core/readers/cpp"
 	"encrypinv/internal/core/readers/csharp"
 	"encrypinv/internal/core/readers/golang"
 	"encrypinv/internal/core/readers/java"
 	"encrypinv/internal/core/readers/js"
+	"encrypinv/internal/core/readers/jvmlike"
+	"encrypinv/internal/core/readers/lexical"
 	"encrypinv/internal/core/readers/manifest"
 	"encrypinv/internal/core/readers/pem"
+	"encrypinv/internal/core/readers/php"
 	"encrypinv/internal/core/readers/python"
+	"encrypinv/internal/core/readers/ruby"
 	"encrypinv/internal/core/readers/rust"
 	"encrypinv/internal/core/readers/shell"
 	"encrypinv/internal/core/readers/ts"
 	"encrypinv/internal/core/resolve"
 	"encrypinv/internal/core/signals"
 	"encrypinv/internal/core/suppress"
+	"encrypinv/internal/core/trace"
 	"encrypinv/internal/core/walk"
 	"encrypinv/internal/utils"
 )
 
 // Skip reasons that the walk does not know.
 const (
-	SkipNoReader     = "no-reader"     // the file's language has no reader
-	SkipUnclassified = "unclassified"  // the walk could not tell the language
-	SkipReaderError  = "reader-error"  // the reader failed on the file
-	SkipReadError    = "unreadable"    // the file could not be read (same word as the walk's)
-	SkipConfigIgnore = "config-ignore" // the file matches an ignore pattern of .encryp.yml
+	SkipAsset         = "asset"                 // an image, font or media file; not a gap
+	SkipNoReader      = "no-reader"             // the file's language has no reader
+	SkipUnclassified  = "unclassified"          // the walk could not tell the language
+	SkipReaderError   = "reader-error"          // the reader failed on the file
+	SkipReadError     = "unreadable"            // the file could not be read (same word as the walk's)
+	SkipConfigIgnore  = "config-ignore"         // the file matches an ignore pattern of .encryp.yml
+	SkipPartialReader = "invalid-observation"   // reader returned observations that failed validation
+	SkipEmbeddedOnly  = "embedded-script-only"  // template expressions and inline handlers are not parsed
+	SkipTemplateOnly  = "template-syntax-only"  // source reader did not interpret template directives
+	SkipLexicalOnly   = "lexical-calls-only"    // no full syntax reader for the language
+	SkipTokenReader   = "token-reader"          // token-based reader without full syntax resolution
+	SkipHCLLimited    = "hcl-structure-limited" // block headers are read, but HCL expressions and nested values are not fully resolved
 )
 
 // DefaultReaders returns the source, config, manifest and PEM readers.
 func DefaultReaders() observe.Readers {
-	return observe.Readers{
+	r := observe.Readers{
 		golang.Lang:  golang.New(),
 		"python":     python.New(),
 		"java":       java.Reader{},
+		"kotlin":     jvmlike.New(),
+		"scala":      jvmlike.New(),
+		"groovy":     jvmlike.New(),
 		"c":          c.New(),
 		"cpp":        cpp.New(),
 		"javascript": js.New(),
 		"typescript": ts.New(),
+		"component":  component.New(),
+		"html":       component.New(),
+		"batch":      batch.New(),
 		"rust":       rust.New(),
 		"csharp":     csharp.New(),
+		"php":        php.New(),
+		"ruby":       ruby.New(),
 		"config":     config.New(),
 		shell.Lang:   shell.New(),
 		"manifest":   manifest.New(),
 		"pem":        pem.New(),
 	}
+	for _, lang := range walk.SourceLanguages() {
+		if r[lang] == nil {
+			r[lang] = lexical.New()
+		}
+	}
+	return r
+}
+
+func isJVMTokenLang(lang string) bool {
+	return lang == "kotlin" || lang == "scala" || lang == "groovy"
 }
 
 // readerLang selects the syntax reader from the walker's file kind. Manifest
@@ -83,6 +116,7 @@ func readerLang(f walk.File) string {
 // fileResult is what one file contributed.
 type fileResult struct {
 	findings []finding.Finding
+	leads    []finding.Lead
 	obs      int
 	invalid  int
 	read     bool
@@ -152,9 +186,6 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 	maxSize := wo.MaxFileSize
 	if maxSize == 0 {
 		maxSize = walk.DefaultMaxFileSize
-	}
-	if maxSize < 0 {
-		maxSize = 1 << 40
 	}
 	if opts.Strict {
 		rd = observe.Checked(rd)
@@ -245,6 +276,18 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 			return l
 		}
 		l.read = true
+		// Embedded script observations use the TypeScript binding vocabulary.
+		// The component reader itself retains its input language for strict
+		// reader validation; the conversion happens only after it returns.
+		if lang == "component" || lang == "html" {
+			for i := range obs {
+				obs[i].Lang = "typescript"
+			}
+		} else if isJVMTokenLang(lang) {
+			for i := range obs {
+				obs[i].Lang = "java"
+			}
+		}
 		if constructs.Reads(lang) {
 			l.content, l.lang = content, lang
 		}
@@ -276,7 +319,13 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 				}
 			}
 			if l := load(f); l.read {
-				sums[i] = resolve.Summarize(f.RelPath, readerLang(f), l.obs, index)
+				lang := readerLang(f)
+				if lang == "component" || lang == "html" {
+					lang = "typescript"
+				} else if isJVMTokenLang(lang) {
+					lang = "java"
+				}
+				sums[i] = resolve.Summarize(f.RelPath, lang, l.obs, index)
 			}
 		})
 		if err := ctx.Err(); err != nil {
@@ -285,6 +334,26 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 		ropts := resolve.RepoOptions{Sinks: index}
 		if opts.Config != nil {
 			ropts.Declared = opts.Config.DeclaredWrappers()
+		}
+		goMods := map[string]string{}
+		for _, f := range wres.Files {
+			if f.SkipReason != "" || path.Base(f.RelPath) != "go.mod" {
+				continue
+			}
+			content, tooLarge, err := utils.ReadCapped(filepath.Join(abs, filepath.FromSlash(f.RelPath)), maxSize)
+			if err != nil || tooLarge {
+				continue
+			}
+			if mod := parseGoModule(content); mod != "" {
+				dir := path.Dir(f.RelPath)
+				if dir == "." {
+					dir = ""
+				}
+				goMods[dir] = mod
+			}
+		}
+		if len(goMods) > 0 {
+			ropts.GoModules = goMods
 		}
 		ropts.Config = func() resolve.ConfigSource {
 			var files []resolve.ConfigFile
@@ -328,6 +397,14 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 			}
 		}
 		r.findings = append(r.findings, engine.MatchFile(matchObs, f.Context)...)
+		r.leads = append(r.leads, engine.LeadsFile(matchObs)...)
+		// cmd's RANDOM expansion is a random-number operation even though the
+		// platform does not document a stable generator algorithm. Keep it unknown.
+		for _, o := range valid {
+			if o.Lang == "batch" && o.Kind == observe.KindCall && o.Symbol == "cmd.RANDOM" {
+				r.findings = append(r.findings, finding.Finding{Rule: "batch-random-expansion", File: o.File, Line: o.Line, Col: o.Col, Function: o.Function, Role: "rng", Evidence: "called", Context: contextOf(f.Context), Status: finding.StatusUnknown, Confidence: "high", Detail: "cmd RANDOM variable expansion; generator algorithm and output purpose are unknown"})
+			}
+		}
 		r.findings = append(r.findings, index.handWritten(detector.Find(l.content, l.lang), f.RelPath, f.Context)...)
 		if !sigEngine.Empty() {
 			// A signal that defers to the algorithm findings is dropped on a line
@@ -337,6 +414,13 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 				lines[af.Line] = true
 			}
 			r.findings = append(r.findings, sigEngine.MatchFile(valid, f.Context, func(line int) bool { return lines[line] })...)
+		}
+		destinations := securityDestinations(valid)
+		securityCallers := securityCallChain(valid)
+		for j := range r.findings {
+			if r.findings[j].Rule != RuleLibraryImported {
+				classifyFinding(&r.findings[j], destinations[r.findings[j].Line], securityCallers[r.findings[j].Function], f.Kind == walk.KindConfig)
+			}
 		}
 	})
 	if err := ctx.Err(); err != nil {
@@ -349,7 +433,30 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 	}
 	warnings := append([]string{}, wres.Warnings...)
 	var all []finding.Finding
-	for _, r := range results {
+	var leads []finding.Lead
+	var gaps []finding.CoverageGap
+	coverageFiles := make([]finding.CoverageFile, 0, len(results))
+	for i, r := range results {
+		status := "read"
+		reason := r.skip
+		if !r.read {
+			status = "skipped"
+		} else if r.invalid > 0 {
+			status, reason = "partial", SkipPartialReader
+		} else if wres.Files[i].Lang == "component" || wres.Files[i].Lang == "html" {
+			status, reason = "partial", SkipEmbeddedOnly
+		} else if wres.Files[i].Lang == "hcl" {
+			status, reason = "partial", SkipHCLLimited
+		} else if walk.TemplateSource(wres.Files[i].RelPath) {
+			status, reason = "partial", SkipTemplateOnly
+		} else if rl := readerLang(wres.Files[i]); isJVMTokenLang(rl) || rl == "ruby" {
+			status, reason = "partial", SkipTokenReader
+		} else if readers, ok := rd.(observe.Readers); ok {
+			if _, lexicalOnly := readers[readerLang(wres.Files[i])].(lexical.Reader); lexicalOnly {
+				status, reason = "partial", SkipLexicalOnly
+			}
+		}
+		coverageFiles = append(coverageFiles, finding.CoverageFile{File: wres.Files[i].RelPath, Language: wres.Files[i].Lang, Kind: wres.Files[i].Kind, Status: status, Reason: reason, Observations: r.obs, InvalidObservations: r.invalid})
 		if r.read {
 			st.FilesRead++
 		}
@@ -364,7 +471,30 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 		}
 		st.Observations += r.obs
 		st.InvalidObservations += r.invalid
-		all = append(all, r.findings...)
+		if wres.Files[i].Kind == walk.KindAsset {
+			if !r.read {
+				coverageFiles[len(coverageFiles)-1].Reason = SkipAsset
+			}
+		} else if reason != "" {
+			gaps = append(gaps, finding.CoverageGap{File: wres.Files[i].RelPath, Language: wres.Files[i].Lang, Reason: reason})
+		}
+		for _, f := range r.findings {
+			if f.Rule == RuleLibraryImported || f.Rule == "mention.dependency" {
+				leads = append(leads, finding.Lead{File: f.File, Line: f.Line, Kind: finding.LeadLibraryImport, Detail: f.Detail, Algorithm: f.Algorithm})
+				continue
+			}
+			all = append(all, f)
+		}
+		for _, l := range r.leads {
+			if l.Kind == finding.LeadUnmodeledCall {
+				if l.Count > 0 {
+					st.Unmodeled += l.Count
+				} else {
+					st.Unmodeled++
+				}
+			}
+			leads = append(leads, l)
+		}
 	}
 	if len(st.NoReader) == 0 {
 		st.NoReader = nil
@@ -373,6 +503,36 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 	if prefix != "" {
 		for i := range all {
 			all[i].File = path.Join(prefix, all[i].File)
+			for j := range all[i].Trace {
+				all[i].Trace[j].File = path.Join(prefix, all[i].Trace[j].File)
+			}
+		}
+		for i := range leads {
+			leads[i].File = path.Join(prefix, leads[i].File)
+		}
+		for i := range gaps {
+			gaps[i].File = path.Join(prefix, gaps[i].File)
+		}
+		for i := range coverageFiles {
+			coverageFiles[i].File = path.Join(prefix, coverageFiles[i].File)
+		}
+	}
+	for i := range all {
+		if len(all[i].Trace) == 0 {
+			all[i].Trace = []trace.Step{{File: all[i].File, Line: all[i].Line, Kind: "reported-use", Symbol: all[i].Rule}}
+		}
+		all[i].TraceStatus = "supporting"
+		if len(all[i].Trace) == 1 {
+			all[i].TraceStatus = "anchor-only"
+		}
+		if all[i].Status == finding.StatusAmbiguous {
+			all[i].TraceStatus = "representative"
+		}
+		for _, step := range all[i].Trace {
+			if step.Kind == "truncated" {
+				all[i].TraceStatus = "truncated"
+				break
+			}
 		}
 	}
 	finding.Finalize(all)
@@ -416,9 +576,30 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 	}
 	sort.Strings(warnings)
 	return &Result{
-		Document: finding.Document{Schema: finding.SchemaVersion, Findings: all},
+		Document: finding.Document{Schema: finding.SchemaVersion, Findings: all, Leads: leads, Coverage: gaps, CoverageFiles: coverageFiles},
 		Stats:    st, Warnings: warnings,
 	}, nil
+}
+
+func parseGoModule(content []byte) string {
+	s := strings.TrimPrefix(string(content), "\xef\xbb\xbf")
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	for _, line := range strings.Split(s, "\n") {
+		if i := strings.Index(line, "//"); i >= 0 {
+			line = line[:i]
+		}
+		fields := strings.Fields(line)
+		if len(fields) >= 2 && fields[0] == "module" {
+			mod := fields[1]
+			if strings.HasPrefix(mod, "\"") || strings.HasPrefix(mod, "`") {
+				if u, err := strconv.Unquote(mod); err == nil {
+					mod = u
+				}
+			}
+			return mod
+		}
+	}
+	return ""
 }
 
 // cleanPrefix normalises a path prefix to a clean slash path without leading
@@ -451,20 +632,20 @@ const (
 	FailQuantum = "quantum"
 )
 
-// FailOn counts the findings that meet a threshold. weak: resolved findings
-// flagged weak or deprecated; quantum: those plus findings flagged
-// quantum-vulnerable. The flags come from the facts of the matched entities and
-// from the policy verdicts that advise.Apply adds. Findings in test
-// or vendored code do not count. Ambiguous and unknown findings never count:
-// the tool does not know what they are. Suppressed findings do not count
-// either: they stay in the report, with their reason.
+// FailOn counts the findings that meet a threshold. weak: findings flagged
+// weak or deprecated; quantum: those plus findings flagged quantum-vulnerable.
+// The flags come from the facts of the matched entities and from the policy
+// verdicts that advise.Apply adds. An ambiguous finding carries a flag only
+// when every candidate has it; the possible-* flags of an allowlist and unknown
+// findings never count. Findings in test or vendored code, in the background or
+// suppressed do not count.
 func FailOn(fs []finding.Finding, threshold string) int {
 	if threshold != FailWeak && threshold != FailQuantum {
 		return 0
 	}
 	n := 0
 	for _, f := range fs {
-		if f.Status != finding.StatusResolved || f.Context == "test" || f.Context == "vendored" || f.Suppressed != nil {
+		if (f.Status != finding.StatusResolved && f.Status != finding.StatusAmbiguous) || f.Context == "test" || f.Context == "vendored" || f.Triage == finding.TriageBackground || f.Suppressed != nil {
 			continue
 		}
 		hit := false

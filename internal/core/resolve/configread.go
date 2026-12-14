@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/trace"
 )
 
 // configRead is an expression that reads a config key at run time.
@@ -148,6 +149,7 @@ func (f *fileCtx) lookupAlternatives(o observe.Observation, ai int, cr configRea
 	type cand struct {
 		value   string
 		sources []string
+		steps   []trace.Step
 	}
 	var cands []cand
 	idx := map[string]int{}
@@ -159,6 +161,7 @@ func (f *fileCtx) lookupAlternatives(o observe.Observation, ai int, cr configRea
 			cands = append(cands, cand{value: v.Value})
 		}
 		cands[i].sources = append(cands[i].sources, fmt.Sprintf("%s:%d", v.File, v.Line))
+		cands[i].steps = trace.Append(cands[i].steps, trace.Step{File: v.File, Line: v.Line, Kind: "config", Symbol: cr.Key})
 	}
 	if cr.HasDefault {
 		i, ok := idx[cr.Default]
@@ -188,6 +191,7 @@ func (f *fileCtx) lookupAlternatives(o observe.Observation, ai int, cr configRea
 		s.Args = append([]observe.Arg(nil), o.Args...)
 		s.Args[ai] = observe.Arg{Kind: observe.ArgLiteral, LitType: observe.LitString, Value: c.value, Name: o.Args[ai].Name}
 		s.Via = joinVia(o.Via, fmt.Sprintf("%s: value %q from %s; the deployed value may differ", where, c.value, strings.Join(c.sources, ", ")))
+		s.Trace = trace.Append(c.steps, o.Trace...)
 		s.Group = group
 		s.MaxConfidence = "low"
 		out = append(out, s)

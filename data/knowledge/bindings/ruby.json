@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "ruby-digest-md5-hexdigest",
+      "language": "ruby",
+      "library": "digest",
+      "symbol": "Digest::MD5.hexdigest",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "Digest::MD5.hexdigest(x)",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.hexdigest(x)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: Digest::MD5",
+          "url": "https://ruby-doc.org/stdlib/libdoc/digest/rdoc/Digest/MD5.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-digest-md5-digest",
+      "language": "ruby",
+      "library": "digest",
+      "symbol": "Digest::MD5.digest",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "Digest::MD5.digest(x)",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.digest(x)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: Digest::MD5",
+          "url": "https://ruby-doc.org/stdlib/libdoc/digest/rdoc/Digest/MD5.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-digest-sha1-hexdigest",
+      "language": "ruby",
+      "library": "digest",
+      "symbol": "Digest::SHA1.hexdigest",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "Digest::SHA1.hexdigest(x)",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.hexdigest(x)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: Digest::SHA1",
+          "url": "https://ruby-doc.org/stdlib/libdoc/digest/rdoc/Digest/SHA1.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-digest-sha1-digest",
+      "language": "ruby",
+      "library": "digest",
+      "symbol": "Digest::SHA1.digest",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "Digest::SHA1.digest(x)",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.digest(x)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: Digest::SHA1",
+          "url": "https://ruby-doc.org/stdlib/libdoc/digest/rdoc/Digest/SHA1.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-digest-sha1-base64digest",
+      "language": "ruby",
+      "library": "digest",
+      "symbol": "Digest::SHA1.base64digest",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "Digest::SHA1.base64digest(x)",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.base64digest(x)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: Digest::SHA1",
+          "url": "https://ruby-doc.org/stdlib/libdoc/digest/rdoc/Digest/SHA1.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-digest-sha1-file",
+      "language": "ruby",
+      "library": "digest",
+      "symbol": "Digest::SHA1.file",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "Digest::SHA1.file(path)",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.file(path)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: Digest::SHA1",
+          "url": "https://ruby-doc.org/stdlib/libdoc/digest/rdoc/Digest/SHA1.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-digest-sha1-new",
+      "language": "ruby",
+      "library": "digest",
+      "symbol": "Digest::SHA1.new",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "Digest::SHA1.new()",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "Lookalike::SHA1.new()",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: Digest::SHA1",
+          "url": "https://ruby-doc.org/stdlib/libdoc/digest/rdoc/Digest/SHA1.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-openssl-digest-new",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::Digest.new",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::Digest.new('SHA256')",
+            "expect": "SHA-256"
+          },
+          {
+            "code": "OpenSSL::Digest.new('MD5')",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "Lookalike::Digest.new('SHA256')",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: OpenSSL::Digest",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL/Digest.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-openssl-cipher-new",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::Cipher.new",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::Cipher.new('AES-256-CBC')",
+            "expect": "AES-CBC"
+          },
+          {
+            "code": "OpenSSL::Cipher.new('DES-ECB')",
+            "expect": "DES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "Lookalike::Cipher.new('AES-256-CBC')",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: OpenSSL::Cipher",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL/Cipher.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-openssl-pkey-rsa-new",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::PKey::RSA.new",
+      "role": "encrypt",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::PKey::RSA.new(1024)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "Lookalike::RSA.new(1024)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: OpenSSL::PKey::RSA",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL/PKey/RSA.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-openssl-pkey-rsa-generate",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::PKey::RSA.generate",
+      "role": "encrypt",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::PKey::RSA.generate(2048)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "Lookalike::RSA.generate(2048)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: OpenSSL::PKey::RSA",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL/PKey/RSA.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-securerandom-hex",
+      "language": "ruby",
+      "library": "securerandom",
+      "symbol": "SecureRandom.hex",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "SecureRandom.hex(16)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "Lookalike.hex(16)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: SecureRandom",
+          "url": "https://ruby-doc.org/stdlib/libdoc/securerandom/rdoc/SecureRandom.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "ruby-securerandom-random-bytes",
+      "language": "ruby",
+      "library": "securerandom",
+      "symbol": "SecureRandom.random_bytes",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "SecureRandom.random_bytes(16)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "Lookalike.random_bytes(16)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby Docs: SecureRandom",
+          "url": "https://ruby-doc.org/stdlib/libdoc/securerandom/rdoc/SecureRandom.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    }
+  ]
+}

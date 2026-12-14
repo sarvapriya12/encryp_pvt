@@ -1,0 +1,7 @@
+# resource "tls_private_key" "commented" {}
+resource "tls_private_key" "test_key" {
+  algorithm = "ECDSA"
+}
+output "not_a_key" {
+  value = "tls_private_key"
+}

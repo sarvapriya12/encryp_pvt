@@ -26,6 +26,7 @@ type Report struct {
 	OIDs            int      `json:"oids"`
 	Bindings        int      `json:"bindings"`
 	Signals         int      `json:"signals"`
+	Namespaces      int      `json:"namespaces"`
 	Profiles        []string `json:"profiles"`
 	Rules           int      `json:"rules"`
 	UnverifiedRules int      `json:"unverified_rules"`
@@ -67,6 +68,7 @@ func Check(fsys fs.FS, opt CheckOptions) Report {
 		rep.OIDs = len(kb.byOID)
 		rep.Bindings = len(kb.bindings)
 		rep.Signals = len(kb.signals)
+		rep.Namespaces = len(kb.namespaces)
 		rep.Profiles = kb.Profiles()
 		for _, id := range rep.Profiles {
 			for _, r := range kb.profiles[id].Rules {

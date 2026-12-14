@@ -1,0 +1,16 @@
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import pyotp
+
+def auth_session(key, data, secret, code):
+    cipher = Fernet(key)
+    Fernet.encrypt(cipher, data)
+    Fernet.decrypt(cipher, data)
+    aesgcm = AESGCM(key)
+    AESGCM.encrypt(aesgcm, nonce, data, None)
+    AESGCM.decrypt(aesgcm, nonce, data, None)
+    totp = pyotp.TOTP(secret)
+    pyotp.TOTP.verify(totp, code)
+    pyotp.TOTP.at(totp, 0)
+    pyotp.TOTP.provisioning_uri(totp, name="user")
+    pyotp.random_base32()

@@ -110,7 +110,7 @@ func TestSignalsShippedData(t *testing.T) {
 	kb := knLoad(t)
 	want := []string{
 		"hard-coded-key", "hard-coded-password", "hostname-check-bypass", "predictable-seed",
-		"signal-cleartext-listener-config", "signal-deprecated-tls-version", "signal-jwt-alg-none", "signal-plaintext-ftp",
+		"signal-cleartext-listener-config", "signal-deprecated-tls-version", "signal-jwt-alg-none", "signal-jwt-signature-check-disabled", "signal-plaintext-ftp",
 		"signal-plaintext-http", "signal-plaintext-ldap", "signal-plaintext-telnet", "signal-tls-verification-disabled",
 		"signal-weak-randomness", "static-iv", "static-salt", "trust-all-certificates",
 	}

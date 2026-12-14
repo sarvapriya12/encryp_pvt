@@ -209,6 +209,9 @@ type fbDef struct {
 	nameIdx int
 	name    string
 	params  []string
+	// cls and ret are the declaring class and the written return type ("" when
+	// it cannot be read), for calls on the result of a same-class method.
+	cls, ret string
 }
 
 // fbAssign is a local declaration with an initializer, reported as an
@@ -260,7 +263,59 @@ func fallbackExtract(f observe.File, src []byte, base int) []observe.Observation
 	b.scan(0, n, root, false, 0)
 	b.finishPending()
 	b.emitAll()
+	b.resolveReturnCalls()
 	return e.obs
+}
+
+var fbModifiers = map[string]bool{"public": true, "private": true, "protected": true, "static": true, "final": true,
+	"synchronized": true, "abstract": true, "native": true, "default": true, "strictfp": true}
+
+// returnType reads the type written before a method name; "" for void,
+// primitives, arrays and constructors.
+func (b *fb) returnType(nameIdx int) string {
+	k := nameIdx - 1
+	if b.is(k, ">") {
+		if g := b.genericStart(k); g > 0 {
+			k = g - 1
+		}
+	}
+	if !b.isIdent(k) || fbModifiers[b.text(k)] {
+		return ""
+	}
+	j, _ := b.chainBack(k)
+	var s strings.Builder
+	for i := j; i <= k; i++ {
+		s.WriteString(b.text(i))
+	}
+	return typeBase(s.String())
+}
+
+// resolveReturnCalls rewrites factory().m to Type.m when factory is a method
+// of the same class with one declared return type, as the tree parser does. It
+// runs after all definitions are known: a call may precede its method.
+func (b *fb) resolveReturnCalls() {
+	returns := map[string]string{}
+	for _, d := range b.defs {
+		key := d.cls + "\x00" + d.name
+		if old, seen := returns[key]; seen && old != d.ret {
+			returns[key] = ""
+		} else if !seen {
+			returns[key] = d.ret
+		}
+	}
+	for i := range b.obs {
+		o := &b.obs[i]
+		if o.Kind != observe.KindCall {
+			continue
+		}
+		m, rest, ok := strings.Cut(strings.TrimPrefix(o.Symbol, "this."), "().")
+		if !ok || strings.ContainsAny(m, ".()") {
+			continue
+		}
+		if typ := returns[o.Class+"\x00"+m]; typ != "" {
+			o.Symbol = b.imp.qualify(typ) + "." + rest
+		}
+	}
 }
 
 func (b *fb) text(i int) string {
@@ -598,7 +653,7 @@ func (b *fb) blockKind(stmt, i int, st fbState) (blkKind, fbState) {
 				b.isDecl[open] = true
 				fr := newFrame(st.fr)
 				params := b.declareParams(open, cl, fr, st)
-				b.defs = append(b.defs, fbDef{nameIdx: nameIdx, name: name, params: params})
+				b.defs = append(b.defs, fbDef{nameIdx: nameIdx, name: name, params: params, cls: st.cls, ret: b.returnType(nameIdx)})
 				return blkMethod, fbState{fn: name, cls: st.cls, cname: st.cname, fr: fr}
 			}
 		}

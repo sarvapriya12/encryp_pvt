@@ -156,6 +156,7 @@ func (r *Reader) ReadDetailed(ctx context.Context, f observe.File) (res Result, 
 		ambig:    map[string]bool{},
 		consts:   map[*ast.ValueSpec]*constSpec{},
 		memo:     map[constKey]*constResult{},
+		structs:  map[string]*typeScope{},
 		captured: map[*ast.BasicLit]bool{},
 		starts:   map[ast.Expr]token.Pos{},
 	}
@@ -187,6 +188,9 @@ type state struct {
 
 	consts   map[*ast.ValueSpec]*constSpec
 	memo     map[constKey]*constResult
+	structs  map[string]*typeScope  // struct name -> field -> type
+	pkgVars  typeScope              // package-level var -> type
+	scope    *typeScope             // active function/closure type scope
 	captured map[*ast.BasicLit]bool // literals already reported as an argument or constant
 	starts   map[ast.Expr]token.Pos // see start
 
@@ -255,6 +259,8 @@ func (s *state) prepare(af *ast.File) {
 		}
 		return true
 	})
+
+	s.collectDecls(af)
 }
 
 // defaultName is the name an unaliased import is known by in the importing

@@ -2,6 +2,34 @@
   "schema_version": 1,
   "bindings": [
     {
+      "id": "shell-sha256sum-hash",
+      "language": "shell",
+      "library": "coreutils",
+      "symbol": "sha256sum.hash",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "sha256sum artifact.tar", "expect": "SHA-256"}],
+        "negative": [{"code": "echo sha256sum artifact.tar", "expect": "none"}]
+      },
+      "sources": [{"title": "GNU Coreutils manual, SHA-2 utilities", "url": "https://www.gnu.org/software/coreutils/manual/coreutils.pdf", "accessed": "2026-12-14", "verify": true}],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-sha256sum-check",
+      "language": "shell",
+      "library": "coreutils",
+      "symbol": "sha256sum.check",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "sha256sum -c checksums.txt", "expect": "SHA-256"}],
+        "negative": [{"code": "echo sha256sum -c checksums.txt", "expect": "none"}]
+      },
+      "sources": [{"title": "GNU Coreutils manual, checksum check option", "url": "https://www.gnu.org/software/coreutils/manual/coreutils.pdf", "accessed": "2026-12-14", "verify": true}],
+      "review_by": "2027-06-01"
+    },
+    {
       "id": "shell-openssl-newkey",
       "language": "shell",
       "library": "openssl",

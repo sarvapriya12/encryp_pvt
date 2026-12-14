@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "python-uuid-uuid4", "language": "python", "library": "stdlib",
+      "symbol": "uuid.uuid4", "role": "rng", "entity": "UUIDv4",
+      "tests": {"positive": [{"code": "import uuid\nuuid.uuid4()", "expect": "UUIDv4"}], "negative": [{"code": "lookalike.uuid4()", "expect": "none"}]},
+      "sources": [{"title": "Python uuid module", "url": "https://docs.python.org/3/library/uuid.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-pyjwt-decode-control",
+      "language": "python",
+      "library": "pyjwt",
+      "symbol": "jwt.decode",
+      "role": "sign",
+      "operation_kind": "security-control",
+      "unknown_reason": "JWT decode: signature verification depends on options and the key; algorithms is an allowlist, so the actual signature algorithm is unknown from this call alone",
+      "allowed_from": {"arg": 2, "name": "algorithms", "parse": "jose-alg"},
+      "tests": {"positive": [{"code": "import jwt\njwt.decode(token, key, algorithms=['RS256', 'ES256'])", "expect": "unknown"}], "negative": [{"code": "lookalike.decode(token)", "expect": "none"}]},
+      "sources": [{"title": "PyJWT API reference", "url": "https://pyjwt.readthedocs.io/en/stable/api.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-pyotp-totp-constructor",
+      "language": "python",
+      "library": "pyotp",
+      "symbol": "pyotp.TOTP",
+      "role": "mac",
+      "constructor_type": "pyotp.TOTP",
+      "unknown_reason": "TOTP construction; HMAC digest depends on the installed PyOTP version and optional digest argument",
+      "tests": {"positive": [{"code": "import pyotp\npyotp.TOTP(secret)", "expect": "unknown"}], "negative": [{"code": "lookalike.TOTP(secret)", "expect": "none"}]},
+      "sources": [{"title": "PyOTP documentation", "url": "https://pyauth.github.io/pyotp/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-asyncssh-generate-private-key",
+      "language": "python", "library": "asyncssh",
+      "symbol": "asyncssh.generate_private_key", "role": "sign",
+      "entity_from": {"arg": 0, "parse": "ssh-name"},
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.generate_private_key('ssh-ed25519')", "expect": "Ed25519"}], "negative": [{"code": "lookalike.generate_private_key('ssh-ed25519')", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH API documentation", "url": "https://asyncssh.readthedocs.io/en/latest/api.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-asyncssh-connect",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.connect",
+      "role": "key-agree",
+      "operation_kind": "security-control",
+      "unknown_reason": "SSH connection; key exchange and host-key algorithms are negotiated unless source configuration constrains them",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.connect(host)", "expect": "unknown"}], "negative": [{"code": "lookalike.connect(host)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH API documentation", "url": "https://asyncssh.readthedocs.io/en/latest/api.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-asyncssh-host-key",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.get_server_host_key",
+      "role": "sign",
+      "operation_kind": "security-control",
+      "unknown_reason": "SSH server host-key retrieval; the host-key algorithm is negotiated and is not named by this call",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.get_server_host_key(host)", "expect": "unknown"}], "negative": [{"code": "lookalike.get_server_host_key(host)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH API documentation", "url": "https://asyncssh.readthedocs.io/en/latest/api.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    }
+  ]
+}

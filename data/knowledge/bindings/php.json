@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "php-md5",
+      "language": "php",
+      "library": "standard",
+      "symbol": "md5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php md5($x);",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->md5($x);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: md5",
+          "url": "https://www.php.net/manual/en/function.md5.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-sha1",
+      "language": "php",
+      "library": "standard",
+      "symbol": "sha1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sha1($x);",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->sha1($x);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: sha1",
+          "url": "https://www.php.net/manual/en/function.sha1.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-hash",
+      "language": "php",
+      "library": "hash",
+      "symbol": "hash",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php hash('sha256', $data);",
+            "expect": "SHA-256"
+          },
+          {
+            "code": "<?php hash('md5', $data);",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->hash('sha256', $data);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: hash",
+          "url": "https://www.php.net/manual/en/function.hash.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-hash-hmac",
+      "language": "php",
+      "library": "hash",
+      "symbol": "hash_hmac",
+      "role": "mac",
+      "entity": "HMAC",
+      "params": [
+        {
+          "arg": 0,
+          "as": "hash"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php hash_hmac('sha256', $data, $key);",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->hash_hmac('sha256', $data, $key);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: hash_hmac",
+          "url": "https://www.php.net/manual/en/function.hash-hmac.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-openssl-encrypt",
+      "language": "php",
+      "library": "openssl",
+      "symbol": "openssl_encrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 1,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php openssl_encrypt($d, 'des-ecb', $k);",
+            "expect": "DES-ECB"
+          },
+          {
+            "code": "<?php openssl_encrypt($d, 'aes-256-gcm', $k);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->openssl_encrypt($d, 'des-ecb', $k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: openssl_encrypt",
+          "url": "https://www.php.net/manual/en/function.openssl-encrypt.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-openssl-decrypt",
+      "language": "php",
+      "library": "openssl",
+      "symbol": "openssl_decrypt",
+      "role": "decrypt",
+      "entity_from": {
+        "arg": 1,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php openssl_decrypt($d, 'aes-256-cbc', $k);",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->openssl_decrypt($d, 'aes-256-cbc', $k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: openssl_decrypt",
+          "url": "https://www.php.net/manual/en/function.openssl-decrypt.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-openssl-random-pseudo-bytes",
+      "language": "php",
+      "library": "openssl",
+      "symbol": "openssl_random_pseudo_bytes",
+      "role": "rng",
+      "entity": "OpenSSL-RAND",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php openssl_random_pseudo_bytes(32);",
+            "expect": "OpenSSL-RAND"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->openssl_random_pseudo_bytes(32);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: openssl_random_pseudo_bytes",
+          "url": "https://www.php.net/manual/en/function.openssl-random-pseudo-bytes.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-random-bytes",
+      "language": "php",
+      "library": "random",
+      "symbol": "random_bytes",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php random_bytes(32);",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->random_bytes(32);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: random_bytes",
+          "url": "https://www.php.net/manual/en/function.random-bytes.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-mt-rand",
+      "language": "php",
+      "library": "random",
+      "symbol": "mt_rand",
+      "role": "rng",
+      "entity": "MT19937",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php mt_rand(1, 100);",
+            "expect": "MT19937"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->mt_rand(1, 100);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: mt_rand",
+          "url": "https://www.php.net/manual/en/function.mt-rand.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-password-hash",
+      "language": "php",
+      "library": "password",
+      "symbol": "password_hash",
+      "role": "kdf",
+      "entity_from": {
+        "arg": 1,
+        "parse": "name"
+      },
+      "notes": "PASSWORD_DEFAULT varies across PHP releases and remains unknown without a resolved algorithm.",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php password_hash($pw, 'argon2id');",
+            "expect": "Argon2id"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->password_hash($pw, 'argon2id');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: password_hash",
+          "url": "https://www.php.net/manual/en/function.password-hash.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-mcrypt-encrypt",
+      "language": "php",
+      "library": "mcrypt",
+      "symbol": "mcrypt_encrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": 3,
+          "as": "mode"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php mcrypt_encrypt('des', $k, $d, 'ecb');",
+            "expect": "DES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->mcrypt_encrypt('des', $k, $d, 'ecb');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: mcrypt_encrypt",
+          "url": "https://www.php.net/manual/en/function.mcrypt-encrypt.php",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14"
+    }
+  ]
+}

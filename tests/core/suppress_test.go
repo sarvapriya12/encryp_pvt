@@ -48,12 +48,12 @@ func TestSuppressInlineDirectives(t *testing.T) {
 func TestSuppressedFindingsDoNotFailTheRun(t *testing.T) {
 	t.Parallel()
 	dir := resolveTree(t, map[string]string{
-		"m.py": "import hashlib\n\n\ndef a(d):\n    return hashlib.md5(d)  # encryp-inv:ignore python-hashlib-md5 -- checksum of a cache key\n",
+		"m.py": "import hashlib\n\n\ndef auth_hash(d):\n    return hashlib.md5(d)  # encryp-inv:ignore python-hashlib-md5 -- accepted legacy authentication hash\n",
 	})
 	if _, r := suppressFindings(t, dir, "--fail-on", "weak"); r.code != 0 {
 		t.Errorf("exit %d, want 0: the only finding is suppressed\nstderr: %s", r.code, r.err)
 	}
-	dir2 := resolveTree(t, map[string]string{"m.py": "import hashlib\n\n\ndef a(d):\n    return hashlib.md5(d)\n"})
+	dir2 := resolveTree(t, map[string]string{"m.py": "import hashlib\n\n\ndef auth_hash(d):\n    return hashlib.md5(d)\n"})
 	if _, r := suppressFindings(t, dir2, "--fail-on", "weak"); r.code != 1 {
 		t.Errorf("exit %d, want 1", r.code)
 	}
@@ -155,7 +155,7 @@ func TestSuppressRuleMatch(t *testing.T) {
 func TestSuppressBaselineRoundTrip(t *testing.T) {
 	t.Parallel()
 	dir := resolveTree(t, map[string]string{
-		"m.py": "import hashlib\n\n\ndef a(d):\n    return hashlib.md5(d)\n",
+		"m.py": "import hashlib\n\n\ndef auth_hash(d):\n    return hashlib.md5(d)\n",
 	})
 	base := filepath.Join(t.TempDir(), "baseline.json")
 	if r := suppressRun(t, dir, "--no-signals", "--no-libraries", "--write-baseline", base); r.code != 0 {
@@ -175,7 +175,7 @@ func TestSuppressBaselineRoundTrip(t *testing.T) {
 		t.Errorf("baseline did not accept the finding (exit %d): %+v", r.code, f.Suppressed)
 	}
 	// moving the call to another line keeps the fingerprint: still accepted
-	if err := os.WriteFile(filepath.Join(dir, "m.py"), []byte("import hashlib\n\n# comment\n\n\ndef a(d):\n    return hashlib.md5(d)\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "m.py"), []byte("import hashlib\n\n# comment\n\n\ndef auth_hash(d):\n    return hashlib.md5(d)\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	fs, r = suppressFindings(t, dir, "--baseline", base, "--fail-on", "weak")
@@ -183,7 +183,7 @@ func TestSuppressBaselineRoundTrip(t *testing.T) {
 		t.Errorf("a moved finding must stay accepted (exit %d): %+v", r.code, f)
 	}
 	// a new finding is not
-	if err := os.WriteFile(filepath.Join(dir, "n.py"), []byte("import hashlib\n\n\ndef z(d):\n    return hashlib.sha1(d)\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "n.py"), []byte("import hashlib\n\n\ndef token_hash(d):\n    return hashlib.sha1(d)\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	fs, r = suppressFindings(t, dir, "--baseline", base, "--fail-on", "weak")

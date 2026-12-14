@@ -50,6 +50,14 @@ func (o Observation) Validate() error {
 			return fmt.Errorf("observation %s in %s:%d: arg %d: %w", o.Kind, o.File, o.Line, i, err)
 		}
 	}
+	if len(o.Trace) > MaxTraceSteps {
+		return fmt.Errorf("observation %s in %s:%d: trace exceeds %d steps", o.Kind, o.File, o.Line, MaxTraceSteps)
+	}
+	for i, step := range o.Trace {
+		if !step.Valid() {
+			return fmt.Errorf("observation %s in %s:%d: invalid trace step %d", o.Kind, o.File, o.Line, i)
+		}
+	}
 	return nil
 }
 

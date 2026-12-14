@@ -24,7 +24,7 @@ context (normal, test, vendored) and, if it was skipped, why.
 Flags:
   --json              print JSON instead of a table
   --workers N         classification workers (default: CPU count, at most 8); the output does not depend on it
-  --max-size BYTES    skip files larger than this as too-large (default 1048576; 0 means the default, -1 no cap)
+  --max-size BYTES    optional size cap (default: no cap; -1 also disables it)
   --no-git            do not use 'git ls-files'; use the built-in .gitignore matcher
   --no-ignore         ignore no ignore files at all (still skips .git)
   --follow-symlinks   follow symlinks that stay inside the path (default: list them as skipped)

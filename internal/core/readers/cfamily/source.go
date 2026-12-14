@@ -95,6 +95,31 @@ func (s *Source) Define(name string, value []Token, i int) bool {
 	return true
 }
 
+// DefinePath records a Rust-style constant whose value is a qualified enum
+// variant. It accepts only identifiers separated by ::; calls and expressions
+// remain unresolved. Bindings decide whether the variant has crypto meaning.
+func (s *Source) DefinePath(name string, value []Token, i int) bool {
+	if name == "" || len(value) < 4 || len(value)%3 != 1 {
+		return false
+	}
+	for j, t := range value {
+		switch j % 3 {
+		case 0:
+			if t.Kind != 'i' {
+				return false
+			}
+		case 1, 2:
+			if t.Text != ":" {
+				return false
+			}
+		}
+	}
+	v := Join(value)
+	s.Constants[name] = Constant{Value: v, Provenance: fmt.Sprintf("path const %s at %s:%d", name, s.File.Path, s.Tokens[i].Line)}
+	s.Add(observe.KindConstant, i, name, v, nil, s.Raw(i, i+len(value)))
+	return true
+}
+
 // Fold handles one literal, a previously declared constant, or a sequence of
 // string/number literals joined with +. It never evaluates arbitrary code.
 func (s *Source) Fold(ts []Token) (string, bool, string) {
@@ -308,7 +333,7 @@ func Scopes(ts []Token) (map[int]bool, map[int]string) {
 		if close < 0 {
 			continue
 		}
-		decl := i > 0 && (ts[i-1].Text == "fn" || ts[i-1].Text == "function")
+		decl := i > 0 && (ts[i-1].Text == "fn" || ts[i-1].Text == "function" || ts[i-1].Text == "fun" || ts[i-1].Text == "def")
 		if !decl && i > 0 && (ts[i-1].Kind == 'i' || ts[i-1].Text == "*" || ts[i-1].Text == ">" || ts[i-1].Text == "]") {
 			for j := close + 1; j < len(ts) && j < close+6; j++ {
 				if ts[j].Text == "{" {
@@ -326,6 +351,9 @@ func Scopes(ts []Token) (map[int]bool, map[int]string) {
 		defs[i] = true
 		for j := close + 1; j < len(ts) && j < close+32; j++ {
 			if ts[j].Text == ";" {
+				break
+			}
+			if ts[j].Text == "=" && (j+1 >= len(ts) || (ts[j+1].Text != ">" && ts[j+1].Text != "{")) {
 				break
 			}
 			if ts[j].Text == "{" {
@@ -354,6 +382,273 @@ func Scopes(ts []Token) (map[int]bool, map[int]string) {
 }
 
 func (s *Source) IsDefinition(i int) bool { return s.definitions[i] }
+
+// ParamStyle selects how parameter names are extracted from a parameter slice.
+type ParamStyle int
+
+const (
+	// FirstIdent takes the first identifier in each parameter (JS, TS, Rust).
+	FirstIdent ParamStyle = iota
+	// LastIdent takes the last identifier in each parameter (C, C++, C#).
+	LastIdent
+)
+
+var dropDefKeywords = map[string]bool{
+	"if": true, "for": true, "while": true, "switch": true, "catch": true,
+	"return": true, "with": true, "foreach": true, "using": true, "lock": true,
+	"fixed": true, "match": true, "loop": true, "else": true,
+}
+
+// Definitions emits one KindDefinition observation for each unique function
+// definition with a brace body. Names defined more than once in a file are
+// omitted because Scopes merges their bodies under one Function name.
+func (s *Source) Definitions(style ParamStyle) {
+	ts := s.Tokens
+	type defCand struct {
+		idx, close int
+		name       string
+	}
+	var cands []defCand
+	counts := map[string]int{}
+	for i := 0; i+1 < len(ts); i++ {
+		if !s.definitions[i] || dropDefKeywords[ts[i].Text] {
+			continue
+		}
+		close := Match(ts, i+1, "(", ")")
+		if close < 0 || !hasBraceBody(ts, close) {
+			continue
+		}
+		name := ts[i].Text
+		cands = append(cands, defCand{idx: i, close: close, name: name})
+		counts[name]++
+	}
+	if len(cands) == 0 {
+		return
+	}
+	preprocLine := map[int]bool{}
+	for _, t := range ts {
+		if t.Kind == 'p' && t.Text == "#" {
+			preprocLine[t.Line] = true
+		}
+	}
+	for _, c := range cands {
+		if counts[c.name] != 1 {
+			continue
+		}
+		rawStart := c.idx
+		isStatic := false
+		if style == FirstIdent {
+			if c.idx > 0 && (ts[c.idx-1].Text == "function" || ts[c.idx-1].Text == "fn") {
+				rawStart = c.idx - 1
+			}
+		} else {
+			for k := c.idx - 1; k >= 0; k-- {
+				txt := ts[k].Text
+				if txt == ";" || txt == "{" || txt == "}" || txt == ")" || preprocLine[ts[k].Line] {
+					break
+				}
+				if txt == ":" && !(k > 0 && ts[k-1].Text == ":") && !(k+1 < len(ts) && ts[k+1].Text == ":") {
+					break
+				}
+				if (s.File.Lang == "c" || s.File.Lang == "cpp") && txt == "static" {
+					isStatic = true
+				}
+				rawStart = k
+			}
+		}
+		t := ts[c.idx]
+		o := s.File.New(observe.KindDefinition, t.Line, t.Col)
+		o.Function = observe.Sanitize(c.name)
+		o.Symbol = observe.Sanitize(c.name)
+		if isStatic {
+			o.Value = "static"
+		}
+		o.Args = s.defParams(ts[c.idx+2:c.close], style)
+		o.Raw = observe.ClipRaw(s.Raw(rawStart, c.close))
+		key := fmt.Sprintf("%s:%d:%d:%s", observe.KindDefinition, o.Line, o.Col, o.Symbol)
+		if !s.seen[key] {
+			s.seen[key] = true
+			s.Obs = append(s.Obs, o)
+		}
+	}
+}
+
+func hasBraceBody(ts []Token, close int) bool {
+	for j := close + 1; j < len(ts) && j < close+32; j++ {
+		if ts[j].Text == ";" {
+			return false
+		}
+		if ts[j].Text == "=" && (j+1 >= len(ts) || (ts[j+1].Text != ">" && ts[j+1].Text != "{")) {
+			return false
+		}
+		if ts[j].Text == "{" {
+			return true
+		}
+	}
+	return false
+}
+
+func (s *Source) defParams(ts []Token, style ParamStyle) []observe.Arg {
+	parts := splitParams(ts)
+	if style == LastIdent && len(parts) == 1 && len(parts[0]) == 1 && parts[0][0].Text == "void" {
+		return nil
+	}
+	var out []observe.Arg
+	for _, p := range parts {
+		name := s.paramName(p, style)
+		out = append(out, observe.Arg{Kind: observe.ArgIdentifier, Value: observe.Sanitize(name)})
+	}
+	return out
+}
+
+func splitParams(ts []Token) [][]Token {
+	var parts [][]Token
+	start, par, brace, bracket, angle := 0, 0, 0, 0, 0
+	inDefault := false
+	for i, t := range ts {
+		if t.Text == "," && par == 0 && brace == 0 && bracket == 0 && angle == 0 {
+			if i > start {
+				parts = append(parts, ts[start:i])
+			}
+			start = i + 1
+			inDefault = false
+			continue
+		}
+		if t.Text == "=" && par == 0 && brace == 0 && bracket == 0 && angle == 0 {
+			if i+1 >= len(ts) || ts[i+1].Text != ">" {
+				inDefault = true
+			}
+		}
+		switch t.Text {
+		case "(":
+			par++
+		case ")":
+			if par > 0 {
+				par--
+			}
+		case "{":
+			brace++
+		case "}":
+			if brace > 0 {
+				brace--
+			}
+		case "[":
+			bracket++
+		case "]":
+			if bracket > 0 {
+				bracket--
+			}
+		case "<":
+			if !inDefault {
+				angle++
+			}
+		case ">":
+			if !inDefault && angle > 0 {
+				angle--
+			}
+		}
+	}
+	if len(ts) > start {
+		parts = append(parts, ts[start:])
+	}
+	return parts
+}
+
+func (s *Source) paramName(part []Token, style ParamStyle) string {
+	if style == FirstIdent {
+		if s.File.Lang == "rust" {
+			for len(part) > 0 && (part[0].Text == "&" || part[0].Text == "mut") {
+				part = part[1:]
+			}
+		}
+		if len(part) >= 4 && part[0].Text == "." && part[1].Text == "." && part[2].Text == "." && part[3].Kind == 'i' {
+			return "..." + part[3].Text
+		}
+		if len(part) == 0 || part[0].Text == "{" || part[0].Text == "[" || part[0].Text == "(" {
+			return "?"
+		}
+		for _, t := range part {
+			if t.Kind == 'i' {
+				return t.Text
+			}
+		}
+		return "?"
+	}
+	// LastIdent: strip any top-level "= default" first.
+	par, brace, bracket, angle := 0, 0, 0, 0
+	for i, t := range part {
+		if t.Text == "=" && par == 0 && brace == 0 && bracket == 0 && angle == 0 {
+			part = part[:i]
+			break
+		}
+		switch t.Text {
+		case "(":
+			par++
+		case ")":
+			if par > 0 {
+				par--
+			}
+		case "{":
+			brace++
+		case "}":
+			if brace > 0 {
+				brace--
+			}
+		case "[":
+			bracket++
+		case "]":
+			if bracket > 0 {
+				bracket--
+			}
+		case "<":
+			angle++
+		case ">":
+			if angle > 0 {
+				angle--
+			}
+		}
+	}
+	if len(part) == 3 && part[0].Text == "." && part[1].Text == "." && part[2].Text == "." {
+		return "..."
+	}
+	last := ""
+	par, brace, bracket, angle = 0, 0, 0, 0
+	for _, t := range part {
+		if par == 0 && brace == 0 && bracket == 0 && angle == 0 && t.Kind == 'i' {
+			last = t.Text
+		}
+		switch t.Text {
+		case "(":
+			par++
+		case ")":
+			if par > 0 {
+				par--
+			}
+		case "{":
+			brace++
+		case "}":
+			if brace > 0 {
+				brace--
+			}
+		case "[":
+			bracket++
+		case "]":
+			if bracket > 0 {
+				bracket--
+			}
+		case "<":
+			angle++
+		case ">":
+			if angle > 0 {
+				angle--
+			}
+		}
+	}
+	if last == "" {
+		return "?"
+	}
+	return last
+}
 
 // Calls emits one observation for each call expression. A chain retains its
 // receiver spelling, while arguments are independently scanned for calls.

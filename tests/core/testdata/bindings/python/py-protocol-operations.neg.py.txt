@@ -1,0 +1,6 @@
+import lookalike
+
+lookalike.decode(token, key)
+lookalike.TOTP(secret)
+lookalike.connect(host)
+lookalike.get_server_host_key(host)

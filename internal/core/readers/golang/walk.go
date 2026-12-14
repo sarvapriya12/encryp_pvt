@@ -13,9 +13,10 @@ import (
 // walker visits the syntax tree, keeping the path to the current node and the
 // name of the enclosing function.
 type walker struct {
-	s     *state
-	stack []ast.Node
-	fns   []string
+	s      *state
+	stack  []ast.Node
+	fns    []string
+	scopes []*typeScope
 }
 
 func (w *walker) parent(up int) ast.Node {
@@ -33,11 +34,20 @@ func (w *walker) function() string {
 	return w.fns[len(w.fns)-1]
 }
 
+func (w *walker) scope() *typeScope {
+	if len(w.scopes) == 0 {
+		return nil
+	}
+	return w.scopes[len(w.scopes)-1]
+}
+
 // Visit implements ast.Visitor.
 func (w *walker) Visit(n ast.Node) ast.Visitor {
 	if n == nil {
 		w.stack = w.stack[:len(w.stack)-1]
 		w.fns = w.fns[:len(w.fns)-1]
+		w.scopes = w.scopes[:len(w.scopes)-1]
+		w.s.scope = w.scope()
 		return nil
 	}
 	s := w.s
@@ -50,11 +60,14 @@ func (w *walker) Visit(n ast.Node) ast.Visitor {
 	}
 
 	fn := w.function()
+	sc := w.scope()
 	switch x := n.(type) {
 	case *ast.ImportSpec:
 		return nil // reported up front; its path is not a string literal observation
 	case *ast.FuncDecl:
 		fn = funcName(x)
+		sc = s.funcDeclScope(x)
+		s.scope = sc
 		w.definition(x, fn)
 	case *ast.FuncLit:
 		if fn == "" {
@@ -66,6 +79,8 @@ func (w *walker) Visit(n ast.Node) ast.Visitor {
 				}
 			}
 		}
+		sc = s.funcLitScope(x, sc)
+		s.scope = sc
 	case *ast.Field:
 		if x.Tag != nil {
 			s.captured[x.Tag] = true
@@ -81,27 +96,36 @@ func (w *walker) Visit(n ast.Node) ast.Visitor {
 			if len(x.Names) == 1 && len(x.Values) == 1 {
 				w.assignment(x.Names[0], x.Values[0], x.Pos(), x.End(), fn, observe.AssignDeclare)
 			} else {
-				for _, n := range x.Names {
-					w.rebound(n, fn, observe.AssignDeclare, len(x.Values) == 0)
+				raw0 := ""
+				if len(x.Names) > 1 && len(x.Values) == 1 && isCallExpr(x.Values[0]) {
+					raw0 = s.text(x.Pos(), x.End())
+				}
+				for i, n := range x.Names {
+					raw := ""
+					if i == 0 {
+						raw = raw0
+					}
+					w.rebound(n, fn, observe.AssignDeclare, len(x.Values) == 0, raw)
 				}
 			}
 		}
 	case *ast.AssignStmt:
 		w.assign(x, fn)
 	case *ast.IncDecStmt:
-		w.rebound(x.X, fn, "", false)
+		w.rebound(x.X, fn, "", false, "")
 	case *ast.RangeStmt:
-		w.rebound(x.Key, fn, observe.AssignDeclare, false)
-		w.rebound(x.Value, fn, observe.AssignDeclare, false)
+		w.rebound(x.Key, fn, observe.AssignDeclare, false, "")
+		w.rebound(x.Value, fn, observe.AssignDeclare, false, "")
 	case *ast.UnaryExpr:
 		if x.Op == token.AND { // whoever gets the address may change the value
-			w.rebound(x.X, fn, "", false)
+			w.rebound(x.X, fn, "", false, "")
 		}
 	case *ast.BasicLit:
 		w.literal(x, fn)
 	}
 	w.stack = append(w.stack, n)
 	w.fns = append(w.fns, fn)
+	w.scopes = append(w.scopes, sc)
 	return w
 }
 
@@ -364,8 +388,9 @@ func (w *walker) definition(x *ast.FuncDecl, fn string) {
 }
 
 // rebound reports a change of a name whose new value is not read, or a
-// declaration without a value.
-func (w *walker) rebound(e ast.Expr, fn, how string, empty bool) {
+// declaration without a value. When raw is non-empty (multi-name assignment
+// from a single call), Raw carries it while the argument stays unknown.
+func (w *walker) rebound(e ast.Expr, fn, how string, empty bool, raw string) {
 	id, ok := e.(*ast.Ident)
 	if !ok || id.Name == "_" || fn == "" {
 		return
@@ -373,13 +398,29 @@ func (w *walker) rebound(e ast.Expr, fn, how string, empty bool) {
 	o := w.new(observe.KindAssignment, id.Pos(), fn)
 	o.Symbol = observe.Sanitize(id.Name)
 	o.Value = how
-	o.Raw = o.Symbol
+	if raw != "" {
+		o.Raw = raw
+	} else {
+		o.Raw = o.Symbol
+	}
 	if empty {
 		o.Args = []observe.Arg{{Kind: observe.ArgLiteral, LitType: observe.LitNull, Value: "nil"}}
 	} else {
 		o.Args = []observe.Arg{{Kind: observe.ArgUnknown, Value: "?"}}
 	}
 	w.s.out = append(w.s.out, o)
+}
+
+func isCallExpr(e ast.Expr) bool {
+	for {
+		p, ok := e.(*ast.ParenExpr)
+		if !ok {
+			break
+		}
+		e = p.X
+	}
+	_, ok := e.(*ast.CallExpr)
+	return ok
 }
 
 // assignment reports `name := expr`, `name = expr` and `var name = expr` of
@@ -427,8 +468,16 @@ func (w *walker) assign(x *ast.AssignStmt, fn string) {
 	if x.Tok == token.DEFINE {
 		how = observe.AssignDeclare
 	}
-	for _, l := range x.Lhs {
-		w.rebound(l, fn, how, false)
+	raw0 := ""
+	if (x.Tok == token.ASSIGN || x.Tok == token.DEFINE) && len(x.Lhs) > 1 && len(x.Rhs) == 1 && fn != "" && isCallExpr(x.Rhs[0]) {
+		raw0 = s.text(x.Pos(), x.End())
+	}
+	for i, l := range x.Lhs {
+		raw := ""
+		if i == 0 {
+			raw = raw0
+		}
+		w.rebound(l, fn, how, false, raw)
 	}
 	if x.Tok != token.ASSIGN || len(x.Lhs) != len(x.Rhs) {
 		return
@@ -480,4 +529,176 @@ func unquoteGo(x *ast.BasicLit) string {
 		return constant.StringVal(v)
 	}
 	return unquote(x.Value)
+}
+
+func (s *state) collectDecls(af *ast.File) {
+	for _, d := range af.Decls {
+		gd, ok := d.(*ast.GenDecl)
+		if !ok || gd.Tok != token.VAR {
+			continue
+		}
+		for _, sp := range gd.Specs {
+			if vs, ok := sp.(*ast.ValueSpec); ok {
+				s.bindValueSpec(&s.pkgVars, vs)
+			}
+		}
+	}
+	ast.Inspect(af, func(n ast.Node) bool {
+		ts, ok := n.(*ast.TypeSpec)
+		if !ok {
+			return true
+		}
+		st, ok := ts.Type.(*ast.StructType)
+		if !ok || ts.Name == nil || ts.Name.Name == "" || ts.Name.Name == "_" || st.Fields == nil {
+			return true
+		}
+		fields := s.structs[ts.Name.Name]
+		if fields == nil {
+			fields = &typeScope{}
+			s.structs[ts.Name.Name] = fields
+		}
+		for _, f := range st.Fields.List {
+			ref := s.typeRefOfExpr(f.Type)
+			if len(f.Names) == 0 {
+				if name := embeddedFieldName(f.Type); name != "" {
+					fields.bind(name, ref)
+				}
+				continue
+			}
+			for _, id := range f.Names {
+				fields.bind(id.Name, ref)
+			}
+		}
+		return true
+	})
+}
+
+func embeddedFieldName(e ast.Expr) string {
+	for {
+		switch x := e.(type) {
+		case *ast.StarExpr:
+			e = x.X
+		case *ast.ParenExpr:
+			e = x.X
+		case *ast.IndexExpr:
+			e = x.X
+		case *ast.IndexListExpr:
+			e = x.X
+		case *ast.Ident:
+			return x.Name
+		case *ast.SelectorExpr:
+			return x.Sel.Name
+		default:
+			return ""
+		}
+	}
+}
+
+func (s *state) bindValueSpec(sc *typeScope, vs *ast.ValueSpec) {
+	if vs.Type != nil {
+		ref := s.typeRefOfExpr(vs.Type)
+		for _, n := range vs.Names {
+			sc.bind(n.Name, ref)
+		}
+		return
+	}
+	if len(vs.Values) == len(vs.Names) {
+		for i, n := range vs.Names {
+			sc.bind(n.Name, s.compositeTypeRef(vs.Values[i]))
+		}
+		return
+	}
+	for _, n := range vs.Names {
+		sc.bind(n.Name, typeRef{})
+	}
+}
+
+func (s *state) bindFieldList(sc *typeScope, fl *ast.FieldList) {
+	if fl == nil {
+		return
+	}
+	for _, f := range fl.List {
+		ref := s.typeRefOfExpr(f.Type)
+		for _, id := range f.Names {
+			sc.bind(id.Name, ref)
+		}
+	}
+}
+
+func (s *state) funcDeclScope(fd *ast.FuncDecl) *typeScope {
+	sc := &typeScope{}
+	s.bindFieldList(sc, fd.Recv)
+	if fd.Type != nil {
+		s.bindFieldList(sc, fd.Type.Params)
+		s.bindFieldList(sc, fd.Type.Results)
+	}
+	s.collectBodyBindings(sc, fd.Body)
+	return sc
+}
+
+func (s *state) funcLitScope(fl *ast.FuncLit, parent *typeScope) *typeScope {
+	sc := &typeScope{parent: parent}
+	if fl.Type != nil {
+		s.bindFieldList(sc, fl.Type.Params)
+		s.bindFieldList(sc, fl.Type.Results)
+	}
+	s.collectBodyBindings(sc, fl.Body)
+	return sc
+}
+
+func (s *state) collectBodyBindings(sc *typeScope, body *ast.BlockStmt) {
+	if body == nil {
+		return
+	}
+	ast.Inspect(body, func(n ast.Node) bool {
+		switch x := n.(type) {
+		case *ast.FuncLit:
+			return false
+		case *ast.GenDecl:
+			if x.Tok == token.VAR {
+				for _, sp := range x.Specs {
+					if vs, ok := sp.(*ast.ValueSpec); ok {
+						s.bindValueSpec(sc, vs)
+					}
+				}
+				return false
+			}
+			if x.Tok == token.CONST {
+				for _, sp := range x.Specs {
+					if vs, ok := sp.(*ast.ValueSpec); ok {
+						for _, id := range vs.Names {
+							sc.bind(id.Name, typeRef{})
+						}
+					}
+				}
+				return false
+			}
+		case *ast.AssignStmt:
+			if x.Tok == token.DEFINE {
+				if len(x.Lhs) == len(x.Rhs) {
+					for i, l := range x.Lhs {
+						if id, ok := l.(*ast.Ident); ok {
+							sc.bind(id.Name, s.compositeTypeRef(x.Rhs[i]))
+						}
+					}
+				} else {
+					for _, l := range x.Lhs {
+						if id, ok := l.(*ast.Ident); ok {
+							sc.bind(id.Name, typeRef{})
+						}
+					}
+				}
+			}
+		case *ast.RangeStmt:
+			if x.Tok == token.DEFINE {
+				if id, ok := x.Key.(*ast.Ident); ok {
+					sc.bind(id.Name, typeRef{})
+				}
+				if id, ok := x.Value.(*ast.Ident); ok {
+					sc.bind(id.Name, typeRef{})
+				}
+			}
+		}
+		return true
+	})
 }

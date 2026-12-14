@@ -168,7 +168,7 @@ func TestWalkSkipReasons(t *testing.T) {
 	}
 }
 
-func TestWalkHugeFileIsNotRead(t *testing.T) {
+func TestWalkHugeFileIsOnlySniffed(t *testing.T) {
 	t.Parallel()
 	root := t.TempDir()
 	f, err := os.Create(filepath.Join(root, "huge.log"))
@@ -185,7 +185,7 @@ func TestWalkHugeFileIsNotRead(t *testing.T) {
 	f.Close()
 	start := time.Now()
 	res := walkMust(t, root, walk.Options{Git: walk.GitOff})
-	if res.Files[0].SkipReason != walk.SkipTooLarge || res.Files[0].Size != 3<<30 {
+	if res.Files[0].SkipReason != "" || res.Files[0].Size != 3<<30 {
 		t.Fatalf("%+v", res.Files[0])
 	}
 	if d := time.Since(start); d > 10*time.Second {

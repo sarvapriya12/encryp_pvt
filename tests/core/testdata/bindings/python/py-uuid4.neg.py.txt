@@ -1,0 +1,4 @@
+import lookalike
+
+def f():
+    return lookalike.uuid4()

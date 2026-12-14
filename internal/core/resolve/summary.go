@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/trace"
 )
 
 // ArgRead names one argument of a sink call that the knowledge base reads:
@@ -56,6 +57,8 @@ type Flow struct {
 type SinkCall struct {
 	Obs   observe.Observation
 	Flows []Flow
+	Hops  int
+	Trace []trace.Step
 }
 
 // Def is a function or method definition of the repository.
@@ -65,11 +68,15 @@ type Def struct {
 	Name       string
 	Class      string
 	Method     bool
+	Static     bool
 	Function   string // what calls inside the body report as Function
 	Params     []string
 	// Sinks are the sink calls of the body that a parameter flows into; a
 	// definition with at least one is a wrapper.
-	Sinks []SinkCall
+	Sinks     []SinkCall
+	Calls     []observe.Observation
+	Assigned  map[string]bool
+	Exhausted bool
 
 	q string // dotted qualified name, for matching call symbols
 	// dir is the directory of the file (Go package match), slash path.
@@ -147,7 +154,8 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 		}
 		d := &Def{
 			Lang: lang, File: file, Line: o.Line, Col: o.Col, Name: o.Symbol, Class: o.Class,
-			Method: o.Value == "method", Function: o.Function,
+			Method: o.Value == "method", Static: o.Value == "static", Function: o.Function,
+			Assigned: assigned[fkey{o.Function, o.Class}],
 		}
 		for _, a := range o.Args {
 			d.Params = append(d.Params, a.Value)
@@ -158,6 +166,12 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 				c := obs[ci]
 				if c.Line < o.Line {
 					continue
+				}
+				// Wrapper composition can only carry an unchanged parameter
+				// through a call. Retaining every call in a large repository
+				// keeps millions of observations alive without adding an edge.
+				if passesParameter(c, d.Params, assigned[k]) {
+					d.Calls = append(d.Calls, c)
 				}
 				reads := sinks.Reads(lang, c.Symbol, wild...)
 				var flows []Flow
@@ -179,13 +193,24 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 					flows = append(flows, Flow{ArgIdx: ai, ParamIdx: pi})
 				}
 				if len(flows) > 0 {
-					d.Sinks = append(d.Sinks, SinkCall{Obs: c, Flows: flows})
+					d.Sinks = append(d.Sinks, SinkCall{Obs: c, Flows: flows, Hops: 1,
+						Trace: []trace.Step{{File: c.File, Line: c.Line, Kind: "crypto-call", Symbol: c.Symbol}}})
 				}
 			}
 		}
 		fs.Defs = append(fs.Defs, d)
 	}
 	return fs
+}
+
+func passesParameter(call observe.Observation, params []string, assigned map[string]bool) bool {
+	for _, arg := range call.Args {
+		if arg.Kind == observe.ArgIdentifier && arg.Resolved == "" &&
+			paramIndex(params, arg.Value) >= 0 && !assigned[arg.Value] {
+			return true
+		}
+	}
+	return false
 }
 
 // paramIndex finds a plain parameter by name; starred and variadic parameters

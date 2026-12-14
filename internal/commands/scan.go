@@ -34,9 +34,11 @@ resolved (the algorithm is known), ambiguous (candidates are listed) or unknown
 a bound API call and mentioned for a bare name (only with --mentions).
 
 Flags:
-  --format <f>          text (default): a table and the advice; json: the
-                        findings document (schema encryp-inv/findings/v0);
+  --format <f>          text (default): Review and Background inventory; json: the
+                        findings document (schema encryp-inv/findings/v1);
                         sarif: SARIF 2.1.0; cbom: CycloneDX 1.7
+  --view <v>            text sections: all (default), review, background;
+                        JSON, SARIF and CBOM always retain all findings
   --policy <profile>    policy profile for dated verdicts (default nist, or the
                         one named in .encryp.yml)
   --as-of <date>        apply the policy as of YYYY-MM-DD (default today)
@@ -75,10 +77,8 @@ Flags:
                         algorithm findings
   --no-resolve          do not look through one-hop wrappers, constants of other
                         files or config keys (each file is then read once)
-  --no-libraries        do not report, for a file in which no call was
-                        classified, each import of a crypto library as an
-                        unknown finding with evidence mentioned (the library
-                        fallback, on by default)
+  --no-libraries        omit crypto-library import leads for files without a
+                        classified call (the lead fallback is on by default)
   --config <file>       the user's declarations (default: .encryp.yml in the
                         scanned directory, if present): wrappers, extra bindings,
                         ignore paths, policy. A malformed file is a usage error
@@ -95,10 +95,14 @@ Flags:
                         baseline
   --show-suppressed     list suppressed findings in the text report (JSON always
                         includes them, with their reason)
+  --show-trace          print each finding's bounded source path in text output;
+                        JSON always includes trace evidence and trace_status
+  --show-coverage       list every file with a coverage gap in text output;
+                        the default text view shows counts by reason
   --stats               print the run statistics on standard error (json format)
   --workers N           files read at once (default: CPU count, at most 8); the
                         output does not depend on it
-  --max-size BYTES      skip files larger than this (default 1048576; -1 no cap)
+  --max-size BYTES      optional size cap (default: no cap; -1 also disables it)
   --no-git              do not use 'git ls-files'; use the built-in .gitignore matcher
   --no-ignore           ignore no ignore files at all (still skips .git)
   --follow-symlinks     follow symlinks that stay inside the path
@@ -123,6 +127,7 @@ func scanCommand() Command {
 func runScan(ctx context.Context, env *Env, args []string) error {
 	fset := flag.NewFlagSet("scan", flag.ContinueOnError)
 	format := fset.String("format", "text", "text, json, sarif or cbom")
+	view := fset.String("view", "all", "text sections: all, review or background")
 	policy := fset.String("policy", "", "policy profile for verdicts (default nist)")
 	asOf := fset.String("as-of", "", "date the policy is applied, YYYY-MM-DD")
 	includeUnverified := fset.Bool("include-unverified", false, "apply rules not confirmed against a primary document")
@@ -145,6 +150,8 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	writeBaseline := fset.String("write-baseline", "", "write a baseline file")
 	noSuppress := fset.Bool("no-suppress", false, "ignore every suppression")
 	showSuppressed := fset.Bool("show-suppressed", false, "list suppressed findings in the text report")
+	showTrace := fset.Bool("show-trace", false, "print source paths in the text report")
+	showCoverage := fset.Bool("show-coverage", false, "list every file with a coverage gap")
 	workers := fset.Int("workers", 0, "files read at once")
 	maxSize := fset.Int64("max-size", 0, "size cap in bytes")
 	noGit := fset.Bool("no-git", false, "do not use git")
@@ -161,6 +168,9 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	case "text", "json", "sarif", "cbom":
 	default:
 		return usageErrorf("--format must be text, json, sarif or cbom, got %q", *format)
+	}
+	if *view != "all" && *view != "review" && *view != "background" {
+		return usageErrorf("--view must be all, review or background, got %q", *view)
 	}
 	day := time.Now().UTC()
 	if *asOf != "" {
@@ -326,7 +336,7 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	case "cbom":
 		werr = export.CBOM(out, kb, res.Document, env.Version)
 	default:
-		werr = writeScanText(out, res, *showSuppressed)
+		werr = writeScanTextViewOptions(out, res, *showSuppressed, *view, *showTrace, *showCoverage)
 	}
 	if file != nil {
 		if cerr := file.Close(); werr == nil {
@@ -397,36 +407,110 @@ func realDir(p string) (string, error) {
 }
 
 func writeScanText(w io.Writer, res *scan.Result, showSuppressed bool) error {
-	tw := tabwriter.NewWriter(w, 0, 8, 2, ' ', 0)
-	header := "LOCATION\tSTATUS\tFINDING\tROLE\tEVIDENCE\tCONFIDENCE\tFLAGS\tCONTEXT\tRULE"
-	if showSuppressed {
-		header += "\tSUPPRESSED"
-	}
-	fmt.Fprintln(tw, header)
+	return writeScanTextView(w, res, showSuppressed, "all")
+}
+
+func writeScanTextView(w io.Writer, res *scan.Result, showSuppressed bool, view string) error {
+	return writeScanTextViewTrace(w, res, showSuppressed, view, false)
+}
+
+func writeScanTextViewTrace(w io.Writer, res *scan.Result, showSuppressed bool, view string, showTrace bool) error {
+	return writeScanTextViewOptions(w, res, showSuppressed, view, showTrace, false)
+}
+
+func writeScanTextViewOptions(w io.Writer, res *scan.Result, showSuppressed bool, view string, showTrace, showCoverage bool) error {
+	var displayed []finding.Finding
 	for _, f := range res.Document.Findings {
-		if f.Suppressed != nil && !showSuppressed {
+		triage := f.Triage
+		if triage == "" {
+			triage = finding.TriageReview
+		}
+		if view == "all" || view == triage {
+			displayed = append(displayed, f)
+		}
+	}
+	for _, section := range []struct{ name, triage string }{{"REVIEW", finding.TriageReview}, {"BACKGROUND INVENTORY", finding.TriageBackground}} {
+		if view != "all" && view != section.triage {
 			continue
 		}
-		loc := fmt.Sprintf("%s:%d", f.File, f.Line)
-		if f.Col > 0 {
-			loc = fmt.Sprintf("%s:%d:%d", f.File, f.Line, f.Col)
-		}
-		line := fmt.Sprintf("%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s", loc, f.Status, describeFinding(f), dash(f.Role),
-			dash(f.Evidence), dash(f.Confidence), dash(strings.Join(f.Flags, ",")), dash(f.Context), f.Rule)
+		fmt.Fprintln(w, section.name)
+		tw := tabwriter.NewWriter(w, 0, 8, 2, ' ', 0)
+		header := "LOCATION\tSTATUS\tFINDING\tROLE\tEVIDENCE\tCONFIDENCE\tFLAGS\tCONTEXT\tRULE"
 		if showSuppressed {
-			sup := "-"
-			if f.Suppressed != nil {
-				sup = fmt.Sprintf("%s: %s", f.Suppressed.Kind, clipText(f.Suppressed.Reason, 60))
-			}
-			line += "\t" + sup
+			header += "\tSUPPRESSED"
 		}
-		fmt.Fprintln(tw, line)
+		fmt.Fprintln(tw, header)
+		for _, f := range res.Document.Findings {
+			if f.Triage != section.triage && !(f.Triage == "" && section.triage == finding.TriageReview) {
+				continue
+			}
+			if f.Suppressed != nil && !showSuppressed {
+				continue
+			}
+			loc := fmt.Sprintf("%s:%d", f.File, f.Line)
+			if f.Col > 0 {
+				loc = fmt.Sprintf("%s:%d:%d", f.File, f.Line, f.Col)
+			}
+			line := fmt.Sprintf("%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s", loc, f.Status, describeFinding(f), dash(f.Role),
+				dash(f.Evidence), dash(f.Confidence), dash(strings.Join(f.Flags, ",")), dash(f.Context), f.Rule)
+			if showSuppressed {
+				sup := "-"
+				if f.Suppressed != nil {
+					sup = fmt.Sprintf("%s: %s", f.Suppressed.Kind, clipText(f.Suppressed.Reason, 60))
+				}
+				line += "\t" + sup
+			}
+			fmt.Fprintln(tw, line)
+		}
+		if err := tw.Flush(); err != nil {
+			return err
+		}
+		if showTrace {
+			for _, f := range res.Document.Findings {
+				if f.Triage != section.triage && !(f.Triage == "" && section.triage == finding.TriageReview) {
+					continue
+				}
+				if f.Suppressed != nil && !showSuppressed {
+					continue
+				}
+				fmt.Fprintf(w, "TRACE %s %s:%d (%s)\n", f.ID, f.File, f.Line, f.TraceStatus)
+				for _, step := range f.Trace {
+					fmt.Fprintf(w, "  %s:%d %s %s\n", step.File, step.Line, step.Kind, step.Symbol)
+				}
+			}
+		}
 	}
-	if err := tw.Flush(); err != nil {
-		return err
+	if view == "all" || view == "background" {
+		for _, l := range res.Document.Leads {
+			if l.Kind == finding.LeadUnmodeledCall {
+				continue
+			}
+			fmt.Fprintf(w, "dependency lead: %s:%d %s\n", l.File, l.Line, l.Detail)
+		}
 	}
-	writeVerified(w, res.Document.Findings)
-	writeAdvice(w, res.Document.Findings)
+	if len(res.Document.Coverage) > 0 {
+		counts := map[string]int{}
+		for _, gap := range res.Document.Coverage {
+			counts[gap.Reason]++
+		}
+		var reasons []string
+		for reason := range counts {
+			reasons = append(reasons, reason)
+		}
+		sort.Strings(reasons)
+		var summary []string
+		for _, reason := range reasons {
+			summary = append(summary, fmt.Sprintf("%s %d", reason, counts[reason]))
+		}
+		fmt.Fprintf(w, "COVERAGE GAPS (%d files): %s\n", len(res.Document.Coverage), strings.Join(summary, ", "))
+		if showCoverage {
+			for _, gap := range res.Document.Coverage {
+				fmt.Fprintf(w, "  %s (%s): %s\n", gap.File, gap.Language, gap.Reason)
+			}
+		}
+	}
+	writeVerified(w, displayed)
+	writeAdvice(w, displayed)
 	fmt.Fprintln(w)
 	writeScanStats(w, res.Stats)
 	return nil
@@ -543,6 +627,9 @@ func writeScanStats(w io.Writer, st scan.Stats) {
 	}
 	if st.Signals > 0 {
 		fmt.Fprintf(w, "signals: %d of the findings are candidates for missing protection or insecure configuration (--no-signals hides them)\n", st.Signals)
+	}
+	if st.Unmodeled > 0 {
+		fmt.Fprintf(w, "unmodeled: %d call(s) in known crypto namespaces (listed as leads in JSON)\n", st.Unmodeled)
 	}
 }
 

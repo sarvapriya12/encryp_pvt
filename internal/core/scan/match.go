@@ -2,6 +2,8 @@ package scan
 
 import (
 	"fmt"
+	"path"
+	"slices"
 	"sort"
 	"strings"
 
@@ -9,6 +11,7 @@ import (
 	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readers/config"
+	"encrypinv/internal/core/trace"
 )
 
 // MatchOptions configures an Engine.
@@ -48,6 +51,8 @@ type outcome struct {
 	status   string
 	rule     string
 	role     string // the binding's role
+	kind     string
+	allowed  []string
 	comps    []comp // resolved: the components
 	cands    []comp // ambiguous: one comp per alternative
 	detail   string
@@ -81,6 +86,45 @@ func pickArg(args []observe.Arg, name string, idx int) (observe.Arg, bool) {
 	return observe.Arg{}, false
 }
 
+// literalNameList accepts only a syntactic list/tuple of quoted names. It
+// deliberately rejects variables and expressions rather than guessing them.
+func literalNameList(value string) ([]string, bool) {
+	s := strings.TrimSpace(value)
+	if len(s) < 2 || !((s[0] == '[' && s[len(s)-1] == ']') || (s[0] == '(' && s[len(s)-1] == ')')) {
+		return nil, false
+	}
+	s = strings.TrimSpace(s[1 : len(s)-1])
+	if s == "" {
+		return nil, true
+	}
+	var names []string
+	for s != "" {
+		s = strings.TrimSpace(s)
+		if s == "" {
+			break
+		}
+		quote := s[0]
+		if quote != '\'' && quote != '"' {
+			return nil, false
+		}
+		end := strings.IndexByte(s[1:], quote)
+		if end < 0 {
+			return nil, false
+		}
+		end++
+		names = append(names, s[1:end])
+		s = strings.TrimSpace(s[end+1:])
+		if s == "" {
+			break
+		}
+		if s[0] != ',' {
+			return nil, false
+		}
+		s = s[1:]
+	}
+	return names, true
+}
+
 // fileCtx is the working state of matching one file.
 type fileCtx struct {
 	e          *Engine
@@ -92,6 +136,12 @@ type fileCtx struct {
 	memo       []*outcome
 	state      []uint8 // 0 new, 1 running, 2 done
 	consumed   []bool
+	typeFacts  map[string][]typeFact
+}
+
+type typeFact struct {
+	typ  string
+	line int
 }
 
 // MatchFile matches the observations of one file and returns its findings in
@@ -102,12 +152,87 @@ func (e *Engine) MatchFile(obs []observe.Observation, ctxTag string) []finding.F
 	if len(obs) == 0 {
 		return nil
 	}
+	fc := e.matchFile(obs)
+	out := fc.emit(ctxTag)
+	out = append(out, fc.pemFindings(contextOf(ctxTag))...)
+	out = dedupe(out)
+	if e.opts.Libraries && len(out) == 0 {
+		out = fc.libraryFallback(contextOf(ctxTag))
+	}
+	return out
+}
+
+// LeadsFile returns one unmodeled-call lead per file and symbol (with its first
+// line and occurrence count) over call observations with Via == "" that no
+// binding matched or consumed.
+func (e *Engine) LeadsFile(obs []observe.Observation) []finding.Lead {
+	if len(obs) == 0 {
+		return nil
+	}
+	fc := e.matchFile(obs)
+	type acc struct {
+		file, symbol, prefix string
+		line, count          int
+	}
+	byKey := map[string]*acc{}
+	var keys []string
+	for i, o := range obs {
+		if o.Kind != observe.KindCall || o.Via != "" {
+			continue
+		}
+		if (fc.memo[i] != nil && fc.memo[i].matched) || fc.consumed[i] {
+			continue
+		}
+		prefix, ok := e.ix.unmodeled(o.Lang, o.Symbol, fc.imports)
+		if !ok {
+			continue
+		}
+		k := o.File + "\x00" + o.Symbol
+		a := byKey[k]
+		if a == nil {
+			a = &acc{file: o.File, line: o.Line, symbol: o.Symbol, prefix: prefix}
+			byKey[k] = a
+			keys = append(keys, k)
+		} else if o.Line < a.line {
+			a.line = o.Line
+		}
+		a.count++
+	}
+	if len(keys) == 0 {
+		return nil
+	}
+	leads := make([]finding.Lead, 0, len(keys))
+	for _, k := range keys {
+		a := byKey[k]
+		leads = append(leads, finding.Lead{
+			File:   a.file,
+			Line:   a.line,
+			Kind:   finding.LeadUnmodeledCall,
+			Symbol: a.symbol,
+			Count:  a.count,
+			Detail: fmt.Sprintf("unmodeled call %s in namespace %s (%d call(s))", a.symbol, a.prefix, a.count),
+		})
+	}
+	sort.Slice(leads, func(i, j int) bool {
+		if leads[i].File != leads[j].File {
+			return leads[i].File < leads[j].File
+		}
+		if leads[i].Line != leads[j].Line {
+			return leads[i].Line < leads[j].Line
+		}
+		return leads[i].Symbol < leads[j].Symbol
+	})
+	return leads
+}
+
+func (e *Engine) matchFile(obs []observe.Observation) *fileCtx {
 	fc := &fileCtx{
 		e: e, obs: obs, lang: obs[0].Lang,
 		callsByRaw: map[string][]int{},
 		memo:       make([]*outcome, len(obs)),
 		state:      make([]uint8, len(obs)),
 		consumed:   make([]bool, len(obs)),
+		typeFacts:  map[string][]typeFact{},
 	}
 	for i, o := range obs {
 		switch o.Kind {
@@ -122,17 +247,104 @@ func (e *Engine) MatchFile(obs []observe.Observation, ctxTag string) []finding.F
 			}
 		}
 	}
+	fc.collectTypes()
 	for i := range obs {
 		fc.eval(i)
 	}
 	fc.correlate()
-	out := fc.emit(ctxTag)
-	out = append(out, fc.pemFindings(contextOf(ctxTag))...)
-	out = dedupe(out)
-	if e.opts.Libraries && len(out) == 0 {
-		out = fc.libraryFallback(contextOf(ctxTag))
+	return fc
+}
+
+func typeScope(o observe.Observation) string {
+	fn := o.Function
+	if strings.HasPrefix(o.Symbol, "self.") || strings.HasPrefix(o.Symbol, "cls.") {
+		fn = ""
 	}
-	return out
+	return o.Class + "\x00" + fn + "\x00" + o.Symbol
+}
+
+// collectTypes follows direct constructor assignments. An intervening or
+// competing assignment makes the receiver unresolved rather than guessed.
+func (fc *fileCtx) collectTypes() {
+	calls := map[int][]observe.Observation{}
+	for _, o := range fc.obs {
+		if o.Kind == observe.KindCall {
+			calls[o.Line] = append(calls[o.Line], o)
+		}
+	}
+	for _, o := range fc.obs {
+		if o.Kind != observe.KindAssignment && o.Kind != observe.KindConstant {
+			continue
+		}
+		var typ string
+		for _, c := range calls[o.Line] {
+			if c.Kind != observe.KindCall || c.Line != o.Line || c.File != o.File || !strings.Contains(o.Raw, c.Raw) {
+				continue
+			}
+			if t := fc.e.ix.constructors[bindingKey(c.Lang, c.Symbol)]; t != "" {
+				typ = t
+				break
+			}
+		}
+		fc.typeFacts[typeScope(o)] = append(fc.typeFacts[typeScope(o)], typeFact{typ, o.Line})
+	}
+}
+
+func (fc *fileCtx) receiverBinding(o observe.Observation) ([]knowledge.Binding, bool) {
+	i := strings.LastIndexByte(o.Symbol, '.')
+	if i < 1 {
+		return nil, false
+	}
+	recv, method := o.Symbol[:i], o.Symbol[i+1:]
+	if strings.HasSuffix(recv, "()") {
+		if typ := fc.e.ix.constructors[bindingKey(o.Lang, strings.TrimSuffix(recv, "()"))]; typ != "" {
+			bs := fc.e.ix.candidates(o.Lang, typ+"."+method, fc.wild)
+			var typed []knowledge.Binding
+			for _, b := range bs {
+				if b.ReceiverType == typ {
+					typed = append(typed, b)
+				}
+			}
+			return typed, false
+		}
+	}
+	keys := []string{o.Class + "\x00" + o.Function + "\x00" + recv, o.Class + "\x00\x00" + recv, "\x00\x00" + recv}
+	var facts []string
+	for _, key := range keys {
+		if fs := fc.typeFacts[key]; len(fs) > 0 {
+			for _, fact := range fs {
+				if fact.line <= o.Line {
+					facts = append(facts, fact.typ)
+				}
+			}
+			if len(facts) == 0 {
+				continue
+			}
+			break
+		}
+	}
+	if len(facts) == 0 {
+		return nil, false
+	}
+	typ := facts[0]
+	for _, t := range facts {
+		if t != typ || t == "" {
+			for _, known := range facts {
+				if known != "" && len(fc.e.ix.candidates(o.Lang, known+"."+method, fc.wild)) > 0 {
+					return nil, true
+				}
+			}
+			return nil, false
+		}
+	}
+	bs := fc.e.ix.candidates(o.Lang, typ+"."+method, fc.wild)
+	var typed []knowledge.Binding
+	for _, b := range bs {
+		if b.ReceiverType == typ {
+			typed = append(typed, b)
+		}
+	}
+	return typed, false
 }
 
 func (fc *fileCtx) eval(i int) *outcome {
@@ -155,16 +367,28 @@ func (fc *fileCtx) consumeAll(idx []int) {
 }
 
 func evidenceOf(o observe.Observation) string {
-	if o.Kind == observe.KindImport {
+	switch {
+	case o.Kind == observe.KindImport:
 		return "mentioned"
-	}
-	if o.Kind == observe.KindConfigKey && (o.Lang == "config" || o.Lang == "manifest") {
+	case o.Kind == observe.KindConfigKey && o.Lang == "manifest":
 		return "mentioned"
-	}
-	if o.Lang == "config" && strings.HasPrefix(o.Symbol, config.ListPrefix) {
+	case o.Lang == "config" && strings.HasPrefix(o.Symbol, config.ListPrefix):
 		return "mentioned" // a list of names under a key, not a setting known to be applied
+	case o.Lang == "config" && o.Kind == observe.KindConfigKey && exampleConfig(o.File):
+		return "mentioned"
 	}
 	return "called"
+}
+
+// exampleConfig reports a file that is named as a sample, not an applied
+// configuration.
+func exampleConfig(file string) bool {
+	base := strings.ToLower(path.Base(file))
+	switch path.Ext(base) {
+	case ".example", ".sample", ".dist", ".template":
+		return true
+	}
+	return strings.Contains(base, ".example.") || strings.Contains(base, ".sample.")
 }
 
 func (fc *fileCtx) compute(i int) *outcome {
@@ -184,6 +408,13 @@ func (fc *fileCtx) compute(i int) *outcome {
 		return &outcome{}
 	}
 	bs := fc.e.ix.candidates(o.Lang, o.Symbol, fc.wild)
+	if len(bs) == 0 && o.Kind == observe.KindCall {
+		var conflict bool
+		bs, conflict = fc.receiverBinding(o)
+		if conflict {
+			return &outcome{matched: true, status: finding.StatusUnknown, rule: "receiver-type-conflict", role: "unknown", detail: "receiver has conflicting or unresolved assigned types", conf: "low", evidence: "called"}
+		}
+	}
 	if len(bs) == 0 {
 		return &outcome{}
 	}
@@ -192,11 +423,41 @@ func (fc *fileCtx) compute(i int) *outcome {
 	}
 	outs := make([]*outcome, 0, len(bs))
 	for _, b := range bs {
+		if b.Match == "member-name" && o.Kind != observe.KindCall {
+			continue
+		}
+		if b.AnyArgPrefix != "" {
+			matched := false
+			for _, a := range o.Args {
+				if a.Kind != observe.ArgUnknown && strings.HasPrefix(a.Value, b.AnyArgPrefix) {
+					matched = true
+					break
+				}
+			}
+			if !matched {
+				continue
+			}
+		}
+		if b.AnyArgEquals != "" {
+			matched := false
+			for _, a := range o.Args {
+				if a.Kind != observe.ArgUnknown && a.Value == b.AnyArgEquals {
+					matched = true
+					break
+				}
+			}
+			if !matched {
+				continue
+			}
+		}
 		if b.EntityFrom != nil && b.EntityFrom.Rest {
 			outs = append(outs, fc.evalList(i, o, b))
 			continue
 		}
 		outs = append(outs, fc.evalBinding(i, o, b))
+	}
+	if len(outs) == 0 {
+		return &outcome{}
 	}
 	if len(outs) == 1 {
 		return outs[0]
@@ -239,7 +500,7 @@ func mergeOutcomes(outs []*outcome) *outcome {
 		return r
 	}
 	amb := &outcome{
-		matched: true, status: finding.StatusAmbiguous, rule: distinct[0].rule, role: distinct[0].role,
+		matched: true, status: finding.StatusAmbiguous, rule: distinct[0].rule, role: distinct[0].role, kind: distinct[0].kind,
 		conf: "low", evidence: distinct[0].evidence,
 	}
 	var rules []string
@@ -264,7 +525,7 @@ func lowerConf(a, b string) string {
 
 func unknownOutcome(b knowledge.Binding, o observe.Observation, detail string) *outcome {
 	return &outcome{
-		matched: true, status: finding.StatusUnknown, rule: b.ID, role: b.Role,
+		matched: true, status: finding.StatusUnknown, rule: b.ID, role: b.Role, kind: b.OperationKind,
 		detail: detail, conf: "low", evidence: evidenceOf(o),
 	}
 }
@@ -325,9 +586,36 @@ func hasAnyPrefix(s string, prefixes []string) bool {
 
 // evalBinding applies one binding to one observation.
 func (fc *fileCtx) evalBinding(i int, o observe.Observation, b knowledge.Binding) *outcome {
+	if b.UnknownReason != "" {
+		out := unknownOutcome(b, o, b.UnknownReason)
+		if b.Match == "member-name" {
+			out.detail = "possible operation inferred from the exact call name; " + out.detail
+			out.conf = "low"
+		} else {
+			out.conf = "high" // the operation is known; only its algorithm is unknown
+		}
+		if ref := b.AllowedFrom; ref != nil {
+			if arg, ok := pickArg(argsOf(o), ref.Name, ref.Arg); ok {
+				if names, ok := literalNameList(arg.Value); ok {
+					for _, name := range names {
+						if entity, found := fc.lookupName(ref.Parse, name); found {
+							out.allowed = append(out.allowed, entity.ID)
+						} else {
+							out.detail += "; allowlist entry " + name + " is unresolved"
+						}
+					}
+					sort.Strings(out.allowed)
+					out.allowed = slices.Compact(out.allowed)
+				} else {
+					out.detail += "; allowlist expression is dynamic or not a literal list"
+				}
+			}
+		}
+		return out
+	}
 	ix := fc.e.ix
 	args := argsOf(o)
-	out := &outcome{matched: true, status: finding.StatusResolved, rule: b.ID, role: b.Role, conf: "high", evidence: evidenceOf(o)}
+	out := &outcome{matched: true, status: finding.StatusResolved, rule: b.ID, role: b.Role, kind: b.OperationKind, conf: "high", evidence: evidenceOf(o)}
 	var details []string
 
 	var comps []comp
@@ -838,16 +1126,28 @@ func (fc *fileCtx) emit(ctxTag string) []finding.Finding {
 			}
 			base := finding.Finding{
 				Rule: out.rule, File: o.File, Line: o.Line, Col: o.Col, Function: o.Function,
-				Evidence: out.evidence, Context: cx, Status: out.status, Confidence: conf,
+				Kind: out.kind, AllowedAlgorithms: out.allowed, Evidence: out.evidence, Context: cx, Status: out.status, Confidence: conf,
+			}
+			base.Trace = append([]trace.Step(nil), o.Trace...)
+			if len(base.Trace) == 0 || base.Trace[len(base.Trace)-1].Kind != "crypto-call" {
+				base.Trace = trace.Append(base.Trace, trace.Step{File: o.File, Line: o.Line, Kind: string(o.Kind), Symbol: o.Symbol})
 			}
 			switch out.status {
 			case finding.StatusUnknown:
 				base.Role = out.role
 				base.Detail = joinNonEmpty(out.detail, o.Via)
+				if len(out.allowed) > 0 {
+					base.Flags = ix.possibleFlags(out.allowed)
+				}
 				fs = append(fs, base)
 			case finding.StatusAmbiguous:
 				base.Role = out.role
 				base.Detail = joinNonEmpty(out.detail, o.Via)
+				sets := make([][]string, 0, len(out.cands))
+				for _, c := range out.cands {
+					sets = append(sets, ix.flagsOf(c))
+				}
+				base.Flags = commonFlags(sets)
 				for _, c := range out.cands {
 					alg := c.algorithm
 					if alg == "" {
@@ -872,7 +1172,8 @@ func (fc *fileCtx) emit(ctxTag string) []finding.Finding {
 					f := ix.toFinding(c)
 					f.Rule, f.File, f.Line, f.Col, f.Function = base.Rule, base.File, base.Line, base.Col, base.Function
 					f.Evidence, f.Context, f.Confidence = base.Evidence, base.Context, conf
-					if c.role == "" {
+					f.Trace = append([]trace.Step(nil), base.Trace...)
+					if c.role == "" || out.role == "decrypt" {
 						f.Role = out.role
 					}
 					var d []string

@@ -1,21 +1,27 @@
-# Findings schema (v0) and scoring rules
+# Findings schema (v1) and scoring rules
 
-Schema id: `encryp-inv/findings/v0`. The Go types are in `internal/core/finding`; the scorer is in `internal/core/score`. This file is the contract: every scanner stage emits it, every consumer (scoring, advisor, exports) reads it. Our own schema is the source of truth; SARIF, CycloneDX CBOM and other formats are exports.
+Schema id: `encryp-inv/findings/v1`. The Go types are in `internal/core/finding`; the scorer is in `internal/core/score`. This file is the contract: every scanner stage emits it, every consumer (scoring, advisor, exports) reads it. Our own schema is the source of truth; SARIF, CycloneDX CBOM and other formats are exports.
 
-Version 0 means the schema may still change before the first release. A change bumps the schema string, and readers refuse a schema they do not know.
+New scans write v1. The decoder also accepts v0 for historical score fixtures and reports; unknown fields are still refused.
 
 ## Document
 
 ```json
 {
-  "schema": "encryp-inv/findings/v0",
-  "findings": [ { "...": "..." } ]
+  "schema": "encryp-inv/findings/v1",
+  "findings": [ { "...": "..." } ],
+  "leads": [ { "file": "app.py", "line": 1, "detail": "..." } ],
+  "coverage_files": [ { "file": "app.py", "language": "python", "kind": "source", "status": "read", "observations": 4 } ],
+  "coverage_gaps": [ { "file": "helper.kt", "language": "kotlin", "reason": "lexical-calls-only" } ]
 }
 ```
 
 - UTF-8 JSON (a leading BOM is tolerated). Unknown fields are refused, so a misspelt field is an error and never silently dropped.
 - Findings are written in canonical order: `file`, `line`, `col`, `rule`, then `algorithm`, `mode`, `key_bits`, `curve`, `hash`, `padding`, `function`, `role`, `status`, `detail`, `id`. The order is total, so equal input gives byte-equal output. No timestamps and no absolute paths appear in the document.
 - `file` is **repo-relative with forward slashes** (CLI rule 7): a clean path, no leading `/`, no drive letter, no backslash, no `./`, no `..`. A finding that breaks this is an invalid file (exit 2), not a silent mismatch.
+- `leads` records imports of known crypto libraries without a classified operation. They are not findings or evidence that an algorithm ran.
+- `coverage_gaps` records each skipped, unreadable, oversized, unclassified, unsupported or partially parsed file. A gap means that file has not been fully inventoried.
+- `coverage_files` records every file the walker saw, including its kind and valid/invalid observation counts. `read` means a reader completed and all returned observations passed validation; it does **not** certify that the reader recognized every operation. `partial` means the reader rejected observations or explicitly supports only part of the file. Browser templates, Svelte, Vue and HTML readers inspect script elements but not template expressions or inline handlers (`embedded-script-only`); source languages without a dedicated parser inspect qualified calls conservatively (`lexical-calls-only`); HCL reads simple block headers and assignments but leaves nested expressions unresolved (`hcl-structure-limited`); templated source retains a `template-syntax-only` gap. `skipped` means no reader result was used. The `partial` and `skipped` subset equals `coverage_gaps`; the document validator checks this invariant.
 
 ## Finding
 
@@ -25,6 +31,10 @@ Zero values mean "not stated" and are left out of the JSON. Field order below is
 |---|---|---|
 | `id` | string | `F0001`, `F0002`, ... by position in canonical order. Only stable within one run. Assigned by `finding.Finalize`. |
 | `rule` | string, required | The rule that produced the finding, for example `py.hashlib.md5`. Rule id, severity and confidence are separate fields. |
+| `kind` | `crypto-operation` or `security-control` | A security control may have no named algorithm. |
+| `triage` | `review` or `background` | Text shows both by default; `--view` filters text only. |
+| `triage_reason` | string | Machine-readable explanation. `security-purpose-function` is a name hint, not proof of value flow. |
+| `severity_reason` | string | Explanation of a non-informational rank. |
 | `severity` | `info` `low` `medium` `high` `critical` | Impact judgement. Policy, not fact; filled by the advisor. Separate from confidence. |
 | `file` | string, required | Repo-relative path, see above. |
 | `line` | int, required | 1-based line of the use. |
@@ -38,11 +48,14 @@ Zero values mean "not stated" and are left out of the JSON. Field order below is
 | `hash` | string | Hash used inside the construction (RSA-PSS with SHA-256, HMAC, ECDSA). |
 | `padding` | string | Padding scheme. |
 | `primitive` | string | Kind of primitive: `hash`, `block-cipher`, `ae`, `pke`, `signature`, `kem`, `kdf`, `drbg`, `protocol`, `library`, ... (the vocabulary of the test corpus). |
-| `role` | string | Usage role used for replacement advice: `encrypt`, `sign`, `key-agree`, `hash`, `mac`, `kdf`, `rng`. Not validated here; the knowledge base owns the role list. |
+| `role` | string | Usage role used for replacement advice: `encrypt`, `decrypt`, `sign`, `key-agree`, `hash`, `mac`, `kdf`, `rng`. Not validated here; the knowledge base owns the role list. |
 | `evidence` | `mentioned` `called` `implemented` `verified` | Evidence level, weakest first. Only the proof engine may ever justify `verified`. A name, import, API call or constant only nominates. |
-| `flags` | list of strings | Any of `weak`, `deprecated`, `quantum-vulnerable`, `grover-reduced`, `pq-safe`, `hybrid-pq`, `missing-crypto`, `insecure-config`. |
+| `flags` | list of strings | Any of `weak`, `deprecated`, `quantum-vulnerable`, `grover-reduced`, `pq-safe`, `hybrid-pq`, `missing-crypto`, `insecure-config`, `possible-quantum-vulnerable`, `possible-weak` (an allowlist permits such an algorithm; which one runs is not known; never gates `--fail-on`). |
 | `context` | `security` `non-security` `test` `vendored` | Where the finding sits. |
 | `status` | `resolved` `ambiguous` `unknown`, required | How far the observation was resolved. Never guess, never silently drop. |
+| `trace` | list of `{file, line, kind, symbol}` | A bounded supporting path from a source location toward the operation. It contains no literal values or source code. It may include assignments, constants, config values, wrapper calls and a crypto call. Direct matches have one call anchor. |
+| `trace_status` | `anchor-only` `supporting` `representative` `truncated` | Describes the path evidence, not whole-program completeness. `representative` retains one path when alternatives were merged; `truncated` means the 32-step cap was reached. |
+| `allowed_algorithms` | list of entity IDs | Algorithms permitted by a literal protocol allowlist. These are possibilities, not the selected runtime algorithm. |
 | `candidates` | list of `{algorithm, mode, key_bits, curve, hash, reason}` | Required (at least two, each with an algorithm) when `status` is `ambiguous`; not allowed otherwise. |
 | `detail` | string | For `unknown` and `ambiguous`: the expression or reason that could not be resolved. |
 | `confidence` | `high` `medium` `low` | How sure the scanner is of the identification. Categorical on purpose: a number such as 0.83 would suggest a calibration the tool does not have. |
@@ -52,9 +65,26 @@ Zero values mean "not stated" and are left out of the JSON. Field order below is
 
 Status rules (checked on load):
 
-- `resolved` must name an `algorithm`. The one exception is a **signal** (a finding flagged `missing-crypto` or `insecure-config`, such as "certificate verification off" or "plain HTTP listener"), which has no algorithm. A resolved finding has no `candidates`.
+- `resolved` must name an `algorithm`. A `security-control` or signal may omit it. A resolved finding has no `candidates`.
 - `ambiguous` lists at least two candidates, each with an algorithm.
 - `unknown` names no algorithm and lists no candidates. Put the unresolved expression in `detail`.
+- Trace paths are supporting evidence, not proof that every feasible execution path was followed. A missing reader, dynamic choice or depth limit remains a coverage gap or an `unknown` finding.
+
+## Severity and triage policy
+
+The policy date (`--as-of`) determines which dated rules are in force. Severity is assigned after resolution and triage; a primitive flag alone is insufficient for a high rank.
+
+| Evidence and use | Rank |
+|---|---|
+| Test, vendored, mention-only or background inventory | info |
+| Unknown or conflicting algorithm, or low-confidence identification | info |
+| Supported unsafe security use, called or implemented | high |
+| In-force deprecation or classical key establishment exposed to quantum risk | medium |
+| Effective unsafe configuration | medium |
+| Optional unsafe setting, classical signature inventory, or missing-protection candidate | low |
+| Normal cryptographic operation or incidental random number | info |
+
+These bands are review priorities, not claims of exploitability. SHA-256's `grover-reduced` flag alone does not mean it is broken by a quantum computer.
 
 ## Fingerprint
 

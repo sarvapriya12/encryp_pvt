@@ -1,0 +1,6 @@
+package sample
+
+func issue(x lookalike) {
+    x.CreateCertificate()
+    x.X509KeyPair(nil, nil)
+}

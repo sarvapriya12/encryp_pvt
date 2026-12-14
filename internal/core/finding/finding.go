@@ -1,4 +1,4 @@
-// Package finding defines the findings contract (schema v0): the one record
+// Package finding defines the findings contract (schema v1): the one record
 // every scanner stage emits and every consumer (scoring, advisor, exports)
 // reads. It knows nothing about flags, stdout or the file system layout of a
 // scan; it only validates, orders, fingerprints and encodes findings.
@@ -19,10 +19,59 @@ import (
 	"path"
 	"sort"
 	"strings"
+
+	"encrypinv/internal/core/trace"
 )
 
 // SchemaVersion is written into every findings document.
-const SchemaVersion = "encryp-inv/findings/v0"
+const SchemaVersion = "encryp-inv/findings/v1"
+const LegacySchemaVersion = "encryp-inv/findings/v0"
+
+const (
+	KindOperation    = "crypto-operation"
+	KindControl      = "security-control"
+	TriageReview     = "review"
+	TriageBackground = "background"
+)
+
+// CoverageGap names a file for which the scanner cannot make an inventory claim.
+type CoverageGap struct {
+	File     string `json:"file"`
+	Language string `json:"language,omitempty"`
+	Reason   string `json:"reason"`
+}
+
+// CoverageFile records the disposition of every file the walker saw.
+type CoverageFile struct {
+	File                string `json:"file"`
+	Language            string `json:"language,omitempty"`
+	Kind                string `json:"kind,omitempty"`
+	Status              string `json:"status"` // read, partial or skipped
+	Reason              string `json:"reason,omitempty"`
+	Observations        int    `json:"observations,omitempty"`
+	InvalidObservations int    `json:"invalid_observations,omitempty"`
+}
+
+// Lead kinds: why a lead was recorded.
+const (
+	LeadLibraryImport = "library-import"
+	LeadUnmodeledCall = "unmodeled-call"
+)
+
+// Lead is evidence of a crypto dependency or unmodeled call without a
+// classified runtime use.
+type Lead struct {
+	File   string `json:"file"`
+	Line   int    `json:"line"`
+	Kind   string `json:"kind,omitempty"`
+	Detail string `json:"detail"`
+	// Algorithm names the library a dependency lead is about, when known.
+	Algorithm string `json:"algorithm,omitempty"`
+	// Symbol and Count are set on unmodeled-call leads (one lead per file and
+	// symbol, at the first line).
+	Symbol string `json:"symbol,omitempty"`
+	Count  int    `json:"count,omitempty"`
+}
 
 // Status values: how far an observation was resolved.
 const (
@@ -49,6 +98,7 @@ var Contexts = []string{"security", "non-security", "test", "vendored"}
 var Flags = []string{
 	"weak", "deprecated", "quantum-vulnerable", "grover-reduced", "pq-safe",
 	"hybrid-pq", "missing-crypto", "insecure-config",
+	"possible-quantum-vulnerable", "possible-weak",
 }
 
 // Candidate is one possible answer of an ambiguous finding.
@@ -112,42 +162,58 @@ type Suppression struct {
 // Finding is one observation. Zero values mean "not stated" and are omitted
 // from the JSON encoding. Field order here is the JSON field order.
 type Finding struct {
-	ID        string `json:"id,omitempty"`
-	Rule      string `json:"rule"`
-	Severity  string `json:"severity,omitempty"`
-	File      string `json:"file"`
-	Line      int    `json:"line"`
-	Col       int    `json:"col,omitempty"`
-	Function  string `json:"function,omitempty"`
-	Algorithm string `json:"algorithm,omitempty"`
-	Mode      string `json:"mode,omitempty"`
-	KeyBits   int    `json:"key_bits,omitempty"`
+	ID             string `json:"id,omitempty"`
+	Rule           string `json:"rule"`
+	Kind           string `json:"kind,omitempty"`
+	Triage         string `json:"triage,omitempty"`
+	TriageReason   string `json:"triage_reason,omitempty"`
+	SeverityReason string `json:"severity_reason,omitempty"`
+	Severity       string `json:"severity,omitempty"`
+	File           string `json:"file"`
+	Line           int    `json:"line"`
+	Col            int    `json:"col,omitempty"`
+	Function       string `json:"function,omitempty"`
+	Algorithm      string `json:"algorithm,omitempty"`
+	Mode           string `json:"mode,omitempty"`
+	KeyBits        int    `json:"key_bits,omitempty"`
 	// Iterations is the work factor of a password-based derivation, when the
 	// code states it.
-	Iterations  int             `json:"iterations,omitempty"`
-	Curve       string          `json:"curve,omitempty"`
-	Hash        string          `json:"hash,omitempty"`
-	Padding     string          `json:"padding,omitempty"`
-	Primitive   string          `json:"primitive,omitempty"`
-	Role        string          `json:"role,omitempty"`
-	Evidence    string          `json:"evidence,omitempty"`
-	Flags       []string        `json:"flags,omitempty"`
-	Context     string          `json:"context,omitempty"`
-	Status      string          `json:"status"`
-	Candidates  []Candidate     `json:"candidates,omitempty"`
-	Detail      string          `json:"detail,omitempty"`
-	Confidence  string          `json:"confidence,omitempty"`
-	Fingerprint string          `json:"fingerprint,omitempty"`
-	Replacement *Replacement    `json:"replacement,omitempty"`
-	Policy      []PolicyVerdict `json:"policy,omitempty"`
+	Iterations int         `json:"iterations,omitempty"`
+	Curve      string      `json:"curve,omitempty"`
+	Hash       string      `json:"hash,omitempty"`
+	Padding    string      `json:"padding,omitempty"`
+	Primitive  string      `json:"primitive,omitempty"`
+	Role       string      `json:"role,omitempty"`
+	Evidence   string      `json:"evidence,omitempty"`
+	Flags      []string    `json:"flags,omitempty"`
+	Context    string      `json:"context,omitempty"`
+	Status     string      `json:"status"`
+	Candidates []Candidate `json:"candidates,omitempty"`
+	// Trace is one bounded supporting path from source to the operation.
+	// It contains locations and symbols, never source values.
+	Trace []trace.Step `json:"trace,omitempty"`
+	// TraceStatus says whether this is an anchor, a supporting path, one
+	// representative of alternatives, or a bounded path that was truncated.
+	TraceStatus string `json:"trace_status,omitempty"`
+	// AllowedAlgorithms are possibilities from an allowlist, never an assertion
+	// that any one of them was selected at runtime.
+	AllowedAlgorithms []string        `json:"allowed_algorithms,omitempty"`
+	Detail            string          `json:"detail,omitempty"`
+	Confidence        string          `json:"confidence,omitempty"`
+	Fingerprint       string          `json:"fingerprint,omitempty"`
+	Replacement       *Replacement    `json:"replacement,omitempty"`
+	Policy            []PolicyVerdict `json:"policy,omitempty"`
 	// Suppressed is set when the user suppressed the finding (see Suppression).
 	Suppressed *Suppression `json:"suppressed,omitempty"`
 }
 
 // Document is a findings file.
 type Document struct {
-	Schema   string    `json:"schema"`
-	Findings []Finding `json:"findings"`
+	Schema        string         `json:"schema"`
+	Findings      []Finding      `json:"findings"`
+	Leads         []Lead         `json:"leads,omitempty"`
+	Coverage      []CoverageGap  `json:"coverage_gaps,omitempty"`
+	CoverageFiles []CoverageFile `json:"coverage_files,omitempty"`
 }
 
 // IsSignal reports whether the finding is a protocol or configuration signal
@@ -202,6 +268,12 @@ func (f Finding) Validate() []string {
 	if f.Severity != "" && !oneOf(f.Severity, Severities) {
 		p = append(p, fmt.Sprintf("unknown severity %q", f.Severity))
 	}
+	if f.Kind != "" && f.Kind != KindOperation && f.Kind != KindControl {
+		p = append(p, fmt.Sprintf("unknown operation kind %q", f.Kind))
+	}
+	if f.Triage != "" && f.Triage != TriageReview && f.Triage != TriageBackground {
+		p = append(p, fmt.Sprintf("unknown triage %q", f.Triage))
+	}
 	if f.Evidence != "" && !oneOf(f.Evidence, EvidenceLevels) {
 		p = append(p, fmt.Sprintf("unknown evidence level %q", f.Evidence))
 	}
@@ -227,9 +299,36 @@ func (f Finding) Validate() []string {
 			p = append(p, "a suppression must carry a reason")
 		}
 	}
+	if len(f.Trace) > trace.MaxSteps {
+		p = append(p, fmt.Sprintf("trace exceeds %d steps", trace.MaxSteps))
+	}
+	for i, step := range f.Trace {
+		if !step.Valid() {
+			p = append(p, fmt.Sprintf("trace[%d] has an invalid source location", i))
+		}
+	}
+	if f.TraceStatus != "" && f.TraceStatus != "anchor-only" && f.TraceStatus != "supporting" &&
+		f.TraceStatus != "representative" && f.TraceStatus != "truncated" {
+		p = append(p, fmt.Sprintf("unknown trace status %q", f.TraceStatus))
+	}
+	if f.TraceStatus != "" && len(f.Trace) == 0 {
+		p = append(p, "trace_status requires trace steps")
+	}
+	if f.TraceStatus == "anchor-only" && len(f.Trace) != 1 {
+		p = append(p, "anchor-only trace must have one step")
+	}
+	if f.TraceStatus == "truncated" {
+		truncated := false
+		for _, step := range f.Trace {
+			truncated = truncated || step.Kind == "truncated"
+		}
+		if !truncated {
+			p = append(p, "truncated trace needs a truncation step")
+		}
+	}
 	switch f.Status {
 	case StatusResolved:
-		if f.Algorithm == "" && !f.IsSignal() {
+		if f.Algorithm == "" && !f.IsSignal() && f.Kind != KindControl {
 			p = append(p, "a resolved finding must name an algorithm (or be a signal flagged missing-crypto or insecure-config)")
 		}
 		if len(f.Candidates) > 0 {
@@ -265,12 +364,67 @@ const maxProblems = 20
 // Validate checks the document header and every finding.
 func (d *Document) Validate() error {
 	var problems []string
-	if d.Schema != SchemaVersion {
-		problems = append(problems, fmt.Sprintf("schema is %q, want %q", d.Schema, SchemaVersion))
+	if d.Schema != SchemaVersion && d.Schema != LegacySchemaVersion {
+		problems = append(problems, fmt.Sprintf("schema is %q, want %q or %q", d.Schema, SchemaVersion, LegacySchemaVersion))
 	}
 	for i, f := range d.Findings {
 		for _, msg := range f.Validate() {
 			problems = append(problems, fmt.Sprintf("findings[%d]: %s", i, msg))
+		}
+	}
+	for i, l := range d.Leads {
+		if l.Kind != "" && l.Kind != LeadLibraryImport && l.Kind != LeadUnmodeledCall {
+			problems = append(problems, fmt.Sprintf("leads[%d]: unknown lead kind %q", i, l.Kind))
+		}
+		if l.Count < 0 {
+			problems = append(problems, fmt.Sprintf("leads[%d]: count must not be negative", i))
+		}
+	}
+	if len(d.CoverageFiles) > 0 {
+		files := map[string]CoverageFile{}
+		for i, file := range d.CoverageFiles {
+			if file.File == "" || strings.HasPrefix(file.File, "/") || strings.Contains(file.File, `\`) ||
+				path.Clean(file.File) != file.File || file.File == ".." || strings.HasPrefix(file.File, "../") ||
+				(len(file.File) > 1 && file.File[1] == ':') {
+				problems = append(problems, fmt.Sprintf("coverage_files[%d]: invalid file path", i))
+			}
+			if _, exists := files[file.File]; exists {
+				problems = append(problems, fmt.Sprintf("coverage_files[%d]: duplicate file", i))
+			}
+			files[file.File] = file
+			if file.Status != "read" && file.Status != "partial" && file.Status != "skipped" {
+				problems = append(problems, fmt.Sprintf("coverage_files[%d]: invalid status %q", i, file.Status))
+			}
+			if (file.Status == "read") != (file.Reason == "") {
+				problems = append(problems, fmt.Sprintf("coverage_files[%d]: status and reason disagree", i))
+			}
+			if file.Observations < 0 || file.InvalidObservations < 0 {
+				problems = append(problems, fmt.Sprintf("coverage_files[%d]: negative observation count", i))
+			}
+			if file.InvalidObservations > 0 && file.Status != "partial" {
+				problems = append(problems, fmt.Sprintf("coverage_files[%d]: invalid observations require partial status", i))
+			}
+			if file.Status == "skipped" && file.Observations != 0 {
+				problems = append(problems, fmt.Sprintf("coverage_files[%d]: skipped file has observations", i))
+			}
+		}
+		gaps := map[string]CoverageGap{}
+		for i, gap := range d.Coverage {
+			if _, exists := gaps[gap.File]; exists {
+				problems = append(problems, fmt.Sprintf("coverage_gaps[%d]: duplicate file", i))
+			}
+			gaps[gap.File] = gap
+			file, ok := files[gap.File]
+			if !ok || file.Status == "read" || file.Reason != gap.Reason {
+				problems = append(problems, fmt.Sprintf("coverage_gaps[%d]: no matching partial or skipped file", i))
+			}
+		}
+		for _, file := range d.CoverageFiles {
+			if file.Status != "read" && file.Reason != "asset" {
+				if _, ok := gaps[file.File]; !ok {
+					problems = append(problems, fmt.Sprintf("coverage_files %s: missing gap", file.File))
+				}
+			}
 		}
 	}
 	if len(problems) == 0 {
@@ -315,8 +469,23 @@ func Decode(r io.Reader) (*Document, error) {
 // Encode writes the document with findings in canonical order, indented, with
 // a trailing newline. The input is not modified.
 func Encode(w io.Writer, d Document) error {
-	out := Document{Schema: SchemaVersion, Findings: append([]Finding{}, d.Findings...)}
+	out := Document{Schema: SchemaVersion, Findings: append([]Finding{}, d.Findings...), Leads: append([]Lead{}, d.Leads...), Coverage: append([]CoverageGap{}, d.Coverage...), CoverageFiles: append([]CoverageFile{}, d.CoverageFiles...)}
 	Sort(out.Findings)
+	sort.Slice(out.Leads, func(i, j int) bool {
+		a, b := out.Leads[i], out.Leads[j]
+		for _, c := range []int{
+			cmpStr(a.File, b.File), cmpInt(a.Line, b.Line), cmpStr(a.Kind, b.Kind),
+			cmpStr(a.Symbol, b.Symbol), cmpStr(a.Detail, b.Detail), cmpStr(a.Algorithm, b.Algorithm),
+			cmpInt(a.Count, b.Count),
+		} {
+			if c != 0 {
+				return c < 0
+			}
+		}
+		return false
+	})
+	sort.Slice(out.Coverage, func(i, j int) bool { return out.Coverage[i].File < out.Coverage[j].File })
+	sort.Slice(out.CoverageFiles, func(i, j int) bool { return out.CoverageFiles[i].File < out.CoverageFiles[j].File })
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")
 	enc.SetEscapeHTML(false)

@@ -1265,6 +1265,42 @@
     }
    ],
    "review_by": "2027-06-01"
+  },
+  {
+   "id": "DES-ECB",
+   "type": "composite-cipher",
+   "names": {
+    "openssl": [
+     "des-ecb"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_des_ecb",
+     "url": "https://docs.openssl.org/3.0/man3/EVP_des_ecb/",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "DES-CBC",
+   "type": "composite-cipher",
+   "names": {
+    "openssl": [
+     "des-cbc"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_des_cbc",
+     "url": "https://docs.openssl.org/3.0/man3/EVP_des_cbc/",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
   }
  ]
 }

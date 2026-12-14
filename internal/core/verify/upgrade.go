@@ -81,7 +81,7 @@ func buildNote(v Verified) string {
 }
 
 // Apply sets the finding to "verified" and records the evidence in Detail (the
-// findings schema v0 has no dedicated field; see docs/PROOF_INTEGRATION.md). It
+// findings schema v1 has no dedicated proof annotation field; see docs/PROOF_INTEGRATION.md). It
 // does nothing to the fingerprint: evidence and detail are not part of it. It
 // must only be called with a Verified that Match or External returned.
 func Apply(f *finding.Finding, v Verified) {

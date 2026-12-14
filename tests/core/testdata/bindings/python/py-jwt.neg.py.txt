@@ -4,7 +4,7 @@ import myjwt
 import lookalike
 
 def f1():
-    jwt.decode(token, key, algorithms=["HS256"])
+    lookalike.decode(token, key, algorithms=["HS256"])
 
 def f2():
     jwt.get_unverified_header(token)

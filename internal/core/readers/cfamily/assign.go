@@ -20,7 +20,7 @@ func (s *Source) Assignments() {
 	}
 	for i := 0; i+2 < len(ts); i++ {
 		t := ts[i]
-		if t.Kind != 'i' || (i > 0 && ts[i-1].Text == ".") || constants[[2]int{t.Line, t.Col}] {
+		if t.Kind != 'i' || (i > 0 && ts[i-1].Text == ".") || (i >= 2 && ts[i-2].Text == "-" && ts[i-1].Text == ">") || constants[[2]int{t.Line, t.Col}] {
 			continue
 		}
 		start, compound := 0, false

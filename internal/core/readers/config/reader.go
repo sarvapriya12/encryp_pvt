@@ -2,6 +2,7 @@ package config
 
 import (
 	"context"
+	"encoding/json"
 	"path"
 	"strings"
 	"unicode"
@@ -24,6 +25,9 @@ func fields(s string) []string {
 }
 
 func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+	if strings.EqualFold(path.Ext(f.Path), ".json") && json.Valid(f.Content) {
+		return readJSON(ctx, f)
+	}
 	li := walk.NewLineIndex(f.Content)
 	var out []observe.Observation
 	var sections []string
@@ -39,6 +43,25 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 		}
 		if i := strings.Index(line, " #"); i >= 0 {
 			line = line[:i]
+		}
+		// HCL blocks are structural declarations, not key/value lines. Emit
+		// their type and labels so the knowledge layer can decide which ones
+		// are security operations (for example Terraform resources).
+		if f.Lang == "config" && (path.Ext(f.Path) == ".tf" || path.Ext(f.Path) == ".hcl") {
+			if blockType, labels, ok := hclBlockHeader(line); ok {
+				col := strings.Index(raw, strings.TrimSpace(raw)) + 1
+				o := f.New(observe.KindCall, n, col)
+				o.Symbol = "hcl.block." + blockType
+				if len(labels) > 0 {
+					o.Symbol += "." + labels[0]
+				}
+				o.Raw = observe.ClipRaw(raw)
+				for _, label := range labels {
+					o.Args = append(o.Args, observe.Arg{Kind: observe.ArgLiteral, LitType: observe.LitString, Value: label})
+				}
+				out = append(out, o)
+				continue
+			}
 		}
 		indent := len(raw) - len(strings.TrimLeft(raw, " "))
 		if list != "" {
@@ -122,6 +145,39 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	}
 	observe.Sort(out)
 	return out, nil
+}
+
+// hclBlockHeader accepts only complete single-line headers with quoted or
+// bare labels. Expressions and malformed headers stay unresolved.
+func hclBlockHeader(line string) (string, []string, bool) {
+	if !strings.HasSuffix(strings.TrimSpace(line), "{") {
+		return "", nil, false
+	}
+	parts := strings.Fields(strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(line), "{")))
+	if len(parts) == 0 || !hclIdentifier(parts[0]) {
+		return "", nil, false
+	}
+	labels := make([]string, 0, len(parts)-1)
+	for _, p := range parts[1:] {
+		p = strings.Trim(p, "\"")
+		if !hclIdentifier(p) {
+			return "", nil, false
+		}
+		labels = append(labels, p)
+	}
+	return parts[0], labels, true
+}
+
+func hclIdentifier(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '_' && r != '-' {
+			return false
+		}
+	}
+	return true
 }
 
 // ListPrefix marks the observation of one item of a list of algorithm names

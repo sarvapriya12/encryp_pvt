@@ -277,6 +277,17 @@
       ]
     },
     {
+      "id": "MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519",
+      "parts": [
+        {"entity": "X25519", "role": "key-agree"},
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "GCM", "role": "encrypt"},
+        {"entity": "HKDF", "role": "kdf"},
+        {"entity": "SHA-256", "role": "hash"},
+        {"entity": "Ed25519", "role": "sign"}
+      ]
+    },
+    {
       "id": "TLS_AES_128_GCM_SHA256",
       "parts": [
         {"entity": "AES-128", "role": "encrypt"},
@@ -865,6 +876,20 @@
       "parts": [
         {"entity": "HQC", "role": "key-agree"},
         {"entity": "P-521", "role": "key-agree"}
+      ]
+    },
+    {
+      "id": "DES-ECB",
+      "parts": [
+        {"entity": "DES", "role": "encrypt"},
+        {"entity": "ECB", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "DES-CBC",
+      "parts": [
+        {"entity": "DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
       ]
     }
   ],

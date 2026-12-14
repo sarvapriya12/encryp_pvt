@@ -2302,6 +2302,7 @@
    "library": "crypto/rsa",
    "symbol": "crypto/rsa.GenerateKey",
    "role": "encrypt",
+   "constructor_type": "crypto/rsa.PrivateKey",
    "entity": "RSA",
    "params": [
     {
@@ -2715,6 +2716,7 @@
    "library": "crypto/ecdsa",
    "symbol": "crypto/ecdsa.GenerateKey",
    "role": "sign",
+   "constructor_type": "crypto/ecdsa.PrivateKey",
    "entity": "ECDSA",
    "tests": {
     "positive": [
@@ -5523,192 +5525,6 @@
    "review_by": "2027-06-01"
   },
   {
-   "id": "go-crypto-x509-ParsePKCS1PrivateKey",
-   "language": "go",
-   "library": "crypto/x509",
-   "symbol": "crypto/x509.ParsePKCS1PrivateKey",
-   "role": "encrypt",
-   "entity": "RSA",
-   "tests": {
-    "positive": [
-     {
-      "code": "k, _ := x509.ParsePKCS1PrivateKey(der)",
-      "expect": "RSA"
-     }
-    ],
-    "negative": [
-     {
-      "code": "lookalike.ParsePKCS1PrivateKey(der)",
-      "expect": "none"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "title": "Go package crypto/x509 (function list not read in full)",
-     "url": "https://pkg.go.dev/crypto/x509",
-     "accessed": "2026-12-09",
-     "verify": true
-    }
-   ],
-   "review_by": "2027-06-01"
-  },
-  {
-   "id": "go-crypto-x509-MarshalPKCS1PrivateKey",
-   "language": "go",
-   "library": "crypto/x509",
-   "symbol": "crypto/x509.MarshalPKCS1PrivateKey",
-   "role": "encrypt",
-   "entity": "RSA",
-   "tests": {
-    "positive": [
-     {
-      "code": "b := x509.MarshalPKCS1PrivateKey(k)",
-      "expect": "RSA"
-     }
-    ],
-    "negative": [
-     {
-      "code": "lookalike.MarshalPKCS1PrivateKey(k)",
-      "expect": "none"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "title": "Go package crypto/x509 (function list not read in full)",
-     "url": "https://pkg.go.dev/crypto/x509",
-     "accessed": "2026-12-09",
-     "verify": true
-    }
-   ],
-   "review_by": "2027-06-01"
-  },
-  {
-   "id": "go-crypto-x509-ParsePKCS1PublicKey",
-   "language": "go",
-   "library": "crypto/x509",
-   "symbol": "crypto/x509.ParsePKCS1PublicKey",
-   "role": "encrypt",
-   "entity": "RSA",
-   "tests": {
-    "positive": [
-     {
-      "code": "k, _ := x509.ParsePKCS1PublicKey(der)",
-      "expect": "RSA"
-     }
-    ],
-    "negative": [
-     {
-      "code": "lookalike.ParsePKCS1PublicKey(der)",
-      "expect": "none"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "title": "Go package crypto/x509 (function list not read in full)",
-     "url": "https://pkg.go.dev/crypto/x509",
-     "accessed": "2026-12-09",
-     "verify": true
-    }
-   ],
-   "review_by": "2027-06-01"
-  },
-  {
-   "id": "go-crypto-x509-MarshalPKCS1PublicKey",
-   "language": "go",
-   "library": "crypto/x509",
-   "symbol": "crypto/x509.MarshalPKCS1PublicKey",
-   "role": "encrypt",
-   "entity": "RSA",
-   "tests": {
-    "positive": [
-     {
-      "code": "b := x509.MarshalPKCS1PublicKey(k)",
-      "expect": "RSA"
-     }
-    ],
-    "negative": [
-     {
-      "code": "lookalike.MarshalPKCS1PublicKey(k)",
-      "expect": "none"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "title": "Go package crypto/x509 (function list not read in full)",
-     "url": "https://pkg.go.dev/crypto/x509",
-     "accessed": "2026-12-09",
-     "verify": true
-    }
-   ],
-   "review_by": "2027-06-01"
-  },
-  {
-   "id": "go-crypto-x509-ParseECPrivateKey",
-   "language": "go",
-   "library": "crypto/x509",
-   "symbol": "crypto/x509.ParseECPrivateKey",
-   "role": "sign",
-   "entity": "ECC",
-   "tests": {
-    "positive": [
-     {
-      "code": "k, _ := x509.ParseECPrivateKey(der)",
-      "expect": "ECC"
-     }
-    ],
-    "negative": [
-     {
-      "code": "lookalike.ParseECPrivateKey(der)",
-      "expect": "none"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "title": "Go package crypto/x509 (function list not read in full)",
-     "url": "https://pkg.go.dev/crypto/x509",
-     "accessed": "2026-12-09",
-     "verify": true
-    }
-   ],
-   "review_by": "2027-06-01"
-  },
-  {
-   "id": "go-crypto-x509-MarshalECPrivateKey",
-   "language": "go",
-   "library": "crypto/x509",
-   "symbol": "crypto/x509.MarshalECPrivateKey",
-   "role": "sign",
-   "entity": "ECC",
-   "tests": {
-    "positive": [
-     {
-      "code": "b, _ := x509.MarshalECPrivateKey(k)",
-      "expect": "ECC"
-     }
-    ],
-    "negative": [
-     {
-      "code": "lookalike.MarshalECPrivateKey(k)",
-      "expect": "none"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "title": "Go package crypto/x509 (function list not read in full)",
-     "url": "https://pkg.go.dev/crypto/x509",
-     "accessed": "2026-12-09",
-     "verify": true
-    }
-   ],
-   "review_by": "2027-06-01"
-  },
-  {
    "id": "go-crypto-md5",
    "language": "go",
    "library": "crypto/md5",
@@ -6762,6 +6578,254 @@
     }
    ],
    "review_by": "2027-06-01"
+  },
+  {
+   "id": "go-crypto-ecdsa-PrivateKey-Sign",
+   "language": "go",
+   "library": "crypto/ecdsa",
+   "symbol": "crypto/ecdsa.PrivateKey.Sign",
+   "receiver_type": "crypto/ecdsa.PrivateKey",
+   "role": "sign",
+   "entity": "ECDSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "var k *ecdsa.PrivateKey\n_, _ = k.Sign(rand.Reader, d, nil)",
+      "expect": "ECDSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Sign(rand.Reader, d, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/ecdsa",
+     "url": "https://pkg.go.dev/crypto/ecdsa",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-crypto-ed25519-PrivateKey-Sign",
+   "language": "go",
+   "library": "crypto/ed25519",
+   "symbol": "crypto/ed25519.PrivateKey.Sign",
+   "receiver_type": "crypto/ed25519.PrivateKey",
+   "role": "sign",
+   "entity": "Ed25519",
+   "tests": {
+    "positive": [
+     {
+      "code": "var k ed25519.PrivateKey\n_, _ = k.Sign(rand.Reader, d, crypto.Hash(0))",
+      "expect": "Ed25519"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Sign(rand.Reader, d, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/ed25519",
+     "url": "https://pkg.go.dev/crypto/ed25519",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-crypto-rsa-PrivateKey-Sign",
+   "language": "go",
+   "library": "crypto/rsa",
+   "symbol": "crypto/rsa.PrivateKey.Sign",
+   "receiver_type": "crypto/rsa.PrivateKey",
+   "role": "sign",
+   "entity": "RSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "var k *rsa.PrivateKey\n_, _ = k.Sign(rand.Reader, d, crypto.SHA256)",
+      "expect": "RSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Sign(rand.Reader, d, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/rsa",
+     "url": "https://pkg.go.dev/crypto/rsa",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-crypto-rsa-PrivateKey-Decrypt",
+   "language": "go",
+   "library": "crypto/rsa",
+   "symbol": "crypto/rsa.PrivateKey.Decrypt",
+   "receiver_type": "crypto/rsa.PrivateKey",
+   "role": "decrypt",
+   "entity": "RSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "var k *rsa.PrivateKey\n_, _ = k.Decrypt(rand.Reader, ct, nil)",
+      "expect": "RSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Decrypt(rand.Reader, ct, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/rsa",
+     "url": "https://pkg.go.dev/crypto/rsa",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-crypto-ecdh-PrivateKey-ECDH",
+   "language": "go",
+   "library": "crypto/ecdh",
+   "symbol": "crypto/ecdh.PrivateKey.ECDH",
+   "receiver_type": "crypto/ecdh.PrivateKey",
+   "role": "key-agree",
+   "entity": "ECDH",
+   "tests": {
+    "positive": [
+     {
+      "code": "var k *ecdh.PrivateKey\n_, _ = k.ECDH(pub)",
+      "expect": "ECDH"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.ECDH(pub)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/ecdh",
+     "url": "https://pkg.go.dev/crypto/ecdh",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-crypto-Signer-Sign",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.Signer.Sign",
+   "receiver_type": "crypto.Signer",
+   "role": "sign",
+   "unknown_reason": "interface; the key type is chosen at runtime",
+   "tests": {
+    "positive": [
+     {
+      "code": "var s crypto.Signer\n_, _ = s.Sign(rand.Reader, d, nil)",
+      "expect": "unknown"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Sign(rand.Reader, d, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto",
+     "url": "https://pkg.go.dev/crypto#Signer",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-crypto-cipher-AEAD-Seal",
+   "language": "go",
+   "library": "crypto/cipher",
+   "symbol": "crypto/cipher.AEAD.Seal",
+   "receiver_type": "crypto/cipher.AEAD",
+   "role": "encrypt",
+   "unknown_reason": "interface; the cipher is chosen at construction",
+   "tests": {
+    "positive": [
+     {
+      "code": "var a cipher.AEAD\n_ = a.Seal(nil, nonce, pt, nil)",
+      "expect": "unknown"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Seal(nil, nonce, pt, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/cipher",
+     "url": "https://pkg.go.dev/crypto/cipher#AEAD",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-crypto-cipher-AEAD-Open",
+   "language": "go",
+   "library": "crypto/cipher",
+   "symbol": "crypto/cipher.AEAD.Open",
+   "receiver_type": "crypto/cipher.AEAD",
+   "role": "decrypt",
+   "unknown_reason": "interface; the cipher is chosen at construction",
+   "tests": {
+    "positive": [
+     {
+      "code": "var a cipher.AEAD\n_, _ = a.Open(nil, nonce, ct, nil)",
+      "expect": "unknown"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Open(nil, nonce, ct, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/cipher",
+     "url": "https://pkg.go.dev/crypto/cipher#AEAD",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
   }
  ]
 }

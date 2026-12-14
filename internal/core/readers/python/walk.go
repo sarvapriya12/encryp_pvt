@@ -70,7 +70,7 @@ func (w *walker) stmt(st *stmt, sc *scope) {
 		}
 		captured := w.constObs(st, sc)
 		if !captured {
-			if st.value != nil && len(st.targets) == 1 && st.targets[0].kind == eName {
+			if st.value != nil && len(st.targets) == 1 && (st.targets[0].kind == eName || st.targets[0].kind == eAttr) {
 				w.assignObs(st, sc)
 			} else if st.value != nil {
 				w.rebound(st.targets, sc) // unpacking or a chain: the values are not read
@@ -122,7 +122,19 @@ func (w *walker) stmt(st *stmt, sc *scope) {
 		for _, e := range st.exprs {
 			w.expr(e, sc, false)
 		}
-		w.rebound(st.targets, sc)
+		// A single with-item binds its context-manager result to the alias.
+		// Keep the source expression so clients can distinguish a Unix-socket
+		// transport from a network session. Multiple items remain conservative.
+		if st.keyword == "with" && len(st.exprs) == 1 && len(st.targets) == 1 && st.targets[0].kind == eName {
+			t := st.targets[0]
+			o := w.newObs(observe.KindAssignment, t.start, sc)
+			o.Symbol = t.s
+			o.Raw = observe.ClipRaw(w.span(st.start, st.exprs[0].end))
+			o.Args = []observe.Arg{w.buildArg(&carg{val: st.exprs[0], start: st.exprs[0].start, end: st.exprs[0].end}, sc)}
+			w.out = append(w.out, o)
+		} else {
+			w.rebound(st.targets, sc)
+		}
 		for _, t := range st.targets {
 			w.target(t, sc)
 		}
@@ -184,12 +196,16 @@ func (w *walker) defObs(st *stmt, sc *scope) {
 // assignment observation. Constants at module or class level are reported by
 // constObs instead. The right-hand side is built like a call argument.
 func (w *walker) assignObs(st *stmt, sc *scope) {
-	if st.value == nil || len(st.targets) != 1 || st.targets[0].kind != eName {
+	if st.value == nil || len(st.targets) != 1 || (st.targets[0].kind != eName && st.targets[0].kind != eAttr) {
 		return
 	}
 	t := st.targets[0]
+	name, ok := dotted(t)
+	if !ok {
+		return
+	}
 	o := w.newObs(observe.KindAssignment, t.start, sc)
-	o.Symbol = t.s
+	o.Symbol = name
 	o.Raw = observe.ClipRaw(w.span(st.start, st.end))
 	o.Args = []observe.Arg{w.buildArg(&carg{val: st.value, start: st.value.start, end: st.value.end}, sc)}
 	w.out = append(w.out, o)

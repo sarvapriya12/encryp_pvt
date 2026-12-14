@@ -533,6 +533,15 @@
       "review_by": "2027-06-01"
     },
     {
+      "id": "MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519",
+      "type": "composite-cipher",
+      "names": {"other": ["Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519"]},
+      "quantum": "shor-vulnerable",
+      "notes": "MLS 1.0 suite: X25519 key establishment, AES-128-GCM, HKDF/HMAC-SHA-256 and Ed25519 signatures.",
+      "sources": [{"title": "RFC 9420: The Messaging Layer Security (MLS) Protocol", "url": "https://www.rfc-editor.org/rfc/rfc9420.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
       "id": "ring",
       "type": "library",
       "aliases": ["rust-ring", "ring-crypto"],

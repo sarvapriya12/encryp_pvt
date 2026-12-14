@@ -67,6 +67,9 @@ func TestReadCapped(t *testing.T) {
 	if _, tooLarge, err := utils.ReadCapped(big, 10); err != nil || !tooLarge {
 		t.Fatalf("big file should be reported as too large, got %v %v", tooLarge, err)
 	}
+	if c, tooLarge, err := utils.ReadCapped(big, -1); err != nil || tooLarge || len(c) != 100 {
+		t.Fatalf("unlimited read: %d bytes, tooLarge=%v, err=%v", len(c), tooLarge, err)
+	}
 	if _, _, err := utils.ReadCapped(dir, 10); err == nil {
 		t.Fatal("a directory is not a regular file")
 	}

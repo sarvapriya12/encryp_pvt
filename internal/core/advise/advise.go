@@ -9,6 +9,7 @@ package advise
 import (
 	"slices"
 	"sort"
+	"strings"
 	"time"
 
 	"encrypinv/internal/core/finding"
@@ -51,13 +52,22 @@ func Apply(kb *knowledge.KB, fs []finding.Finding, opt Options) {
 	for i := range fs {
 		f := &fs[i]
 		if f.Status != finding.StatusResolved {
+			// No verdicts or replacement for an open finding, but the flags it
+			// does have still order the work.
+			if len(f.Flags) > 0 {
+				f.Severity, f.SeverityReason = severity(f)
+			}
 			continue
 		}
 		ids := subjects(kb, f)
 		verdicts(kb, f, ids, opt)
 		replacement(kb, f, ids, opt)
-		if f.Severity == "" {
-			f.Severity = severity(f)
+		if f.Triage != "" {
+			f.Severity, f.SeverityReason = severity(f)
+		} else if f.Severity == "" {
+			f.Severity, f.SeverityReason = severity(f)
+		} else if f.Severity != Info && f.SeverityReason == "" {
+			f.SeverityReason = "rule-assigned-severity"
 		}
 	}
 }
@@ -89,6 +99,9 @@ func subjects(kb *knowledge.KB, f *finding.Finding) []string {
 // roles are the policy roles that cover a finding. Encrypting with a public key
 // is how keys are transported, so key-establishment rules cover it too.
 func roles(f *finding.Finding) []string {
+	if f.Role == "decrypt" {
+		return []string{"encrypt"}
+	}
 	if f.Role == "encrypt" && f.Primitive == "pke" {
 		return []string{"encrypt", "key-agree"}
 	}
@@ -186,19 +199,41 @@ func replacement(kb *knowledge.KB, f *finding.Finding, ids []string, opt Options
 // severity orders the work. Weak or no-longer-allowed use comes first, as does
 // quantum-vulnerable key establishment: traffic recorded today can be read
 // later. Quantum-vulnerable signatures and deprecations follow.
-func severity(f *finding.Finding) string {
+func severity(f *finding.Finding) (string, string) {
 	has := func(flag string) bool { return slices.Contains(f.Flags, flag) }
 	disallowed := slices.ContainsFunc(f.Policy, func(v finding.PolicyVerdict) bool {
 		return v.InForce && (v.Kind == "disallowed" || v.Kind == "min-key-bits" || v.Kind == "min-iterations")
 	})
 	keyEstablishment := slices.Contains(roles(f), "key-agree")
-	switch {
-	case has("weak") || disallowed || (has("quantum-vulnerable") && keyEstablishment):
-		return High
-	case has("deprecated") || has("quantum-vulnerable") || has("insecure-config"):
-		return Medium
-	case has("grover-reduced") || len(f.Policy) > 0 || has("missing-crypto"):
-		return Low
+	if f.Triage == finding.TriageBackground || f.Context == "test" || f.Context == "vendored" || f.Evidence == "mentioned" {
+		return Info, ""
 	}
-	return Info
+	open := f.Status != finding.StatusResolved && len(f.Flags) > 0
+	if !open && (f.Status != finding.StatusResolved || f.Confidence == "low") {
+		return Info, ""
+	}
+	if f.TriageReason == "security-purpose-function" && (f.Role == "rng" || f.Role == "hash") {
+		if has("weak") || has("deprecated") {
+			return Low, "security-name-hint-needs-flow-review"
+		}
+		return Info, ""
+	}
+	switch {
+	case (has("weak") || disallowed) && (f.Evidence == "called" || f.Evidence == "implemented"):
+		return High, "supported-unsafe-security-use"
+	case has("deprecated") || (has("quantum-vulnerable") && keyEstablishment):
+		return Medium, "dated-policy-or-classical-key-establishment"
+	case has("quantum-vulnerable"):
+		return Low, "classical-signature-inventory"
+	case has("insecure-config"):
+		if strings.Contains(strings.ToLower(f.Detail), "optional") {
+			return Low, "optional-unsafe-setting"
+		}
+		return Medium, "effective-unsafe-setting"
+	case has("grover-reduced") || len(f.Policy) > 0 || has("missing-crypto"):
+		return Low, "policy-or-protection-review"
+	case has("possible-quantum-vulnerable") || has("possible-weak"):
+		return Low, "allowlist-permits-classical-or-weak"
+	}
+	return Info, ""
 }

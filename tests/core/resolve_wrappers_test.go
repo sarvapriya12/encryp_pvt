@@ -24,7 +24,7 @@ func TestResolveWrapperOneHopPython(t *testing.T) {
 	}
 	// a non-literal argument stays unknown and says how far the scanner got
 	u := resolveOne(t, res, "app/main.py", 19)
-	resolveWant(t, u, "unknown", "", "algo is not a literal", "second wrapper hop")
+	resolveWant(t, u, "unknown", "", "algo is not a literal")
 	// the definition's own finding is replaced by the call sites' findings
 	if fs := resolveAt(res, "util/crypto_utils.py", 6); len(fs) != 0 {
 		t.Errorf("the wrapper definition still reports a finding: %+v", fs)
@@ -36,19 +36,14 @@ func TestResolveWrapperOneHopPython(t *testing.T) {
 	}
 }
 
-func TestResolveMultiHopIsUnknownNeverGuessed(t *testing.T) {
+func TestResolveMultiHopResolvesOnlyPassedValue(t *testing.T) {
 	t.Parallel()
 	res := resolveScan(t, resolveFixture("wrappers_py"), scan.Options{})
-	// outer("md5", ...) reaches digest_with only through outer: two hops
-	if fs := resolveAt(res, "app/main.py", 23); len(fs) != 0 {
-		t.Errorf("the call to the two-hop chain must not be resolved: %+v", fs)
-	}
-	f := resolveOne(t, res, "util/crypto_utils.py", 14)
-	resolveWant(t, f, "unknown", "", "n is a parameter of outer", "deeper chains are not followed")
-	for _, f := range res.Document.Findings {
-		if f.Algorithm == "MD5" && f.File == "app/main.py" && f.Line == 23 {
-			t.Errorf("MD5 was guessed through two hops: %+v", f)
-		}
+	// The literal is passed through both wrappers and resolves at the callsite.
+	f := resolveOne(t, res, "app/main.py", 23)
+	resolveWant(t, f, "resolved", "MD5", "through wrapper outer")
+	if fs := resolveAt(res, "util/crypto_utils.py", 14); len(fs) != 0 {
+		t.Errorf("folded inner wrapper still reported at its definition: %+v", fs)
 	}
 }
 
@@ -138,7 +133,7 @@ public class Caller {
 	})
 	res := resolveScan(t, dir, scan.Options{})
 	resolveWant(t, resolveOne(t, res, "src/fx/Caller.java", 5), "resolved", "MD5", "through wrapper Hashing.digest")
-	resolveWant(t, resolveOne(t, res, "src/fx/Caller.java", 9), "unknown", "", "a is a parameter of variable")
+	resolveWant(t, resolveOne(t, res, "src/fx/Caller.java", 9), "unknown", "", "a is not a literal or a resolved constant")
 	if fs := resolveAt(res, "src/fx/Hashing.java", 7); len(fs) != 0 {
 		t.Errorf("the wrapper definition still reports a finding: %+v", fs)
 	}
@@ -219,4 +214,293 @@ func TestResolveWrapperKeepsOtherFindingsIdentical(t *testing.T) {
 		t.Errorf("stats: %+v", on.Stats.Resolve)
 	}
 	var _ = finding.StatusResolved
+}
+
+func TestResolveWrapperWP6Acceptance(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name       string
+		files      map[string]string
+		callFile   string
+		callLine   int
+		wantAlg    string // empty means negative: expect no finding at callFile:callLine
+		foldedFile string
+		foldedLine int
+		wantBits   int
+	}{
+		{
+			name: "js relative require",
+			files: map[string]string{
+				"util.js":   "function digest(alg,d){ return crypto.createHash(alg).update(d) }\n",
+				"caller.js": "const {digest} = require('./util');\ndigest('md5',x);\n",
+			},
+			callFile:   "caller.js",
+			callLine:   2,
+			wantAlg:    "MD5",
+			foldedFile: "util.js",
+			foldedLine: 1,
+		},
+		{
+			name: "ts relative import",
+			files: map[string]string{
+				"util.ts":   "export function digest(alg: string, d: Uint8Array){ return crypto.createHash(alg).update(d); }\n",
+				"caller.ts": "import {digest} from './util';\ndigest('md5', x);\n",
+			},
+			callFile:   "caller.ts",
+			callLine:   2,
+			wantAlg:    "MD5",
+			foldedFile: "util.ts",
+			foldedLine: 1,
+		},
+		{
+			name: "ts relative import from js",
+			files: map[string]string{
+				"util.js":   "function digest(alg,d){ return crypto.createHash(alg).update(d) }\n",
+				"caller.ts": "import {digest} from './util';\ndigest('md5', x);\n",
+			},
+			callFile:   "caller.ts",
+			callLine:   2,
+			wantAlg:    "MD5",
+			foldedFile: "util.js",
+			foldedLine: 1,
+		},
+		{
+			name: "js index resolution and destructured alignment",
+			files: map[string]string{
+				"util/index.js": "function digest({ignored}, alg, d){ return crypto.createHash(alg).update(d); }\n",
+				"caller.js":     "const {digest} = require('./util');\ndigest({}, 'md5', x);\n",
+			},
+			callFile: "caller.js",
+			callLine: 2,
+			wantAlg:  "MD5",
+		},
+		{
+			name: "c static same file",
+			files: map[string]string{
+				"a.c": "#include <openssl/evp.h>\n\nstatic const EVP_MD *pick(const char *n){ return EVP_get_digestbyname(n); }\n\nvoid run(void) {\n    pick(\"MD5\");\n}\n",
+			},
+			callFile:   "a.c",
+			callLine:   6,
+			wantAlg:    "MD5",
+			foldedFile: "a.c",
+			foldedLine: 3,
+		},
+		{
+			name: "python relative import",
+			files: map[string]string{
+				"pkg/__init__.py": "",
+				"pkg/helpers.py":  "import hashlib\n\ndef f(alg):\n    return hashlib.new(alg)\n",
+				"pkg/main.py":     "from .helpers import f\n\ndef run():\n    return f(\"md5\")\n",
+			},
+			callFile:   "pkg/main.py",
+			callLine:   4,
+			wantAlg:    "MD5",
+			foldedFile: "pkg/helpers.py",
+			foldedLine: 4,
+		},
+		{
+			name: "python parent relative import",
+			files: map[string]string{
+				"pkg/__init__.py":     "",
+				"pkg/helpers.py":      "import hashlib\n\ndef f(alg):\n    return hashlib.new(alg)\n",
+				"pkg/sub/__init__.py": "",
+				"pkg/sub/main.py":     "from ..helpers import f\n\ndef run():\n    return f(\"md5\")\n",
+			},
+			callFile: "pkg/sub/main.py",
+			callLine: 4,
+			wantAlg:  "MD5",
+		},
+		{
+			name: "go module positive",
+			files: map[string]string{
+				"go.mod": "module example.com/me\n\ngo 1.23\n",
+				"util/util.go": `package util
+
+import (
+	"crypto/rand"
+	"crypto/rsa"
+)
+
+func Gen(bits int) {
+	_, _ = rsa.GenerateKey(rand.Reader, bits)
+}
+`,
+				"app/app.go": `package app
+
+import "example.com/me/util"
+
+func run() {
+	util.Gen(1024)
+}
+`,
+			},
+			callFile: "app/app.go",
+			callLine: 6,
+			wantAlg:  "RSA",
+			wantBits: 1024,
+		},
+		{
+			name: "c non-static cross file",
+			files: map[string]string{
+				"a.c": "#include <openssl/evp.h>\nconst EVP_MD *pick(const char *n){ return EVP_get_digestbyname(n); }\n",
+				"b.c": "void run(void) {\n    pick(\"MD5\");\n}\n",
+			},
+			callFile: "b.c",
+			callLine: 2,
+			wantAlg:  "MD5",
+		},
+		{
+			name: "csharp same file",
+			files: map[string]string{
+				"A.cs": "using System.Security.Cryptography;\nclass C {\n    RSA make(int bits) { return RSA.Create(bits); }\n    void run() { make(1024); }\n}\n",
+			},
+			callFile: "A.cs",
+			callLine: 4,
+			wantAlg:  "RSA",
+			wantBits: 1024,
+		},
+		{
+			name: "rust same file",
+			files: map[string]string{
+				"a.rs": "fn make(bits: usize) { let _ = rsa::RsaPrivateKey::new(&mut rng, bits); }\nfn run() { make(1024); }\n",
+			},
+			callFile: "a.rs",
+			callLine: 2,
+			wantAlg:  "RSA",
+			wantBits: 1024,
+		},
+		{
+			name: "go nested module longest match",
+			files: map[string]string{
+				"go.mod":     "module example.com/me\n\ngo 1.23\n",
+				"sub/go.mod": "module example.com/me/sub\n\ngo 1.23\n",
+				"sub/u/u.go": "package u\n\nimport (\n\t\"crypto/rand\"\n\t\"crypto/rsa\"\n)\n\nfunc Gen(bits int) {\n\t_, _ = rsa.GenerateKey(rand.Reader, bits)\n}\n",
+				"app/app.go": "package app\n\nimport \"example.com/me/sub/u\"\n\nfunc run() {\n\tu.Gen(1024)\n}\n",
+			},
+			callFile: "app/app.go",
+			callLine: 6,
+			wantAlg:  "RSA",
+			wantBits: 1024,
+		},
+		// Negatives
+		{
+			name: "negative two js digest definitions in one file",
+			files: map[string]string{
+				"util.js":   "function digest(alg,d){ return crypto.createHash(alg).update(d) }\nfunction digest(alg,d){ return crypto.createHash(alg).update(d) }\n",
+				"caller.js": "const {digest} = require('./util');\ndigest('md5',x);\n",
+			},
+			callFile: "caller.js",
+			callLine: 2,
+		},
+		{
+			name: "negative go external module with local util",
+			files: map[string]string{
+				"go.mod": "module example.com/me\n\ngo 1.23\n",
+				"util/util.go": `package util
+
+import (
+	"crypto/rand"
+	"crypto/rsa"
+)
+
+func Gen(bits int) {
+	_, _ = rsa.GenerateKey(rand.Reader, bits)
+}
+`,
+				"app/app.go": `package app
+
+import "github.com/other/x/util"
+
+func run() {
+	util.Gen(1024)
+}
+`,
+			},
+			callFile: "app/app.go",
+			callLine: 6,
+		},
+		{
+			name: "negative js bare package require",
+			files: map[string]string{
+				"util.js":   "function digest(alg,d){ return crypto.createHash(alg).update(d) }\n",
+				"caller.js": "const {digest} = require('util');\ndigest('md5',x);\n",
+			},
+			callFile: "caller.js",
+			callLine: 2,
+		},
+		{
+			name: "negative c static called from another file",
+			files: map[string]string{
+				"a.c": "#include <openssl/evp.h>\nstatic const EVP_MD *pick(const char *n){ return EVP_get_digestbyname(n); }\n",
+				"b.c": "void run(void) {\n    pick(\"MD5\");\n}\n",
+			},
+			callFile: "b.c",
+			callLine: 2,
+		},
+		{
+			name: "negative c multiple non-static definitions",
+			files: map[string]string{
+				"a.c":    "#include <openssl/evp.h>\nconst EVP_MD *pick(const char *n){ return EVP_get_digestbyname(n); }\n",
+				"c.c":    "#include <openssl/evp.h>\nconst EVP_MD *pick(const char *n){ return EVP_get_digestbyname(n); }\n",
+				"main.c": "void run(void) {\n    pick(\"MD5\");\n}\n",
+			},
+			callFile: "main.c",
+			callLine: 2,
+		},
+		{
+			name: "negative csharp cross file",
+			files: map[string]string{
+				"A.cs": "using System.Security.Cryptography;\nclass A { public RSA make(int bits) { return RSA.Create(bits); } }\n",
+				"B.cs": "class B { void run() { make(1024); } }\n",
+			},
+			callFile: "B.cs",
+			callLine: 1,
+		},
+		{
+			name: "negative rust cross file",
+			files: map[string]string{
+				"a.rs": "pub fn make(bits: usize) { let _ = rsa::RsaPrivateKey::new(&mut rng, bits); }\n",
+				"b.rs": "fn run() { make(1024); }\n",
+			},
+			callFile: "b.rs",
+			callLine: 1,
+		},
+		{
+			name: "negative python relative import escaping root",
+			files: map[string]string{
+				"helpers.py": "import hashlib\n\ndef f(alg):\n    return hashlib.new(alg)\n",
+				"main.py":    "from ..helpers import f\n\ndef run():\n    return f(\"md5\")\n",
+			},
+			callFile: "main.py",
+			callLine: 4,
+		},
+	}
+
+	for _, tc := range cases {
+		tc := tc
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			dir := resolveTree(t, tc.files)
+			res := resolveScan(t, dir, scan.Options{})
+			if tc.wantAlg == "" {
+				if fs := resolveAt(res, tc.callFile, tc.callLine); len(fs) != 0 {
+					t.Errorf("%s:%d: got findings %+v, want none", tc.callFile, tc.callLine, fs)
+				}
+				return
+			}
+			if fs := resolveAt(res, tc.callFile, tc.callLine); len(fs) != 1 {
+				t.Fatalf("%s:%d: %d findings, want 1 (all findings: %+v, stats: %+v)", tc.callFile, tc.callLine, len(fs), res.Document.Findings, res.Stats.Resolve)
+			}
+			f := resolveOne(t, res, tc.callFile, tc.callLine)
+			resolveWant(t, f, "resolved", tc.wantAlg, "through wrapper")
+			if tc.wantBits != 0 && f.KeyBits != tc.wantBits {
+				t.Errorf("key_bits %d, want %d", f.KeyBits, tc.wantBits)
+			}
+			if tc.foldedFile != "" {
+				if fs := resolveAt(res, tc.foldedFile, tc.foldedLine); len(fs) != 0 {
+					t.Errorf("wrapper definition at %s:%d was not folded: %+v", tc.foldedFile, tc.foldedLine, fs)
+				}
+			}
+		})
+	}
 }

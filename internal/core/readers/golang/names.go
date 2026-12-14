@@ -37,6 +37,9 @@ func (s *state) name(e ast.Expr, depth int) string {
 				return observe.Sanitize(p) + "." + observe.Sanitize(x.Sel.Name)
 			}
 		}
+		if t := s.typeOf(x.X); t.imported && t.name != "" {
+			return t.name + "." + observe.Sanitize(x.Sel.Name)
+		}
 		return s.name(x.X, depth+1) + "." + observe.Sanitize(x.Sel.Name)
 	case *ast.CallExpr:
 		return s.name(x.Fun, depth+1) + "()"
@@ -158,4 +161,156 @@ func (s *state) resolve(a *observe.Arg, e ast.Expr) bool {
 	a.Resolved = str
 	a.Provenance = provenance(ev.refs)
 	return true
+}
+
+type typeRef struct {
+	name     string
+	imported bool
+}
+
+type typeSlot struct {
+	ref      typeRef
+	conflict bool
+}
+
+type typeScope struct {
+	parent *typeScope
+	slots  map[string]typeSlot
+}
+
+func (sc *typeScope) bind(name string, ref typeRef) {
+	if name == "" || name == "_" {
+		return
+	}
+	if sc.slots == nil {
+		sc.slots = map[string]typeSlot{}
+	}
+	prev, ok := sc.slots[name]
+	if !ok {
+		if ref.name == "" {
+			sc.slots[name] = typeSlot{conflict: true}
+		} else {
+			sc.slots[name] = typeSlot{ref: ref}
+		}
+		return
+	}
+	if prev.conflict || ref.name == "" || prev.ref != ref {
+		sc.slots[name] = typeSlot{conflict: true}
+	}
+}
+
+func (sc *typeScope) get(name string) (typeRef, bool) {
+	if sc == nil {
+		return typeRef{}, false
+	}
+	sl, ok := sc.slots[name]
+	if !ok {
+		return typeRef{}, false
+	}
+	if sl.conflict {
+		return typeRef{}, true
+	}
+	return sl.ref, true
+}
+
+func unwrapTypeTerm(e ast.Expr) ast.Expr {
+	for {
+		switch x := e.(type) {
+		case *ast.ParenExpr:
+			e = x.X
+		case *ast.StarExpr:
+			e = x.X
+		default:
+			return e
+		}
+	}
+}
+
+func (s *state) typeRefOfExpr(e ast.Expr) typeRef {
+	for {
+		switch x := e.(type) {
+		case *ast.StarExpr:
+			e = x.X
+		case *ast.ParenExpr:
+			e = x.X
+		case *ast.IndexExpr:
+			e = x.X
+		case *ast.IndexListExpr:
+			e = x.X
+		case *ast.Ident:
+			return typeRef{name: observe.Sanitize(x.Name)}
+		case *ast.SelectorExpr:
+			if id, ok := x.X.(*ast.Ident); ok {
+				if p, ok := s.importOf(id); ok {
+					return typeRef{name: observe.Sanitize(p) + "." + observe.Sanitize(x.Sel.Name), imported: true}
+				}
+			}
+			return typeRef{}
+		default:
+			return typeRef{}
+		}
+	}
+}
+
+func (s *state) compositeTypeRef(e ast.Expr) typeRef {
+	for {
+		switch x := e.(type) {
+		case *ast.ParenExpr:
+			e = x.X
+		case *ast.UnaryExpr:
+			if x.Op == token.AND {
+				e = x.X
+				continue
+			}
+			return typeRef{}
+		case *ast.CompositeLit:
+			if x.Type == nil {
+				return typeRef{}
+			}
+			return s.typeRefOfExpr(x.Type)
+		default:
+			return typeRef{}
+		}
+	}
+}
+
+func (s *state) lookupVar(name string) typeRef {
+	for sc := s.scope; sc != nil; sc = sc.parent {
+		if ref, ok := sc.get(name); ok {
+			return ref
+		}
+	}
+	ref, _ := s.pkgVars.get(name)
+	return ref
+}
+
+// typeOf returns the declared type of e for selector qualification: a typed
+// variable/parameter/receiver or one struct field on a local struct variable.
+func (s *state) typeOf(e ast.Expr) typeRef {
+	switch x := unwrapTypeTerm(e).(type) {
+	case *ast.Ident:
+		if _, isImp := s.importOf(x); isImp {
+			return typeRef{}
+		}
+		return s.lookupVar(x.Name)
+	case *ast.SelectorExpr:
+		id, ok := unwrapTypeTerm(x.X).(*ast.Ident)
+		if !ok {
+			return typeRef{}
+		}
+		if _, isImp := s.importOf(id); isImp {
+			return typeRef{}
+		}
+		base := s.lookupVar(id.Name)
+		if base.name == "" || base.imported {
+			return typeRef{}
+		}
+		fields := s.structs[base.name]
+		if fields == nil {
+			return typeRef{}
+		}
+		ref, _ := fields.get(x.Sel.Name)
+		return ref
+	}
+	return typeRef{}
 }

@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/trace"
 )
 
 // declaredMatches reports whether a call symbol is the declared callee: equal,
@@ -39,12 +40,18 @@ func (f *fileCtx) wrapperCall(o observe.Observation) ([]observe.Observation, boo
 	}
 	var wrappers []*Def
 	for _, d := range cands {
-		if d.IsWrapper() {
+		if d.IsWrapper() || d.Exhausted {
 			wrappers = append(wrappers, d)
 		}
 	}
 	if len(wrappers) == 0 {
 		return nil, false
+	}
+	for _, d := range wrappers {
+		if d.Exhausted {
+			f.notes = append(f.notes, Note{File: o.File, Line: o.Line, Col: o.Col, Function: o.Function,
+				Rule: RuleWrapperDepth, Detail: fmt.Sprintf("the call %s reaches %s, but a wrapper chain exceeds %d call hops or the summary limit; algorithm unknown for the unresolved tail", o.Symbol, d.label(), maxWrapperHops)})
+		}
 	}
 	if len(cands) > 1 {
 		r.nAmbig.Add(1)
@@ -137,6 +144,8 @@ func (f *fileCtx) synth(o observe.Observation, d *Def, sc SinkCall) observe.Obse
 	s := sc.Obs
 	s.File, s.Line, s.Col, s.Function, s.Class, s.Raw = o.File, o.Line, o.Col, o.Function, o.Class, o.Raw
 	s.Args = append([]observe.Arg(nil), sc.Obs.Args...)
+	s.Trace = trace.Append(o.Trace, trace.Step{File: o.File, Line: o.Line, Kind: "wrapper-call", Symbol: o.Symbol})
+	s.Trace = trace.Append(s.Trace, sc.Trace...)
 	var notes []string
 	for _, fl := range sc.Flows {
 		sinkArg := s.Args[fl.ArgIdx]
@@ -148,9 +157,6 @@ func (f *fileCtx) synth(o observe.Observation, d *Def, sc SinkCall) observe.Obse
 		}
 		a.Name = sinkArg.Name
 		s.Args[fl.ArgIdx] = a
-		if n := f.secondHop(o, a); n != "" {
-			notes = append(notes, n)
-		}
 	}
 	s.MaxConfidence = capConf(s.MaxConfidence, "medium") // derived through a name match, not read at the call
 	s.Via = fmt.Sprintf("through wrapper %s, which passes its parameter to %s", d.label(), sc.Obs.Symbol)
@@ -158,24 +164,6 @@ func (f *fileCtx) synth(o observe.Observation, d *Def, sc SinkCall) observe.Obse
 		s.Via += "; " + strings.Join(notes, "; ")
 	}
 	return s
-}
-
-// secondHop explains an unresolved argument that is itself a parameter of the
-// function the call sits in: a wrapper of a wrapper, which is not followed.
-func (f *fileCtx) secondHop(o observe.Observation, a observe.Arg) string {
-	if a.Kind != observe.ArgIdentifier || a.Resolved != "" || o.Function == "" {
-		return ""
-	}
-	def, ok := f.defs[o.Function+"\x00"+o.Class]
-	if !ok {
-		return ""
-	}
-	for _, p := range def.Args {
-		if p.Value == a.Value {
-			return fmt.Sprintf("%s is a parameter of %s, so this would be a second wrapper hop: deeper chains are not followed", a.Value, o.Function)
-		}
-	}
-	return ""
 }
 
 // synthDeclared builds the sink call a declared wrapper stands for.
@@ -201,6 +189,8 @@ func (f *fileCtx) synthDeclared(o observe.Observation, d DeclaredWrapper) observ
 		}
 	}
 	s.MaxConfidence = "medium"
+	s.Trace = trace.Append(o.Trace, trace.Step{File: o.File, Line: o.Line, Kind: "wrapper-call", Symbol: o.Symbol},
+		trace.Step{File: o.File, Line: o.Line, Kind: "declared-sink", Symbol: d.Sink})
 	s.Via = fmt.Sprintf("through the wrapper %s declared in %s, which passes its arguments to %s", d.Call, d.Source, d.Sink)
 	return s
 }

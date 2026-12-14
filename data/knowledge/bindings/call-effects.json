@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "go-protonmail-openpgp-encrypt-effect",
+      "language": "go", "library": "github.com/ProtonMail/go-crypto/openpgp",
+      "symbol": "github.com/ProtonMail/go-crypto/openpgp.Encrypt",
+      "role": "encrypt", "operation_kind": "security-control",
+      "unknown_reason": "OpenPGP message encryption; recipient key, packet configuration and library defaults determine the algorithms",
+      "tests": {"positive": [{"code": "import \"github.com/ProtonMail/go-crypto/openpgp\"\n_, _ = openpgp.Encrypt(out, recipients, nil, nil, nil)", "expect": "unknown"}], "negative": [{"code": "lookalike.Encrypt(out, recipients)", "expect": "none"}]},
+      "sources": [{"title": "ProtonMail go-crypto openpgp API", "url": "https://pkg.go.dev/github.com/ProtonMail/go-crypto/openpgp", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "go-protonmail-openpgp-readmessage-effect",
+      "language": "go", "library": "github.com/ProtonMail/go-crypto/openpgp",
+      "symbol": "github.com/ProtonMail/go-crypto/openpgp.ReadMessage",
+      "role": "unknown", "operation_kind": "security-control",
+      "unknown_reason": "OpenPGP message parsing may decrypt and/or verify signatures; packet contents and recipient keys determine the actual operations and algorithms",
+      "tests": {"positive": [{"code": "import \"github.com/ProtonMail/go-crypto/openpgp\"\n_, _ = openpgp.ReadMessage(in, keys, nil, nil)", "expect": "unknown"}], "negative": [{"code": "lookalike.ReadMessage(in, keys)", "expect": "none"}]},
+      "sources": [{"title": "ProtonMail go-crypto openpgp API", "url": "https://pkg.go.dev/github.com/ProtonMail/go-crypto/openpgp", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "go-xcrypto-openpgp-encrypt-effect",
+      "language": "go", "library": "golang.org/x/crypto/openpgp",
+      "symbol": "golang.org/x/crypto/openpgp.Encrypt",
+      "role": "encrypt", "operation_kind": "security-control",
+      "unknown_reason": "OpenPGP message encryption; recipient key and packet configuration determine the algorithms",
+      "tests": {"positive": [{"code": "import \"golang.org/x/crypto/openpgp\"\n_, _ = openpgp.Encrypt(out, recipients, nil, nil, nil)", "expect": "unknown"}], "negative": [{"code": "lookalike.Encrypt(out, recipients)", "expect": "none"}]},
+      "sources": [{"title": "Go x/crypto openpgp API", "url": "https://pkg.go.dev/golang.org/x/crypto/openpgp", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "go-xcrypto-openpgp-readmessage-effect",
+      "language": "go", "library": "golang.org/x/crypto/openpgp",
+      "symbol": "golang.org/x/crypto/openpgp.ReadMessage",
+      "role": "unknown", "operation_kind": "security-control",
+      "unknown_reason": "OpenPGP message parsing may decrypt and/or verify signatures; packet contents and recipient keys determine the actual operations and algorithms",
+      "tests": {"positive": [{"code": "import \"golang.org/x/crypto/openpgp\"\n_, _ = openpgp.ReadMessage(in, keys, nil, nil)", "expect": "unknown"}], "negative": [{"code": "lookalike.ReadMessage(in, keys)", "expect": "none"}]},
+      "sources": [{"title": "Go x/crypto openpgp API", "url": "https://pkg.go.dev/golang.org/x/crypto/openpgp", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "java-bouncycastle-argon2-generatebytes-effect",
+      "language": "java", "library": "org.bouncycastle.crypto.generators",
+      "symbol": "org.bouncycastle.crypto.generators.Argon2BytesGenerator.generateBytes",
+      "role": "kdf", "entity": "Argon2",
+      "tests": {"positive": [{"code": "import org.bouncycastle.crypto.generators.Argon2BytesGenerator;\nclass X { void f(char[] password, byte[] output) { Argon2BytesGenerator g = new Argon2BytesGenerator(); g.generateBytes(password, output); } }", "expect": "Argon2"}], "negative": [{"code": "class X { void f() { lookalike.generateBytes(password, output); } }", "expect": "none"}]},
+      "sources": [{"title": "Bouncy Castle Argon2BytesGenerator API", "url": "https://downloads.bouncycastle.org/lts-java/docs/bcprov-lts8on-2.73.5-javadoc/org/bouncycastle/crypto/generators/Argon2BytesGenerator.html", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "generic-validate-otp-call-effect",
+      "language": "*", "library": "operation-name", "symbol": "validate_otp", "match": "member-name",
+      "role": "verify", "operation_kind": "security-control",
+      "unknown_reason": "the call name indicates an OTP check, but its implementation, algorithm and effective result are unresolved",
+      "tests": {"positive": [{"code": "interface.validate_otp(code)", "expect": "unknown"}], "negative": [{"code": "interface.validate_otp_mode(code)", "expect": "none"}]},
+      "notes": "Exact call-name heuristic only; source naming does not prove the implementation validates a code.",
+      "sources": [{"title": "RFC 6238: TOTP validation", "url": "https://www.rfc-editor.org/rfc/rfc6238", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    },
+    {
+      "id": "generic-verify-otp-call-effect",
+      "language": "*", "library": "operation-name", "symbol": "verify_otp", "match": "member-name",
+      "role": "verify", "operation_kind": "security-control",
+      "unknown_reason": "the call name indicates an OTP check, but its implementation, algorithm and effective result are unresolved",
+      "tests": {"positive": [{"code": "auth.verify_otp(code)", "expect": "unknown"}], "negative": [{"code": "auth.verify_otp_mode(code)", "expect": "none"}]},
+      "notes": "Exact call-name heuristic only; source naming does not prove the implementation validates a code.",
+      "sources": [{"title": "RFC 6238: TOTP validation", "url": "https://www.rfc-editor.org/rfc/rfc6238", "accessed": "2026-12-14"}],
+      "review_by": "2027-06-14"
+    }
+  ]
+}

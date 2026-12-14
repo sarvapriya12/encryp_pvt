@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"sort"
+	"strings"
 )
 
 // Languages is the closed vocabulary of binding languages.
@@ -11,7 +12,7 @@ var Languages = map[string]bool{
 	"python": true, "java": true, "kotlin": true, "scala": true, "go": true,
 	"c": true, "cpp": true, "javascript": true, "typescript": true, "rust": true,
 	"csharp": true, "ruby": true, "php": true, "swift": true, "objc": true,
-	"dart": true, "shell": true, "config": true,
+	"dart": true, "shell": true, "lua": true, "config": true,
 }
 
 // ParseFormats says how to read an argument into an entity.
@@ -111,7 +112,34 @@ type Binding struct {
 	Language string `json:"language"`
 	Library  string `json:"library"`
 	Symbol   string `json:"symbol"`
-	Role     string `json:"role"`
+	// Match is "member-name" only for an algorithm-unknown operation whose
+	// terminal call name alone states the action (for example validate_otp).
+	// Empty means the normal, import-qualified exact-symbol lookup.
+	Match string `json:"match,omitempty"`
+	// AnyArgPrefix requires one written argument to begin with this exact
+	// prefix. It narrows command and API effects whose operation depends on
+	// a subcommand path; unresolved arguments do not satisfy the guard.
+	AnyArgPrefix string `json:"any_arg_prefix,omitempty"`
+	// AnyArgEquals requires a complete written argument. Use this for exact
+	// command endpoints so similarly named paths do not satisfy the rule.
+	AnyArgEquals string `json:"any_arg_equals,omitempty"`
+	Role         string `json:"role"`
+	// UnknownReason marks a security operation whose algorithm cannot be
+	// determined from this API alone (for example, a negotiated connection).
+	// It is exclusive with entity, entity_from and entity_candidates.
+	UnknownReason string `json:"unknown_reason,omitempty"`
+	// OperationKind distinguishes a control such as token verification from
+	// a named primitive operation. Empty means crypto-operation.
+	OperationKind string `json:"operation_kind,omitempty"`
+	// AllowedFrom names a literal list of algorithms permitted by a protocol
+	// API. The chosen runtime algorithm remains unknown.
+	AllowedFrom *ArgRef `json:"allowed_from,omitempty"`
+	// ConstructorType declares the type returned by a constructor call. A
+	// receiver_type method binding may then follow a simple assignment of it.
+	ConstructorType string `json:"constructor_type,omitempty"`
+	// ReceiverType identifies the constructor type whose methods this binding
+	// describes. The symbol must be <receiver_type>.<method>.
+	ReceiverType string `json:"receiver_type,omitempty"`
 	// Entity is the fixed entity the symbol stands for; EntityFrom reads the
 	// entity from an argument. Exactly one is set.
 	Entity     string  `json:"entity,omitempty"`
@@ -166,8 +194,26 @@ func (kb *KB) addBindings(f bindingFile) error {
 			errs = append(errs, fmt.Errorf("%s: duplicate id", who))
 		}
 		seenID[b.ID] = true
-		if !Languages[b.Language] {
+		if !Languages[b.Language] && b.Language != "*" {
 			errs = append(errs, fmt.Errorf("%s: unknown language %q", who, b.Language))
+		}
+		if b.Match != "" && b.Match != "member-name" {
+			errs = append(errs, fmt.Errorf("%s: unknown match %q", who, b.Match))
+		}
+		if b.Language == "*" && b.Match != "member-name" {
+			errs = append(errs, fmt.Errorf("%s: language * requires member-name match", who))
+		}
+		if b.Match == "member-name" && (strings.ContainsAny(b.Symbol, ".:/ ") || b.UnknownReason == "" || b.OperationKind != "security-control") {
+			errs = append(errs, fmt.Errorf("%s: member-name needs one bare call name, unknown_reason and security-control kind", who))
+		}
+		if strings.ContainsAny(b.AnyArgPrefix, "\r\n\x00") {
+			errs = append(errs, fmt.Errorf("%s: any_arg_prefix contains a control character", who))
+		}
+		if strings.ContainsAny(b.AnyArgEquals, "\r\n\x00") {
+			errs = append(errs, fmt.Errorf("%s: any_arg_equals contains a control character", who))
+		}
+		if b.AnyArgEquals != "" && b.AnyArgPrefix != "" {
+			errs = append(errs, fmt.Errorf("%s: use only one argument guard", who))
 		}
 		if b.Library == "" || b.Symbol == "" {
 			errs = append(errs, fmt.Errorf("%s: needs a library and a symbol", who))
@@ -180,7 +226,20 @@ func (kb *KB) addBindings(f bindingFile) error {
 		if !Roles[b.Role] {
 			errs = append(errs, fmt.Errorf("%s: unknown role %q", who, b.Role))
 		}
+		if b.OperationKind != "" && b.OperationKind != "crypto-operation" && b.OperationKind != "security-control" {
+			errs = append(errs, fmt.Errorf("%s: unknown operation_kind %q", who, b.OperationKind))
+		}
+		if b.AllowedFrom != nil && (b.UnknownReason == "" || b.AllowedFrom.Parse != "jose-alg") {
+			errs = append(errs, fmt.Errorf("%s: allowed_from requires unknown_reason and jose-alg parse", who))
+		}
+		if b.ReceiverType != "" && !strings.HasPrefix(b.Symbol, b.ReceiverType+".") {
+			errs = append(errs, fmt.Errorf("%s: receiver_type must prefix symbol", who))
+		}
 		switch {
+		case b.UnknownReason != "":
+			if b.Entity != "" || b.EntityFrom != nil || len(b.EntityCandidates) > 0 || b.ParamsOnly {
+				errs = append(errs, fmt.Errorf("%s: unknown_reason excludes entity resolution", who))
+			}
 		case len(b.EntityCandidates) > 0:
 			if b.Entity != "" || b.EntityFrom != nil || b.ParamsOnly {
 				errs = append(errs, fmt.Errorf("%s: entity_candidates excludes entity, entity_from and params_only", who))
@@ -271,7 +330,7 @@ func (kb *KB) addBindings(f bindingFile) error {
 			if s.Code == "" {
 				errs = append(errs, fmt.Errorf("%s: positive[%d]: empty code", who, i))
 			}
-			if _, ok := kb.entities[s.Expect]; !ok {
+			if _, ok := kb.entities[s.Expect]; !ok && !(s.Expect == "unknown" && b.UnknownReason != "") {
 				errs = append(errs, fmt.Errorf("%s: positive[%d]: expect %q is not an entity", who, i, s.Expect))
 			}
 		}

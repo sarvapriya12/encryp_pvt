@@ -267,8 +267,8 @@ func knowledgeCheck(env *Env, dir string, failOnStale, asJSON bool) error {
 		}
 	} else {
 		w := env.Stdout
-		fmt.Fprintf(w, "files: %d  entities: %d  names: %d  oids: %d  bindings: %d  signals: %d  profiles: %s  rules: %d (%d unverified)\n",
-			len(rep.Files), rep.Entities, rep.Names, rep.OIDs, rep.Bindings, rep.Signals, strings.Join(rep.Profiles, ","), rep.Rules, rep.UnverifiedRules)
+		fmt.Fprintf(w, "files: %d  entities: %d  names: %d  oids: %d  bindings: %d  signals: %d  namespaces: %d  profiles: %s  rules: %d (%d unverified)\n",
+			len(rep.Files), rep.Entities, rep.Names, rep.OIDs, rep.Bindings, rep.Signals, rep.Namespaces, strings.Join(rep.Profiles, ","), rep.Rules, rep.UnverifiedRules)
 		fmt.Fprintf(w, "entities flagged verify (excluded from verdicts by default): %d\n", len(rep.Unverified))
 		for _, s := range rep.Warnings {
 			fmt.Fprintln(w, "warning:", s)

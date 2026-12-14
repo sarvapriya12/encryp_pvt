@@ -11,3 +11,7 @@ func f1() {
 func f2() {
 	c := &tls.Config{MaxVersion: tls.VersionTLS10}
 }
+
+func f3() {
+	c := &tls.Config{ClientAuth: tls.RequireAndVerifyClientCert}
+}

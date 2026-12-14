@@ -508,6 +508,18 @@
       "review_by": "2027-06-01"
     },
     {
+      "id": "UUIDv4",
+      "type": "rng",
+      "aliases": ["UUID4", "random-UUID"],
+      "quantum": "not-applicable",
+      "notes": "Random identifier format with 122 variable bits. The generator is library-dependent; UUIDv4 alone does not prove that its value protects a secret.",
+      "sources": [
+        {"title": "RFC 9562: Universally Unique IDentifiers", "url": "https://www.rfc-editor.org/rfc/rfc9562.html", "accessed": "2026-12-11"},
+        {"title": "Python uuid module", "url": "https://docs.python.org/3/library/uuid.html", "accessed": "2026-12-11"}
+      ],
+      "review_by": "2027-06-11"
+    },
+    {
       "id": "OS-CSPRNG",
       "type": "rng",
       "aliases": ["OS-entropy", "/dev/urandom", "getrandom", "getentropy", "BCryptGenRandom"],

@@ -1,0 +1,6 @@
+package sample
+
+func f() {
+	lookalike.Encrypt(out, recipients)
+	lookalike.ReadMessage(in, keys)
+}

@@ -6,9 +6,15 @@ import (
 	"testing"
 
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readers/c"
+	"encrypinv/internal/core/readers/cpp"
+	"encrypinv/internal/core/readers/csharp"
 	golang "encrypinv/internal/core/readers/golang"
 	"encrypinv/internal/core/readers/java"
+	"encrypinv/internal/core/readers/js"
 	"encrypinv/internal/core/readers/python"
+	"encrypinv/internal/core/readers/rust"
+	"encrypinv/internal/core/readers/ts"
 	"encrypinv/internal/core/resolve"
 )
 
@@ -181,5 +187,80 @@ def reassigned(kind):
 		if d.IsWrapper() {
 			t.Errorf("%s is a wrapper without a sink", d.Name)
 		}
+	}
+}
+
+func TestResolveReadersDefinitionsCfamily(t *testing.T) {
+	t.Parallel()
+
+	jsObs := resolveReadObs(t, js.New(), "a.js", "javascript", `
+function digest({opts}, alg, ...rest) {
+	if (alg) {
+		return crypto.createHash(alg);
+	} else if (rest) {
+		return null;
+	}
+}
+function dup(a) { return a; }
+function dup(b) { return b; }
+`)
+	if d := resolveKind(jsObs, observe.KindDefinition, "digest"); len(d) != 1 || d[0].Function != "digest" || resolveArgValues(d[0]) != "?,alg,...rest" {
+		t.Fatalf("js digest: %+v", d)
+	}
+	if d := resolveKind(jsObs, observe.KindDefinition, "if"); len(d) != 0 {
+		t.Errorf("control-flow keyword emitted as definition: %+v", d)
+	}
+	if d := resolveKind(jsObs, observe.KindDefinition, "dup"); len(d) != 0 {
+		t.Errorf("duplicate definition emitted: %+v", d)
+	}
+
+	tsObs := resolveReadObs(t, ts.New(), "a.ts", "typescript", `
+function decl(a: string): void;
+export function wrap(alg: Map<string, number>, d: Uint8Array = [] as any) {
+	return crypto.createHash(alg);
+}
+`)
+	if d := resolveKind(tsObs, observe.KindDefinition, "decl"); len(d) != 0 {
+		t.Errorf("declaration without body emitted: %+v", d)
+	}
+	if d := resolveKind(tsObs, observe.KindDefinition, "wrap"); len(d) != 1 || resolveArgValues(d[0]) != "alg,d" {
+		t.Fatalf("ts wrap: %+v", d)
+	}
+
+	rustObs := resolveReadObs(t, rust.New(), "a.rs", "rust", `
+pub fn helper(&mut self, mut alg: String, (x, y): (i32, i32)) -> i32 {
+	0
+}
+`)
+	if d := resolveKind(rustObs, observe.KindDefinition, "helper"); len(d) != 1 || resolveArgValues(d[0]) != "self,alg,?" {
+		t.Fatalf("rust helper: %+v", d)
+	}
+
+	cObs := resolveReadObs(t, c.New(), "a.c", "c", `
+const EVP_MD *pick(const char *n);
+static const EVP_MD *pick(const char *n) { return EVP_get_digestbyname(n); }
+void empty(void) {}
+`)
+	if d := resolveKind(cObs, observe.KindDefinition, "pick"); len(d) != 1 || d[0].Value != "static" || resolveArgValues(d[0]) != "n" {
+		t.Fatalf("c pick: %+v", d)
+	}
+	if d := resolveKind(cObs, observe.KindDefinition, "empty"); len(d) != 1 || len(d[0].Args) != 0 {
+		t.Fatalf("c empty(void): %+v", d)
+	}
+
+	cppObs := resolveReadObs(t, cpp.New(), "a.cpp", "cpp", `
+void gen(const std::vector<int>& data, int bits = 1024) {}
+`)
+	if d := resolveKind(cppObs, observe.KindDefinition, "gen"); len(d) != 1 || d[0].Value != "" || resolveArgValues(d[0]) != "data,bits" {
+		t.Fatalf("cpp gen: %+v", d)
+	}
+
+	csObs := resolveReadObs(t, csharp.New(), "A.cs", "csharp", `
+class C {
+	public void Gen([NotNull] string alg, int bits = 2048) {}
+}
+`)
+	if d := resolveKind(csObs, observe.KindDefinition, "Gen"); len(d) != 1 || resolveArgValues(d[0]) != "alg,bits" {
+		t.Fatalf("csharp Gen: %+v", d)
 	}
 }

@@ -1,0 +1,154 @@
+// Package lexical observes qualified calls in source languages without a full
+// syntax reader. It deliberately does not infer arguments, receiver types or
+// algorithms; scan coverage must mark these files as partial.
+package lexical
+
+import (
+	"bytes"
+	"context"
+
+	"encrypinv/internal/core/observe"
+)
+
+type Reader struct{}
+
+func New() observe.Reader { return Reader{} }
+
+func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+	var out []observe.Observation
+	var quote byte
+	var blockEnd string
+	for lineNo, offset := 1, 0; offset <= len(f.Content); lineNo++ {
+		next := bytes.IndexByte(f.Content[offset:], '\n')
+		end := len(f.Content)
+		if next >= 0 {
+			end = offset + next
+		}
+		line := f.Content[offset:end]
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		for i := 0; i < len(line); {
+			if i&4095 == 0 {
+				if err := ctx.Err(); err != nil {
+					return nil, err
+				}
+			}
+			if blockEnd != "" {
+				if has(line, i, blockEnd) {
+					i += len(blockEnd)
+					blockEnd = ""
+				} else {
+					i++
+				}
+				continue
+			}
+			if quote != 0 {
+				if line[i] == '\\' && i+1 < len(line) {
+					i += 2
+					continue
+				}
+				if line[i] == quote {
+					quote = 0
+				}
+				i++
+				continue
+			}
+			if f.Lang == "lua" && has(line, i, "--[[") {
+				blockEnd = "]]"
+				i += 4
+				continue
+			}
+			if f.Lang == "lua" && has(line, i, "[[") {
+				blockEnd = "]]"
+				i += 2
+				continue
+			}
+			if usesSlashComments(f.Lang) && has(line, i, "/*") {
+				blockEnd = "*/"
+				i += 2
+				continue
+			}
+			if lineComment(f.Lang, line, i) {
+				break
+			}
+			if line[i] == '\'' || line[i] == '"' || line[i] == '`' {
+				quote = line[i]
+				i++
+				continue
+			}
+			if !identStart(line[i]) || i > 0 && identPart(line[i-1]) {
+				i++
+				continue
+			}
+			start := i
+			i = identEnd(line, i)
+			qualified := false
+			for i < len(line) && line[i] == '.' && i+1 < len(line) && identStart(line[i+1]) {
+				qualified = true
+				i = identEnd(line, i+1)
+			}
+			if !qualified {
+				continue
+			}
+			end := i
+			for i < len(line) && (line[i] == ' ' || line[i] == '\t') {
+				i++
+			}
+			if i < len(line) && line[i] == '(' {
+				o := f.New(observe.KindCall, lineNo, start+1)
+				o.Symbol = string(line[start:end])
+				o.Raw = observe.ClipRaw(string(line[start : i+1]))
+				o.MaxConfidence = "low"
+				out = append(out, o)
+			}
+		}
+		// Ordinary quotes that do not close on a line are syntax errors in many
+		// languages. Keeping state avoids treating their following lines as code.
+		if next < 0 {
+			break
+		}
+		offset = end + 1
+	}
+	observe.Sort(out)
+	return out, nil
+}
+
+func has(line []byte, i int, s string) bool {
+	return i+len(s) <= len(line) && string(line[i:i+len(s)]) == s
+}
+
+func usesSlashComments(lang string) bool {
+	switch lang {
+	case "lua", "ruby", "perl", "powershell", "sql", "haskell", "elixir":
+		return false
+	default:
+		return true
+	}
+}
+
+func lineComment(lang string, line []byte, i int) bool {
+	switch lang {
+	case "lua", "sql", "haskell":
+		return has(line, i, "--")
+	case "ruby", "perl", "powershell", "elixir":
+		return line[i] == '#'
+	case "vb":
+		return line[i] == '\''
+	default:
+		return has(line, i, "//")
+	}
+}
+
+func identStart(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c == '_' || c == '$'
+}
+
+func identPart(c byte) bool { return identStart(c) || c >= '0' && c <= '9' }
+
+func identEnd(line []byte, i int) int {
+	for i < len(line) && identPart(line[i]) {
+		i++
+	}
+	return i
+}

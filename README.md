@@ -4,6 +4,8 @@ A local, open-source command-line tool that scans a source repository, without e
 
 **Status: unreleased.** It works from source. There are no published packages, no release signing keys and no hosted data or feedback server yet.
 
+The held-out release benchmark and its current unmet status are documented in [docs/HELDOUT_BENCHMARK.md](docs/HELDOUT_BENCHMARK.md).
+
 ## Try it
 
 ```
@@ -12,6 +14,7 @@ go build -tags gotreesitter_no_copyleft -o encryp-inv .
 ./encryp-inv scan path/to/repository --format sarif --output results.sarif
 ./encryp-inv scan path/to/repository --fail-on weak
 ./encryp-inv scan path/to/repository --policy bsi
+./encryp-inv scan path/to/repository --show-trace
 ```
 
 Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [security](SECURITY.md).
@@ -23,7 +26,9 @@ Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [secu
 | Go, Java, Python | strongest |
 | C, C++, JavaScript, TypeScript, Rust, C# | the common APIs only |
 | Config files (nginx, sshd, Spring, Ansible lists and similar) | listed settings only |
-| Shell scripts and Dockerfiles | `openssl` and `ssh-keygen` commands |
+| Shell scripts and Dockerfiles | `openssl`, `ssh-keygen` and `sha256sum` commands |
+| Browser templates and templated source | script portions and recognized calls; partial coverage shown |
+| Other recognized source languages | qualified-call fallback; partial coverage shown |
 | Dependency manifests, PEM/DER keys and certificates | yes |
 
 ## What it reports
@@ -38,6 +43,7 @@ Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [secu
 ## How much to trust it
 
 - A finding says what the code contains. It is not proof of a vulnerability.
+- JSON findings carry a bounded, source-located `trace` and `trace_status`; `--show-trace` displays these in text. An `anchor-only` trace means the scanner recognized the call but has no supporting value path. Coverage records every visited file; `partial` means a reader returned invalid observations.
 - **A clean report does not mean there is no weak cryptography.** It misses invented ciphers, much indirect use, and libraries it has no rules for.
 - Many facts about library APIs are marked unverified against their documentation.
 - Measured numbers, and how far to trust them, are in [result.md](result.md).

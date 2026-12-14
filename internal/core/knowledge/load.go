@@ -39,6 +39,7 @@ type relationsFile struct {
 //	bindings/*.json      library bindings (optional)
 //	signals.json         missing-crypto signals (optional)
 //	constructions.json   fingerprints of hand-written cryptography (optional)
+//	namespaces.json      cryptographic package namespaces (optional)
 //
 // Any inconsistency is an error: the knowledge base is data that people
 // review, and a silent skip would hide a mistake. Load does not check the lock
@@ -67,6 +68,7 @@ func Load(fsys fs.FS) (*KB, error) {
 	var binds []bindingFile
 	var sigs []signalFile
 	var cons []constructionFile
+	var nss []namespaceFile
 	var errs []error
 	for _, name := range files {
 		switch {
@@ -130,8 +132,18 @@ func Load(fsys fs.FS) (*KB, error) {
 				errs = append(errs, err)
 			}
 			cons = append(cons, f)
+		case name == "namespaces.json":
+			var f namespaceFile
+			if err := decodeFile(fsys, name, &f); err != nil {
+				errs = append(errs, err)
+				continue
+			}
+			if err := checkVersion(name, f.SchemaVersion); err != nil {
+				errs = append(errs, err)
+			}
+			nss = append(nss, f)
 		default:
-			errs = append(errs, fmt.Errorf("%s: unexpected data file (known places: entities/, relations.json, policies/, bindings/, signals.json, constructions.json)", name))
+			errs = append(errs, fmt.Errorf("%s: unexpected data file (known places: entities/, relations.json, policies/, bindings/, signals.json, constructions.json, namespaces.json)", name))
 		}
 	}
 	if len(errs) > 0 {
@@ -169,6 +181,11 @@ func Load(fsys fs.FS) (*KB, error) {
 	}
 	for _, c := range cons {
 		if err := kb.addConstructions(c); err != nil {
+			return nil, err
+		}
+	}
+	for _, n := range nss {
+		if err := kb.addNamespaces(n); err != nil {
 			return nil, err
 		}
 	}

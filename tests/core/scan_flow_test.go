@@ -100,6 +100,12 @@ func TestVariableValues(t *testing.T) {
 		{"python global rebound", "a.py", py("v = 'md5'\ndef g():\n    global v\n    v = read()\ndef f():\n    hashlib.new(v)\n"), []string{"unknown"}},
 		{"go local", "a.go", "package p\nimport (\n\"crypto/rand\"\n\"crypto/rsa\"\n)\nfunc f() { n := 1024; rsa.GenerateKey(rand.Reader, n) }\n", []string{"RSA/1024"}},
 		{"go address taken", "a.go", "package p\nimport (\n\"crypto/rand\"\n\"crypto/rsa\"\n\"flag\"\n)\nfunc f() { n := 1024; flag.IntVar(&n, \"b\", 0, \"\"); rsa.GenerateKey(rand.Reader, n) }\n", []string{"RSA"}},
+		{"javascript let value", "a.js", "const crypto = require('crypto');\nfunction f() { let algorithm = 'md5'; crypto.createHash(algorithm); }\n", []string{"MD5"}},
+		{"javascript changed value", "a.js", "const crypto = require('crypto');\nfunction f() { let algorithm = 'md5'; algorithm = choose(); crypto.createHash(algorithm); }\n", []string{"unknown"}},
+		{"typescript let value", "a.ts", "import { createHash } from 'crypto';\nfunction f() { let algorithm = 'sha256'; createHash(algorithm); }\n", []string{"SHA-256"}},
+		{"c variable", "a.c", "#include <openssl/evp.h>\nvoid f() { char *algorithm = \"md5\"; EVP_get_digestbyname(algorithm); }\n", []string{"MD5"}},
+		{"c reassigned", "a.c", "#include <openssl/evp.h>\nvoid f() { char *algorithm = \"md5\"; algorithm = choose(); EVP_get_digestbyname(algorithm); }\n", []string{"unknown"}},
+		{"cpp variable", "a.cpp", "#include <openssl/evp.h>\nvoid f() { auto algorithm = \"sha256\"; EVP_get_digestbyname(algorithm); }\n", []string{"SHA-256"}},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {

@@ -36,8 +36,8 @@ const (
 	SkipIrregular  = "irregular"    // socket, device, pipe, junction, other non-regular file
 )
 
-// DefaultMaxFileSize is the size cap used when Options.MaxFileSize is 0.
-const DefaultMaxFileSize int64 = 1 << 20
+// DefaultMaxFileSize disables the size cap when Options.MaxFileSize is 0.
+const DefaultMaxFileSize int64 = -1
 
 // maxDepth bounds directory nesting; deeper directories are not entered.
 const maxDepth = 200

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "javascript-js-sha256-call",
+      "language": "javascript",
+      "library": "js-sha256",
+      "symbol": "js-sha256.sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import { sha256 as digest } from 'js-sha256'; digest('text');", "expect": "SHA-256"}],
+        "negative": [{"code": "import { sha256 as digest } from 'other'; digest('text');", "expect": "none"}]
+      },
+      "sources": [{"title": "js-sha256 usage", "url": "https://github.com/emn178/js-sha256", "accessed": "2026-12-13", "verify": true}],
+      "review_by": "2027-06-13"
+    },
+    {
+      "id": "typescript-js-sha256-call",
+      "language": "typescript",
+      "library": "js-sha256",
+      "symbol": "js-sha256.sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import { sha256 as digest } from 'js-sha256'; digest('text');", "expect": "SHA-256"}],
+        "negative": [{"code": "import { sha256 as digest } from 'other'; digest('text');", "expect": "none"}]
+      },
+      "sources": [{"title": "js-sha256 usage", "url": "https://github.com/emn178/js-sha256", "accessed": "2026-12-13", "verify": true}],
+      "review_by": "2027-06-13"
+    },
+    {
+      "id": "javascript-js-sha256-default-call",
+      "language": "javascript",
+      "library": "js-sha256",
+      "symbol": "js-sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import digest from 'js-sha256'; digest('text');", "expect": "SHA-256"}],
+        "negative": [{"code": "import digest from 'other'; digest('text');", "expect": "none"}]
+      },
+      "sources": [{"title": "js-sha256 usage", "url": "https://github.com/emn178/js-sha256", "accessed": "2026-12-13", "verify": true}],
+      "review_by": "2027-06-13"
+    },
+    {
+      "id": "typescript-js-sha256-default-call",
+      "language": "typescript",
+      "library": "js-sha256",
+      "symbol": "js-sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import digest from 'js-sha256'; digest('text');", "expect": "SHA-256"}],
+        "negative": [{"code": "import digest from 'other'; digest('text');", "expect": "none"}]
+      },
+      "sources": [{"title": "js-sha256 usage", "url": "https://github.com/emn178/js-sha256", "accessed": "2026-12-13", "verify": true}],
+      "review_by": "2027-06-13"
+    },
+    {
+      "id": "javascript-uuid-v4-call",
+      "language": "javascript",
+      "library": "uuid",
+      "symbol": "uuid.v4",
+      "role": "rng",
+      "entity": "UUIDv4",
+      "tests": {
+        "positive": [{"code": "import { v4 as makeId } from 'uuid'; makeId();", "expect": "UUIDv4"}],
+        "negative": [{"code": "import { v4 as makeId } from 'other'; makeId();", "expect": "none"}]
+      },
+      "sources": [{"title": "uuid JavaScript usage", "url": "https://github.com/uuidjs/uuid/blob/main/README_js.md", "accessed": "2026-12-13", "verify": true}],
+      "review_by": "2027-06-13"
+    },
+    {
+      "id": "typescript-uuid-v4-call",
+      "language": "typescript",
+      "library": "uuid",
+      "symbol": "uuid.v4",
+      "role": "rng",
+      "entity": "UUIDv4",
+      "tests": {
+        "positive": [{"code": "import { v4 as makeId } from 'uuid'; makeId();", "expect": "UUIDv4"}],
+        "negative": [{"code": "import { v4 as makeId } from 'other'; makeId();", "expect": "none"}]
+      },
+      "sources": [{"title": "uuid JavaScript usage", "url": "https://github.com/uuidjs/uuid/blob/main/README_js.md", "accessed": "2026-12-13", "verify": true}],
+      "review_by": "2027-06-13"
+    }
+  ]
+}

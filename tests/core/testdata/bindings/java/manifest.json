@@ -176,17 +176,12 @@
         "java-javax-crypto-spec-GCMParameterSpec",
         "java-javax-crypto-spec-DESKeySpec",
         "java-javax-crypto-spec-DESedeKeySpec",
-        "java-javax-crypto-spec-OAEPParameterSpec",
         "java-java-security-spec-PSSParameterSpec",
-        "java-java-security-spec-ECGenParameterSpec",
         "java-java-security-spec-RSAKeyGenParameterSpec"
       ],
       "positive": {
         "file": "java-skf-spec.pos.java.txt",
         "hits": [
-          "java-java-security-spec-ECGenParameterSpec=P-256",
-          "java-java-security-spec-ECGenParameterSpec=P-384",
-          "java-java-security-spec-ECGenParameterSpec=secp256k1",
           "java-java-security-spec-PSSParameterSpec=SHA-256",
           "java-java-security-spec-RSAKeyGenParameterSpec=RSA",
           "java-javax-crypto-SecretKeyFactory-getInstance=3DES",
@@ -195,7 +190,6 @@
           "java-javax-crypto-spec-DESKeySpec=DES",
           "java-javax-crypto-spec-DESedeKeySpec=3DES",
           "java-javax-crypto-spec-GCMParameterSpec=GCM",
-          "java-javax-crypto-spec-OAEPParameterSpec=SHA-256",
           "java-javax-crypto-spec-SecretKeySpec=AES",
           "java-javax-crypto-spec-SecretKeySpec=DES",
           "java-javax-crypto-spec-SecretKeySpec=HMAC-SHA-256"
@@ -204,7 +198,6 @@
       "negative": {
         "file": "java-skf-spec.neg.java.txt",
         "hits": [
-          "java-java-security-spec-ECGenParameterSpec=?",
           "java-javax-crypto-spec-SecretKeySpec=?"
         ],
         "forbid_entities": []
@@ -591,13 +584,11 @@
         "config-key"
       ],
       "bindings": [
-        "java-javax-crypto-spec-PBEKeySpec",
         "java-javax-crypto-spec-PBEParameterSpec"
       ],
       "positive": {
         "file": "java-pbe-spec.pos.java.txt",
         "hits": [
-          "java-javax-crypto-spec-PBEKeySpec=PBE",
           "java-javax-crypto-spec-PBEParameterSpec=PBE"
         ]
       },
@@ -608,6 +599,24 @@
           "PBE"
         ]
       }
+    },
+    {
+      "id": "java-call-effects",
+      "title": "Typed Argon2 execution call",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": ["java-bouncycastle-argon2-generatebytes-effect"],
+      "positive": {"file": "java-call-effects.pos.java.txt", "hits": ["java-bouncycastle-argon2-generatebytes-effect=Argon2"]},
+      "negative": {"file": "java-call-effects.neg.java.txt", "hits": [], "forbid_entities": ["Argon2"]}
+    },
+    {
+      "id": "java-core-effects",
+      "title": "Execution effects for typed key factory and secure random",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": ["java-secret-key-factory-generate-secret-effect", "java-secure-random-next-bytes-effect", "java-bouncycastle-concat-kdf-generatebytes-effect", "java-cipher-init-control", "java-cipher-dofinal-effect"],
+      "positive": {"file": "java-core-effects.pos.java.txt", "hits": ["java-secret-key-factory-generate-secret-effect=", "java-secure-random-next-bytes-effect=Java-SecureRandom", "java-bouncycastle-concat-kdf-generatebytes-effect=", "java-cipher-init-control=", "java-cipher-dofinal-effect="]},
+      "negative": {"file": "java-core-effects.neg.java.txt", "hits": [], "forbid_entities": []}
     }
   ]
 }

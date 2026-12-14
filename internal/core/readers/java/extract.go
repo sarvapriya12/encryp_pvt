@@ -73,24 +73,29 @@ type extractor struct {
 
 	classStack []string
 	fields     map[string]map[string]*fieldInfo
-	classPaths []string
-	collected  map[int]bool
-	scopes     []map[string]*varInfo
-	fn         string
-	inLambda   bool
-	captured   map[[2]int]bool
-	trace      *[][2]int // when set, capture records the keys it adds
-	depth      int
+	// A same-class method's declared return type can qualify a chained call
+	// such as factory().generateSecret(...). An overload with a different type
+	// is deliberately left unresolved.
+	methodReturns map[string]map[string]string
+	classPaths    []string
+	collected     map[int]bool
+	scopes        []map[string]*varInfo
+	fn            string
+	inLambda      bool
+	captured      map[[2]int]bool
+	trace         *[][2]int // when set, capture records the keys it adds
+	depth         int
 }
 
 func newExtractor(f observe.File, src []byte, base int) *extractor {
 	return &extractor{
 		f: f, src: src, base: base,
-		li:        walk.NewLineIndex(f.Content),
-		imp:       newImports(),
-		fields:    map[string]map[string]*fieldInfo{},
-		collected: map[int]bool{},
-		captured:  map[[2]int]bool{},
+		li:            walk.NewLineIndex(f.Content),
+		imp:           newImports(),
+		fields:        map[string]map[string]*fieldInfo{},
+		methodReturns: map[string]map[string]string{},
+		collected:     map[int]bool{},
+		captured:      map[[2]int]bool{},
 	}
 }
 
@@ -297,6 +302,18 @@ func (e *extractor) collectMembers(container *node, path string) {
 		switch {
 		case k.kind == "field_declaration" || k.kind == "constant_declaration":
 			e.collectField(k, path)
+		case k.kind == "method_declaration":
+			if nm := k.field("name"); nm != nil {
+				name, typ := e.text(nm), typeBase(e.text(k.field("type")))
+				if e.methodReturns[path] == nil {
+					e.methodReturns[path] = map[string]string{}
+				}
+				if old, seen := e.methodReturns[path][name]; seen && old != typ {
+					e.methodReturns[path][name] = ""
+				} else if !seen {
+					e.methodReturns[path][name] = typ
+				}
+			}
 		case classKinds[k.kind]:
 			if nm := k.field("name"); nm != nil {
 				e.collectClass(k, path+"."+e.text(nm))
@@ -855,6 +872,13 @@ func (e *extractor) callSymbol(obj *node, method string) string {
 		nm := obj.field("name")
 		if nm == nil {
 			return method
+		}
+		// Only a local method (or this.method) has a return type proved by
+		// this class's declaration. Other receivers may dispatch elsewhere.
+		if recv := obj.field("object"); recv == nil || recv.kind == "this" {
+			if typ := e.methodReturns[e.classPath()][e.text(nm)]; typ != "" {
+				return e.imp.qualify(typ) + "." + method
+			}
 		}
 		return e.callSymbol(obj.field("object"), e.text(nm)) + "()." + method
 	case "object_creation_expression":

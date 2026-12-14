@@ -3,6 +3,7 @@ package walk
 import (
 	"bytes"
 	"path"
+	"sort"
 	"strings"
 	"unicode"
 )
@@ -15,6 +16,7 @@ const (
 	KindKey      = "key"      // key, certificate or keystore
 	KindDoc      = "doc"      // documentation and plain text
 	KindOther    = "other"
+	KindAsset    = "asset" // image, font or media file
 )
 
 // Context tags travel with findings; they never exclude a file.
@@ -36,6 +38,10 @@ var langByExt = map[string]string{
 	".cc": "cpp", ".cpp": "cpp", ".cxx": "cpp", ".c++": "cpp", ".hpp": "cpp", ".hh": "cpp", ".hxx": "cpp", ".h++": "cpp", ".ipp": "cpp", ".inl": "cpp",
 	".js": "javascript", ".mjs": "javascript", ".cjs": "javascript", ".jsx": "javascript",
 	".ts": "typescript", ".mts": "typescript", ".cts": "typescript", ".tsx": "typescript",
+	".svelte": "component", ".vue": "component",
+	".ftl": "component", ".hbs": "component", ".handlebars": "component",
+	".ejs": "component", ".erb": "component", ".twig": "component",
+	".liquid": "component", ".njk": "component", ".mustache": "component",
 	".rs": "rust",
 	".cs": "csharp",
 	".fs": "fsharp", ".vb": "vb",
@@ -71,7 +77,7 @@ var langByExt = map[string]string{
 
 var kindByLang = map[string]string{
 	"python": KindSource, "java": KindSource, "go": KindSource, "c": KindSource, "cpp": KindSource,
-	"javascript": KindSource, "typescript": KindSource, "rust": KindSource, "csharp": KindSource,
+	"javascript": KindSource, "typescript": KindSource, "component": KindSource, "rust": KindSource, "csharp": KindSource,
 	"fsharp": KindSource, "vb": KindSource, "kotlin": KindSource, "scala": KindSource, "swift": KindSource,
 	"groovy": KindSource, "ruby": KindSource, "php": KindSource, "perl": KindSource, "lua": KindSource,
 	"dart": KindSource, "elixir": KindSource, "erlang": KindSource, "haskell": KindSource, "clojure": KindSource,
@@ -81,6 +87,19 @@ var kindByLang = map[string]string{
 	"nginx": KindConfig, "apache": KindConfig, "ssh-config": KindConfig, "dockerfile": KindConfig,
 	"markdown": KindDoc, "rst": KindDoc, "asciidoc": KindDoc, "text": KindDoc,
 	"pem": KindKey, "der": KindKey, "pkcs12": KindKey, "jks": KindKey, "pgp": KindKey, "ssh-key": KindKey,
+}
+
+// SourceLanguages returns the classified source languages in stable order.
+// Readers use this list to keep syntax fallback coverage aligned with detection.
+func SourceLanguages() []string {
+	var langs []string
+	for lang, kind := range kindByLang {
+		if kind == KindSource {
+			langs = append(langs, lang)
+		}
+	}
+	sort.Strings(langs)
+	return langs
 }
 
 // manifestByName maps a lower-case base name to the language of that manifest.
@@ -109,6 +128,21 @@ var configByName = map[string]string{
 	"dockerfile": "dockerfile", "sshd_config": "ssh-config", "ssh_config": "ssh-config",
 	"nginx.conf": "nginx", "httpd.conf": "apache", ".htaccess": "apache",
 	".gitignore": "ignore", ".encrypinvignore": "ignore", ".dockerignore": "ignore",
+}
+
+// TemplateSource reports a source file whose last suffix is a template wrapper.
+// The inner extension determines the syntax reader; template directives remain
+// an explicit partial-coverage gap.
+func TemplateSource(rel string) bool {
+	lower := strings.ToLower(path.Base(rel))
+	for _, suffix := range []string{".tpl", ".tmpl", ".j2", ".in"} {
+		if strings.HasSuffix(lower, suffix) {
+			inner := strings.TrimSuffix(lower, suffix)
+			lang := langByExt[path.Ext(inner)]
+			return kindOf(lang, KindOther) == KindSource && lang != ""
+		}
+	}
+	return false
 }
 
 // keyByName lists well-known key file names (the content decides the format).
@@ -146,6 +180,14 @@ func detect(rel string, head []byte) (lang, kind string) {
 	if l, ok := configByName[lower]; ok {
 		return l, kindOf(l, KindConfig)
 	}
+	if strings.HasPrefix(lower, "dockerfile.") || strings.HasSuffix(lower, ".dockerfile") {
+		return "dockerfile", KindConfig
+	}
+	if TemplateSource(rel) {
+		inner := lower[:strings.LastIndexByte(lower, '.')]
+		l := langByExt[path.Ext(inner)]
+		return l, KindSource
+	}
 	if lower == ".env" || strings.HasPrefix(lower, ".env.") {
 		return "env", KindConfig
 	}
@@ -164,6 +206,16 @@ func detect(rel string, head []byte) (lang, kind string) {
 		}
 		return l, kindOf(l, KindOther)
 	}
+	// An unknown filename can still contain executable browser code. Require
+	// markup at the start so a prose document quoting a script is not promoted.
+	trimmed := bytes.TrimSpace(head)
+	if (bytes.HasPrefix(trimmed, []byte("<")) || bytes.HasPrefix(trimmed, []byte("{{"))) &&
+		bytes.Contains(bytes.ToLower(head), []byte("<script")) {
+		return "component", KindSource
+	}
+	if assetExt[ext] {
+		return LangUnknown, KindAsset
+	}
 	// No telling extension: shebang, then a small content sniff.
 	if l := shebangLang(head); l != "" {
 		return l, kindOf(l, KindSource)
@@ -178,6 +230,12 @@ func detect(rel string, head []byte) (lang, kind string) {
 		return "xml", KindConfig
 	}
 	return LangUnknown, KindOther
+}
+
+var assetExt = map[string]bool{
+	".svg": true, ".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".webp": true, ".bmp": true, ".ico": true,
+	".tif": true, ".tiff": true, ".avif": true, ".woff": true, ".woff2": true, ".ttf": true, ".otf": true, ".eot": true,
+	".mp3": true, ".mp4": true, ".wav": true, ".ogg": true, ".webm": true,
 }
 
 func kindOf(lang, def string) string {
@@ -269,6 +327,7 @@ var vendoredDirs = map[string]bool{
 
 var testDirs = map[string]bool{
 	"test": true, "tests": true, "__tests__": true, "spec": true, "specs": true, "testdata": true, "e2e": true,
+	"test-framework": true, "test_framework": true,
 }
 
 // ContextOf tags a repo-relative slash path as vendored, test or normal.

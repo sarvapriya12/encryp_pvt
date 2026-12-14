@@ -293,8 +293,13 @@ func TestScanengEvidenceByLanguage(t *testing.T) {
 	kb := scanengKB(t, scanengBind("conf-proto", "config", "nginx", "ssl_protocols", "key-agree", scanengFrom(0, "protocol"), ""))
 	f := scanengOne(t, scanengMatch(t, kb, scan.MatchOptions{}, "normal",
 		observe.Observation{Kind: observe.KindConfigKey, Lang: "config", File: "n.conf", Line: 2, Symbol: "nginx.ssl_protocols", Value: "TLSv1"}))
+	if f.Evidence != "called" {
+		t.Fatalf("a setting in a config file is in use: %+v", f)
+	}
+	f = scanengOne(t, scanengMatch(t, kb, scan.MatchOptions{}, "normal",
+		observe.Observation{Kind: observe.KindConfigKey, Lang: "config", File: "n.conf.example", Line: 2, Symbol: "nginx.ssl_protocols", Value: "TLSv1"}))
 	if f.Evidence != "mentioned" {
-		t.Fatalf("a config file setting is only mentioned: %+v", f)
+		t.Fatalf("a sample file only mentions a setting: %+v", f)
 	}
 }
 

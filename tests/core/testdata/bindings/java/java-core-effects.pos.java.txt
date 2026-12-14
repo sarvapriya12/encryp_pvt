@@ -1,0 +1,16 @@
+import java.security.SecureRandom;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.Cipher;
+import java.security.Key;
+import javax.crypto.spec.PBEKeySpec;
+import org.bouncycastle.crypto.agreement.kdf.ConcatenationKDFGenerator;
+
+class CoreEffects {
+    void derive(SecretKeyFactory factory, PBEKeySpec spec, SecureRandom random, ConcatenationKDFGenerator concat, Cipher cipher, Key key, byte[] salt) throws Exception {
+        factory.generateSecret(spec);
+        random.nextBytes(salt);
+        concat.generateBytes(salt, 0, salt.length);
+        cipher.init(Cipher.ENCRYPT_MODE, key);
+        cipher.doFinal(salt);
+    }
+}

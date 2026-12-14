@@ -57,6 +57,13 @@ func CBOM(w io.Writer, kb *knowledge.KB, doc finding.Document, version string) e
 	if version != "" {
 		tool["version"] = version
 	}
+	metadataProps := []m{{"name": "encryp-inv:signalsNotListed", "value": fmt.Sprint(signals)}}
+	for _, gap := range doc.Coverage {
+		metadataProps = append(metadataProps, m{"name": "encryp-inv:coverageGap", "value": gap.File + ": " + gap.Reason})
+	}
+	for _, lead := range doc.Leads {
+		metadataProps = append(metadataProps, m{"name": "encryp-inv:dependencyLead", "value": fmt.Sprintf("%s:%d %s", lead.File, lead.Line, lead.Detail)})
+	}
 	return encode(w, m{
 		"$schema":     "http://cyclonedx.org/schema/bom-1.7.schema.json",
 		"bomFormat":   "CycloneDX",
@@ -64,7 +71,7 @@ func CBOM(w io.Writer, kb *knowledge.KB, doc finding.Document, version string) e
 		"version":     1,
 		"metadata": m{
 			"tools":      m{"components": []m{tool}},
-			"properties": []m{{"name": "encryp-inv:signalsNotListed", "value": fmt.Sprint(signals)}},
+			"properties": metadataProps,
 		},
 		"components": components,
 	})
@@ -74,16 +81,22 @@ func component(kb *knowledge.KB, a *asset) m {
 	f := a.first
 	var props []m
 	prop := func(name string, values []string) {
+		values = slices.DeleteFunc(values, func(v string) bool { return v == "" })
 		slices.Sort(values)
 		values = slices.Compact(values)
 		if len(values) > 0 {
 			props = append(props, m{"name": "encryp-inv:" + name, "value": strings.Join(values, "; ")})
 		}
 	}
-	var flags, evidence, severities, advice, details []string
+	var flags, evidence, severities, advice, details, triage, triageReasons, severityReasons, kinds, traceStatuses []string
 	occurrences := []m{}
 	for _, x := range a.all {
 		flags = append(flags, x.Flags...)
+		triage = append(triage, x.Triage)
+		triageReasons = append(triageReasons, x.TriageReason)
+		severityReasons = append(severityReasons, x.SeverityReason)
+		kinds = append(kinds, x.Kind)
+		traceStatuses = append(traceStatuses, x.TraceStatus)
 		if x.Evidence != "" {
 			evidence = append(evidence, x.Evidence)
 		}
@@ -116,6 +129,11 @@ func component(kb *knowledge.KB, a *asset) m {
 	prop("severity", severities)
 	prop("advice", advice)
 	prop("detail", details)
+	prop("kind", kinds)
+	prop("triage", triage)
+	prop("triage-reason", triageReasons)
+	prop("severity-reason", severityReasons)
+	prop("trace-status", traceStatuses)
 
 	c := m{"name": Describe(f), "evidence": m{"occurrences": occurrences}, "properties": props}
 	// A named library is a dependency, not an algorithm in use.

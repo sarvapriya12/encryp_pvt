@@ -11,6 +11,28 @@ encryp-inv scan ../service --stats
 
 The text report is a table of findings followed by an **ADVICE** list, most urgent first.
 
+Use `--show-trace` to print each finding's bounded source path. JSON includes
+`trace` and `trace_status` without this flag. `anchor-only` means the scanner
+recognized a use but did not establish a value path; `supporting` shows one
+source-located path; `representative` means alternatives exist; `truncated`
+means the path exceeded the 32-step output limit. Paths do not include literal
+values. They show supporting evidence rather than every feasible execution.
+
+`coverage_files` in JSON lists every file visited by the walker. A `read`
+status means its reader completed, not that every cryptographic operation was
+recognized. `partial` and `skipped` files also appear in `coverage_gaps`.
+Text shows gap counts by reason; use `--show-coverage` to list every gap.
+Source languages without a dedicated parser use a conservative qualified-call
+reader and appear as `partial: lexical-calls-only`; it does not resolve arguments
+or all syntax. Browser templates are `partial: embedded-script-only`, and source
+files wrapped in a template suffix are `partial: template-syntax-only`.
+HCL files are `partial: hcl-structure-limited`: simple resource headers and
+assignments are observed, but nested expressions and dynamic values are not
+fully interpreted.
+The default scan has no file size cap; `--max-size BYTES` sets an optional cap.
+Large files are still read into memory by the readers, so their memory cost is
+not bounded by a streaming parser.
+
 ### Reading a finding
 
 | Field | Meaning |
@@ -36,6 +58,10 @@ encryp-inv scan --format cbom   --output cbom.cdx.json   # CycloneDX 1.7
 encryp-inv scan --fail-on weak       # exit 1 on weak or deprecated use
 encryp-inv scan --fail-on quantum    # also on quantum-vulnerable use
 ```
+
+- Applied configuration settings gate `--fail-on`.
+- Ambiguous findings gate `--fail-on` only on flags shared by all candidates.
+- `possible-*` flags never gate `--fail-on`.
 
 Exit codes: 0 ok, 1 findings, 2 usage error, 3 runtime error, 130 interrupted.
 

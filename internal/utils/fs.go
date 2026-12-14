@@ -32,8 +32,8 @@ func IsBinary(content []byte) bool {
 	return bytes.IndexByte(content, 0) >= 0
 }
 
-// ReadCapped reads a regular file of at most max bytes. A larger file returns
-// (nil, true, nil): the caller counts it as skipped instead of failing.
+// ReadCapped reads a regular file of at most max bytes. A negative max means
+// no size limit. A larger file returns (nil, true, nil).
 func ReadCapped(path string, max int64) (content []byte, tooLarge bool, err error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -47,9 +47,13 @@ func ReadCapped(path string, max int64) (content []byte, tooLarge bool, err erro
 	if !info.Mode().IsRegular() {
 		return nil, false, fmt.Errorf("%s is not a regular file", path)
 	}
-	if info.Size() > max {
+	if max >= 0 && info.Size() > max {
 		return nil, true, nil
 	}
-	content, err = io.ReadAll(io.LimitReader(f, max))
+	if max < 0 {
+		content, err = io.ReadAll(f)
+	} else {
+		content, err = io.ReadAll(io.LimitReader(f, max))
+	}
 	return content, false, err
 }

@@ -173,6 +173,7 @@ func (p *parser) parseCompound() []*stmt {
 		p.i++
 	}
 	kw := p.cur().text
+	st.keyword = kw
 	ok := p.try(func() {
 		switch kw {
 		case "if", "elif", "while":

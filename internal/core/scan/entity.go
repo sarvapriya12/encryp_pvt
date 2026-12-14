@@ -1,6 +1,7 @@
 package scan
 
 import (
+	"slices"
 	"sort"
 	"strings"
 
@@ -302,4 +303,53 @@ func (ix *Index) toFinding(c comp) finding.Finding {
 		Flags:      ix.flagsOf(c),
 	}
 	return f
+}
+
+// commonFlags are the flags every candidate has: whatever the runtime picks,
+// they hold.
+func commonFlags(sets [][]string) []string {
+	if len(sets) == 0 {
+		return nil
+	}
+	var out []string
+	for _, f := range sets[0] {
+		all := true
+		for _, s := range sets[1:] {
+			all = all && slices.Contains(s, f)
+		}
+		if all {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+// possibleFlags describes an allowlist. The algorithm used is not known, so a
+// fact of any permitted algorithm is only possible and has its own flag, which
+// does not count for --fail-on.
+func (ix *Index) possibleFlags(allowed []string) []string {
+	var out []string
+	add := func(f string) {
+		if !slices.Contains(out, f) {
+			out = append(out, f)
+		}
+	}
+	for _, id := range allowed {
+		e, ok := ix.kb.Entity(id)
+		if !ok {
+			continue
+		}
+		for _, c := range ix.expand(e, "sign") {
+			for _, f := range ix.flagsOf(c) {
+				switch f {
+				case "quantum-vulnerable":
+					add("possible-quantum-vulnerable")
+				case "weak", "deprecated":
+					add("possible-weak")
+				}
+			}
+		}
+	}
+	sort.Strings(out)
+	return out
 }

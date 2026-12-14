@@ -25,7 +25,7 @@ func TestScanEvidenceFlags(t *testing.T) {
 	evidence := filepath.Join("..", "..", "testdata", "evidence")
 	sources := filepath.Join(evidence, "sources")
 	code, out, errOut := verifyRun(t, "scan", sources, "--format", "json", "--evidence-dir", filepath.Join(evidence, "valid"))
-	if code != 0 || !strings.Contains(errOut, "evidence:") || !strings.Contains(out, "findings/v0") {
+	if code != 0 || !strings.Contains(errOut, "evidence:") || !strings.Contains(out, "findings/v1") {
 		t.Fatalf("valid evidence: code %d\nstdout %s\nstderr %s", code, out, errOut)
 	}
 	code, out, errOut = verifyRun(t, "scan", sources, "--format", "json", "--evidence-dir", filepath.Join(evidence, "rejected"))

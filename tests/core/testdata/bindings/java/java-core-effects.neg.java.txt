@@ -1,0 +1,9 @@
+class CoreEffectsLookalike {
+    void process(Lookalike factory, Lookalike random, byte[] salt) {
+        factory.generateSecret(salt);
+        random.nextBytes(salt);
+        factory.generateBytes(salt, 0, salt.length);
+        random.doFinal(salt);
+        random.init(1, salt);
+    }
+}

@@ -83,6 +83,16 @@ func (fc *fileCtx) value(i int, a observe.Arg) argVal {
 			v.prov = a.Provenance
 		case a.Kind == observe.ArgIdentifier:
 			v.names = fc.qualified(a.Value)
+			// Python's hmac digestmod accepts a hashlib constructor object.
+			// Only a verified import binding supplies the short hash name;
+			// an unrelated module's sha256 attribute proves nothing.
+			if fc.lang == "python" {
+				for _, name := range append([]string(nil), v.names...) {
+					if strings.HasPrefix(name, "hashlib.") && !strings.Contains(strings.TrimPrefix(name, "hashlib."), ".") {
+						v.names = append(v.names, strings.TrimPrefix(name, "hashlib."))
+					}
+				}
+			}
 		default:
 			v.nested = fc.nestedCalls(i, a.Value)
 		}
@@ -99,6 +109,13 @@ func (fc *fileCtx) value(i int, a observe.Arg) argVal {
 func (fc *fileCtx) qualified(text string) []string {
 	dot := strings.IndexByte(text, '.')
 	if dot <= 0 {
+		// A bare name can still be an explicitly imported object, such as
+		// `from hashlib import sha256 as digest`.
+		for _, imp := range fc.imports {
+			if importLocalName(imp) == text && strings.Contains(imp.Symbol, ".") {
+				return []string{imp.Symbol}
+			}
+		}
 		return nil
 	}
 	head, rest := text[:dot], text[dot:]

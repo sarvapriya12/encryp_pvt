@@ -1,0 +1,8 @@
+#!/bin/sh
+openssl dgst -sha256 input.txt
+vault write -format=json ssh/verify otp="$OTP"
+echo "vault write ssh/verify otp=not-a-command"
+binpath=${VAULT_INSTALL_DIR}/vault
+otp_output=$("$binpath" write -format=json ssh/verify otp="$OTP")
+otp_cred=$("$binpath" write -format=json "ssh/creds/$ROLE_NAME" ip="$IP")
+vault write ssh/verify-extra otp=not-an-endpoint

@@ -35,6 +35,10 @@ type RepoOptions struct {
 	Config func() ConfigSource
 	// Declared are the wrappers the user declared.
 	Declared []DeclaredWrapper
+	// GoModules maps each go.mod directory (repo-relative slash path, "" for
+	// root) to its module path. When non-empty, Go package matching requires a
+	// matching module prefix instead of falling back to directory suffixes.
+	GoModules map[string]string
 }
 
 // Repo is the merged first-pass knowledge about a repository. It is read-only
@@ -92,6 +96,7 @@ type Note struct {
 // Rule ids of the notes.
 const (
 	RuleAmbiguousCallee = "resolve-ambiguous-callee"
+	RuleWrapperDepth    = "resolve-wrapper-depth"
 )
 
 func nameKey(lang, name string) string { return lang + "\x00" + name }
@@ -119,6 +124,7 @@ func NewRepo(sums []*FileSummary, opts RepoOptions) *Repo {
 			r.consts[nameKey(s.Lang, lastSegment(c.Name))] = append(r.consts[nameKey(s.Lang, lastSegment(c.Name))], c)
 		}
 	}
+	r.expandWrappers()
 	for _, s := range sums {
 		if s == nil {
 			continue
@@ -207,6 +213,31 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 	var out []*Def
 	switch lang {
 	case "python", "java":
+		if lang == "python" && strings.HasPrefix(sym, ".") {
+			n := 0
+			for n < len(sym) && sym[n] == '.' {
+				n++
+			}
+			rest := sym[n:]
+			if rest == "" {
+				return nil
+			}
+			dir := path.Dir(file)
+			var parts []string
+			if dir != "." {
+				parts = strings.Split(dir, "/")
+			}
+			if n-1 > len(parts) {
+				return nil
+			}
+			target := join(strings.Join(parts[:len(parts)-(n-1)], "."), rest)
+			for _, d := range r.defsByName[nameKey(lang, lastSegment(sym))] {
+				if d.q == target {
+					out = append(out, d)
+				}
+			}
+			break
+		}
 		bare := !strings.Contains(sym, ".")
 		recv := ""
 		name := sym
@@ -247,10 +278,103 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 			}
 		} else {
 			pkg, name := sym[:i], sym[i+1:]
-			for _, d := range r.defsByName[nameKey(lang, name)] {
-				if !d.Method && d.dir != "" && (pkg == d.dir || strings.HasSuffix(pkg, "/"+d.dir)) {
+			if len(r.opts.GoModules) > 0 {
+				bestDir, bestMod := "", ""
+				for modDir, m := range r.opts.GoModules {
+					if m == "" {
+						continue
+					}
+					if pkg == m || strings.HasPrefix(pkg, m+"/") {
+						if len(m) > len(bestMod) || (len(m) == len(bestMod) && modDir < bestDir) {
+							bestMod = m
+							bestDir = modDir
+						}
+					}
+				}
+				if bestMod != "" {
+					if bestDir == "." {
+						bestDir = ""
+					}
+					sub := strings.TrimPrefix(strings.TrimPrefix(pkg, bestMod), "/")
+					wantDir := path.Join(bestDir, sub)
+					for _, d := range r.defsByName[nameKey(lang, name)] {
+						if !d.Method && d.dir == wantDir {
+							out = append(out, d)
+						}
+					}
+				}
+			} else {
+				for _, d := range r.defsByName[nameKey(lang, name)] {
+					if !d.Method && d.dir != "" && (pkg == d.dir || strings.HasSuffix(pkg, "/"+d.dir)) {
+						out = append(out, d)
+					}
+				}
+			}
+		}
+	case "javascript", "typescript":
+		if !strings.Contains(sym, ".") {
+			for _, d := range r.defsByFile[file] {
+				if (d.Lang == "javascript" || d.Lang == "typescript") && d.Name == sym {
 					out = append(out, d)
 				}
+			}
+			break
+		}
+		i := strings.LastIndexByte(sym, '.')
+		mod, name := sym[:i], sym[i+1:]
+		if name == "" || (!strings.HasPrefix(mod, "./") && !strings.HasPrefix(mod, "../")) {
+			break
+		}
+		base := path.Join(path.Dir(file), mod)
+		exts := []string{".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"}
+		cands := make([]string, 0, 1+2*len(exts))
+		cands = append(cands, base)
+		for _, ext := range exts {
+			cands = append(cands, base+ext)
+		}
+		for _, ext := range exts {
+			cands = append(cands, base+"/index"+ext)
+		}
+		seenFile := map[string]bool{}
+		for _, p := range cands {
+			if seenFile[p] {
+				continue
+			}
+			seenFile[p] = true
+			for _, d := range r.defsByFile[p] {
+				if (d.Lang == "javascript" || d.Lang == "typescript") && d.Name == name {
+					out = append(out, d)
+				}
+			}
+		}
+	case "c", "cpp":
+		if strings.ContainsAny(sym, ".:") {
+			break
+		}
+		for _, d := range r.defsByFile[file] {
+			if d.Lang == lang && d.Name == sym {
+				out = append(out, d)
+			}
+		}
+		if len(out) > 0 {
+			break
+		}
+		var ext []*Def
+		for _, d := range r.defsByName[nameKey(lang, sym)] {
+			if !d.Static {
+				ext = append(ext, d)
+			}
+		}
+		if len(ext) == 1 {
+			out = ext
+		}
+	case "csharp", "rust":
+		if strings.ContainsAny(sym, ".:") {
+			break
+		}
+		for _, d := range r.defsByFile[file] {
+			if d.Lang == lang && d.Name == sym {
+				out = append(out, d)
 			}
 		}
 	}
@@ -376,6 +500,14 @@ func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note
 				f.loneAt[k] = fmt.Sprintf("%s is a wrapper (its parameter flows into %s) and no call to it was found in the repository", d.label(), s.Obs.Symbol)
 			}
 		}
+		if d.callSites > 0 {
+			for _, c := range d.Calls {
+				targets := r.match(d.Lang, d.File, c.Symbol, c.Class)
+				if len(targets) == 1 && targets[0] != d && targets[0].IsWrapper() {
+					f.foldedAt[[2]int{c.Line, c.Col}] = true
+				}
+			}
+		}
 	}
 	out := make([]observe.Observation, 0, len(obs))
 	changed := false
@@ -384,7 +516,7 @@ func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note
 			out = append(out, o)
 			continue
 		}
-		if f.foldedAt[[2]int{o.Line, o.Col}] && f.isSink(o) {
+		if f.foldedAt[[2]int{o.Line, o.Col}] {
 			changed = true
 			continue // replaced by the findings of its wrapper's call sites
 		}

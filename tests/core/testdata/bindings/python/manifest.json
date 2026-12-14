@@ -170,7 +170,9 @@
       },
       "negative": {
         "file": "py-hmac.neg.py.txt",
-        "hits": [],
+        "hits": [
+          "python-hmac-compare-digest="
+        ],
         "forbid_entities": [
           "HMAC"
         ]
@@ -1522,6 +1524,98 @@
         "forbid_entities": [
           "Argon2id"
         ]
+      }
+    },
+    {
+      "id": "py-protocol-operations",
+      "title": "JWT, TOTP and SSH security operations with unresolved algorithms",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "python-pyjwt-decode-control",
+        "python-pyotp-totp-constructor",
+        "python-asyncssh-generate-private-key",
+        "python-asyncssh-connect",
+        "python-asyncssh-host-key"
+      ],
+      "positive": {
+        "file": "py-protocol-operations.pos.py.txt",
+        "hits": [
+          "python-pyjwt-decode-control=",
+          "python-pyotp-totp-constructor=",
+          "python-asyncssh-generate-private-key=Ed25519",
+          "python-asyncssh-connect=",
+          "python-asyncssh-host-key="
+        ]
+      },
+      "negative": {
+        "file": "py-protocol-operations.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-uuid4",
+      "title": "Python UUIDv4 generation",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": ["python-uuid-uuid4"],
+      "positive": {"file": "py-uuid4.pos.py.txt", "hits": ["python-uuid-uuid4=UUIDv4"]},
+      "negative": {"file": "py-uuid4.neg.py.txt", "hits": [], "forbid_entities": []}
+    },
+    {
+      "id": "py-receiver-operations",
+      "title": "Fernet and TOTP receiver methods and TOTP secret generation",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "python-fernet-encrypt-use", "python-fernet-decrypt-use",
+        "python-aesgcm-encrypt-use", "python-aesgcm-decrypt-use",
+        "python-pyotp-totp-verify", "python-pyotp-totp-at",
+        "python-pyotp-totp-provisioning-uri", "python-pyotp-random-base32"
+      ],
+      "positive": {
+        "file": "py-receiver-operations.pos.py.txt",
+        "hits": [
+          "python-cryptography-fernet-Fernet=Fernet",
+          "python-fernet-encrypt-use=Fernet",
+          "python-fernet-decrypt-use=Fernet",
+          "python-cryptography-hazmat-primitives-ciphers-aead-AESGCM=AES-GCM",
+          "python-aesgcm-encrypt-use=AES-GCM",
+          "python-aesgcm-decrypt-use=AES-GCM",
+          "python-pyotp-totp-constructor=",
+          "python-pyotp-totp-verify=",
+          "python-pyotp-totp-at=",
+          "python-pyotp-totp-provisioning-uri=",
+          "python-pyotp-random-base32="
+        ]
+      },
+      "negative": {
+        "file": "py-receiver-operations.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
+      }
+    },
+    {
+      "id": "py-unknown-key-and-compare",
+      "title": "hmac.compare_digest and load_pem_public_key (unknown algorithm)",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "python-hmac-compare-digest",
+        "python-cryptography-hazmat-primitives-serialization-load-pem-public-key"
+      ],
+      "positive": {
+        "file": "py-unknown-key-and-compare.pos.py.txt",
+        "hits": [
+          "python-cryptography-hazmat-primitives-serialization-load-pem-public-key=",
+          "python-hmac-compare-digest="
+        ]
+      },
+      "negative": {
+        "file": "py-unknown-key-and-compare.neg.py.txt",
+        "hits": [],
+        "forbid_entities": []
       }
     }
   ]

@@ -178,11 +178,25 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 		}
 		r := m{
 			"ruleId": f.Rule, "ruleIndex": index[f.Rule], "level": level,
-			"message": m{"text": message(f)},
+			"message":    m{"text": message(f)},
+			"properties": m{"encryp-inv:kind": f.Kind, "encryp-inv:triage": f.Triage, "encryp-inv:triageReason": f.TriageReason, "encryp-inv:severityReason": f.SeverityReason},
 			"locations": []m{{"physicalLocation": m{
 				"artifactLocation": m{"uri": (&url.URL{Path: f.File}).String()},
 				"region":           region,
 			}}},
+		}
+		if f.TraceStatus != "" {
+			r["properties"].(m)["encryp-inv:traceStatus"] = f.TraceStatus
+		}
+		if len(f.Trace) > 1 {
+			locations := make([]m, 0, len(f.Trace))
+			for _, step := range f.Trace {
+				locations = append(locations, m{"location": m{
+					"physicalLocation": m{"artifactLocation": m{"uri": (&url.URL{Path: step.File}).String()}, "region": m{"startLine": step.Line}},
+					"message":          m{"text": strings.TrimSpace(step.Kind + " " + step.Symbol)},
+				}})
+			}
+			r["codeFlows"] = []m{{"threadFlows": []m{{"locations": locations}}}}
 		}
 		if f.Fingerprint != "" {
 			r["partialFingerprints"] = m{"encrypInv/v0": f.Fingerprint}
@@ -201,9 +215,9 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 	if version != "" {
 		driver["version"] = version
 	}
-	run := m{"tool": m{"driver": driver}, "results": results}
+	run := m{"tool": m{"driver": driver}, "results": results, "properties": m{"encryp-inv:coverageGaps": doc.Coverage, "encryp-inv:dependencyLeads": doc.Leads}}
 	if dropped > 0 {
-		run["properties"] = m{"encryp-inv:resultsDropped": dropped}
+		run["properties"].(m)["encryp-inv:resultsDropped"] = dropped
 	}
 	return dropped, encode(w, m{
 		"$schema": "https://json.schemastore.org/sarif-2.1.0.json",

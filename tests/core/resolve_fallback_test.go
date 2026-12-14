@@ -15,22 +15,20 @@ func TestResolveLibraryFallbackNominatesNeverClaims(t *testing.T) {
 	if r.code != 0 && r.code != 1 {
 		t.Fatalf("exit %d: %s", r.code, r.err)
 	}
-	if !strings.Contains(r.stdout, "library-imported-unclassified") {
-		t.Fatalf("no fallback finding for a file that imports a library and classifies no call:\n%s", r.stdout)
+	if !strings.Contains(r.stdout, `"leads"`) || !strings.Contains(r.stdout, "imports cryptography.hazmat.primitives.ciphers") {
+		t.Fatalf("no dependency lead for the unclassified import:\n%s", r.stdout)
 	}
 	fs, _ := suppressFindings(t, dir)
 	_ = fs
 	off := suppressRun(t, dir, "--format", "json", "--no-signals", "--no-libraries")
-	if strings.Contains(off.stdout, "library-imported-unclassified") {
-		t.Errorf("--no-libraries must turn the fallback off")
+	if strings.Contains(off.stdout, `"leads"`) {
+		t.Errorf("--no-libraries must turn dependency leads off")
 	}
-	// a file that already has an algorithm finding gets no fallback finding
-	if strings.Count(r.stdout, "library-imported-unclassified") != 1 {
-		t.Errorf("want exactly one fallback finding (a.py), got:\n%s", r.stdout)
+	// A file with an algorithm finding needs no dependency lead.
+	if strings.Count(r.stdout, "imports cryptography.hazmat.primitives.ciphers") != 1 {
+		t.Errorf("want exactly one dependency lead (a.py), got:\n%s", r.stdout)
 	}
-	for _, want := range []string{`"status": "unknown"`, `"evidence": "mentioned"`} {
-		if !strings.Contains(r.stdout, want) {
-			t.Errorf("fallback finding should be unknown and merely mentioned: missing %s", want)
-		}
+	if strings.Contains(r.stdout, "library-imported-unclassified") {
+		t.Error("import lead counted as an operation")
 	}
 }

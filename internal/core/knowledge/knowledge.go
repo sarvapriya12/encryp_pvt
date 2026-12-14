@@ -21,8 +21,10 @@ const DateLayout = "2006-01-02"
 
 // Roles a primitive can play in a use. Replacement advice depends on the role.
 var Roles = map[string]bool{
-	"encrypt": true, "sign": true, "key-agree": true, "hash": true,
+	"encrypt": true, "decrypt": true, "sign": true, "key-agree": true, "hash": true,
 	"mac": true, "kdf": true, "rng": true,
+	"verify":  true, // algorithm-unknown authentication checks
+	"unknown": true, // a protocol call may have several operation kinds
 }
 
 // Quantum status values.
@@ -163,6 +165,7 @@ type KB struct {
 	signals       []Signal
 	fixedForms    []FixedForm
 	constructions []Construction
+	namespaces    []Namespace
 	files         []string // data files that were loaded, sorted
 }
 

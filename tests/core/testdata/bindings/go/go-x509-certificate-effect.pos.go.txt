@@ -1,0 +1,11 @@
+package sample
+
+import (
+    "crypto/x509"
+    "crypto/tls"
+)
+
+func issue(template *x509.Certificate, signer any) {
+    x509.CreateCertificate(nil, template, template, nil, signer)
+    tls.X509KeyPair(nil, nil)
+}

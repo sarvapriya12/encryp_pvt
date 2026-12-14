@@ -60,6 +60,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			}
 		}
 	}
+	s.Definitions(cfamily.FirstIdent)
 	s.Assignments()
 	if err := s.Calls(ctx, skip); err != nil {
 		return nil, err

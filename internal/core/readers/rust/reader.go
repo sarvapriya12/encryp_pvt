@@ -87,7 +87,9 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 				}
 				if eq < len(ts) && ts[eq].Text == "=" {
 					end := cfamily.ValueEnd(ts, eq+1)
-					s.Define(ts[nameAt].Text, ts[eq+1:end], nameAt)
+					if !s.Define(ts[nameAt].Text, ts[eq+1:end], nameAt) {
+						s.DefinePath(ts[nameAt].Text, ts[eq+1:end], nameAt)
+					}
 				}
 			}
 		}
@@ -98,6 +100,8 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			}
 		}
 	}
+	s.Definitions(cfamily.FirstIdent)
+	s.Assignments()
 	if err := s.Calls(ctx, nil); err != nil {
 		return nil, err
 	}

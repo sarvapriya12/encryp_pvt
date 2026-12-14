@@ -1,0 +1,1326 @@
+{
+  "schema_version": 1,
+  "namespaces": [
+    {
+      "id": "go-crypto-aes",
+      "language": "go",
+      "prefix": "crypto/aes",
+      "sources": [
+        {
+          "title": "Go crypto/aes",
+          "url": "https://pkg.go.dev/crypto/aes",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/aes\"\nfunc f() { _ = aes.KeySizeError(5) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/aes\"\nfunc f(k []byte) { _, _ = aes.NewCipher(k) }",
+            "expect": "none"
+          },
+          {
+            "code": "func f() { _ = aes.KeySizeError(5) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-cipher",
+      "language": "go",
+      "prefix": "crypto/cipher",
+      "sources": [
+        {
+          "title": "Go crypto/cipher",
+          "url": "https://pkg.go.dev/crypto/cipher",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/cipher\"\nfunc f() { _ = cipher.StreamReader{} }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/cipher\"\nfunc f(b cipher.Block) { _, _ = cipher.NewGCM(b) }",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "crypto/cipher.AEAD.NonceSize"
+      ]
+    },
+    {
+      "id": "go-crypto-des",
+      "language": "go",
+      "prefix": "crypto/des",
+      "sources": [
+        {
+          "title": "Go crypto/des",
+          "url": "https://pkg.go.dev/crypto/des",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/des\"\nfunc f() { _ = des.KeySizeError(5) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/des\"\nfunc f(k []byte) { _, _ = des.NewCipher(k) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-dsa",
+      "language": "go",
+      "prefix": "crypto/dsa",
+      "sources": [
+        {
+          "title": "Go crypto/dsa",
+          "url": "https://pkg.go.dev/crypto/dsa",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/dsa\"\nfunc f() { _ = dsa.Parameters{} }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/dsa\"\nfunc f(p *dsa.PrivateKey) { _ = dsa.GenerateKey(p, nil) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-ecdh",
+      "language": "go",
+      "prefix": "crypto/ecdh",
+      "sources": [
+        {
+          "title": "Go crypto/ecdh",
+          "url": "https://pkg.go.dev/crypto/ecdh",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/ecdh\"\nfunc f() { _ = ecdh.PrivateKey{} }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/ecdh\"\nfunc f() { _ = ecdh.P256() }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-ecdsa",
+      "language": "go",
+      "prefix": "crypto/ecdsa",
+      "inert": [
+        "crypto/ecdsa.PublicKey",
+        "crypto/ecdsa.PublicKey.Equal"
+      ],
+      "sources": [
+        {
+          "title": "Go crypto/ecdsa",
+          "url": "https://pkg.go.dev/crypto/ecdsa",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/ecdsa\"\nfunc f(d []byte) { _, _ = ecdsa.ParseRawPrivateKey(nil, d) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/ecdsa\"\nfunc f(a, b ecdsa.PublicKey) { _ = ecdsa.PublicKey.Equal(a, b) }",
+            "expect": "none"
+          },
+          {
+            "code": "import \"crypto/ecdsa\"\nfunc f() { _, _ = ecdsa.GenerateKey(nil, nil) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-ed25519",
+      "language": "go",
+      "prefix": "crypto/ed25519",
+      "sources": [
+        {
+          "title": "Go crypto/ed25519",
+          "url": "https://pkg.go.dev/crypto/ed25519",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/ed25519\"\nfunc f() { _ = ed25519.Options{} }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/ed25519\"\nfunc f() { _, _, _ = ed25519.GenerateKey(nil) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-elliptic",
+      "language": "go",
+      "prefix": "crypto/elliptic",
+      "sources": [
+        {
+          "title": "Go crypto/elliptic",
+          "url": "https://pkg.go.dev/crypto/elliptic",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/elliptic\"\nfunc f(c elliptic.Curve) { _ = elliptic.Marshal(c, nil, nil) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/elliptic\"\nfunc f() { _ = elliptic.P256() }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-fips140",
+      "language": "go",
+      "prefix": "crypto/fips140",
+      "sources": [
+        {
+          "title": "Go crypto/fips140",
+          "url": "https://pkg.go.dev/crypto/fips140",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/fips140\"\nfunc f() { _ = fips140.Enabled() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "func f() { _ = fips140.Enabled() }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-hkdf",
+      "language": "go",
+      "prefix": "crypto/hkdf",
+      "sources": [
+        {
+          "title": "Go crypto/hkdf",
+          "url": "https://pkg.go.dev/crypto/hkdf",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/hkdf\"\nfunc f() { _ = hkdf.Custom() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/hkdf\"\nfunc f(s, salt []byte) { _, _ = hkdf.Extract(nil, s, salt) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-hmac",
+      "language": "go",
+      "prefix": "crypto/hmac",
+      "sources": [
+        {
+          "title": "Go crypto/hmac",
+          "url": "https://pkg.go.dev/crypto/hmac",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/hmac\"\nfunc f(a, b []byte) { _ = hmac.Equal(a, b) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/hmac\"\nfunc f(k []byte) { _ = hmac.New(nil, k) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-hpke",
+      "language": "go",
+      "prefix": "crypto/hpke",
+      "sources": [
+        {
+          "title": "Go crypto/hpke",
+          "url": "https://pkg.go.dev/crypto/hpke",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/hpke\"\nfunc f() { _, _ = hpke.Seal(nil, nil, nil, nil, nil) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "func f() { _, _ = hpke.Seal(nil, nil, nil, nil, nil) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-md5",
+      "language": "go",
+      "prefix": "crypto/md5",
+      "sources": [
+        {
+          "title": "Go crypto/md5",
+          "url": "https://pkg.go.dev/crypto/md5",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/md5\"\nfunc f() { _ = md5.Custom() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/md5\"\nfunc f(d []byte) { _ = md5.Sum(d) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-mlkem",
+      "language": "go",
+      "prefix": "crypto/mlkem",
+      "sources": [
+        {
+          "title": "Go crypto/mlkem",
+          "url": "https://pkg.go.dev/crypto/mlkem",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/mlkem\"\nfunc f() { _ = mlkem.DecapsulationKey768{} }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/mlkem\"\nfunc f() { _, _ = mlkem.GenerateKey768() }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-pbkdf2",
+      "language": "go",
+      "prefix": "crypto/pbkdf2",
+      "sources": [
+        {
+          "title": "Go crypto/pbkdf2",
+          "url": "https://pkg.go.dev/crypto/pbkdf2",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/pbkdf2\"\nfunc f() { _ = pbkdf2.Custom() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/pbkdf2\"\nfunc f(s []byte) { _, _ = pbkdf2.Key(nil, \"pw\", s, 1000, 32) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-rand",
+      "language": "go",
+      "prefix": "crypto/rand",
+      "sources": [
+        {
+          "title": "Go crypto/rand",
+          "url": "https://pkg.go.dev/crypto/rand",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/rand\"\nfunc f() { _ = rand.Custom() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/rand\"\nfunc f(b []byte) { _, _ = rand.Read(b) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-rc4",
+      "language": "go",
+      "prefix": "crypto/rc4",
+      "sources": [
+        {
+          "title": "Go crypto/rc4",
+          "url": "https://pkg.go.dev/crypto/rc4",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/rc4\"\nfunc f() { _ = rc4.KeySizeError(4) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/rc4\"\nfunc f(k []byte) { _, _ = rc4.NewCipher(k) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-rsa",
+      "language": "go",
+      "prefix": "crypto/rsa",
+      "sources": [
+        {
+          "title": "Go crypto/rsa",
+          "url": "https://pkg.go.dev/crypto/rsa",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/rsa\"\nfunc f() { _ = rsa.PSSOptions{} }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/rsa\"\nfunc f() { _, _ = rsa.GenerateKey(nil, 2048) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-sha1",
+      "language": "go",
+      "prefix": "crypto/sha1",
+      "sources": [
+        {
+          "title": "Go crypto/sha1",
+          "url": "https://pkg.go.dev/crypto/sha1",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/sha1\"\nfunc f() { _ = sha1.Custom() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/sha1\"\nfunc f(d []byte) { _ = sha1.Sum(d) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-sha256",
+      "language": "go",
+      "prefix": "crypto/sha256",
+      "sources": [
+        {
+          "title": "Go crypto/sha256",
+          "url": "https://pkg.go.dev/crypto/sha256",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/sha256\"\nfunc f() { _ = sha256.Custom() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/sha256\"\nfunc f(d []byte) { _ = sha256.Sum256(d) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-sha3",
+      "language": "go",
+      "prefix": "crypto/sha3",
+      "sources": [
+        {
+          "title": "Go crypto/sha3",
+          "url": "https://pkg.go.dev/crypto/sha3",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/sha3\"\nfunc f() { _ = sha3.SHA3{} }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/sha3\"\nfunc f(d []byte) { _ = sha3.Sum256(d) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-sha512",
+      "language": "go",
+      "prefix": "crypto/sha512",
+      "sources": [
+        {
+          "title": "Go crypto/sha512",
+          "url": "https://pkg.go.dev/crypto/sha512",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/sha512\"\nfunc f() { _ = sha512.Custom() }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/sha512\"\nfunc f(d []byte) { _ = sha512.Sum512(d) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-subtle",
+      "language": "go",
+      "prefix": "crypto/subtle",
+      "sources": [
+        {
+          "title": "Go crypto/subtle",
+          "url": "https://pkg.go.dev/crypto/subtle",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/subtle\"\nfunc f(a, b []byte) { _ = subtle.ConstantTimeCompare(a, b) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "func f(a, b []byte) { _ = subtle.ConstantTimeCompare(a, b) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-crypto-tls",
+      "language": "go",
+      "prefix": "crypto/tls",
+      "sources": [
+        {
+          "title": "Go crypto/tls",
+          "url": "https://pkg.go.dev/crypto/tls",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/tls\"\nfunc f() { _, _ = tls.Listen(\"tcp\", \":443\", nil) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/tls\"\nfunc f(c, k []byte) { _, _ = tls.X509KeyPair(c, k) }",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "crypto/tls.Certificate",
+        "crypto/tls.Config",
+        "crypto/tls.ConnectionState"
+      ]
+    },
+    {
+      "id": "go-crypto-x509",
+      "language": "go",
+      "prefix": "crypto/x509",
+      "sources": [
+        {
+          "title": "Go crypto/x509",
+          "url": "https://pkg.go.dev/crypto/x509",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"crypto/x509\"\nfunc f(der []byte) { _, _ = x509.CreateCertificateRequest(nil, nil, der) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"crypto/x509\"\nfunc f(t, p *x509.Certificate) { _, _ = x509.CreateCertificate(nil, t, p, nil, nil) }",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "crypto/x509.Certificate",
+        "crypto/x509.CertificateRequest",
+        "crypto/x509.KeyUsage",
+        "crypto/x509.MarshalECPrivateKey",
+        "crypto/x509.MarshalPKCS1PrivateKey",
+        "crypto/x509.MarshalPKCS8PrivateKey",
+        "crypto/x509.MarshalPKIXPublicKey",
+        "crypto/x509.NewCertPool",
+        "crypto/x509.ParseCertificate",
+        "crypto/x509.ParseCertificateRequest",
+        "crypto/x509.ParsePKCS8PrivateKey",
+        "crypto/x509.ParsePKIXPublicKey",
+        "crypto/x509/pkix.AlgorithmIdentifier",
+        "crypto/x509/pkix.AlgorithmIdentifier.Algorithm.Equal",
+        "crypto/x509/pkix.Extension",
+        "crypto/x509/pkix.Name"
+      ]
+    },
+    {
+      "id": "go-x-crypto",
+      "language": "go",
+      "prefix": "golang.org/x/crypto",
+      "sources": [
+        {
+          "title": "Go golang.org/x/crypto",
+          "url": "https://pkg.go.dev/golang.org/x/crypto",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"golang.org/x/crypto/ssh\"\nfunc f(k []byte) { _, _ = ssh.ParsePrivateKey(k) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import \"golang.org/x/crypto/bcrypt\"\nfunc f(pw []byte) { _, _ = bcrypt.GenerateFromPassword(pw, 12) }",
+            "expect": "none"
+          },
+          {
+            "code": "func f(k []byte) { _, _ = ssh.ParsePrivateKey(k) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-x-oauth2",
+      "language": "go",
+      "prefix": "golang.org/x/oauth2",
+      "sources": [
+        {
+          "title": "Go golang.org/x/oauth2",
+          "url": "https://pkg.go.dev/golang.org/x/oauth2",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"golang.org/x/oauth2\"\nfunc f() { _ = oauth2.NewClient(nil, nil) }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "func f() { _ = oauth2.NewClient(nil, nil) }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-javax-crypto",
+      "language": "java",
+      "prefix": "javax.crypto",
+      "sources": [
+        {
+          "title": "Java SE 21 javax.crypto package",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/package-summary.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import javax.crypto.Cipher;\nclass C { void f() throws Exception { Cipher.getMaxAllowedKeyLength(\"AES\"); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import javax.crypto.Cipher;\nclass C { void f() throws Exception { Cipher.getInstance(\"AES/GCM/NoPadding\"); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-security-signature",
+      "language": "java",
+      "prefix": "java.security.Signature",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.Signature",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/Signature.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Signature;\nclass C { void f(Signature s) { s.getAlgorithm(); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import java.security.Signature;\nclass C { void f() throws Exception { Signature.getInstance(\"SHA256withRSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "java.security.Signature.initSign",
+        "java.security.Signature.update"
+      ]
+    },
+    {
+      "id": "java-security-keypairgenerator",
+      "language": "java",
+      "prefix": "java.security.KeyPairGenerator",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.KeyPairGenerator",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyPairGenerator.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.KeyPairGenerator;\nclass C { void f(KeyPairGenerator k) { k.getAlgorithm(); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import java.security.KeyPairGenerator;\nclass C { void f() throws Exception { KeyPairGenerator.getInstance(\"RSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "java.security.KeyPairGenerator.generateKeyPair"
+      ]
+    },
+    {
+      "id": "java-security-keyfactory",
+      "language": "java",
+      "prefix": "java.security.KeyFactory",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.KeyFactory",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyFactory.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.KeyFactory;\nclass C { void f(KeyFactory k) { k.getAlgorithm(); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import java.security.KeyFactory;\nclass C { void f() throws Exception { KeyFactory.getInstance(\"RSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-security-messagedigest",
+      "language": "java",
+      "prefix": "java.security.MessageDigest",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.MessageDigest",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/MessageDigest.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.MessageDigest;\nclass C { boolean f(byte[] a, byte[] b) { return MessageDigest.isEqual(a, b); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import java.security.MessageDigest;\nclass C { void f() throws Exception { MessageDigest.getInstance(\"SHA-256\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "java.security.MessageDigest.update"
+      ]
+    },
+    {
+      "id": "java-security-keystore",
+      "language": "java",
+      "prefix": "java.security.KeyStore",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.KeyStore",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyStore.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.KeyStore;\nclass C { Object f() throws Exception { return KeyStore.getInstance(\"PKCS12\"); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { String f() { return other.KeyStore.getDefaultType(); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "java.security.KeyStore.getCertificate",
+        "java.security.KeyStore.getDefaultType"
+      ]
+    },
+    {
+      "id": "java-bouncycastle-crypto",
+      "language": "java",
+      "prefix": "org.bouncycastle.crypto",
+      "sources": [
+        {
+          "title": "Bouncy Castle Java Documentation",
+          "url": "https://www.bouncycastle.org/documentation/documentation-java/",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.bouncycastle.crypto.util.PrivateKeyFactory;\nclass C { void f(byte[] b) throws Exception { PrivateKeyFactory.createKey(b); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import org.bouncycastle.crypto.digests.SHA256Digest;\nclass C { void f() { new SHA256Digest(); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-cryptography-hazmat",
+      "language": "python",
+      "prefix": "cryptography.hazmat",
+      "sources": [
+        {
+          "title": "cryptography: Hazardous materials primitives",
+          "url": "https://cryptography.io/en/latest/hazmat/primitives/",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "from cryptography.hazmat.primitives import padding\npadding.PKCS7(128)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "from cryptography.hazmat.primitives import hashes\nhashes.SHA256()\n",
+            "expect": "none"
+          },
+          {
+            "code": "cryptography.hazmat.primitives.padding.PKCS7(128)\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-crypto",
+      "language": "python",
+      "prefix": "Crypto",
+      "sources": [
+        {
+          "title": "PyCryptodome Documentation",
+          "url": "https://www.pycryptodome.org/",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "from Crypto.Util import Padding\nPadding.pad(b\"x\", 16)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "from Crypto.Hash import SHA256\nSHA256.new(b\"x\")\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-cryptodome",
+      "language": "python",
+      "prefix": "Cryptodome",
+      "sources": [
+        {
+          "title": "PyCryptodome Introduction (Cryptodome namespace)",
+          "url": "https://www.pycryptodome.org/src/introduction",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "from Cryptodome.Util import Padding\nPadding.pad(b\"x\", 16)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "from Cryptodome.Hash import SHA256\nSHA256.new(b\"x\")\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-nacl",
+      "language": "python",
+      "prefix": "nacl",
+      "sources": [
+        {
+          "title": "PyNaCl Documentation",
+          "url": "https://pynacl.readthedocs.io/en/stable/",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import nacl.secret\nnacl.secret.SecretBox(k)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "nacl.secret.SecretBox(k)\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-hashlib",
+      "language": "python",
+      "prefix": "hashlib",
+      "sources": [
+        {
+          "title": "Python docs: hashlib",
+          "url": "https://docs.python.org/3/library/hashlib.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import hashlib\nhashlib.foo()\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "hashlib.foo()\n",
+            "expect": "none"
+          },
+          {
+            "code": "import hashlib\nhashlib.sha256(b\"x\")\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-hmac",
+      "language": "python",
+      "prefix": "hmac",
+      "sources": [
+        {
+          "title": "Python docs: hmac",
+          "url": "https://docs.python.org/3/library/hmac.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import hmac\nhmac.foo(a, b)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import hmac\nhmac.new(k, m, \"sha256\")\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-jwt",
+      "language": "python",
+      "prefix": "jwt",
+      "inert": [
+        "jwt.InvalidTokenError"
+      ],
+      "sources": [
+        {
+          "title": "PyJWT API Reference",
+          "url": "https://pyjwt.readthedocs.io/en/stable/api.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import jwt\njwt.get_unverified_header(tok)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import jwt\njwt.encode({}, k, algorithm=\"HS256\")\n",
+            "expect": "none"
+          },
+          {
+            "code": "import jwt\njwt.InvalidTokenError(\"bad\")\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-jose",
+      "language": "python",
+      "prefix": "jose",
+      "sources": [
+        {
+          "title": "python-jose Documentation",
+          "url": "https://python-jose.readthedocs.io/en/latest/",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "from jose import jws\njws.verify(tok, k, algorithms=[\"HS256\"])\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "from jose import jwt\njwt.encode({}, k, algorithm=\"HS256\")\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-fido2",
+      "language": "python",
+      "prefix": "fido2",
+      "sources": [
+        {
+          "title": "Yubico python-fido2 Documentation",
+          "url": "https://developers.yubico.com/python-fido2/",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import fido2.server\nfido2.server.Fido2Server(rp)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fido2.server.Fido2Server(rp)\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-webauthn",
+      "language": "python",
+      "prefix": "webauthn",
+      "sources": [
+        {
+          "title": "Duo Labs py_webauthn",
+          "url": "https://github.com/duo-labs/py_webauthn",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import webauthn\nwebauthn.verify_registration_response(credential=c)\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "webauthn.verify_registration_response(credential=c)\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "javascript-crypto",
+      "language": "javascript",
+      "prefix": "crypto",
+      "sources": [
+        {
+          "title": "Node.js crypto API",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.timingSafeEqual(a, b);",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.createHash('sha256');",
+            "expect": "none"
+          },
+          {
+            "code": "other.timingSafeEqual(a, b);",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript-crypto",
+      "language": "typescript",
+      "prefix": "crypto",
+      "sources": [
+        {
+          "title": "Node.js crypto API",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "review_by": "2027-06-14",
+      "tests": {
+        "positive": [
+          {
+            "code": "import * as crypto from 'crypto'; crypto.timingSafeEqual(a, b);",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "import * as crypto from 'crypto'; crypto.createHash('sha256');",
+            "expect": "none"
+          },
+          {
+            "code": "other.timingSafeEqual(a, b);",
+            "expect": "none"
+          }
+        ]
+      }
+    }
+  ]
+}

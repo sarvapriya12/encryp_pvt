@@ -1,13 +1,17 @@
 {
   "files": [
     {
+      "file": "python/jwt_options.py",
+      "hits": [{"line": 3, "signal": "signal-jwt-signature-check-disabled", "pattern": "pyjwt-verify-signature-false"}]
+    },
+    {
+      "file": "python/jwt_options_negative.py",
+      "hits": [],
+      "negative_for": ["signal-jwt-signature-check-disabled"]
+    },
+    {
       "file": "go/positive.go",
       "hits": [
-        {
-          "line": 12,
-          "signal": "signal-plaintext-http",
-          "pattern": "http-value-code"
-        },
         {
           "line": 14,
           "signal": "signal-plaintext-ftp",
@@ -93,11 +97,6 @@
       "file": "python/positive.py",
       "hits": [
         {
-          "line": 9,
-          "signal": "signal-plaintext-http",
-          "pattern": "http-value-code"
-        },
-        {
           "line": 10,
           "signal": "signal-plaintext-ftp",
           "pattern": "ftp-value-code"
@@ -179,11 +178,6 @@
     {
       "file": "java/Positive.java",
       "hits": [
-        {
-          "line": 14,
-          "signal": "signal-plaintext-http",
-          "pattern": "http-value-code"
-        },
         {
           "line": 17,
           "signal": "signal-plaintext-ftp",
@@ -319,11 +313,6 @@
     {
       "file": "obs/config.json",
       "hits": [
-        {
-          "line": 3,
-          "signal": "signal-plaintext-http",
-          "pattern": "http-value-config"
-        },
         {
           "line": 4,
           "signal": "signal-plaintext-ftp",

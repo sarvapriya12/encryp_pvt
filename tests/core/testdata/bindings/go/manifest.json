@@ -952,13 +952,15 @@
    ],
    "bindings": [
     "go-crypto-tls-Config-MinVersion",
-    "go-crypto-tls-Config-MaxVersion"
+    "go-crypto-tls-Config-MaxVersion",
+    "go-tls-config-clientauth-effect"
    ],
    "positive": {
     "file": "go-tls-config.pos.go.txt",
     "hits": [
      "go-crypto-tls-Config-MaxVersion=TLS-1.0",
-     "go-crypto-tls-Config-MinVersion=TLS-1.0"
+     "go-crypto-tls-Config-MinVersion=TLS-1.0",
+     "go-tls-config-clientauth-effect="
     ]
    },
    "negative": {
@@ -966,42 +968,6 @@
     "hits": [],
     "forbid_entities": [
      "TLS-1.0"
-    ]
-   }
-  },
-  {
-   "id": "go-x509-keys",
-   "title": "crypto/x509 key encoding",
-   "lookup_library": "",
-   "kinds": [
-    "call",
-    "config-key"
-   ],
-   "bindings": [
-    "go-crypto-x509-ParsePKCS1PrivateKey",
-    "go-crypto-x509-MarshalPKCS1PrivateKey",
-    "go-crypto-x509-ParsePKCS1PublicKey",
-    "go-crypto-x509-MarshalPKCS1PublicKey",
-    "go-crypto-x509-ParseECPrivateKey",
-    "go-crypto-x509-MarshalECPrivateKey"
-   ],
-   "positive": {
-    "file": "go-x509-keys.pos.go.txt",
-    "hits": [
-     "go-crypto-x509-MarshalECPrivateKey=ECC",
-     "go-crypto-x509-MarshalPKCS1PrivateKey=RSA",
-     "go-crypto-x509-MarshalPKCS1PublicKey=RSA",
-     "go-crypto-x509-ParseECPrivateKey=ECC",
-     "go-crypto-x509-ParsePKCS1PrivateKey=RSA",
-     "go-crypto-x509-ParsePKCS1PublicKey=RSA"
-    ]
-   },
-   "negative": {
-    "file": "go-x509-keys.neg.go.txt",
-    "hits": [],
-    "forbid_entities": [
-     "RSA",
-     "ECC"
     ]
    }
   },
@@ -1091,6 +1057,68 @@
     "file": "go-imports.neg.go.txt",
     "hits": [],
     "forbid_entities": []
+   }
+  },
+  {
+   "id": "go-call-effects",
+   "title": "OpenPGP call effects with exact imports",
+   "lookup_library": "",
+   "kinds": ["call"],
+   "bindings": [
+    "go-protonmail-openpgp-encrypt-effect",
+    "go-protonmail-openpgp-readmessage-effect",
+    "go-xcrypto-openpgp-encrypt-effect",
+    "go-xcrypto-openpgp-readmessage-effect"
+   ],
+   "positive": {"file": "go-call-effects.pos.go.txt", "hits": [
+    "go-protonmail-openpgp-encrypt-effect=",
+    "go-protonmail-openpgp-readmessage-effect=",
+    "go-xcrypto-openpgp-encrypt-effect=",
+    "go-xcrypto-openpgp-readmessage-effect="
+   ]},
+   "negative": {"file": "go-call-effects.neg.go.txt", "hits": [], "forbid_entities": []}
+  },
+  {
+   "id": "go-x509-certificate-effect",
+   "title": "Certificate creation signs with caller-selected key",
+   "lookup_library": "",
+   "kinds": ["call"],
+   "bindings": ["go-x509-create-certificate-effect", "go-tls-x509-keypair-effect"],
+   "positive": {"file": "go-x509-certificate-effect.pos.go.txt", "hits": ["go-x509-create-certificate-effect=", "go-tls-x509-keypair-effect="]},
+   "negative": {"file": "go-x509-certificate-effect.neg.go.txt", "hits": [], "forbid_entities": []}
+  },
+  {
+   "id": "go-receiver-methods",
+   "title": "Receiver and interface methods on crypto keys and AEAD",
+   "lookup_library": "",
+   "kinds": ["call"],
+   "bindings": [
+    "go-crypto-ecdsa-PrivateKey-Sign",
+    "go-crypto-ed25519-PrivateKey-Sign",
+    "go-crypto-rsa-PrivateKey-Sign",
+    "go-crypto-rsa-PrivateKey-Decrypt",
+    "go-crypto-ecdh-PrivateKey-ECDH",
+    "go-crypto-Signer-Sign",
+    "go-crypto-cipher-AEAD-Seal",
+    "go-crypto-cipher-AEAD-Open"
+   ],
+   "positive": {
+    "file": "go-receiver-methods.pos.go.txt",
+    "hits": [
+     "go-crypto-Signer-Sign=",
+     "go-crypto-cipher-AEAD-Open=",
+     "go-crypto-cipher-AEAD-Seal=",
+     "go-crypto-ecdh-PrivateKey-ECDH=ECDH",
+     "go-crypto-ecdsa-PrivateKey-Sign=ECDSA",
+     "go-crypto-ed25519-PrivateKey-Sign=Ed25519",
+     "go-crypto-rsa-PrivateKey-Decrypt=RSA",
+     "go-crypto-rsa-PrivateKey-Sign=RSA"
+    ]
+   },
+   "negative": {
+    "file": "go-receiver-methods.neg.go.txt",
+    "hits": [],
+    "forbid_entities": ["ECDSA", "Ed25519", "RSA", "ECDH"]
    }
   }
  ]

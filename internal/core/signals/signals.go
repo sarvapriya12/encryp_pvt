@@ -138,6 +138,9 @@ func (e *Engine) MatchFileHits(obs []observe.Observation, ctxTag string, covered
 				if !ok {
 					continue
 				}
+				if r.sig.ID == "signal-plaintext-http" && fi.unixSocketReceiver(o) {
+					continue
+				}
 				if r.sig.DeferToAlgorithm && covered != nil && covered(o.Line) {
 					continue
 				}

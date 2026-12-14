@@ -14,7 +14,7 @@ import (
 
 const scoreUsage = `Usage: encryp-inv score --truth <dir> --findings <file.json> [flags]
 
-Scores a findings file (schema encryp-inv/findings/v0, see docs/FINDINGS_SCHEMA.md)
+Scores a findings file (schema encryp-inv/findings/v1; legacy v0 is accepted)
 against the labelled corpus: one <dir>/<language>/ground_truth.jsonl per directory.
 Finding paths must be relative to the truth directory, for example python/app/x.py.
 
@@ -65,6 +65,14 @@ func scoreCommand() Command {
 			doc, err := readFindings(env, *findings)
 			if err != nil {
 				return usageErrorf("%v", err)
+			}
+			// Dependency declarations are leads, not operations, but the corpus
+			// labels them. They join the scored set after the file was validated.
+			for _, l := range doc.Leads {
+				if l.Algorithm != "" {
+					doc.Findings = append(doc.Findings, finding.Finding{File: l.File, Line: l.Line, Algorithm: l.Algorithm,
+						Primitive: "library", Evidence: "mentioned", Status: finding.StatusResolved, Rule: "mention.dependency"})
+				}
 			}
 			kb, err := knowledge.Load(ActiveKnowledge(env))
 			if err != nil {

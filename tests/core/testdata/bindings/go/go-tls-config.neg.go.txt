@@ -26,6 +26,10 @@ func f5() {
 	c := &mytls.Config{MaxVersion: v}
 }
 
+func f5b() {
+	c := &mytls.Config{ClientAuth: tls.RequireAndVerifyClientCert}
+}
+
 func f6() {
 	// c := &tls.Config{MinVersion: tls.VersionTLS10}
 	MinVersion := 1

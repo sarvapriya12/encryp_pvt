@@ -1,0 +1,13 @@
+package sample
+
+import (
+	pgp "github.com/ProtonMail/go-crypto/openpgp"
+	legacy "golang.org/x/crypto/openpgp"
+)
+
+func f(out, recipients, in, keys any) {
+	_, _ = pgp.Encrypt(out, recipients, nil, nil, nil)
+	_, _ = pgp.ReadMessage(in, keys, nil, nil)
+	_, _ = legacy.Encrypt(out, recipients, nil, nil, nil)
+	_, _ = legacy.ReadMessage(in, keys, nil, nil)
+}

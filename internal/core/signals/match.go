@@ -47,6 +47,52 @@ func newFileInfo(obs []observe.Observation) *fileInfo {
 	return fi
 }
 
+// unixSocketReceiver reports a Python aiohttp session whose nearest binding
+// came from a ClientSession with a UnixConnector. An http:// URL is only a
+// routing placeholder for that transport and does not imply network HTTP.
+func (fi *fileInfo) unixSocketReceiver(call observe.Observation) bool {
+	if call.Lang != "python" || call.Kind != observe.KindCall {
+		return false
+	}
+	dot := strings.IndexByte(call.Symbol, '.')
+	if dot <= 0 {
+		return false
+	}
+	receiver := call.Symbol[:dot]
+	var bound *observe.Observation
+	for i := range fi.byName[receiver] {
+		a := &fi.byName[receiver][i]
+		if a.Kind != observe.KindAssignment || a.Function != call.Function || a.Class != call.Class || a.Line >= call.Line {
+			continue
+		}
+		if bound == nil || a.Line > bound.Line {
+			bound = a
+		}
+	}
+	if bound == nil || len(bound.Args) != 1 {
+		return false
+	}
+	expr := bound.Args[0].Value
+	if !strings.Contains(expr, "ClientSession(") || !strings.Contains(expr, "UnixConnector(") {
+		return false
+	}
+	// Require parsed calls on the binding line, so names in strings or
+	// comments cannot turn off the cleartext signal.
+	client, unix := false, false
+	for _, o := range fi.obs {
+		if o.Kind != observe.KindCall || o.Line != bound.Line || o.Function != bound.Function || o.Class != bound.Class {
+			continue
+		}
+		if o.Symbol == "aiohttp.ClientSession" {
+			client = true
+		}
+		if o.Symbol == "aiohttp.UnixConnector" {
+			unix = true
+		}
+	}
+	return client && unix
+}
+
 // importLocal is the name an import binds in its file: the alias, else the last
 // element of the path (without a Go major-version suffix).
 func importLocal(imp observe.Observation) string {

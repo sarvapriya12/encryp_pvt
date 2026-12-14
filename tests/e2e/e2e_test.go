@@ -51,7 +51,7 @@ func repo(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
 	files := map[string]string{
-		"app/hash.py": "import hashlib\n\ndef f(x):\n    return hashlib.md5(x).hexdigest()\n",
+		"app/hash.py": "import hashlib\n\ndef auth_password_hash(x):\n    return hashlib.md5(x).hexdigest()\n",
 		"clean.py":    "def add(a, b):\n    return a + b\n",
 		// A scan reads files; it must never run them.
 		"setup.py": "open('EXECUTED', 'w').write('x')\n",

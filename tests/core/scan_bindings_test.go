@@ -261,7 +261,7 @@ func TestScanbindDataLoadsAndValidates(t *testing.T) {
 			}
 		}
 		for _, p := range b.Tests.Positive {
-			if _, ok := kb.Entity(p.Expect); !ok {
+			if _, ok := kb.Entity(p.Expect); !ok && !(p.Expect == "unknown" && b.UnknownReason != "") {
 				t.Errorf("%s: positive snippet expects unknown entity %q", b.ID, p.Expect)
 			}
 		}

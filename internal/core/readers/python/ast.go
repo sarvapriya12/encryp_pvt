@@ -80,6 +80,7 @@ type importSpec struct {
 type stmt struct {
 	kind       skind
 	start, end int
+	keyword    string  // compound header, for bindings such as with ... as name
 	exprs      []*expr // evaluated in the enclosing scope, in source order
 	sig        []*expr // def parameter defaults and annotations: lexically inside the def
 	targets    []*expr // assignment/loop/with targets

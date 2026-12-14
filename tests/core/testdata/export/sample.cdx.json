@@ -42,6 +42,10 @@
         {
           "name": "encryp-inv:severity",
           "value": "low"
+        },
+        {
+          "name": "encryp-inv:severity-reason",
+          "value": "policy-or-protection-review"
         }
       ],
       "type": "cryptographic-asset"
@@ -89,6 +93,10 @@
         {
           "name": "encryp-inv:advice",
           "value": "consider SHA-256"
+        },
+        {
+          "name": "encryp-inv:severity-reason",
+          "value": "supported-unsafe-security-use"
         }
       ],
       "type": "cryptographic-asset"
@@ -138,6 +146,10 @@
         {
           "name": "encryp-inv:advice",
           "value": "consider ML-DSA-65 (unconfirmed against a primary document; IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement.); nist policy: deprecated from 2031-01-01 \"Deprecated after 2030\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]; nist policy: disallowed from 2036-01-01 \"Disallowed after 2035\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]; nist policy: min-key-bits since 2019-03-01 \"len(n) >= 2048 for signature generation; smaller is disallowed\" [NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths]"
+        },
+        {
+          "name": "encryp-inv:severity-reason",
+          "value": "supported-unsafe-security-use"
         }
       ],
       "type": "cryptographic-asset"
@@ -182,6 +194,10 @@
         {
           "name": "encryp-inv:advice",
           "value": "nist policy: disallowed since 2019-08-01 \"Government-only servers shall not use TLS 1.0; discouraged elsewhere\" [NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations]"
+        },
+        {
+          "name": "encryp-inv:severity-reason",
+          "value": "supported-unsafe-security-use"
         }
       ],
       "type": "cryptographic-asset"

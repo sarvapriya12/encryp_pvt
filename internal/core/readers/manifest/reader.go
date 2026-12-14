@@ -22,6 +22,38 @@ var projectRef = regexp.MustCompile(`(?i)<PackageReference\s+[^>]*Include="([^"]
 var xmlArtifact = regexp.MustCompile(`(?s)<dependency>\s*(.*?)\s*</dependency>`)
 var xmlField = regexp.MustCompile(`<([A-Za-z]+)>\s*([^<]+)\s*</[A-Za-z]+>`)
 
+// tomlArrayLine reads quoted string values in one TOML array line. A closing
+// bracket or comment inside a quoted requirement (for example pkg[extra])
+// cannot end the array.
+func tomlArrayLine(raw string) ([]string, bool) {
+	var values []string
+	quote, start, escaped := byte(0), 0, false
+	for i := 0; i < len(raw); i++ {
+		c := raw[i]
+		if quote != 0 {
+			if quote == '"' && c == '\\' && !escaped {
+				escaped = true
+				continue
+			}
+			if c == quote && !escaped {
+				values = append(values, raw[start:i])
+				quote = 0
+			}
+			escaped = false
+			continue
+		}
+		switch c {
+		case '"', '\'':
+			quote, start = c, i+1
+		case '#':
+			return values, false
+		case ']':
+			return values, true
+		}
+	}
+	return values, false
+}
+
 func withoutXMLComments(src []byte) []byte {
 	out := append([]byte(nil), src...)
 	for start := 0; start < len(out); {
@@ -66,6 +98,39 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 		out = append(out, o)
 	}
 	switch name {
+	case "pyproject.toml":
+		// PEP 621 dependency arrays. Keep the section and array state explicit so
+		// unrelated quoted TOML values do not become dependency leads.
+		section, inArray := "", false
+		for n := 1; n <= li.Count(); n++ {
+			raw := strings.TrimSpace(string(li.Text(n)))
+			if strings.HasPrefix(raw, "[") && !inArray {
+				section = raw
+				continue
+			}
+			if !inArray {
+				if section != "[project]" && section != "[project.optional-dependencies]" {
+					continue
+				}
+				key, value, ok := strings.Cut(raw, "=")
+				if !ok || !strings.HasPrefix(strings.TrimSpace(value), "[") {
+					continue
+				}
+				if section == "[project]" && strings.TrimSpace(key) != "dependencies" {
+					continue
+				}
+				inArray = true
+				raw = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(value), "["))
+			}
+			values, closed := tomlArrayLine(raw)
+			for _, value := range values {
+				if dep := requirement.FindStringSubmatch(value); dep != nil {
+					col := strings.Index(string(li.Text(n)), value) + 1
+					add(n, col, dep[1], dep[2], string(li.Text(n)))
+				}
+			}
+			inArray = !closed
+		}
 	case "package.json":
 		var root map[string]json.RawMessage
 		if json.Unmarshal(f.Content, &root) == nil {
@@ -126,7 +191,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 				add(n, 1, p[0], p[1], raw)
 			}
 		}
-	case "requirements.txt":
+	case "requirements.txt", "requirements.in", "constraints.txt":
 		for n := 1; n <= li.Count(); n++ {
 			raw := strings.TrimSpace(string(li.Text(n)))
 			if strings.HasPrefix(raw, "#") {

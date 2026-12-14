@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/trace"
 )
 
 // resolveConstants sets Resolved on the identifier arguments of a call that no
@@ -25,7 +26,7 @@ func (f *fileCtx) resolveConstants(o observe.Observation) observe.Observation {
 		if f.shadowed(o, a.Value) {
 			continue
 		}
-		val, prov, note := f.lookupConst(a.Value)
+		val, prov, note, source := f.lookupConst(a.Value)
 		if note != "" {
 			notes = append(notes, note)
 			continue
@@ -37,6 +38,7 @@ func (f *fileCtx) resolveConstants(o observe.Observation) observe.Observation {
 			args = append([]observe.Arg(nil), o.Args...)
 		}
 		args[i].Resolved, args[i].Provenance = val, prov
+		o.Trace = trace.Append(o.Trace, source)
 		o.MaxConfidence = capConf(o.MaxConfidence, "medium") // matched by name across files
 		f.r.nConst.Add(1)
 	}
@@ -110,11 +112,11 @@ func isMajor(s string) bool {
 // lookupConst finds the value of the identifier text among the constants of
 // the other files of the language. It returns the value and its provenance,
 // or a note when the definitions disagree.
-func (f *fileCtx) lookupConst(text string) (val, prov, note string) {
+func (f *fileCtx) lookupConst(text string) (val, prov, note string, source trace.Step) {
 	r := f.r
 	list := r.consts[nameKey(f.lang, lastSegment(text))]
 	if len(list) == 0 {
-		return "", "", ""
+		return "", "", "", trace.Step{}
 	}
 	head, rest := text, ""
 	if i := strings.IndexByte(text, '.'); i > 0 {
@@ -180,7 +182,7 @@ func (f *fileCtx) lookupConst(text string) (val, prov, note string) {
 		}
 	}
 	if len(matches) == 0 {
-		return "", "", ""
+		return "", "", "", trace.Step{}
 	}
 	vals := map[string]bool{}
 	for _, c := range matches {
@@ -192,7 +194,7 @@ func (f *fileCtx) lookupConst(text string) (val, prov, note string) {
 			parts = append(parts, fmt.Sprintf("%s:%d = %q", c.File, c.Line, c.Value))
 		}
 		sort.Strings(parts)
-		return "", "", fmt.Sprintf("%s matches constants that disagree (%s); not guessed", text, strings.Join(parts, ", "))
+		return "", "", fmt.Sprintf("%s matches constants that disagree (%s); not guessed", text, strings.Join(parts, ", ")), trace.Step{}
 	}
 	c := matches[0]
 	for _, m := range matches {
@@ -200,5 +202,5 @@ func (f *fileCtx) lookupConst(text string) (val, prov, note string) {
 			c = m
 		}
 	}
-	return c.Value, fmt.Sprintf("const %s at %s:%d", join(c.Class, c.Name), c.File, c.Line), ""
+	return c.Value, fmt.Sprintf("const %s at %s:%d", join(c.Class, c.Name), c.File, c.Line), "", trace.Step{File: c.File, Line: c.Line, Kind: "constant", Symbol: c.Name}
 }

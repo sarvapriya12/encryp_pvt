@@ -63,19 +63,23 @@ func Lex(src []byte, lang string) []Token {
 	var out []Token
 	var scan func([]byte, int)
 	scan = func(b []byte, base int) {
+		prefixStart := -1
+		prefix := ""
 		for i := 0; i < len(b); {
+			curPrefixStart, curPrefix := prefixStart, prefix
+			prefixStart, prefix = -1, ""
 			c := b[i]
 			if c <= ' ' {
 				i++
 				continue
 			}
-			if c == '/' && i+1 < len(b) && b[i+1] == '/' {
+			if lang != "ruby" && c == '/' && i+1 < len(b) && b[i+1] == '/' {
 				for i < len(b) && b[i] != '\r' && b[i] != '\n' {
 					i++
 				}
 				continue
 			}
-			if c == '/' && i+1 < len(b) && b[i+1] == '*' {
+			if lang != "ruby" && c == '/' && i+1 < len(b) && b[i+1] == '*' {
 				i += 2
 				for i+1 < len(b) && !(b[i] == '*' && b[i+1] == '/') {
 					i++
@@ -84,6 +88,12 @@ func Lex(src []byte, lang string) []Token {
 					i += 2
 				} else {
 					i = len(b)
+				}
+				continue
+			}
+			if (lang == "php" || lang == "ruby") && c == '#' && !(lang == "ruby" && i+1 < len(b) && b[i+1] == '{') {
+				for i < len(b) && b[i] != '\r' && b[i] != '\n' {
+					i++
 				}
 				continue
 			}
@@ -98,6 +108,15 @@ func Lex(src []byte, lang string) []Token {
 				if (lang == "c" || lang == "cpp") && i < len(b) && (b[i] == '"' || b[i] == '\'') {
 					switch string(b[start:i]) {
 					case "L", "u", "U", "u8":
+						continue
+					}
+				}
+				// s"..", f".." and raw".." are interpolated strings in Scala.
+				if lang == "scala" && i < len(b) && b[i] == '"' {
+					switch string(b[start:i]) {
+					case "s", "f", "raw":
+						prefixStart = start
+						prefix = string(b[start:i])
 						continue
 					}
 				}
@@ -119,19 +138,50 @@ func Lex(src []byte, lang string) []Token {
 			}
 			if c == '"' || c == '\'' || c == '`' {
 				q := c
-				interpolated := q == '`' || q == '"' && start > 0 && b[start-1] == '$'
-				i++
+				triple := (lang == "kotlin" || lang == "scala" || lang == "groovy") && q == '"' && i+2 < len(b) && b[i+1] == '"' && b[i+2] == '"'
+				dollarBrace := q == '`' || ((lang == "kotlin" || lang == "groovy" || curPrefix != "") && q == '"')
+				rubyBrace := lang == "ruby" && q == '"'
+				phpInterp := lang == "php" && q == '"'
+				csharpBrace := !dollarBrace && !rubyBrace && !phpInterp && q == '"' && start > 0 && b[start-1] == '$'
+				interpolated := dollarBrace || rubyBrace || phpInterp || csharpBrace
+				hasInterp := curPrefix != ""
+				if triple {
+					i += 3
+				} else {
+					i++
+				}
 				depth := 0
 				holeStart := 0
 				var holes [][2]int
 				for i < len(b) {
-					if b[i] == '\\' && i+1 < len(b) {
+					if !triple && curPrefix != "raw" && b[i] == '\\' && i+1 < len(b) {
 						i += 2
 						continue
 					}
 					if interpolated {
-						if depth == 0 && (q == '`' && b[i] == '$' && i+1 < len(b) && b[i+1] == '{' || q == '"' && b[i] == '{' && !(i+1 < len(b) && b[i+1] == '{')) {
-							if q == '`' {
+						if depth == 0 && (lang == "kotlin" || lang == "groovy" || lang == "php") && q == '"' && b[i] == '$' {
+							hasInterp = true
+						}
+						if depth == 0 && rubyBrace && b[i] == '#' && i+1 < len(b) && b[i+1] == '{' {
+							hasInterp = true
+							i++
+							depth = 1
+							holeStart = i + 1
+							i++
+							continue
+						}
+						if depth == 0 && phpInterp && (b[i] == '{' && i+1 < len(b) && b[i+1] == '$' || b[i] == '$' && i+1 < len(b) && b[i+1] == '{') {
+							hasInterp = true
+							if b[i] == '$' {
+								i++
+							}
+							depth = 1
+							holeStart = i + 1
+							i++
+							continue
+						}
+						if depth == 0 && (dollarBrace && b[i] == '$' && i+1 < len(b) && b[i+1] == '{' || csharpBrace && b[i] == '{' && !(i+1 < len(b) && b[i+1] == '{')) {
+							if dollarBrace {
 								i++
 							}
 							depth = 1
@@ -169,27 +219,41 @@ func Lex(src []byte, lang string) []Token {
 							continue
 						}
 					}
-					if b[i] == q {
+					if triple {
+						if i+2 < len(b) && b[i] == '"' && b[i+1] == '"' && b[i+2] == '"' {
+							i += 3
+							break
+						}
+					} else if b[i] == q {
 						i++
 						break
 					}
 					i++
 				}
-				raw := observe.Sanitize(string(b[start:i]))
-				val := raw
-				if len(raw) >= 2 && raw[len(raw)-1] == q {
-					val = raw[1 : len(raw)-1]
+				tokStart := start
+				if curPrefixStart >= 0 {
+					tokStart = curPrefixStart
 				}
-				if q == '"' {
-					if decoded, err := strconv.Unquote(raw); err == nil {
+				raw := observe.Sanitize(string(b[tokStart:i]))
+				quoted := string(b[start:i])
+				val := quoted
+				if triple {
+					if len(quoted) >= 6 && quoted[len(quoted)-3:] == `"""` {
+						val = quoted[3 : len(quoted)-3]
+					}
+				} else if len(quoted) >= 2 && quoted[len(quoted)-1] == q {
+					val = quoted[1 : len(quoted)-1]
+				}
+				if !triple && curPrefix == "" && q == '"' {
+					if decoded, err := strconv.Unquote(quoted); err == nil {
 						val = decoded
 					}
 				}
 				kind := byte('s')
-				if len(holes) > 0 {
+				if hasInterp || len(holes) > 0 {
 					kind = 't'
 				}
-				out = append(out, Token{Text: raw, Value: observe.Sanitize(val), Kind: kind, Start: base + start, End: base + i})
+				out = append(out, Token{Text: raw, Value: observe.Sanitize(val), Kind: kind, Start: base + tokStart, End: base + i})
 				for _, h := range holes {
 					scan(b[h[0]:h[1]], base+h[0])
 				}

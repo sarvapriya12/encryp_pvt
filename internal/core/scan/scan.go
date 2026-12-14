@@ -124,6 +124,9 @@ type Stats struct {
 	// Signals counts the findings that are signals (flag missing-crypto or
 	// insecure-config); they are included in Total.
 	Signals int `json:"signals,omitempty"`
+	// Unmodeled counts call sites in known crypto namespaces that no binding
+	// matched or consumed.
+	Unmodeled int `json:"unmodeled,omitempty"`
 	// Total is the number of findings.
 	Total int `json:"total"`
 	// Resolve says what the weakness package did (nil with NoResolve).

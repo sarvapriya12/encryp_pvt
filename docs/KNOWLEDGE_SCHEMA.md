@@ -65,7 +65,7 @@ Lookup is by whole name: `Normalize` lowercases, trims, and maps `_` and space t
 ```
 
 - `composed_of`: at least two parts, each a known entity with a role; one composition per entity; no self reference. Part order is kept.
-- `replaced_by`: keyed by (`from`, `role`). `role` is one of `encrypt sign key-agree hash mac kdf rng`. One rule per pair. `to` lists known entities and never an entity tagged `broken`, `broken-collision`, `deprecated`, `withdrawn`, `legacy`, `backdoored` or `prohibited-in-tls`. A child inherits its parent's rule unless it has its own for that role (`ReplacedBy`). `verify: true` marks advice that rests on an unconfirmed reading.
+- `replaced_by`: keyed by (`from`, `role`). `role` is one of `encrypt decrypt sign verify key-agree hash mac kdf rng unknown`; `verify` can describe an algorithm-unknown authentication check, while `unknown` covers a protocol call that may perform different operations. One rule per pair. `to` lists known entities and never an entity tagged `broken`, `broken-collision`, `deprecated`, `withdrawn`, `legacy`, `backdoored` or `prohibited-in-tls`. A child inherits its parent's rule unless it has its own for that role (`ReplacedBy`). `verify: true` marks advice that rests on an unconfirmed reading.
 
 ## Policy (`policies/*.json`)
 
@@ -101,7 +101,9 @@ A binding maps one library API symbol to an entity (or to an argument that names
   "sources": [...], "review_by": "2027-03-01"}]}
 ```
 
-- `language`: `python java kotlin scala go c cpp javascript typescript rust csharp ruby php swift objc dart shell config`.
+- `language`: `python java kotlin scala go c cpp javascript typescript rust csharp ruby php swift objc dart shell lua config`. A binding with `match: "member-name"` may use `*` to cover every supported language.
+- `match: "member-name"` is reserved for algorithm-unknown security controls whose exact terminal call name states the operation, such as `validate_otp`. It matches calls only, after exact library bindings have been tried. It requires `unknown_reason` and `operation_kind: "security-control"`; findings are low confidence and explain that the name is the evidence. The default remains import-qualified exact-symbol matching.
+- `unknown_reason` may replace entity selection for a known security operation whose algorithm cannot be established from the call. A named library binding keeps high confidence in the operation; a `member-name` binding does not.
 - Exactly one of `entity` (a fixed entity), `entity_from` (`arg` index and `parse`), `entity_candidates` or `params_only: true`.
 - `entity_from.arg` and `params[].arg` are positional indexes. Since the scanner step 5 each also takes an optional `name`, the keyword the argument has in languages that have keyword arguments (Python). A rule with a `name` reads the argument with that keyword first, then the positional index (only when that position is not itself a keyword argument). `arg: -1` means keyword-only and requires a `name`. All of this is additive: a binding without `name` behaves as before, and `schema_version` stays 1.
 - `entity_candidates`: two or more entity ids (all must exist, no duplicates). The call names none of them (for example `ec.generate_private_key(curve)` is ECDSA or ECDH depending on later use), so the scanner reports an ambiguous finding listing every candidate, with the binding's `params` applied to each. Never resolves on its own.
@@ -110,7 +112,7 @@ A binding maps one library API symbol to an entity (or to an argument that names
 - `parse`: `name transformation oid jose-alg cipher-suite ssh-name protocol curve cng-id`. `cng-id` reads a Windows CNG algorithm identifier (`BCRYPT_MD5_ALGORITHM`).
 - `entity_from.prefix` is written in front of the value before lookup (only with `parse: name`). `entity_from.default` is the entity when the argument is not passed (the library's documented default). `entity_from.fallback` is the entity when the argument is passed but cannot be read; it must be true whatever the value is, so it names a family and never one variant. None of the three goes with `rest`.
 - `params[].as`: `key-bits key-bytes iterations mode padding curve hash salt-bytes nonce-bytes tag-bits protocol-version cost memory-kib parallelism output-bytes`; optional `parse` for name-valued parameters.
-- Each binding ships at least one positive snippet (`expect` is an entity `id`) and one negative snippet (`expect` is `"none"`).
+- Each binding ships at least one positive snippet (`expect` is an entity `id`, or `"unknown"` with `unknown_reason`) and one negative snippet (`expect` is `"none"`).
 - `(language, library, symbol)` is unique. Symbol lookup is exact (`BindingsFor`), never a substring.
 
 ## Signals (`signals.json`)

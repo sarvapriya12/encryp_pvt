@@ -109,13 +109,12 @@ func TestDERThatIsNotAKey(t *testing.T) {
 	}
 }
 
-// A file whose library imports are all unclassified gets one note, not one per
-// import.
+// Imports alone do not become crypto-operation findings.
 func TestOneLibraryNotePerFile(t *testing.T) {
 	t.Parallel()
 	got := flowAnswersWithLibraries(t, resolveKB(t), "a.py",
 		"from cryptography.hazmat.primitives import hashes\nfrom cryptography.hazmat.primitives import padding\nimport nacl.secret\n")
-	if len(got) != 1 || got[0] != "unknown" {
-		t.Errorf("got %v, want one unknown", got)
+	if len(got) != 0 {
+		t.Errorf("imports alone produced operations: %v", got)
 	}
 }

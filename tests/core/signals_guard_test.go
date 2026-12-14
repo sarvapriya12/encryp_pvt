@@ -34,14 +34,14 @@ func TestSignalsURLGuards(t *testing.T) {
 		code bool // is a candidate as a string in code
 		cfg  bool // is a candidate as a configuration value
 	}{
-		{"http://api.corp.net/v1", true, true},
-		{"HTTP://API.CORP.NET/V1", true, true},
-		{"http://203.0.114.5/x", true, true},
-		{"http://10.0.0.5:8080/x", true, true},
+		{"http://api.corp.net/v1", false, false},
+		{"HTTP://API.CORP.NET/V1", false, false},
+		{"http://203.0.114.5/x", false, false},
+		{"http://10.0.0.5:8080/x", false, false},
 		{"ftp://files.corp.net/x", true, true},
 		{"telnet://box.corp.net", true, true},
 		{"ldap://dir.corp.net:389", true, true},
-		{"http://user:secret@api.corp.net/v1?token=abc", true, true},
+		{"http://user:secret@api.corp.net/v1?token=abc", false, false},
 		// protected schemes
 		{"https://api.corp.net/v1", false, false},
 		{"ldaps://dir.corp.net", false, false},
@@ -67,8 +67,8 @@ func TestSignalsURLGuards(t *testing.T) {
 		{"http://[2001:db8::1]/a", false, false},
 		// reserved invalid names: excluded in code, a candidate in configuration
 		// values (the corpus writes its configuration endpoints that way)
-		{"http://payments.example.invalid/api", false, true},
-		{"http://x.invalid/", false, true},
+		{"http://payments.example.invalid/api", false, false},
+		{"http://x.invalid/", false, false},
 		// XML namespaces and licence hosts are names, not endpoints
 		{"http://www.w3.org/2001/XMLSchema", false, false},
 		{"http://schemas.xmlsoap.org/soap/envelope/", false, false},
@@ -102,7 +102,9 @@ func TestSignalsURLGuards(t *testing.T) {
 
 // Credentials and query strings in a URL never reach a finding.
 func TestSignalsEvidenceRedactsSecrets(t *testing.T) {
-	hits := signalsHits(t, signalsLit("go", observe.KindLiteral, "", "http://user:hunter2@api.corp.net/v1?token=abc123&k=v"))
+	call := observe.Observation{Kind: observe.KindCall, Lang: "go", File: "x/f", Line: 4, Symbol: "net/http.Get",
+		Args: []observe.Arg{{Kind: observe.ArgLiteral, LitType: observe.LitString, Value: "http://user:hunter2@api.corp.net/v1?token=abc123&k=v"}}}
+	hits := signalsHits(t, call)
 	if len(hits) != 1 {
 		t.Fatalf("hits: %v", hits)
 	}
@@ -115,7 +117,7 @@ func TestSignalsEvidenceRedactsSecrets(t *testing.T) {
 	if !strings.Contains(d, "api.corp.net/v1") {
 		t.Errorf("detail lost the host: %s", d)
 	}
-	call := observe.Observation{Kind: observe.KindCall, Lang: "go", File: "x/f", Line: 4, Symbol: "net/http.Get",
+	call = observe.Observation{Kind: observe.KindCall, Lang: "go", File: "x/f", Line: 4, Symbol: "net/http.Get",
 		Args: []observe.Arg{{Kind: observe.ArgLiteral, LitType: observe.LitString, Value: "http://u:pw@h.corp.net/p?s=1"}}}
 	hits = signalsHits(t, call)
 	if len(hits) != 1 || strings.Contains(hits[0].Finding.Detail, "pw") || strings.Contains(hits[0].Finding.Detail, "s=1") {
@@ -269,7 +271,7 @@ func TestSignalsRunContextsAndSwitch(t *testing.T) {
 		}
 		ctxs[f.File] = f.Context
 	}
-	want := map[string]string{"app/main.go": "security", "app/main_test.go": "test", "vendor/lib/lib.go": "vendored", "app/config.yaml": "security"}
+	want := map[string]string{"app/main.go": "security", "app/main_test.go": "test", "vendor/lib/lib.go": "vendored"}
 	if len(ctxs) != len(want) {
 		t.Fatalf("signal files: %v", ctxs)
 	}
@@ -278,11 +280,11 @@ func TestSignalsRunContextsAndSwitch(t *testing.T) {
 			t.Errorf("%s: context %q, want %q", f, ctxs[f], c)
 		}
 	}
-	if on.Stats.Signals != 4 {
+	if on.Stats.Signals != 3 {
 		t.Errorf("stats signals = %d", on.Stats.Signals)
 	}
 	off := run(scan.Options{NoSignals: true})
-	if off.Stats.Signals != 0 || off.Stats.Total != on.Stats.Total-4 {
+	if off.Stats.Signals != 0 || off.Stats.Total != on.Stats.Total-3 {
 		t.Errorf("no-signals: %+v vs %+v", off.Stats, on.Stats)
 	}
 	for _, f := range off.Document.Findings {

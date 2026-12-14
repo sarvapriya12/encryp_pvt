@@ -702,6 +702,37 @@
    "review_by": "2027-06-01"
   },
   {
+   "id": "python-hmac-compare-digest",
+   "language": "python",
+   "library": "hmac",
+   "symbol": "hmac.compare_digest",
+   "role": "verify",
+   "operation_kind": "security-control",
+   "unknown_reason": "compared value may be a MAC or token and the algorithm is not stated",
+   "tests": {
+    "positive": [
+     {
+      "code": "import hmac\nhmac.compare_digest(a, b)",
+      "expect": "unknown"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.compare_digest(a, b)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Python docs: hmac",
+     "url": "https://docs.python.org/3/library/hmac.html",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
+  },
+  {
    "id": "python-secrets-token-bytes",
    "language": "python",
    "library": "secrets",
@@ -2615,6 +2646,7 @@
    "library": "cryptography",
    "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
    "role": "encrypt",
+   "constructor_type": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
    "entity": "AES-GCM",
    "tests": {
     "positive": [
@@ -2808,6 +2840,7 @@
    "library": "cryptography",
    "symbol": "cryptography.fernet.Fernet",
    "role": "encrypt",
+   "constructor_type": "cryptography.fernet.Fernet",
    "entity": "Fernet",
    "tests": {
     "positive": [
@@ -9796,6 +9829,36 @@
     }
    ],
    "review_by": "2027-06-01"
+  },
+  {
+   "id": "python-cryptography-hazmat-primitives-serialization-load-pem-public-key",
+   "language": "python",
+   "library": "cryptography",
+   "symbol": "cryptography.hazmat.primitives.serialization.load_pem_public_key",
+   "role": "unknown",
+   "unknown_reason": "key type is in the key data",
+   "tests": {
+    "positive": [
+     {
+      "code": "from cryptography.hazmat.primitives.serialization import load_pem_public_key\nload_pem_public_key(data)",
+      "expect": "unknown"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.load_pem_public_key(data)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "cryptography: Asymmetric serialization",
+     "url": "https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "review_by": "2027-06-14"
   }
  ]
 }

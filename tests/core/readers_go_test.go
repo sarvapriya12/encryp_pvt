@@ -726,13 +726,16 @@ func f() {
 	http.DefaultClient = nil
 	x := 1
 	x = 2
+	var u localCfg
+	u.MinVersion = 1
 }
 `)
-	if ck := goreaderOne(t, obs, observe.KindConfigKey, "c.MinVersion"); ck.Value != "tls.VersionTLS10" || ck.Line != 10 || ck.Function != "f" {
-		t.Errorf("c.MinVersion = %+v", ck)
+	if ck := goreaderOne(t, obs, observe.KindConfigKey, "crypto/tls.Config.MinVersion"); ck.Value != "tls.VersionTLS10" || ck.Line != 10 || ck.Function != "f" {
+		t.Errorf("crypto/tls.Config.MinVersion = %+v", ck)
 	}
-	goreaderOne(t, obs, observe.KindConfigKey, "c.InsecureSkipVerify")
+	goreaderOne(t, obs, observe.KindConfigKey, "crypto/tls.Config.InsecureSkipVerify")
 	goreaderOne(t, obs, observe.KindConfigKey, "net/http.DefaultClient")
+	goreaderOne(t, obs, observe.KindConfigKey, "u.MinVersion")
 }
 
 func TestGoreaderEnclosingFunction(t *testing.T) {

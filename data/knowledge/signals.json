@@ -282,7 +282,7 @@
     {
       "id": "signal-plaintext-http",
       "title": "Plain http:// endpoint",
-      "description": "A string that is one whole http:// URL (not loopback, not a reserved example or documentation host, not an XML namespace) is given to a call or stored as a value. The traffic may be unprotected in transit; whether it carries sensitive data is not knowable from the code.",
+      "description": "A whole http:// URL is passed to a recognized network call. This is a candidate for cleartext transport, subject to runtime redirects and deployment configuration.",
       "kind": "plaintext-transport",
       "languages": [
         "go",
@@ -297,8 +297,7 @@
         "config"
       ],
       "indicators": [
-        "http:// URL literal",
-        "http:// URL in a configuration value"
+        "http:// URL passed to a network call"
       ],
       "candidate": true,
       "notes": "A redirect to https or a local reverse proxy can make a plain http:// URL harmless; the scanner cannot see that.",
@@ -334,6 +333,7 @@
           "on": [
             "call"
           ],
+          "symbol_regex": "(?i)(^fetch$|^WebSocket$|^(requests|httpx|aiohttp|urllib|axios|http|https|net|tls|curl)(\\.|$)|\\.(get|post|put|patch|delete|request|connect|listen|ws_connect)$)",
           "args": [
             {
               "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
@@ -350,61 +350,6 @@
           ],
           "confidence": "medium",
           "detail": "a call is given a string that is a plain http:// URL"
-        },
-        {
-          "id": "http-value-code",
-          "languages": [
-            "go",
-            "python",
-            "java",
-            "c",
-            "cpp",
-            "javascript",
-            "typescript",
-            "rust",
-            "csharp"
-          ],
-          "on": [
-            "config-key",
-            "literal",
-            "constant"
-          ],
-          "value": {
-            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
-            "url_schemes": [
-              "http"
-            ]
-          },
-          "exclude_hosts": [
-            "loopback",
-            "documentation",
-            "invalid",
-            "xml-namespaces"
-          ],
-          "confidence": "medium",
-          "detail": "a string value is a plain http:// URL"
-        },
-        {
-          "id": "http-value-config",
-          "languages": [
-            "config"
-          ],
-          "on": [
-            "config-key"
-          ],
-          "value": {
-            "not_regex": "(?i)\\.(dtd|xsd|xsl|xslt|wsdl|rdf|owl|ent)([?#]|$)",
-            "url_schemes": [
-              "http"
-            ]
-          },
-          "exclude_hosts": [
-            "loopback",
-            "documentation",
-            "xml-namespaces"
-          ],
-          "confidence": "medium",
-          "detail": "a configuration value is a plain http:// URL"
         }
       ]
     },
@@ -1733,6 +1678,28 @@
           "detail": "a deprecated version is the configured protocol or minimum"
         }
       ]
+    },
+    {
+      "id": "signal-jwt-signature-check-disabled",
+      "title": "JWT signature verification disabled",
+      "description": "PyJWT is asked to decode a token with signature verification disabled. The caller may intentionally inspect untrusted claims before a later verified decode, so review the value flow.",
+      "kind": "missing-validation",
+      "languages": ["python"],
+      "candidate": true,
+      "sources": [{"title": "PyJWT API reference", "url": "https://pyjwt.readthedocs.io/en/stable/api.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11",
+      "flags": ["insecure-config", "missing-crypto"],
+      "severity": "medium",
+      "confidence": "medium",
+      "message": "possible insecure configuration: JWT signature verification is disabled for this decode",
+      "patterns": [{
+        "id": "pyjwt-verify-signature-false",
+        "languages": ["python"], "on": ["call"],
+        "symbols": ["jwt.decode"],
+        "raw_regex": "(?i)verify_signature['\"]?\\s*:\\s*false",
+        "requires_import": ["jwt"],
+        "detail": "options include verify_signature=False; check whether untrusted claims are later authenticated"
+      }]
     },
     {
       "id": "signal-jwt-alg-none",

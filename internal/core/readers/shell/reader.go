@@ -1,8 +1,7 @@
-// Package shell reads shell scripts and Dockerfiles for the commands that
-// choose cryptography: openssl and ssh-keygen. It splits the text into
-// commands (quotes, comments, continuations and here-documents), and reports
-// what the options of those two commands state as call observations. Nothing is
-// expanded or run: a value held in a shell variable stays unread.
+// Package shell reads shell scripts and Dockerfiles as command observations.
+// It splits quotes, comments, continuations and here-documents without running
+// code. A preceding simple program-path assignment may resolve the executable
+// basename; other shell expansions remain unresolved.
 package shell
 
 import (
@@ -31,11 +30,13 @@ type word struct {
 func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
 	f.Lang = Lang
 	var out []observe.Observation
+	aliases := map[string]string{}
 	for _, cmd := range commands(f.Content) {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
-		out = append(out, read(f, cmd)...)
+		rememberProgramAlias(cmd, aliases)
+		out = append(out, read(f, cmd, aliases)...)
 	}
 	observe.Sort(out)
 	return out, nil
@@ -296,22 +297,80 @@ func (e *emitter) call(symbol string, at word, args ...word) {
 	e.out = append(e.out, o)
 }
 
-func read(f observe.File, cmd []word) []observe.Observation {
+func read(f observe.File, cmd []word, aliases map[string]string) []observe.Observation {
 	name, at, rest := program(cmd)
-	if name != "openssl" && name != "ssh-keygen" {
+	if strings.HasPrefix(name, "$") {
+		name = aliases[strings.Trim(name, "${}")]
+	}
+	if name == "" {
 		return nil
+	}
+	if name != "openssl" && name != "ssh-keygen" && name != "sha256sum" {
+		// Emit ordinary commands without assigning them security meaning. A
+		// binding may describe a particular program/subcommand and guard its
+		// argument shape; unbound commands remain silent.
+		e := &emitter{f: f, raw: observe.ClipRaw(name)}
+		if len(rest) > 0 && shellCommandName(rest[0].text) {
+			e.call(name+"."+rest[0].text, at, rest[1:]...)
+		} else {
+			e.call(name, at, rest...)
+		}
+		return e.out
 	}
 	parts := []string{name}
 	for _, w := range rest {
 		parts = append(parts, w.text)
 	}
 	e := &emitter{f: f, raw: strings.Join(parts, " ")}
-	if name == "ssh-keygen" {
+	if name == "sha256sum" {
+		symbol := "sha256sum.hash"
+		for _, w := range rest {
+			if w.text == "-c" || w.text == "--check" {
+				symbol = "sha256sum.check"
+				break
+			}
+		}
+		e.call(symbol, at)
+	} else if name == "ssh-keygen" {
 		e.sshKeygen(rest)
 	} else if len(rest) > 0 {
 		e.openssl(rest[0], rest[1:], at)
 	}
 	return e.out
+}
+
+func shellCommandName(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') ||
+			(r >= '0' && r <= '9') || r == '-' || r == '_') {
+			return false
+		}
+	}
+	return true
+}
+
+// Track only simple, preceding assignments whose final path segment is
+// statically known. A conflicting rebind invalidates the alias.
+func rememberProgramAlias(cmd []word, aliases map[string]string) {
+	if len(cmd) != 1 {
+		return
+	}
+	name, value, ok := strings.Cut(cmd[0].text, "=")
+	if !ok || !shellCommandName(name) {
+		return
+	}
+	base := value[strings.LastIndexByte(value, '/')+1:]
+	if !shellCommandName(base) {
+		base = ""
+	}
+	if old, seen := aliases[name]; seen && old != base {
+		aliases[name] = ""
+		return
+	}
+	aliases[name] = base
 }
 
 func (e *emitter) sshKeygen(args []word) {
