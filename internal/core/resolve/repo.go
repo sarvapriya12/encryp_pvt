@@ -131,7 +131,7 @@ func NewRepo(sums []*FileSummary, opts RepoOptions) *Repo {
 		}
 		for _, cn := range s.Calls {
 			for _, d := range r.match(s.Lang, s.File, cn.Symbol, cn.Class) {
-				if d.File == s.File && d.Function == cn.Function && d.Class == cn.Class {
+				if r.selfCall(d, s.Lang, s.File, cn.Function, cn.Class, cn.Line) {
 					continue // recursion
 				}
 				d.callSites++

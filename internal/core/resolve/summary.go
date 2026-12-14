@@ -104,6 +104,8 @@ type Const struct {
 // calledName is one distinct call form seen in a file.
 type calledName struct {
 	Symbol, Class, Function string
+	// Line is kept for Java only: it tells which overload the call is in.
+	Line int
 }
 
 // FileSummary is what the first pass keeps of one file: its definitions and
@@ -128,7 +130,10 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 		case observe.KindCall:
 			k := fkey{o.Function, o.Class}
 			calls[k] = append(calls[k], i)
-			cn := calledName{o.Symbol, o.Class, o.Function}
+			cn := calledName{Symbol: o.Symbol, Class: o.Class, Function: o.Function}
+			if o.Lang == "java" {
+				cn.Line = o.Line
+			}
 			if !seen[cn] {
 				seen[cn] = true
 				fs.Calls = append(fs.Calls, cn)

@@ -33,8 +33,8 @@ func (f *fileCtx) wrapperCall(o observe.Observation) ([]observe.Observation, boo
 	}
 	var cands []*Def
 	for _, d := range r.match(f.lang, f.file, o.Symbol, o.Class) {
-		if d.File == f.file && d.Function == o.Function && d.Class == o.Class {
-			continue // a call from inside the definition itself
+		if r.selfCall(d, f.lang, f.file, o.Function, o.Class, o.Line) {
+			continue
 		}
 		cands = append(cands, d)
 	}
@@ -205,6 +205,27 @@ func capConf(cur, limit string) string {
 		return limit
 	}
 	return cur
+}
+
+// selfCall reports a call from inside the definition itself. In Java sibling
+// overloads share the name, so the definition around the call is the last one
+// of that name that starts at or before it.
+func (r *Repo) selfCall(d *Def, lang, file, function, class string, line int) bool {
+	if d.File != file || d.Function != function || d.Class != class {
+		return false
+	}
+	if lang != "java" {
+		return true
+	}
+	if d.Line > line {
+		return false
+	}
+	for _, other := range r.defsByFile[file] {
+		if other.Function == function && other.Class == class && other.Line > d.Line && other.Line <= line {
+			return false
+		}
+	}
+	return true
 }
 
 // overloadsByArity drops the overloads of one class that cannot take this many
