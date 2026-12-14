@@ -38,6 +38,9 @@ func (f *fileCtx) wrapperCall(o observe.Observation) ([]observe.Observation, boo
 		}
 		cands = append(cands, d)
 	}
+	if f.lang == "java" {
+		cands = overloadsByArity(cands, len(o.Args))
+	}
 	var wrappers []*Def
 	for _, d := range cands {
 		if d.IsWrapper() || d.Exhausted {
@@ -202,4 +205,23 @@ func capConf(cur, limit string) string {
 		return limit
 	}
 	return cur
+}
+
+// overloadsByArity drops the overloads of one class that cannot take this many
+// arguments. Java prefers an exact count over varargs, so an exact match rules
+// out the others. Candidates from different classes are left as they are.
+func overloadsByArity(cands []*Def, args int) []*Def {
+	var exact []*Def
+	for _, d := range cands {
+		if d.File != cands[0].File || d.Class != cands[0].Class {
+			return cands
+		}
+		if len(d.Params) == args {
+			exact = append(exact, d)
+		}
+	}
+	if len(exact) == 0 {
+		return cands
+	}
+	return exact
 }

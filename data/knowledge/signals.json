@@ -3225,6 +3225,255 @@
           "detail": "the method inspects neither the name nor the session"
         }
       ]
+    },
+    {
+      "id": "tls-verification-default-off",
+      "title": "TLS verification environment lookup defaults to off",
+      "description": "An environment variable lookup for a TLS verification setting uses a falsy default (false, 0, no, off), so certificate verification is disabled unless the variable is explicitly set.",
+      "kind": "missing-validation",
+      "languages": [
+        "python"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-295: Improper Certificate Validation",
+          "url": "https://cwe.mitre.org/data/definitions/295.html",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-12-15",
+      "flags": [
+        "insecure-config"
+      ],
+      "severity": "medium",
+      "confidence": "medium",
+      "message": "possible insecure configuration: TLS certificate verification is off by default unless the environment variable is set",
+      "patterns": [
+        {
+          "id": "python-env-default-off",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "os.getenv",
+            "os.environ.get"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "regex": "(^|_)(CERT|CERTS|SSL|TLS)_([A-Z0-9]+_)*(VERIFY|VERIFICATION|VALIDATE|VALIDATION)(_|$)|(^|_)(VERIFY|VALIDATE)_([A-Z0-9]+_)*(SSL|TLS|CERT|CERTS)(_|$)"
+            },
+            {
+              "index": 1,
+              "equals": [
+                "false",
+                "0",
+                "no",
+                "off"
+              ]
+            }
+          ],
+          "detail": "environment lookup defaults TLS verification to off"
+        },
+        {
+          "id": "python-env-default-off-kw",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "os.getenv",
+            "os.environ.get"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "regex": "(^|_)(CERT|CERTS|SSL|TLS)_([A-Z0-9]+_)*(VERIFY|VERIFICATION|VALIDATE|VALIDATION)(_|$)|(^|_)(VERIFY|VALIDATE)_([A-Z0-9]+_)*(SSL|TLS|CERT|CERTS)(_|$)"
+            },
+            {
+              "name": "default",
+              "equals": [
+                "false",
+                "0",
+                "no",
+                "off"
+              ]
+            }
+          ],
+          "detail": "environment lookup defaults TLS verification to off"
+        }
+      ]
+    },
+    {
+      "id": "tls-setting-runtime-controlled",
+      "title": "TLS verification setting controlled at runtime",
+      "description": "A TLS client call passes a variable or attribute that holds a TLS verification switch (such as REQUESTS_VERIFY, AIOHTTP_CLIENT_SESSION_SSL, verify, verify_ssl, or self.verify_ssl). Whether verification is enabled or disabled depends on the runtime value.",
+      "kind": "missing-validation",
+      "languages": [
+        "python"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-295: Improper Certificate Validation",
+          "url": "https://cwe.mitre.org/data/definitions/295.html",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-12-15",
+      "severity": "info",
+      "confidence": "medium",
+      "status": "unknown",
+      "inventory_only": true,
+      "message": "TLS verification setting is controlled at runtime",
+      "patterns": [
+        {
+          "id": "python-runtime-tls-ssl",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp"
+          ],
+          "args": [
+            {
+              "name": "ssl",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-verify",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp"
+          ],
+          "args": [
+            {
+              "name": "verify",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-verify-certs",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp"
+          ],
+          "args": [
+            {
+              "name": "verify_certs",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-verify-ssl",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp"
+          ],
+          "args": [
+            {
+              "name": "verify_ssl",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-ssl-assert-fingerprint",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp"
+          ],
+          "args": [
+            {
+              "name": "ssl_assert_fingerprint",
+              "identifier_only": true,
+              "regex": "^(?:[A-Z][A-Z0-9_]*(?:SSL|VERIFY)[A-Z0-9_]*|(?:SSL|VERIFY)[A-Z0-9_]*|verify|verify_ssl|self\\.verify_ssl)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        }
+      ]
     }
   ]
 }

@@ -191,11 +191,21 @@ func (r *rule) finding(p *pattern, o observe.Observation, ev, cx string) finding
 	if ev != "" {
 		detail += " (evidence: " + ev + ")"
 	}
-	return finding.Finding{
+	status := finding.StatusResolved
+	if r.sig.Status != "" {
+		status = r.sig.Status
+	}
+	f := finding.Finding{
 		Rule: r.sig.ID, Severity: r.sig.Severity, File: o.File, Line: o.Line, Col: o.Col, Function: o.Function,
 		Primitive: prim, Evidence: evidence, Flags: flags, Context: cx,
-		Status: finding.StatusResolved, Detail: detail, Confidence: conf,
+		Status: status, Detail: detail, Confidence: conf,
 	}
+	if r.sig.InventoryOnly {
+		f.Kind = finding.KindControl
+		f.Triage = finding.TriageBackground
+		f.TriageReason = "inventory-only"
+	}
+	return f
 }
 
 // urlCreds and urlQuery find the credentials and the query of a URL in a text.

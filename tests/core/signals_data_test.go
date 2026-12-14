@@ -112,7 +112,7 @@ func TestSignalsShippedData(t *testing.T) {
 		"hard-coded-key", "hard-coded-password", "hostname-check-bypass", "predictable-seed",
 		"signal-cleartext-listener-config", "signal-deprecated-tls-version", "signal-jwt-alg-none", "signal-jwt-signature-check-disabled", "signal-plaintext-ftp",
 		"signal-plaintext-http", "signal-plaintext-ldap", "signal-plaintext-telnet", "signal-tls-verification-disabled",
-		"signal-weak-randomness", "static-iv", "static-salt", "trust-all-certificates",
+		"signal-weak-randomness", "static-iv", "static-salt", "tls-setting-runtime-controlled", "tls-verification-default-off", "trust-all-certificates",
 	}
 	var got []string
 	langs := map[string]bool{}
@@ -121,7 +121,11 @@ func TestSignalsShippedData(t *testing.T) {
 		if !s.Candidate || len(s.Sources) == 0 || len(s.Patterns) == 0 {
 			t.Errorf("%s: candidate/sources/patterns missing", s.ID)
 		}
-		if !strings.HasPrefix(s.Message, "possible missing protection") && !strings.HasPrefix(s.Message, "possible insecure configuration") {
+		if s.InventoryOnly {
+			if s.Message == "" {
+				t.Errorf("%s: empty message", s.ID)
+			}
+		} else if !strings.HasPrefix(s.Message, "possible missing protection") && !strings.HasPrefix(s.Message, "possible insecure configuration") {
 			t.Errorf("%s: message %q", s.ID, s.Message)
 		}
 		for _, p := range s.Patterns {

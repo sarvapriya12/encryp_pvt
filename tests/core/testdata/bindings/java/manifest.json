@@ -626,6 +626,28 @@
       "bindings": ["java-secret-key-factory-generate-secret-effect", "java-secure-random-next-bytes-effect", "java-bouncycastle-concat-kdf-generatebytes-effect", "java-cipher-init-control", "java-cipher-dofinal-effect"],
       "positive": {"file": "java-core-effects.pos.java.txt", "hits": ["java-secret-key-factory-generate-secret-effect=", "java-secure-random-next-bytes-effect=Java-SecureRandom", "java-bouncycastle-concat-kdf-generatebytes-effect=", "java-cipher-init-control=", "java-cipher-dofinal-effect="]},
       "negative": {"file": "java-core-effects.neg.java.txt", "hits": [], "forbid_entities": []}
+    },
+    {
+      "id": "java-keycloak-ecdsa",
+      "title": "Keycloak ECDSA signature signer and verifier contexts",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "java-org-keycloak-crypto-ECDSASignatureSignerContext",
+        "java-org-keycloak-crypto-ECDSASignatureVerifierContext"
+      ],
+      "positive": {
+        "file": "java-keycloak-ecdsa.pos.java.txt",
+        "hits": [
+          "java-org-keycloak-crypto-ECDSASignatureSignerContext=ECDSA",
+          "java-org-keycloak-crypto-ECDSASignatureVerifierContext=ECDSA"
+        ]
+      },
+      "negative": {
+        "file": "java-keycloak-ecdsa.neg.java.txt",
+        "hits": [],
+        "forbid_entities": ["ECDSA"]
+      }
     }
   ]
 }

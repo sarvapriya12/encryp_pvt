@@ -10,6 +10,35 @@
       "negative_for": ["signal-jwt-signature-check-disabled"]
     },
     {
+      "file": "python/tls_env_default_off.py",
+      "hits": [
+        {"line": 3, "signal": "tls-verification-default-off", "pattern": "python-env-default-off"},
+        {"line": 4, "signal": "tls-verification-default-off", "pattern": "python-env-default-off"},
+        {"line": 5, "signal": "tls-verification-default-off", "pattern": "python-env-default-off-kw"},
+        {"line": 6, "signal": "tls-verification-default-off", "pattern": "python-env-default-off"}
+      ]
+    },
+    {
+      "file": "python/tls_env_default_off_negative.py",
+      "hits": [],
+      "negative_for": ["tls-verification-default-off"]
+    },
+    {
+      "file": "python/tls_runtime_controlled.py",
+      "hits": [
+        {"line": 7, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl"},
+        {"line": 8, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify"},
+        {"line": 9, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-certs"},
+        {"line": 10, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-ssl"},
+        {"line": 11, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-assert-fingerprint"}
+      ]
+    },
+    {
+      "file": "python/tls_runtime_controlled_negative.py",
+      "hits": [],
+      "negative_for": ["tls-setting-runtime-controlled"]
+    },
+    {
       "file": "go/positive.go",
       "hits": [
         {

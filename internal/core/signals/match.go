@@ -187,15 +187,16 @@ func fold(s string) string {
 
 // test is a compiled knowledge.SignalTest.
 type test struct {
-	equals  []string // lower case
-	tokens  map[string]bool
-	re      *regexp.Regexp
-	notRe   *regexp.Regexp
-	schemes map[string]bool
+	equals         []string // lower case
+	tokens         map[string]bool
+	re             *regexp.Regexp
+	notRe          *regexp.Regexp
+	schemes        map[string]bool
+	identifierOnly bool
 }
 
 func compileTest(t knowledge.SignalTest) (*test, error) {
-	c := &test{}
+	c := &test{identifierOnly: t.IdentifierOnly}
 	for _, e := range t.Equals {
 		c.equals = append(c.equals, strings.ToLower(e))
 	}
@@ -516,6 +517,9 @@ func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, bool) {
 			if k != at.index || a.Name != "" {
 				continue
 			}
+		}
+		if at.t.identifierOnly && a.Kind != observe.ArgIdentifier {
+			continue
 		}
 		if fi.restated(i, a) && at.t.schemes != nil {
 			continue

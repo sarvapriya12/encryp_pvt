@@ -6826,6 +6826,38 @@
     }
    ],
    "review_by": "2027-06-14"
+  },
+  {
+   "id": "go-golang-org-x-oauth2-Config-Exchange",
+   "language": "go",
+   "library": "golang.org/x/oauth2",
+   "symbol": "golang.org/x/oauth2.Config.Exchange",
+   "receiver_type": "golang.org/x/oauth2.Config",
+   "role": "unknown",
+   "operation_kind": "security-control",
+   "unknown_reason": "OAuth 2.0 authorization code exchange; transport and client authentication algorithms are configured on the HTTP client and server",
+   "tests": {
+    "positive": [
+     {
+      "code": "var cfg *oauth2.Config\n_, _ = cfg.Exchange(ctx, code)",
+      "expect": "unknown"
+     }
+    ],
+    "negative": [
+     {
+      "code": "lookalike.Exchange(ctx, code)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package golang.org/x/oauth2",
+     "url": "https://pkg.go.dev/golang.org/x/oauth2#Config.Exchange",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "review_by": "2027-12-15"
   }
  ]
 }

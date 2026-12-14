@@ -134,11 +134,20 @@ func TestSignalsFindingsAreCandidates(t *testing.T) {
 		for _, h := range signalsRun(t, e, f) {
 			n++
 			fd := h.Finding
-			if !fd.IsSignal() {
-				t.Errorf("%s:%d not flagged as a signal: %v", f.File, fd.Line, fd.Flags)
-			}
-			if !strings.HasPrefix(fd.Detail, "possible missing protection") && !strings.HasPrefix(fd.Detail, "possible insecure configuration") {
-				t.Errorf("%s:%d wording: %s", f.File, fd.Line, fd.Detail)
+			if fd.TriageReason == "inventory-only" {
+				if fd.Triage != finding.TriageBackground || len(fd.Flags) != 0 || fd.Status != finding.StatusUnknown {
+					t.Errorf("%s:%d inventory-only fields: %+v", f.File, fd.Line, fd)
+				}
+			} else {
+				if !fd.IsSignal() {
+					t.Errorf("%s:%d not flagged as a signal: %v", f.File, fd.Line, fd.Flags)
+				}
+				if !strings.HasPrefix(fd.Detail, "possible missing protection") && !strings.HasPrefix(fd.Detail, "possible insecure configuration") {
+					t.Errorf("%s:%d wording: %s", f.File, fd.Line, fd.Detail)
+				}
+				if fd.Status != finding.StatusResolved {
+					t.Errorf("%s:%d fields: %+v", f.File, fd.Line, fd)
+				}
 			}
 			if !strings.Contains(fd.Detail, "(evidence: ") {
 				t.Errorf("%s:%d carries no evidence: %s", f.File, fd.Line, fd.Detail)
@@ -149,7 +158,7 @@ func TestSignalsFindingsAreCandidates(t *testing.T) {
 					t.Errorf("%s:%d states a fact (%q): %s", f.File, fd.Line, bad, fd.Detail)
 				}
 			}
-			if fd.Confidence == "" || fd.Severity == "" || fd.Evidence == "" || fd.Status != finding.StatusResolved || fd.Algorithm != "" {
+			if fd.Confidence == "" || fd.Severity == "" || fd.Evidence == "" || fd.Algorithm != "" {
 				t.Errorf("%s:%d fields: %+v", f.File, fd.Line, fd)
 			}
 			if fd.Evidence == "verified" || fd.Evidence == "implemented" {

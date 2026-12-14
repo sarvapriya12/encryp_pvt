@@ -62,6 +62,9 @@ type SignalTest struct {
 	// Only on call arguments and with no other condition. The value is never
 	// put into the finding.
 	Fixed bool `json:"fixed,omitempty"`
+	// IdentifierOnly requires a call argument to be an identifier (variable or
+	// attribute), never a literal or call expression.
+	IdentifierOnly bool `json:"identifier_only,omitempty"`
 }
 
 // FixedForm is an expression that is fixed by its text. A first capture group,
@@ -177,8 +180,13 @@ type Signal struct {
 	Message string `json:"message,omitempty"`
 	// DeferToAlgorithm drops the signal on a line where an algorithm finding
 	// already reports the same use (the algorithm finding carries the flags).
-	DeferToAlgorithm bool            `json:"defer_to_algorithm,omitempty"`
-	Patterns         []SignalPattern `json:"patterns,omitempty"`
+	DeferToAlgorithm bool `json:"defer_to_algorithm,omitempty"`
+	// Status overrides the finding status (default "resolved", or "unknown").
+	Status string `json:"status,omitempty"`
+	// InventoryOnly marks an informational inventory signal that is triaged as
+	// background and requires no defect flags.
+	InventoryOnly bool            `json:"inventory_only,omitempty"`
+	Patterns      []SignalPattern `json:"patterns,omitempty"`
 }
 
 type signalFile struct {
@@ -296,7 +304,7 @@ func checkSignalRules(who string, s Signal, hostIDs map[string]bool) []error {
 	}
 	if s.Message == "" {
 		bad("needs a message")
-	} else {
+	} else if !s.InventoryOnly {
 		ok := false
 		for _, w := range signalWording {
 			if strings.HasPrefix(s.Message, w) {
@@ -307,6 +315,9 @@ func checkSignalRules(who string, s Signal, hostIDs map[string]bool) []error {
 			bad("message must open with %q (a signal nominates, it never states a fact)", strings.Join(signalWording, "\" or \""))
 		}
 	}
+	if s.Status != "" && s.Status != "resolved" && s.Status != "unknown" {
+		bad("status must be resolved or unknown, got %q", s.Status)
+	}
 	main := false
 	for _, f := range s.Flags {
 		if !SignalFlags[f] {
@@ -316,7 +327,7 @@ func checkSignalRules(who string, s Signal, hostIDs map[string]bool) []error {
 			main = true
 		}
 	}
-	if !main {
+	if !main && !s.InventoryOnly {
 		bad("flags must include missing-crypto or insecure-config")
 	}
 	if !signalSeverities[s.Severity] {

@@ -1120,6 +1120,26 @@
     "hits": [],
     "forbid_entities": ["ECDSA", "Ed25519", "RSA", "ECDH"]
    }
+  },
+  {
+   "id": "go-oauth2",
+   "title": "golang.org/x/oauth2 Config.Exchange",
+   "lookup_library": "",
+   "kinds": ["call"],
+   "bindings": [
+    "go-golang-org-x-oauth2-Config-Exchange"
+   ],
+   "positive": {
+    "file": "go-oauth2.pos.go.txt",
+    "hits": [
+     "go-golang-org-x-oauth2-Config-Exchange="
+    ]
+   },
+   "negative": {
+    "file": "go-oauth2.neg.go.txt",
+    "hits": [],
+    "forbid_entities": []
+   }
   }
  ]
 }

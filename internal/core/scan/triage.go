@@ -28,6 +28,10 @@ func classifyFinding(f *finding.Finding, destination, securityCaller, configured
 		f.Triage, f.TriageReason = finding.TriageBackground, "non-production-context"
 	case f.Evidence == "mentioned":
 		f.Triage, f.TriageReason = finding.TriageBackground, "mention-only"
+	case f.Triage == finding.TriageBackground:
+		if f.TriageReason == "" {
+			f.TriageReason = "inventory-only"
+		}
 	case configured && (f.Role == "hash" || f.Role == "digest"):
 		f.Triage, f.TriageReason = finding.TriageReview, "configured-algorithm"
 	case f.Role == "rng":
