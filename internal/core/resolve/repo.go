@@ -455,11 +455,20 @@ type fileCtx struct {
 	defs map[string]observe.Observation
 	// foldedAt are the positions of the sink calls of folded wrappers defined
 	// in this file; their own findings are replaced by those of the call sites.
-	foldedAt map[[2]int]bool
+	foldedAt map[filePos]bool
+	// foldedCalls are the positions of nested wrapper calls whose sinks were
+	// composed into an outer wrapper defined in this file.
+	foldedCalls map[filePos]bool
 	// loneAt are the sink calls of wrappers nobody in the repository calls;
 	// they stay as findings and say so.
-	loneAt map[[2]int]string
+	loneAt map[filePos]string
 	notes  []Note
+}
+
+type filePos struct {
+	file string
+	line int
+	col  int
 }
 
 func assignKey(fn, class, name string) string { return fn + "\x00" + class + "\x00" + name }
@@ -474,7 +483,7 @@ func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note
 	f := &fileCtx{
 		r: r, lang: obs[0].Lang, file: obs[0].File,
 		assigns: map[string][]observe.Observation{}, defs: map[string]observe.Observation{},
-		foldedAt: map[[2]int]bool{}, loneAt: map[[2]int]string{},
+		foldedAt: map[filePos]bool{}, foldedCalls: map[filePos]bool{}, loneAt: map[filePos]string{},
 		flows: newFlowSources(obs),
 	}
 	for _, o := range obs {
@@ -493,7 +502,10 @@ func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note
 			continue
 		}
 		for _, s := range d.Sinks {
-			k := [2]int{s.Obs.Line, s.Obs.Col}
+			if s.Obs.File != f.file {
+				continue
+			}
+			k := filePos{s.Obs.File, s.Obs.Line, s.Obs.Col}
 			if d.callSites > 0 {
 				f.foldedAt[k] = true
 			} else {
@@ -502,9 +514,8 @@ func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note
 		}
 		if d.callSites > 0 {
 			for _, c := range d.Calls {
-				targets := r.match(d.Lang, d.File, c.Symbol, c.Class)
-				if len(targets) == 1 && targets[0] != d && targets[0].IsWrapper() {
-					f.foldedAt[[2]int{c.Line, c.Col}] = true
+				if d.ComposedCalls[[2]int{c.Line, c.Col}] {
+					f.foldedCalls[filePos{c.File, c.Line, c.Col}] = true
 				}
 			}
 		}
@@ -516,12 +527,13 @@ func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note
 			out = append(out, o)
 			continue
 		}
-		if f.foldedAt[[2]int{o.Line, o.Col}] {
+		k := filePos{o.File, o.Line, o.Col}
+		if (f.foldedAt[k] && f.isSink(o)) || f.foldedCalls[k] {
 			changed = true
 			continue // replaced by the findings of its wrapper's call sites
 		}
 		rep := f.rewriteCall(o)
-		if note, ok := f.loneAt[[2]int{o.Line, o.Col}]; ok && len(rep) == 1 && f.isSink(o) {
+		if note, ok := f.loneAt[k]; ok && len(rep) == 1 && f.isSink(o) {
 			rep[0].Via = joinVia(rep[0].Via, note)
 		}
 		if len(rep) != 1 || !sameObs(rep[0], o) {

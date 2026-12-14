@@ -1,6 +1,7 @@
 package scan
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 
@@ -45,6 +46,14 @@ func classifyFinding(f *finding.Finding, destination, securityCaller, configured
 		} else {
 			f.Triage, f.TriageReason = finding.TriageBackground, "random-purpose-unresolved"
 		}
+	case (f.Role == "hash" || f.Role == "digest") && brokenFlags(f.Flags) && !securityPurpose(f.Function) && !securityCaller:
+		// An unknown purpose does not make a broken digest safe, so it stays in
+		// Review and gates --fail-on weak.
+		if destination {
+			f.Triage, f.TriageReason = finding.TriageReview, "security-destination"
+		} else {
+			f.Triage, f.TriageReason = finding.TriageReview, "weak-digest-purpose-unresolved"
+		}
 	case f.Role == "hash" || f.Role == "digest":
 		if securityPurpose(f.Function) {
 			f.Triage, f.TriageReason = finding.TriageReview, "security-purpose-function"
@@ -56,6 +65,10 @@ func classifyFinding(f *finding.Finding, destination, securityCaller, configured
 	default:
 		f.Triage, f.TriageReason = finding.TriageReview, "security-operation"
 	}
+}
+
+func brokenFlags(flags []string) bool {
+	return slices.Contains(flags, "weak") || slices.Contains(flags, "deprecated")
 }
 
 // securityCallChain follows local helper calls from an explicit security
@@ -133,7 +146,7 @@ func securityDestinationName(name string) bool {
 		}
 	}
 	name = strings.TrimPrefix(strings.ToLower(normalized.String()), "_")
-	for _, suffix := range []string{"password", "secret", "nonce", "salt", "challenge", "session_stamp", "session_state", "session_id", "api_key", "access_token", "refresh_token", "auth_token", "credential"} {
+	for _, suffix := range []string{"password", "secret", "nonce", "salt", "challenge", "session_stamp", "session_state", "session_id", "api_key", "private_key", "token", "iv", "credential"} {
 		if name == suffix || strings.HasSuffix(name, "."+suffix) || strings.HasSuffix(name, "_"+suffix) {
 			return true
 		}

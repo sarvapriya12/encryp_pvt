@@ -54,7 +54,7 @@ func Apply(kb *knowledge.KB, fs []finding.Finding, opt Options) {
 		if f.Status != finding.StatusResolved {
 			// No verdicts or replacement for an open finding, but the flags it
 			// does have still order the work.
-			if len(f.Flags) > 0 {
+			if len(f.Flags) > 0 && !keepAssigned(f) {
 				f.Severity, f.SeverityReason = severity(f)
 			}
 			continue
@@ -62,6 +62,9 @@ func Apply(kb *knowledge.KB, fs []finding.Finding, opt Options) {
 		ids := subjects(kb, f)
 		verdicts(kb, f, ids, opt)
 		replacement(kb, f, ids, opt)
+		if keepAssigned(f) {
+			continue
+		}
 		if f.Triage != "" {
 			f.Severity, f.SeverityReason = severity(f)
 		} else if f.Severity == "" {
@@ -70,6 +73,16 @@ func Apply(kb *knowledge.KB, fs []finding.Finding, opt Options) {
 			f.SeverityReason = "rule-assigned-severity"
 		}
 	}
+}
+
+// keepAssigned keeps the severity a signal rule gave, unless the finding is
+// outside production use.
+func keepAssigned(f *finding.Finding) bool {
+	return f.SeverityReason == "rule-assigned-severity" && !demoted(f)
+}
+
+func demoted(f *finding.Finding) bool {
+	return f.Triage == finding.TriageBackground || f.Context == "test" || f.Context == "vendored" || f.Evidence == "mentioned"
 }
 
 // subjects are the entities a finding is about, most specific first: its
@@ -205,11 +218,11 @@ func severity(f *finding.Finding) (string, string) {
 		return v.InForce && (v.Kind == "disallowed" || v.Kind == "min-key-bits" || v.Kind == "min-iterations")
 	})
 	keyEstablishment := slices.Contains(roles(f), "key-agree")
-	if f.Triage == finding.TriageBackground || f.Context == "test" || f.Context == "vendored" || f.Evidence == "mentioned" {
+	if demoted(f) {
 		return Info, ""
 	}
 	open := f.Status != finding.StatusResolved && len(f.Flags) > 0
-	if !open && (f.Status != finding.StatusResolved || f.Confidence == "low") {
+	if !open && f.Status != finding.StatusResolved {
 		return Info, ""
 	}
 	if f.TriageReason == "security-purpose-function" && (f.Role == "rng" || f.Role == "hash") {
@@ -220,6 +233,10 @@ func severity(f *finding.Finding) (string, string) {
 	}
 	switch {
 	case (has("weak") || disallowed) && (f.Evidence == "called" || f.Evidence == "implemented"):
+		// A value read with low confidence still orders the work, below a sure one.
+		if f.Confidence == "low" {
+			return Medium, "unsafe-use-low-confidence"
+		}
 		return High, "supported-unsafe-security-use"
 	case has("deprecated") || (has("quantum-vulnerable") && keyEstablishment):
 		return Medium, "dated-policy-or-classical-key-establishment"

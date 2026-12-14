@@ -2,6 +2,7 @@ package resolve
 
 import (
 	"fmt"
+	"sort"
 
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/trace"
@@ -17,6 +18,18 @@ func (r *Repo) expandWrappers() {
 	for _, group := range r.defsByName {
 		defs = append(defs, group...)
 	}
+	sort.Slice(defs, func(i, j int) bool {
+		if defs[i].File != defs[j].File {
+			return defs[i].File < defs[j].File
+		}
+		if defs[i].Line != defs[j].Line {
+			return defs[i].Line < defs[j].Line
+		}
+		if defs[i].Col != defs[j].Col {
+			return defs[i].Col < defs[j].Col
+		}
+		return defs[i].Name < defs[j].Name
+	})
 	type edge struct {
 		call   observe.Observation
 		target *Def
@@ -49,7 +62,14 @@ func (r *Repo) expandWrappers() {
 						continue
 					}
 					sc, ok := composeSink(d, c, target, inner)
-					if !ok || seen[sinkSignature(sc)] {
+					if !ok {
+						continue
+					}
+					if seen[sinkSignature(sc)] {
+						if d.ComposedCalls == nil {
+							d.ComposedCalls = map[[2]int]bool{}
+						}
+						d.ComposedCalls[[2]int{c.Line, c.Col}] = true
 						continue
 					}
 					if len(d.Sinks) >= 64 {
@@ -57,6 +77,10 @@ func (r *Repo) expandWrappers() {
 						break
 					}
 					seen[sinkSignature(sc)] = true
+					if d.ComposedCalls == nil {
+						d.ComposedCalls = map[[2]int]bool{}
+					}
+					d.ComposedCalls[[2]int{c.Line, c.Col}] = true
 					d.Sinks = append(d.Sinks, sc)
 					changed = true
 				}

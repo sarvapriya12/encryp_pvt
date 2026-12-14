@@ -587,6 +587,41 @@
    "review_by": "2027-06-01"
   },
   {
+   "id": "java-javax-crypto-spec-OAEPParameterSpec",
+   "language": "java",
+   "library": "javax.crypto.spec",
+   "symbol": "javax.crypto.spec.OAEPParameterSpec",
+   "role": "hash",
+   "entity_from": {
+    "arg": 0,
+    "parse": "name"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new OAEPParameterSpec(\"SHA-256\", \"MGF1\", p, src);",
+      "expect": "SHA-256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.OAEPParameterSpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
+   "notes": "Argument 0 names the OAEP digest, not the RSA key.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
    "id": "java-java-security-spec-PSSParameterSpec",
    "language": "java",
    "library": "java.security.spec",
@@ -611,6 +646,48 @@
     ]
    },
    "notes": "Argument 0 names the PSS digest.",
+   "sources": [
+    {
+     "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/package-summary.html",
+     "accessed": "2026-12-09",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-java-security-spec-ECGenParameterSpec",
+   "language": "java",
+   "library": "java.security.spec",
+   "symbol": "java.security.spec.ECGenParameterSpec",
+   "role": "key-agree",
+   "entity_from": {
+    "arg": 0,
+    "parse": "curve"
+   },
+   "tests": {
+    "positive": [
+     {
+      "code": "Object s = new ECGenParameterSpec(\"secp256r1\");",
+      "expect": "P-256"
+     },
+     {
+      "code": "Object s = new ECGenParameterSpec(\"secp384r1\");",
+      "expect": "P-384"
+     },
+     {
+      "code": "Object s = new ECGenParameterSpec(\"secp256k1\");",
+      "expect": "secp256k1"
+     }
+    ],
+    "negative": [
+     {
+      "code": "Object o = new lookalike.ECGenParameterSpec(x);",
+      "expect": "none"
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Java SE 21 API: java.security.spec and javax.crypto.spec parameter classes (not fetched)",
@@ -3108,6 +3185,42 @@
      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyPairGenerator.html",
      "accessed": "2026-12-09",
      "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "java-javax-crypto-spec-PBEKeySpec",
+   "language": "java",
+   "library": "javax.crypto",
+   "symbol": "javax.crypto.spec.PBEKeySpec",
+   "role": "kdf",
+   "entity": "PBE",
+   "params": [
+    {
+     "arg": 2,
+     "as": "iterations"
+    }
+   ],
+   "tests": {
+    "positive": [
+     {
+      "code": "new javax.crypto.spec.PBEKeySpec(pw, salt, 600000, 256);",
+      "expect": "PBE"
+     }
+    ],
+    "negative": [
+     {
+      "code": "new MyKeySpec(pw, salt, 20);",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Java SE 17 API: PBEKeySpec and PBEParameterSpec",
+     "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/spec/PBEKeySpec.html",
+     "accessed": "2026-12-10"
     }
    ],
    "review_by": "2027-06-01"

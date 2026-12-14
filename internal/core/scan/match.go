@@ -152,14 +152,7 @@ func (e *Engine) MatchFile(obs []observe.Observation, ctxTag string) []finding.F
 	if len(obs) == 0 {
 		return nil
 	}
-	fc := e.matchFile(obs)
-	out := fc.emit(ctxTag)
-	out = append(out, fc.pemFindings(contextOf(ctxTag))...)
-	out = dedupe(out)
-	if e.opts.Libraries && len(out) == 0 {
-		out = fc.libraryFallback(contextOf(ctxTag))
-	}
-	return out
+	return e.matchFile(obs).findings(ctxTag)
 }
 
 // LeadsFile returns one unmodeled-call lead per file and symbol (with its first
@@ -169,21 +162,44 @@ func (e *Engine) LeadsFile(obs []observe.Observation) []finding.Lead {
 	if len(obs) == 0 {
 		return nil
 	}
+	return e.matchFile(obs).leads()
+}
+
+// MatchAndLeadsFile computes findings and unmodeled-call leads for one file in
+// a single pass.
+func (e *Engine) MatchAndLeadsFile(obs []observe.Observation, ctxTag string) ([]finding.Finding, []finding.Lead) {
+	if len(obs) == 0 {
+		return nil, nil
+	}
 	fc := e.matchFile(obs)
+	return fc.findings(ctxTag), fc.leads()
+}
+
+func (fc *fileCtx) findings(ctxTag string) []finding.Finding {
+	out := fc.emit(ctxTag)
+	out = append(out, fc.pemFindings(contextOf(ctxTag))...)
+	out = dedupe(out)
+	if fc.e.opts.Libraries && len(out) == 0 {
+		out = fc.libraryFallback(contextOf(ctxTag))
+	}
+	return out
+}
+
+func (fc *fileCtx) leads() []finding.Lead {
 	type acc struct {
 		file, symbol, prefix string
 		line, count          int
 	}
 	byKey := map[string]*acc{}
 	var keys []string
-	for i, o := range obs {
+	for i, o := range fc.obs {
 		if o.Kind != observe.KindCall || o.Via != "" {
 			continue
 		}
 		if (fc.memo[i] != nil && fc.memo[i].matched) || fc.consumed[i] {
 			continue
 		}
-		prefix, ok := e.ix.unmodeled(o.Lang, o.Symbol, fc.imports)
+		prefix, ok := fc.e.ix.unmodeled(o.Lang, o.Symbol, fc.imports)
 		if !ok {
 			continue
 		}
@@ -266,24 +282,41 @@ func typeScope(o observe.Observation) string {
 // collectTypes follows direct constructor assignments. An intervening or
 // competing assignment makes the receiver unresolved rather than guessed.
 func (fc *fileCtx) collectTypes() {
-	calls := map[int][]observe.Observation{}
+	type ctorCall struct {
+		obs observe.Observation
+		typ string
+	}
+	calls := map[int][]ctorCall{}
 	for _, o := range fc.obs {
-		if o.Kind == observe.KindCall {
-			calls[o.Line] = append(calls[o.Line], o)
+		if o.Kind != observe.KindCall {
+			continue
 		}
+		if t := fc.e.ix.constructors[bindingKey(o.Lang, o.Symbol)]; t != "" {
+			calls[o.Line] = append(calls[o.Line], ctorCall{obs: o, typ: t})
+		}
+	}
+	for line := range calls {
+		cs := calls[line]
+		sort.Slice(cs, func(i, j int) bool { return cs[i].obs.Col < cs[j].obs.Col })
 	}
 	for _, o := range fc.obs {
 		if o.Kind != observe.KindAssignment && o.Kind != observe.KindConstant {
 			continue
 		}
 		var typ string
-		for _, c := range calls[o.Line] {
-			if c.Kind != observe.KindCall || c.Line != o.Line || c.File != o.File || !strings.Contains(o.Raw, c.Raw) {
-				continue
-			}
-			if t := fc.e.ix.constructors[bindingKey(c.Lang, c.Symbol)]; t != "" {
-				typ = t
-				break
+		cs := calls[o.Line]
+		if len(cs) > 0 {
+			start := sort.Search(len(cs), func(i int) bool { return cs[i].obs.Col >= o.Col })
+			maxCol := o.Col + len(o.Raw) + 32
+			for j := start; j < len(cs); j++ {
+				c := cs[j].obs
+				if c.Col > maxCol {
+					break
+				}
+				if c.File == o.File && strings.Contains(o.Raw, c.Raw) {
+					typ = cs[j].typ
+					break
+				}
 			}
 		}
 		fc.typeFacts[typeScope(o)] = append(fc.typeFacts[typeScope(o)], typeFact{typ, o.Line})
@@ -878,6 +911,7 @@ func (fc *fileCtx) correlate() {
 	fc.refine()
 	fc.modes()
 	fc.absorbRestated()
+	fc.absorbParamSpecs()
 }
 
 // recvOf is the receiver type of a method symbol: everything before the last dot.
@@ -989,6 +1023,67 @@ func (fc *fileCtx) absorbRestated() {
 				break
 			}
 		}
+	}
+}
+
+// absorbParamSpecs folds standalone Java parameter-spec constructors
+// (PBEKeySpec, PBEParameterSpec, ECGenParameterSpec) into a matching
+// cryptographic operation in the same function so parameters are kept without
+// emitting duplicate findings.
+func (fc *fileCtx) absorbParamSpecs() {
+	isParamSpec := func(sym string) bool {
+		return strings.HasSuffix(sym, ".PBEKeySpec") ||
+			strings.HasSuffix(sym, ".PBEParameterSpec") ||
+			strings.HasSuffix(sym, ".ECGenParameterSpec")
+	}
+	for j, p := range fc.memo {
+		if p == nil || !p.matched || p.status != finding.StatusResolved || fc.consumed[j] || p.refine || len(p.comps) != 1 {
+			continue
+		}
+		sym := fc.obs[j].Symbol
+		if !isParamSpec(sym) {
+			continue
+		}
+		pc := p.comps[0]
+		var matchIdx = -1
+		ambig := false
+		for i, q := range fc.memo {
+			if i == j || q == nil || !q.matched || q.status != finding.StatusResolved || fc.consumed[i] || q.refine || len(q.comps) != 1 {
+				continue
+			}
+			if fc.obs[i].Function != fc.obs[j].Function || isParamSpec(fc.obs[i].Symbol) {
+				continue
+			}
+			qc := q.comps[0]
+			switch {
+			case strings.HasSuffix(sym, ".ECGenParameterSpec") && pc.ent.Type == "curve":
+				if qc.ent.ID == "EC" || qc.ent.ID == "ECC" || qc.ent.ID == "ECDSA" || qc.ent.ID == "ECDH" {
+					if matchIdx >= 0 {
+						ambig = true
+					}
+					matchIdx = i
+				}
+			case (strings.HasSuffix(sym, ".PBEKeySpec") || strings.HasSuffix(sym, ".PBEParameterSpec")) && pc.iterations > 0:
+				if qc.role == "kdf" {
+					if matchIdx >= 0 {
+						ambig = true
+					}
+					matchIdx = i
+				}
+			}
+		}
+		if matchIdx < 0 || ambig {
+			continue
+		}
+		qc := &fc.memo[matchIdx].comps[0]
+		if strings.HasSuffix(sym, ".ECGenParameterSpec") && qc.curve == "" {
+			qc.curve = pc.algorithm
+			qc.derived = true
+		} else if pc.iterations > 0 && qc.iterations == 0 {
+			qc.iterations = pc.iterations
+			qc.derived = true
+		}
+		fc.consumed[j] = true
 	}
 }
 

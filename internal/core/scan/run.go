@@ -7,6 +7,7 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -396,8 +397,9 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 				})
 			}
 		}
-		r.findings = append(r.findings, engine.MatchFile(matchObs, f.Context)...)
-		r.leads = append(r.leads, engine.LeadsFile(matchObs)...)
+		fileFindings, fileLeads := engine.MatchAndLeadsFile(matchObs, f.Context)
+		r.findings = append(r.findings, fileFindings...)
+		r.leads = append(r.leads, fileLeads...)
 		// cmd's RANDOM expansion is a random-number operation even though the
 		// platform does not document a stable generator algorithm. Keep it unknown.
 		for _, o := range valid {
@@ -636,24 +638,27 @@ const (
 // weak or deprecated; quantum: those plus findings flagged quantum-vulnerable.
 // The flags come from the facts of the matched entities and from the policy
 // verdicts that advise.Apply adds. An ambiguous finding carries a flag only
-// when every candidate has it; the possible-* flags of an allowlist and unknown
-// findings never count. Findings in test or vendored code, in the background or
-// suppressed do not count.
+// when every candidate has it. An allowlist counts by what it permits:
+// possible-weak like weak, possible-quantum-vulnerable like quantum-vulnerable.
+// Other unknown findings, findings in test or vendored code, in the background
+// or suppressed do not count.
 func FailOn(fs []finding.Finding, threshold string) int {
 	if threshold != FailWeak && threshold != FailQuantum {
 		return 0
 	}
 	n := 0
 	for _, f := range fs {
-		if (f.Status != finding.StatusResolved && f.Status != finding.StatusAmbiguous) || f.Context == "test" || f.Context == "vendored" || f.Triage == finding.TriageBackground || f.Suppressed != nil {
+		// An allowlist says what is accepted, even when the choice made is unknown.
+		allowlist := slices.Contains(f.Flags, "possible-weak") || slices.Contains(f.Flags, "possible-quantum-vulnerable")
+		if (!allowlist && f.Status != finding.StatusResolved && f.Status != finding.StatusAmbiguous) || f.Context == "test" || f.Context == "vendored" || f.Triage == finding.TriageBackground || f.Suppressed != nil {
 			continue
 		}
 		hit := false
 		for _, fl := range f.Flags {
 			switch fl {
-			case "weak", "deprecated":
+			case "weak", "deprecated", "possible-weak":
 				hit = true
-			case "quantum-vulnerable":
+			case "quantum-vulnerable", "possible-quantum-vulnerable":
 				hit = hit || threshold == FailQuantum
 			}
 		}

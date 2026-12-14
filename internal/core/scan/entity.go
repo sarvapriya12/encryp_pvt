@@ -325,8 +325,8 @@ func commonFlags(sets [][]string) []string {
 }
 
 // possibleFlags describes an allowlist. The algorithm used is not known, so a
-// fact of any permitted algorithm is only possible and has its own flag, which
-// does not count for --fail-on.
+// fact of any permitted algorithm is only possible and has its own flag. The
+// flag gates --fail-on, because the allowlist accepts that algorithm.
 func (ix *Index) possibleFlags(allowed []string) []string {
 	var out []string
 	add := func(f string) {

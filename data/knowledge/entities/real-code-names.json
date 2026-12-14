@@ -1278,7 +1278,7 @@
    "sources": [
     {
      "title": "OpenSSL manual: EVP_des_ecb",
-     "url": "https://docs.openssl.org/3.0/man3/EVP_des_ecb/",
+     "url": "https://docs.openssl.org/3.0/man3/EVP_des_cbc/",
      "accessed": "2026-12-14"
     }
    ],

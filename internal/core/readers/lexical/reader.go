@@ -73,6 +73,10 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 				break
 			}
 			if line[i] == '\'' || line[i] == '"' || line[i] == '`' {
+				if line[i] == '\'' && !hasClosingQuote(line, i+1, '\'') {
+					i++
+					continue
+				}
 				quote = line[i]
 				i++
 				continue
@@ -103,8 +107,9 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 				out = append(out, o)
 			}
 		}
-		// Ordinary quotes that do not close on a line are syntax errors in many
-		// languages. Keeping state avoids treating their following lines as code.
+		if quote == '\'' || quote == '"' {
+			quote = 0
+		}
 		if next < 0 {
 			break
 		}
@@ -112,6 +117,19 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	}
 	observe.Sort(out)
 	return out, nil
+}
+
+func hasClosingQuote(line []byte, start int, q byte) bool {
+	for i := start; i < len(line); i++ {
+		if line[i] == '\\' && i+1 < len(line) {
+			i++
+			continue
+		}
+		if line[i] == q {
+			return true
+		}
+	}
+	return false
 }
 
 func has(line []byte, i int, s string) bool {

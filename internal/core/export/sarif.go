@@ -215,7 +215,20 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 	if version != "" {
 		driver["version"] = version
 	}
-	run := m{"tool": m{"driver": driver}, "results": results, "properties": m{"encryp-inv:coverageGaps": doc.Coverage, "encryp-inv:dependencyLeads": doc.Leads}}
+	var depLeads []finding.Lead
+	var unmodeledLeads []finding.Lead
+	for _, lead := range doc.Leads {
+		if lead.Kind == finding.LeadUnmodeledCall {
+			unmodeledLeads = append(unmodeledLeads, lead)
+		} else {
+			depLeads = append(depLeads, lead)
+		}
+	}
+	runProps := m{"encryp-inv:coverageGaps": doc.Coverage, "encryp-inv:dependencyLeads": depLeads}
+	if len(unmodeledLeads) > 0 {
+		runProps["encryp-inv:unmodeledCallLeads"] = unmodeledLeads
+	}
+	run := m{"tool": m{"driver": driver}, "results": results, "properties": runProps}
 	if dropped > 0 {
 		run["properties"].(m)["encryp-inv:resultsDropped"] = dropped
 	}

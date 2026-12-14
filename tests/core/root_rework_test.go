@@ -56,10 +56,8 @@ func TestRootCauseReworkSamples(t *testing.T) {
 	check("operations.sh", 7, "unknown", finding.TriageReview)    // role-dependent credential
 	check("operations.tf", 2, "unknown", finding.TriageReview)    // Terraform key resource
 
-	// Parameter construction, serialization, and prose are not operations.
-	absent("Operations.java", 10) // PBEKeySpec
-	absent("Operations.java", 14) // OAEPParameterSpec
-	absent("operations.go", 9)    // MarshalECPrivateKey
+	// Serialization and prose are not operations.
+	absent("operations.go", 9) // MarshalECPrivateKey
 	for line := 11; line <= 15; line++ {
 		absent("operations.go", line) // x509 parsing and serialization
 	}

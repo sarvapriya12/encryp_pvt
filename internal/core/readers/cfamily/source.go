@@ -555,6 +555,20 @@ func splitParams(ts []Token) [][]Token {
 }
 
 func (s *Source) paramName(part []Token, style ParamStyle) string {
+	if s.File.Lang == "php" {
+		for idx, t := range part {
+			if t.Text == "=" {
+				break
+			}
+			if t.Kind == 'i' && strings.HasPrefix(t.Text, "$") {
+				if idx >= 3 && part[idx-3].Text == "." && part[idx-2].Text == "." && part[idx-1].Text == "." {
+					return "..." + t.Text
+				}
+				return t.Text
+			}
+		}
+		return "?"
+	}
 	if style == FirstIdent {
 		if s.File.Lang == "rust" {
 			for len(part) > 0 && (part[0].Text == "&" || part[0].Text == "mut") {

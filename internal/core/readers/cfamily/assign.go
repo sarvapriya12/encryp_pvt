@@ -20,25 +20,30 @@ func (s *Source) Assignments() {
 	}
 	for i := 0; i+2 < len(ts); i++ {
 		t := ts[i]
-		if t.Kind != 'i' || (i > 0 && ts[i-1].Text == ".") || (i >= 2 && ts[i-2].Text == "-" && ts[i-1].Text == ">") || constants[[2]int{t.Line, t.Col}] {
+		if t.Kind != 'i' || (i > 0 && ts[i-1].Text == ".") || (i >= 2 && ts[i-2].Text == "-" && ts[i-1].Text == ">") {
 			continue
 		}
-		start, compound := 0, false
+		start, compound, how, skipTo := 0, false, "", i
 		switch next := ts[i+1].Text; {
 		case next == "=" && ts[i+2].Text != "=" && ts[i+2].Text != ">":
 			start = i + 2
-		case len(next) == 1 && isOperator(next[0]) && ts[i+2].Text == "=" && (i+3 >= len(ts) || ts[i+3].Text != "="):
+		case next == ":" && ts[i+2].Text != ":" && isTypedDeclStart(ts, i):
+			if eq := findTypedAssignEq(ts, i+2, t.Line); eq > 0 {
+				start, how, skipTo = eq+1, observe.AssignDeclare, eq
+			}
+		case len(next) == 1 && isAssignOp(next[0], s.File.Lang) && ts[i+2].Text == "=" && (i+3 >= len(ts) || ts[i+3].Text != "="):
 			start, compound = i+3, true
-		case len(next) == 2 && next[1] == '=' && isOperator(next[0]):
+		case len(next) == 2 && next[1] == '=' && isAssignOp(next[0], s.File.Lang):
 			start, compound = i+2, true
-		default:
+		}
+		if start == 0 {
 			continue
 		}
-		if start >= len(ts) {
+		i = skipTo
+		if constants[[2]int{t.Line, t.Col}] || start >= len(ts) {
 			continue
 		}
-		how := ""
-		if i > 0 && !compound {
+		if how == "" && i > 0 && !compound {
 			prev := ts[i-1]
 			if prev.Kind == 'i' && prev.Text != "return" || prev.Text == "]" || prev.Text == ">" || prev.Text == "?" {
 				how = observe.AssignDeclare
@@ -66,6 +71,48 @@ func (s *Source) Assignments() {
 		}
 		s.Add(observe.KindAssignment, i, t.Text, how, []observe.Arg{arg}, s.Raw(i, min(end, len(ts))-1))
 	}
+}
+
+func isAssignOp(c byte, lang string) bool {
+	return isOperator(c) || (c == '.' && lang == "php")
+}
+
+func isTypedDeclStart(ts []Token, i int) bool {
+	if i == 0 || ts[i].Line > ts[i-1].Line {
+		return true
+	}
+	switch ts[i-1].Text {
+	case "let", "var", "const", "mut", "public", "private", "protected", "readonly", "static", ";", "{", "}":
+		return true
+	}
+	return false
+}
+
+func findTypedAssignEq(ts []Token, j, line int) int {
+	for depth := 0; j+1 < len(ts); j++ {
+		x := ts[j].Text
+		if depth == 0 {
+			if x == "=" && ts[j+1].Text != "=" && ts[j+1].Text != ">" {
+				return j
+			}
+			if x == ";" || x == "," || x == ")" || x == "}" || ts[j].Line > line {
+				return 0
+			}
+		}
+		switch x {
+		case "(", "[", "{", "<":
+			depth++
+		case ")", "]", "}":
+			if depth > 0 {
+				depth--
+			}
+		case ">":
+			if depth > 0 && !(j > 0 && ts[j-1].Text == "=") {
+				depth--
+			}
+		}
+	}
+	return 0
 }
 
 func isOperator(c byte) bool {

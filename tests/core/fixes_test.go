@@ -162,8 +162,8 @@ func TestFixesEndToEnd(t *testing.T) {
 				if f.Severity != "low" {
 					t.Errorf("severity = %q, want %q", f.Severity, "low")
 				}
-				if got := scan.FailOn(fs, "quantum"); got != 0 {
-					t.Errorf("FailOn(quantum) = %d, want 0", got)
+				if got := scan.FailOn(fs, "quantum"); got != 1 {
+					t.Errorf("FailOn(quantum) = %d, want 1: the allowlist accepts RS256", got)
 				}
 			},
 		},
@@ -189,8 +189,8 @@ func TestFixesEndToEnd(t *testing.T) {
 					line   int
 					triage string
 				}{
-					{4, finding.TriageBackground},
-					{7, finding.TriageBackground},
+					{4, finding.TriageReview}, // a broken digest is reviewed whatever its purpose
+					{7, finding.TriageReview}, // a broken digest is reviewed whatever its purpose
 					{10, finding.TriageReview},
 					{13, finding.TriageReview},
 				}

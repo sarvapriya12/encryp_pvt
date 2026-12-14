@@ -62,7 +62,11 @@ func CBOM(w io.Writer, kb *knowledge.KB, doc finding.Document, version string) e
 		metadataProps = append(metadataProps, m{"name": "encryp-inv:coverageGap", "value": gap.File + ": " + gap.Reason})
 	}
 	for _, lead := range doc.Leads {
-		metadataProps = append(metadataProps, m{"name": "encryp-inv:dependencyLead", "value": fmt.Sprintf("%s:%d %s", lead.File, lead.Line, lead.Detail)})
+		name := "encryp-inv:dependencyLead"
+		if lead.Kind == finding.LeadUnmodeledCall {
+			name = "encryp-inv:unmodeledCallLead"
+		}
+		metadataProps = append(metadataProps, m{"name": name, "value": fmt.Sprintf("%s:%d %s", lead.File, lead.Line, lead.Detail)})
 	}
 	return encode(w, m{
 		"$schema":     "http://cyclonedx.org/schema/bom-1.7.schema.json",

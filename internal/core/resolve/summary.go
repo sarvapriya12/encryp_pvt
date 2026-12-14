@@ -73,10 +73,11 @@ type Def struct {
 	Params     []string
 	// Sinks are the sink calls of the body that a parameter flows into; a
 	// definition with at least one is a wrapper.
-	Sinks     []SinkCall
-	Calls     []observe.Observation
-	Assigned  map[string]bool
-	Exhausted bool
+	Sinks         []SinkCall
+	Calls         []observe.Observation
+	ComposedCalls map[[2]int]bool
+	Assigned      map[string]bool
+	Exhausted     bool
 
 	q string // dotted qualified name, for matching call symbols
 	// dir is the directory of the file (Go package match), slash path.
