@@ -113,28 +113,115 @@ func isMajor(s string) bool {
 // the other files of the language. It returns the value and its provenance,
 // or a note when the definitions disagree.
 func (f *fileCtx) lookupConst(text string) (val, prov, note string, source trace.Step) {
-	r := f.r
-	list := r.consts[nameKey(f.lang, lastSegment(text))]
-	if len(list) == 0 {
+	matches := f.matchingConsts(text, false, false, func(c Const) bool { return c.Value != "" })
+	if len(matches) == 0 {
 		return "", "", "", trace.Step{}
 	}
+	vals := map[string]bool{}
+	for _, c := range matches {
+		vals[c.Value] = true
+	}
+	if len(vals) > 1 {
+		var parts []string
+		for _, c := range matches {
+			parts = append(parts, fmt.Sprintf("%s:%d = %q", c.File, c.Line, c.Value))
+		}
+		sort.Strings(parts)
+		return "", "", fmt.Sprintf("%s matches constants that disagree (%s); not guessed", text, strings.Join(parts, ", ")), trace.Step{}
+	}
+	c := matches[0]
+	for _, m := range matches {
+		if m.File < c.File {
+			c = m
+		}
+	}
+	return c.Value, fmt.Sprintf("const %s at %s:%d", join(c.Class, c.Name), c.File, c.Line), "", trace.Step{File: c.File, Line: c.Line, Kind: "constant", Symbol: c.Name}
+}
+
+// EnvMatch is a resolved environment-variable-backed setting.
+type EnvMatch struct {
+	Name    string
+	Var     string
+	Default string
+	Helper  string
+	File    string
+	Line    int
+}
+
+// EnvResolver returns a lookup function for environment-backed settings
+// visible from obs, using the same import and shadowing rules as lookupConst.
+func (r *Repo) EnvResolver(obs []observe.Observation) func(o observe.Observation, text string) (EnvMatch, bool) {
+	if r == nil || len(obs) == 0 {
+		return nil
+	}
+	f := r.newFileCtx(obs)
+	return f.lookupEnvSetting
+}
+
+func (f *fileCtx) lookupEnvSetting(o observe.Observation, text string) (EnvMatch, bool) {
+	if text == "" || f.shadowed(o, text) {
+		return EnvMatch{}, false
+	}
+	head := text
+	if i := strings.IndexByte(text, '.'); i > 0 {
+		head = text[:i]
+	}
+	if f.localNonEnvConsts[o.Class+"\x00"+head] || f.localNonEnvConsts["\x00"+head] {
+		return EnvMatch{}, false
+	}
+	// Every definition is collected: any that is not the same environment
+	// lookup (a literal, a call, a reassignment) means nothing is said.
+	matches := f.matchingConsts(text, true, true, func(Const) bool { return true })
+	if len(matches) == 0 || matches[0].Env == nil {
+		return EnvMatch{}, false
+	}
+	first := *matches[0].Env
+	for _, c := range matches[1:] {
+		if c.Env == nil || *c.Env != first {
+			return EnvMatch{}, false
+		}
+	}
+	c := matches[0]
+	for _, m := range matches[1:] {
+		if m.File < c.File || (m.File == c.File && m.Line < c.Line) {
+			c = m
+		}
+	}
+	return EnvMatch{
+		Name:    text,
+		Var:     c.Env.Var,
+		Default: c.Env.Default,
+		Helper:  c.Env.Helper,
+		File:    c.File,
+		Line:    c.Line,
+	}, true
+}
+
+func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports bool, filter func(Const) bool) []Const {
+	r := f.r
 	head, rest := text, ""
 	if i := strings.IndexByte(text, '.'); i > 0 {
 		head, rest = text[:i], text[i:]
 	}
 	var quals []string
+	seenQual := map[string]bool{}
 	add := func(q string) {
-		for _, x := range quals {
-			if x == q {
-				return
-			}
+		if q == "" || seenQual[q] {
+			return
 		}
+		seenQual[q] = true
 		quals = append(quals, q)
 	}
 	for _, imp := range f.imports {
 		sym := strings.TrimSuffix(imp.Symbol, ".*")
 		if sym == "" {
 			continue
+		}
+		if f.lang == "python" && strings.HasPrefix(sym, ".") {
+			sym = resolvePyImport(f.file, sym)
+			if sym == "" {
+				continue
+			}
 		}
 		switch {
 		case strings.HasSuffix(imp.Symbol, ".*"):
@@ -148,13 +235,38 @@ func (f *fileCtx) lookupConst(text string) (val, prov, note string, source trace
 			add(text)
 		}
 	}
+	if followReexports && f.lang == "python" {
+		quals = r.expandPyReexports(quals)
+	}
 	dir := path.Dir(f.file)
 	if dir == "." {
 		dir = ""
 	}
+	type constKey struct {
+		file string
+		line int
+		name string
+	}
+	seenConst := map[constKey]bool{}
 	var matches []Const
-	for _, c := range list {
+	addMatch := func(c Const) {
+		k := constKey{c.File, c.Line, c.Name}
+		if !seenConst[k] {
+			seenConst[k] = true
+			matches = append(matches, c)
+		}
+	}
+	// Check constants matching text's last segment (same-file, same-package, or direct import).
+	for _, c := range r.consts[nameKey(f.lang, lastSegment(text))] {
+		if !filter(c) {
+			continue
+		}
 		if c.File == f.file {
+			if includeSameFile {
+				if (rest == "" && c.Class == "" && c.Name == text) || (rest != "" && c.Class != "" && join(c.Class, c.Name) == text) {
+					addMatch(c)
+				}
+			}
 			continue
 		}
 		ok := false
@@ -178,29 +290,109 @@ func (f *fileCtx) lookupConst(text string) (val, prov, note string, source trace
 			}
 		}
 		if ok {
-			matches = append(matches, c)
+			addMatch(c)
 		}
 	}
-	if len(matches) == 0 {
-		return "", "", "", trace.Step{}
-	}
-	vals := map[string]bool{}
-	for _, c := range matches {
-		vals[c.Value] = true
-	}
-	if len(vals) > 1 {
-		var parts []string
-		for _, c := range matches {
-			parts = append(parts, fmt.Sprintf("%s:%d = %q", c.File, c.Line, c.Value))
+	// Also check any re-exported qualified names whose last segment differs (e.g. aliased re-export).
+	for _, q := range quals {
+		seg := lastSegment(q)
+		if seg == lastSegment(text) {
+			continue
 		}
-		sort.Strings(parts)
-		return "", "", fmt.Sprintf("%s matches constants that disagree (%s); not guessed", text, strings.Join(parts, ", ")), trace.Step{}
-	}
-	c := matches[0]
-	for _, m := range matches {
-		if m.File < c.File {
-			c = m
+		for _, c := range r.consts[nameKey(f.lang, seg)] {
+			if !filter(c) || (c.File == f.file && !includeSameFile) {
+				continue
+			}
+			if c.q == q || strings.HasSuffix(c.q, "."+q) {
+				addMatch(c)
+			}
 		}
 	}
-	return c.Value, fmt.Sprintf("const %s at %s:%d", join(c.Class, c.Name), c.File, c.Line), "", trace.Step{File: c.File, Line: c.Line, Kind: "constant", Symbol: c.Name}
+	return matches
+}
+
+func (r *Repo) expandPyReexports(initial []string) []string {
+	if len(initial) == 0 || len(r.pyImportsByName) == 0 {
+		return initial
+	}
+	seen := map[string]bool{}
+	var out []string
+	type item struct {
+		q     string
+		depth int
+	}
+	var queue []item
+	for _, q := range initial {
+		if !seen[q] {
+			seen[q] = true
+			out = append(out, q)
+			queue = append(queue, item{q: q, depth: 0})
+		}
+	}
+	for len(queue) > 0 {
+		cur := queue[0]
+		queue = queue[1:]
+		if cur.depth >= 4 {
+			continue
+		}
+		dot := strings.LastIndexByte(cur.q, '.')
+		if dot <= 0 {
+			continue
+		}
+		mod, name := cur.q[:dot], cur.q[dot+1:]
+		for _, fi := range r.pyImportsByName[lastSegment(mod)] {
+			if fi.mod != mod && !strings.HasSuffix(fi.mod, "."+mod) {
+				continue
+			}
+			for _, imp := range fi.imports {
+				sym := strings.TrimSuffix(imp.Symbol, ".*")
+				if sym == "" {
+					continue
+				}
+				if strings.HasPrefix(sym, ".") {
+					sym = resolvePyImport(fi.file, sym)
+					if sym == "" {
+						continue
+					}
+				}
+				var next string
+				if strings.HasSuffix(imp.Symbol, ".*") {
+					next = sym + "." + name
+				} else if importLocal("python", imp) == name {
+					next = sym
+				}
+				if next != "" && !seen[next] {
+					seen[next] = true
+					out = append(out, next)
+					queue = append(queue, item{q: next, depth: cur.depth + 1})
+				}
+			}
+		}
+	}
+	return out
+}
+
+func resolvePyImport(file, sym string) string {
+	dots := 0
+	for dots < len(sym) && sym[dots] == '.' {
+		dots++
+	}
+	if dots == 0 {
+		return sym
+	}
+	dir := path.Dir(file)
+	var parts []string
+	if dir != "." {
+		parts = strings.Split(dir, "/")
+	}
+	up := dots - 1
+	if up > len(parts) {
+		return ""
+	}
+	parts = parts[:len(parts)-up]
+	rest := sym[dots:]
+	if rest != "" {
+		parts = append(parts, rest)
+	}
+	return strings.Join(parts, ".")
 }

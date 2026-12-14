@@ -45,11 +45,26 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strings"
 
 	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/trace"
 )
+
+// EnvMatch is a resolved environment-variable-backed setting for a runtime-controlled signal.
+type EnvMatch struct {
+	Name    string
+	Var     string
+	Default string
+	Helper  string
+	File    string
+	Line    int
+}
+
+// EnvLookup resolves an identifier used in a signal observation to its env-backed setting.
+type EnvLookup func(o observe.Observation, name string) (EnvMatch, bool)
 
 // Hit is one signal finding with the data record that produced it.
 type Hit struct {
@@ -110,7 +125,12 @@ type Covered func(line int) bool
 // findings are unsorted and have no fingerprints; the scan engine finalises
 // them together with the algorithm findings.
 func (e *Engine) MatchFile(obs []observe.Observation, ctxTag string, covered Covered) []finding.Finding {
-	hits := e.MatchFileHits(obs, ctxTag, covered)
+	return e.MatchFileWithEnv(obs, ctxTag, covered, nil)
+}
+
+// MatchFileWithEnv is MatchFile with an optional resolver for environment-backed settings.
+func (e *Engine) MatchFileWithEnv(obs []observe.Observation, ctxTag string, covered Covered, envLookup EnvLookup) []finding.Finding {
+	hits := e.matchFileHits(obs, ctxTag, covered, envLookup)
 	if len(hits) == 0 {
 		return nil
 	}
@@ -123,6 +143,10 @@ func (e *Engine) MatchFile(obs []observe.Observation, ctxTag string, covered Cov
 
 // MatchFileHits is MatchFile with the signal and pattern ids of each finding.
 func (e *Engine) MatchFileHits(obs []observe.Observation, ctxTag string, covered Covered) []Hit {
+	return e.matchFileHits(obs, ctxTag, covered, nil)
+}
+
+func (e *Engine) matchFileHits(obs []observe.Observation, ctxTag string, covered Covered, envLookup EnvLookup) []Hit {
 	if e.Empty() || len(obs) == 0 {
 		return nil
 	}
@@ -134,7 +158,7 @@ func (e *Engine) MatchFileHits(obs []observe.Observation, ctxTag string, covered
 	for i, o := range obs {
 		for _, r := range e.rules {
 			for _, p := range r.pats {
-				ev, argLine, ok := p.match(fi, i)
+				ev, argLine, marg, ok := p.match(fi, i)
 				if !ok {
 					continue
 				}
@@ -154,11 +178,43 @@ func (e *Engine) MatchFileHits(obs []observe.Observation, ctxTag string, covered
 					continue
 				}
 				seen[key] = true
-				hits = append(hits, Hit{Finding: r.finding(p, mo, ev, cx), Signal: r.sig.ID, Pattern: p.p.ID})
+				f := r.finding(p, mo, ev, cx)
+				if envLookup != nil && marg != nil && (r.sig.ID == "tls-setting-runtime-controlled" || r.sig.ID == "ssh-setting-runtime-controlled") {
+					if ident := envArgIdent(marg); ident != "" {
+						if m, ok := envLookup(o, ident); ok {
+							f.Detail += formatEnvDetail(m)
+							f.Trace = []trace.Step{
+								{File: m.File, Line: m.Line, Kind: "constant", Symbol: m.Name},
+								{File: f.File, Line: f.Line, Kind: "reported-use", Symbol: f.Rule},
+							}
+						}
+					}
+				}
+				hits = append(hits, Hit{Finding: f, Signal: r.sig.ID, Pattern: p.p.ID})
 			}
 		}
 	}
 	return hits
+}
+
+func envArgIdent(a *observe.Arg) string {
+	if a.Kind == observe.ArgIdentifier {
+		return a.Value
+	}
+	if a.Kind == observe.ArgExpression {
+		if idx := strings.Index(a.Value, " if "); idx > 0 {
+			return strings.TrimSpace(a.Value[:idx])
+		}
+	}
+	return ""
+}
+
+func formatEnvDetail(m EnvMatch) string {
+	s := fmt.Sprintf("; %s is set from environment variable %s, written default '%s'", m.Name, m.Var, m.Default)
+	if m.Helper != "" {
+		s += ", passed through " + m.Helper
+	}
+	return s + fmt.Sprintf(" (%s:%d)", m.File, m.Line)
 }
 
 func contextOf(tag string) string {

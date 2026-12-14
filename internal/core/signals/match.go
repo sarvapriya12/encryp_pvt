@@ -386,38 +386,40 @@ func compileOpt(s string) (*regexp.Regexp, error) {
 // hosts returns the host classes the pattern excludes.
 func (p *pattern) hosts() []knowledge.HostClass { return p.p.HostSets }
 
-// match tests the observation at index i. It returns the evidence text and
-// the matched argument's line (0 when not an argument match or unknown).
-func (p *pattern) match(fi *fileInfo, i int) (string, int, bool) {
+// match tests the observation at index i. It returns the evidence text,
+// the matched argument's line (0 when not an argument match or unknown), and
+// the matched argument if any.
+func (p *pattern) match(fi *fileInfo, i int) (string, int, *observe.Arg, bool) {
 	o := fi.obs[i]
 	if !p.langs[o.Lang] || !p.on[o.Kind] {
-		return "", 0, false
+		return "", 0, nil, false
 	}
 	if !p.selects(fi, o) {
-		return "", 0, false
+		return "", 0, nil, false
 	}
 	if len(p.p.RequiresImport) > 0 && !fi.imports2(p.p.RequiresImport) {
-		return "", 0, false
+		return "", 0, nil, false
 	}
 	if p.rawRe != nil && !p.rawRe.MatchString(o.Raw) {
-		return "", 0, false
+		return "", 0, nil, false
 	}
 	if p.hintFn != nil || p.hintRaw != nil {
 		if !((p.hintFn != nil && p.hintFn.MatchString(o.Function)) || (p.hintRaw != nil && p.hintRaw.MatchString(o.Raw))) {
-			return "", 0, false
+			return "", 0, nil, false
 		}
 	}
 	ev := ""
 	argLine := 0
+	var matchedArg *observe.Arg
 	switch o.Kind {
 	case observe.KindDefinition:
 		if p.p.Params != 0 && len(o.Args) != p.p.Params {
-			return "", 0, false
+			return "", 0, nil, false
 		}
 		if p.p.NoCalls {
 			for _, c := range fi.obs {
 				if c.Kind == observe.KindCall && c.Function == o.Function && c.Class == o.Class && c.Line >= o.Line {
-					return "", 0, false
+					return "", 0, nil, false
 				}
 			}
 		}
@@ -425,12 +427,15 @@ func (p *pattern) match(fi *fileInfo, i int) (string, int, bool) {
 	case observe.KindCall, observe.KindAssignment:
 		ev = o.Symbol
 		for _, at := range p.args {
-			aev, aline, ok := p.matchArg(fi, i, at)
+			aev, aline, marg, ok := p.matchArg(fi, i, at)
 			if !ok {
-				return "", 0, false
+				return "", 0, nil, false
 			}
 			if aline > 0 {
 				argLine = aline
+			}
+			if marg != nil {
+				matchedArg = marg
 			}
 			if o.Kind == observe.KindAssignment {
 				ev = o.Symbol + " = " + aev
@@ -442,7 +447,7 @@ func (p *pattern) match(fi *fileInfo, i int) (string, int, bool) {
 		if p.value != nil {
 			vev, ok := p.value.holds(o.Value, true, p.hosts())
 			if !ok {
-				return "", 0, false
+				return "", 0, nil, false
 			}
 			ev = fmt.Sprintf("%s = %s", symOr(o), vev)
 		} else {
@@ -455,7 +460,7 @@ func (p *pattern) match(fi *fileInfo, i int) (string, int, bool) {
 			ev = o.Raw
 		}
 	}
-	return clean(ev), argLine, true
+	return clean(ev), argLine, matchedArg, true
 }
 
 func symOr(o observe.Observation) string {
@@ -514,7 +519,7 @@ func (fi *fileInfo) candidates(a observe.Arg) []string {
 }
 
 // matchArg finds an argument that satisfies the test.
-func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, int, bool) {
+func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, int, *observe.Arg, bool) {
 	o := fi.obs[i]
 	for k, a := range o.Args {
 		switch {
@@ -536,10 +541,11 @@ func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, int, bool) 
 		if at.fixed {
 			if _, ok := fi.fixed(a, o, 0, map[string]bool{}); ok {
 				// never the value itself
+				argCopy := a
 				if a.Name != "" {
-					return a.Name + " is written in the source", a.Line, true
+					return a.Name + " is written in the source", a.Line, &argCopy, true
 				}
-				return fmt.Sprintf("argument %d is written in the source", k), a.Line, true
+				return fmt.Sprintf("argument %d is written in the source", k), a.Line, &argCopy, true
 			}
 			continue
 		}
@@ -547,12 +553,13 @@ func (p *pattern) matchArg(fi *fileInfo, i int, at argTest) (string, int, bool) 
 		cands := fi.candidates(a)
 		for _, c := range cands {
 			if ev, ok := at.t.holds(c, urlOK, p.hosts()); ok {
+				argCopy := a
 				if a.Name != "" {
-					return a.Name + "=" + ev, a.Line, true
+					return a.Name + "=" + ev, a.Line, &argCopy, true
 				}
-				return ev, a.Line, true
+				return ev, a.Line, &argCopy, true
 			}
 		}
 	}
-	return "", 0, false
+	return "", 0, nil, false
 }

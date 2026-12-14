@@ -65,6 +65,78 @@
       "tests": {"positive": [{"code": "import asyncssh\nasyncssh.get_server_host_key(host)", "expect": "unknown"}], "negative": [{"code": "lookalike.get_server_host_key(host)", "expect": "none"}]},
       "sources": [{"title": "AsyncSSH API documentation", "url": "https://asyncssh.readthedocs.io/en/latest/api.html", "accessed": "2026-12-11"}],
       "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-asyncssh-import-private-key",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.import_private_key",
+      "role": "unknown",
+      "operation_kind": "crypto-operation",
+      "unknown_reason": "SSH private key import; key algorithm is in the key data",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.import_private_key(data)", "expect": "unknown"}], "negative": [{"code": "lookalike.import_private_key(data)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH source: exported functions", "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/__init__.py", "accessed": "2026-12-15"}],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "python-asyncssh-read-private-key",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.read_private_key",
+      "role": "unknown",
+      "operation_kind": "crypto-operation",
+      "unknown_reason": "SSH private key file read; key algorithm is in the key data",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.read_private_key(path)", "expect": "unknown"}], "negative": [{"code": "lookalike.read_private_key(path)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH source: exported functions", "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/__init__.py", "accessed": "2026-12-15"}],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "python-asyncssh-import-public-key",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.import_public_key",
+      "role": "unknown",
+      "operation_kind": "crypto-operation",
+      "unknown_reason": "SSH public key import; key algorithm is in the key data",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.import_public_key(data)", "expect": "unknown"}], "negative": [{"code": "lookalike.import_public_key(data)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH source: exported functions", "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/__init__.py", "accessed": "2026-12-15"}],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "python-asyncssh-read-public-key",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.read_public_key",
+      "role": "unknown",
+      "operation_kind": "crypto-operation",
+      "unknown_reason": "SSH public key file read; key algorithm is in the key data",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.read_public_key(path)", "expect": "unknown"}], "negative": [{"code": "lookalike.read_public_key(path)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH source: exported functions", "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/__init__.py", "accessed": "2026-12-15"}],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "python-asyncssh-import-known-hosts",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.import_known_hosts",
+      "role": "verify",
+      "operation_kind": "security-control",
+      "unknown_reason": "SSH known_hosts import; host-key algorithms depend on the known_hosts entries",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.import_known_hosts(data)", "expect": "unknown"}], "negative": [{"code": "lookalike.import_known_hosts(data)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH source: exported functions", "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/__init__.py", "accessed": "2026-12-15"}],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "python-asyncssh-read-known-hosts",
+      "language": "python",
+      "library": "asyncssh",
+      "symbol": "asyncssh.read_known_hosts",
+      "role": "verify",
+      "operation_kind": "security-control",
+      "unknown_reason": "SSH known_hosts file read; host-key algorithms depend on the known_hosts entries",
+      "tests": {"positive": [{"code": "import asyncssh\nasyncssh.read_known_hosts(path)", "expect": "unknown"}], "negative": [{"code": "lookalike.read_known_hosts(path)", "expect": "none"}]},
+      "sources": [{"title": "AsyncSSH source: exported functions", "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/__init__.py", "accessed": "2026-12-15"}],
+      "review_by": "2027-06-15"
     }
   ]
 }

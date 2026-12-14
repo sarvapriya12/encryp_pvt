@@ -36,6 +36,19 @@ func (o Observation) Validate() error {
 	if o.Kind != KindCall && o.Kind != KindPEM && o.Kind != KindDefinition && o.Kind != KindAssignment && len(o.Args) > 0 {
 		return fmt.Errorf("observation %s in %s:%d: only call and pem observations carry args (besides the definition and assignment kinds)", o.Kind, o.File, o.Line)
 	}
+	if o.Env != nil {
+		if o.Kind != KindConstant {
+			return fmt.Errorf("observation %s in %s:%d: only constant observations carry env", o.Kind, o.File, o.Line)
+		}
+		if o.Env.Var == "" {
+			return fmt.Errorf("observation %s in %s:%d: env setting missing var", o.Kind, o.File, o.Line)
+		}
+		for name, s := range map[string]string{"env.var": o.Env.Var, "env.default": o.Env.Default, "env.helper": o.Env.Helper} {
+			if !utf8.ValidString(s) {
+				return fmt.Errorf("observation %s in %s:%d: %s is not valid UTF-8", o.Kind, o.File, o.Line, name)
+			}
+		}
+	}
 	if o.Kind == KindAssignment && len(o.Args) != 1 {
 		return fmt.Errorf("observation %s in %s:%d: an assignment carries exactly one argument (its right-hand side), got %d", o.Kind, o.File, o.Line, len(o.Args))
 	}

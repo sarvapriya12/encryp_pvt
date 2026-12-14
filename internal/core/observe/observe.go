@@ -190,6 +190,14 @@ type Arg struct {
 	Line int `json:"line,omitempty"`
 }
 
+// EnvSetting records a single environment-variable lookup on a constant
+// observation, along with its written default and any wrapping helper call.
+type EnvSetting struct {
+	Var     string `json:"var"`
+	Default string `json:"default"`
+	Helper  string `json:"helper,omitempty"`
+}
+
 // Observation is one thing a reader saw in a file.
 type Observation struct {
 	Kind Kind `json:"kind"`
@@ -208,10 +216,11 @@ type Observation struct {
 	// ("Outer.Inner"), or "" outside any class. Go has no classes: it reports
 	// the receiver type of a method. For a definition it is the class the
 	// definition sits in.
-	Class  string `json:"class,omitempty"`
-	Symbol string `json:"symbol,omitempty"`
-	Args   []Arg  `json:"args,omitempty"`
-	Value  string `json:"value,omitempty"`
+	Class  string      `json:"class,omitempty"`
+	Symbol string      `json:"symbol,omitempty"`
+	Args   []Arg       `json:"args,omitempty"`
+	Value  string      `json:"value,omitempty"`
+	Env    *EnvSetting `json:"env,omitempty"`
 	// Raw is the clipped source text of the construct, for display and for
 	// "unknown, here is the expression" reports.
 	Raw string `json:"raw,omitempty"`

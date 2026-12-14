@@ -14,7 +14,7 @@
     "bindings/lua.json": "b9cd3653644fc9f5702fb0a222184383b0a6a0457d25c0a74bf58b8a05e2f240",
     "bindings/openmls.json": "169ac9f8c4e744b8f1ea9322ac0144f1ad90038a39463de61c0d5e79a169773f",
     "bindings/php.json": "3660f6e5822f481b6fe2c5fd38412830ed3447603af9b41468df7fd1d5638aad",
-    "bindings/protocol-operations.json": "5b4fab3b89bb5539bdf67bf86253c9172ac42da6e9205f23ea5626bc50973335",
+    "bindings/protocol-operations.json": "598b32dde6d6576f930ab970d40e097b2d3e733fa911c12192defa02c2529972",
     "bindings/python.json": "6bb269b4baf9fadefaa06f7da92806d25d370e835785a3490ec5af43843021ca",
     "bindings/receiver-operations.json": "7bfd9cf209167660104b928c926b3b9a8567c2acc1a804481b761a34d51261d5",
     "bindings/ruby.json": "749b811d579b7768934999ff26820e022d90d49cd50111159f04a6bda800522f",
@@ -38,6 +38,6 @@
     "policies/nist.json": "808075fe8e665f246eb7d89b22c5efc4e27ee22e595c7351515cccdea57dbc3d",
     "policies/uk.json": "3405187841aa190c961af6a8ac426d538865bfc53ab4631f0e49182138a2646f",
     "relations.json": "51298029d6f4d774bbd2a448417dbbcab431a67c3d7016eb71c8fb6a88711c26",
-    "signals.json": "8a072ad0807920607da667d8a8609c92c23a6c010db32415babb096563f44465"
+    "signals.json": "0f7a319e5d58288feb5944ccb254e6ebe7c58be5a37816ca8a19cf1ab3b72fad"
   }
 }

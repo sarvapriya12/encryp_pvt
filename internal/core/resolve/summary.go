@@ -89,13 +89,14 @@ type Def struct {
 // IsWrapper reports whether a parameter of the definition flows into a sink.
 func (d *Def) IsWrapper() bool { return len(d.Sinks) > 0 }
 
-// Const is a constant with a literal value seen in a file.
+// Const is a constant with a literal value or env setting seen in a file.
 type Const struct {
 	Lang, File string
 	Line       int
 	Class      string
 	Name       string
 	Value      string
+	Env        *observe.EnvSetting
 
 	q   string
 	dir string
@@ -115,6 +116,7 @@ type FileSummary struct {
 	Defs       []*Def
 	Consts     []Const
 	Calls      []calledName
+	Imports    []observe.Observation
 }
 
 // Summarize builds the summary of one file from its observations.
@@ -144,13 +146,17 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 				assigned[k] = map[string]bool{}
 			}
 			assigned[k][o.Symbol] = true
+		case observe.KindImport:
+			fs.Imports = append(fs.Imports, o)
 		case observe.KindConstant:
-			if o.Value != "" {
+			// Python keeps unreadable constants too: a second definition of a
+			// name means an environment setting of that name is not certain.
+			if o.Value != "" || o.Env != nil || lang == "python" {
 				name := o.Symbol // the Python reader already prefixes a class constant with its class
 				if o.Class != "" && strings.HasPrefix(name, o.Class+".") {
 					name = name[len(o.Class)+1:]
 				}
-				fs.Consts = append(fs.Consts, Const{Lang: lang, File: file, Line: o.Line, Class: o.Class, Name: name, Value: o.Value})
+				fs.Consts = append(fs.Consts, Const{Lang: lang, File: file, Line: o.Line, Class: o.Class, Name: name, Value: o.Value, Env: o.Env})
 			}
 		}
 	}

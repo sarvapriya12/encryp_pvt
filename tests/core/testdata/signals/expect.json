@@ -88,6 +88,39 @@
       ]
     },
     {
+      "file": "python/ssh_host_key_disabled.py",
+      "hits": [
+        {"line": 7, "signal": "signal-ssh-host-key-verification-disabled", "pattern": "python-asyncssh-known-hosts-none"},
+        {"line": 8, "signal": "signal-ssh-host-key-verification-disabled", "pattern": "python-asyncssh-known-hosts-none"},
+        {"line": 9, "signal": "signal-ssh-host-key-verification-disabled", "pattern": "python-paramiko-host-key-policy"},
+        {"line": 10, "signal": "signal-ssh-host-key-verification-disabled", "pattern": "python-paramiko-host-key-policy"},
+        {"line": 11, "signal": "signal-ssh-host-key-verification-disabled", "pattern": "python-paramiko-host-key-policy"}
+      ]
+    },
+    {
+      "file": "python/ssh_host_key_negative.py",
+      "hits": [],
+      "negative_for": ["signal-ssh-host-key-verification-disabled", "ssh-setting-runtime-controlled"]
+    },
+    {
+      "file": "python/ssh_runtime_controlled.py",
+      "hits": [
+        {"line": 5, "signal": "ssh-setting-runtime-controlled", "pattern": "python-runtime-ssh-known-hosts"},
+        {"line": 6, "signal": "ssh-setting-runtime-controlled", "pattern": "python-runtime-ssh-known-hosts"}
+      ]
+    },
+    {
+      "file": "python/tls_runtime_use_and_cond.py",
+      "hits": [
+        {"line": 7, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-use-ssl"},
+        {"line": 8, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-use-ssl-upper"},
+        {"line": 9, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-use-tls"},
+        {"line": 10, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-use-tls-upper"},
+        {"line": 11, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-ssl-cond"},
+        {"line": 12, "signal": "tls-setting-runtime-controlled", "pattern": "python-runtime-tls-verify-cond"}
+      ]
+    },
+    {
       "file": "go/positive.go",
       "hits": [
         {

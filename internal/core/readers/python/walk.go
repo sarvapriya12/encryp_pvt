@@ -167,10 +167,129 @@ func (w *walker) constObs(st *stmt, sc *scope) bool {
 		if v, ok := w.fold(st.value, sc, &rec); ok {
 			o.Value = clipValue(v.text())
 		}
+		o.Env = w.envSetting(st.value, sc)
 		w.out = append(w.out, o)
 		captured = true
 	}
 	return captured
+}
+
+type envMatch struct {
+	call   *expr
+	helper string
+}
+
+func (w *walker) envSetting(root *expr, sc *scope) *observe.EnvSetting {
+	var matches []envMatch
+	w.findEnvLookups(root, sc, "", &matches)
+	if len(matches) != 1 {
+		return nil
+	}
+	m := matches[0]
+	varArg := findCallArg(m.call.args, "key", 0)
+	defArg := findCallArg(m.call.args, "default", 1)
+	if varArg == nil || defArg == nil {
+		return nil
+	}
+	if varArg.kind != eStr {
+		return nil
+	}
+	varName, ok := literalText(varArg)
+	if !ok || varName == "" {
+		return nil
+	}
+	defVal, ok := literalDefault(defArg)
+	if !ok {
+		return nil
+	}
+	return &observe.EnvSetting{
+		Var:     clipValue(varName),
+		Default: clipValue(defVal),
+		Helper:  m.helper,
+	}
+}
+
+func (w *walker) findEnvLookups(e *expr, sc *scope, helper string, out *[]envMatch) {
+	if e == nil {
+		return
+	}
+	nextHelper := helper
+	if e.kind == eCall {
+		sym, _ := w.render(e.a, sc, 0)
+		if sym == "os.getenv" || sym == "os.environ.get" {
+			*out = append(*out, envMatch{call: e, helper: helper})
+		} else if !isNonHelperCall(e, sym) {
+			if sym != "" && sym != "?" {
+				nextHelper = sym
+			} else if d, ok := dotted(e.a); ok {
+				nextHelper = d
+			} else {
+				nextHelper = observe.ClipRaw(w.text(e.a))
+			}
+		}
+	}
+	w.findEnvLookups(e.a, sc, nextHelper, out)
+	w.findEnvLookups(e.b, sc, nextHelper, out)
+	for _, a := range e.args {
+		if a != nil {
+			w.findEnvLookups(a.val, sc, nextHelper, out)
+		}
+	}
+	for _, k := range e.kids {
+		w.findEnvLookups(k, sc, nextHelper, out)
+	}
+	if e.str != nil {
+		for _, p := range e.str.parts {
+			w.findEnvLookups(p.hole, sc, nextHelper, out)
+		}
+	}
+}
+
+func isNonHelperCall(e *expr, sym string) bool {
+	if sym == "bool" || sym == "str" {
+		return true
+	}
+	if e.a != nil && e.a.kind == eAttr {
+		switch e.a.s {
+		case "lower", "upper", "strip":
+			return true
+		}
+	}
+	return false
+}
+
+func findCallArg(args []*carg, name string, pos int) *expr {
+	for _, a := range args {
+		if a != nil && a.name == name {
+			return a.val
+		}
+	}
+	if pos >= 0 && pos < len(args) && args[pos] != nil && args[pos].name == "" {
+		return args[pos].val
+	}
+	return nil
+}
+
+func literalDefault(e *expr) (string, bool) {
+	if e == nil {
+		return "", false
+	}
+	switch e.kind {
+	case eStr:
+		return literalText(e)
+	case eNum:
+		return e.s, true
+	case eConst:
+		switch e.s {
+		case "True", "False", "None":
+			return e.s, true
+		}
+	case eUnary:
+		if (e.s == "-" || e.s == "+") && e.a != nil && e.a.kind == eNum {
+			return e.s + e.a.s, true
+		}
+	}
+	return "", false
 }
 
 // defObs reports a function or method definition: its name, class and

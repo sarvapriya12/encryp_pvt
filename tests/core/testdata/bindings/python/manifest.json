@@ -1536,7 +1536,13 @@
         "python-pyotp-totp-constructor",
         "python-asyncssh-generate-private-key",
         "python-asyncssh-connect",
-        "python-asyncssh-host-key"
+        "python-asyncssh-host-key",
+        "python-asyncssh-import-private-key",
+        "python-asyncssh-read-private-key",
+        "python-asyncssh-import-public-key",
+        "python-asyncssh-read-public-key",
+        "python-asyncssh-import-known-hosts",
+        "python-asyncssh-read-known-hosts"
       ],
       "positive": {
         "file": "py-protocol-operations.pos.py.txt",
@@ -1545,7 +1551,13 @@
           "python-pyotp-totp-constructor=",
           "python-asyncssh-generate-private-key=Ed25519",
           "python-asyncssh-connect=",
-          "python-asyncssh-host-key="
+          "python-asyncssh-host-key=",
+          "python-asyncssh-import-private-key=",
+          "python-asyncssh-read-private-key=",
+          "python-asyncssh-import-public-key=",
+          "python-asyncssh-read-public-key=",
+          "python-asyncssh-import-known-hosts=",
+          "python-asyncssh-read-known-hosts="
         ]
       },
       "negative": {

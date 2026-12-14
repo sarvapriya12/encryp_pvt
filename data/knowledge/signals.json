@@ -3461,13 +3461,14 @@
             "opensearchpy",
             "elasticsearch",
             "chromadb",
-            "mcp"
+            "mcp",
+            "ldap3"
           ],
           "args": [
             {
               "name": "ssl",
               "identifier_only": true,
-              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3485,7 +3486,7 @@
             {
               "name": "ssl",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "regex": "^(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3507,13 +3508,14 @@
             "opensearchpy",
             "elasticsearch",
             "chromadb",
-            "mcp"
+            "mcp",
+            "ldap3"
           ],
           "args": [
             {
               "name": "verify",
               "identifier_only": true,
-              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3531,7 +3533,7 @@
             {
               "name": "verify",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "regex": "^(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3553,13 +3555,14 @@
             "opensearchpy",
             "elasticsearch",
             "chromadb",
-            "mcp"
+            "mcp",
+            "ldap3"
           ],
           "args": [
             {
               "name": "verify_certs",
               "identifier_only": true,
-              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3577,7 +3580,7 @@
             {
               "name": "verify_certs",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "regex": "^(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3599,13 +3602,14 @@
             "opensearchpy",
             "elasticsearch",
             "chromadb",
-            "mcp"
+            "mcp",
+            "ldap3"
           ],
           "args": [
             {
               "name": "verify_ssl",
               "identifier_only": true,
-              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3623,7 +3627,7 @@
             {
               "name": "verify_ssl",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "regex": "^(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3645,13 +3649,14 @@
             "opensearchpy",
             "elasticsearch",
             "chromadb",
-            "mcp"
+            "mcp",
+            "ldap3"
           ],
           "args": [
             {
               "name": "ssl_assert_fingerprint",
               "identifier_only": true,
-              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
               "not_regex": "(?i)context"
             }
           ],
@@ -3669,8 +3674,156 @@
             {
               "name": "ssl_assert_fingerprint",
               "identifier_only": true,
-              "regex": "^(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "regex": "^(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
               "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-use-ssl",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp",
+            "ldap3"
+          ],
+          "args": [
+            {
+              "name": "use_ssl",
+              "identifier_only": true,
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-use-ssl-upper",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "use_ssl",
+              "identifier_only": true,
+              "regex": "^(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-use-tls",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp",
+            "ldap3"
+          ],
+          "args": [
+            {
+              "name": "use_tls",
+              "identifier_only": true,
+              "regex": "^(?:verify|verify_ssl|self\\.verify_ssl|(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*VERIFY(?:_[A-Z0-9]+)*)$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-use-tls-upper",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "args": [
+            {
+              "name": "use_tls",
+              "identifier_only": true,
+              "regex": "^(?:[A-Za-z_][A-Za-z0-9_]*\\.)?(?:[A-Z][A-Z0-9]*_)*(?:SSL|TLS|CERT|CERTS)(?:_[A-Z0-9]+)*$",
+              "not_regex": "(?i)context"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-ssl-cond",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp",
+            "ldap3"
+          ],
+          "args": [
+            {
+              "name": "ssl",
+              "regex": "^[A-Za-z_][A-Za-z0-9_.]*\\s+if\\s+[A-Za-z_][A-Za-z0-9_.]*\\s+else\\s+False$"
+            }
+          ],
+          "detail": "TLS verification depends on runtime variable"
+        },
+        {
+          "id": "python-runtime-tls-verify-cond",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "requires_import": [
+            "requests",
+            "httpx",
+            "aiohttp",
+            "urllib3",
+            "opensearchpy",
+            "elasticsearch",
+            "chromadb",
+            "mcp",
+            "ldap3"
+          ],
+          "args": [
+            {
+              "name": "verify",
+              "regex": "^[A-Za-z_][A-Za-z0-9_.]*\\s+if\\s+[A-Za-z_][A-Za-z0-9_.]*\\s+else\\s+False$"
             }
           ],
           "detail": "TLS verification depends on runtime variable"
@@ -3698,6 +3851,143 @@
             }
           ],
           "detail": "TLS verification depends on runtime variable"
+        }
+      ]
+    },
+    {
+      "id": "signal-ssh-host-key-verification-disabled",
+      "title": "SSH host key verification disabled",
+      "description": "An SSH client call disables host key verification (known_hosts=None in asyncssh or AutoAddPolicy/WarningPolicy in paramiko). The remote host is not authenticated.",
+      "kind": "missing-validation",
+      "languages": [
+        "python"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-322: Key Exchange without Entity Authentication",
+          "url": "https://cwe.mitre.org/data/definitions/322.html",
+          "accessed": "2026-12-15"
+        },
+        {
+          "title": "AsyncSSH source: known_hosts=None disables server host key validation",
+          "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/connection.py",
+          "accessed": "2026-12-15"
+        },
+        {
+          "title": "Paramiko client API: host key policies",
+          "url": "https://docs.paramiko.org/en/stable/api/client.html",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-12-15",
+      "flags": [
+        "insecure-config",
+        "missing-crypto"
+      ],
+      "severity": "high",
+      "confidence": "high",
+      "at_argument": true,
+      "message": "possible insecure configuration: SSH host key verification may be disabled",
+      "patterns": [
+        {
+          "id": "python-asyncssh-known-hosts-none",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "asyncssh.connect",
+            "asyncssh.create_connection"
+          ],
+          "requires_import": [
+            "asyncssh"
+          ],
+          "args": [
+            {
+              "name": "known_hosts",
+              "equals": [
+                "none"
+              ]
+            }
+          ],
+          "detail": "known_hosts=None"
+        },
+        {
+          "id": "python-paramiko-host-key-policy",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "*.set_missing_host_key_policy"
+          ],
+          "requires_import": [
+            "paramiko"
+          ],
+          "args": [
+            {
+              "regex": "(?:^|\\.)(?:AutoAddPolicy|WarningPolicy)(?:\\s*\\(\\))?$"
+            }
+          ],
+          "detail": "permissive missing host key policy"
+        }
+      ]
+    },
+    {
+      "id": "ssh-setting-runtime-controlled",
+      "title": "SSH host key verification setting controlled at runtime",
+      "description": "An asyncssh.connect call passes a non-None known_hosts argument whose value is controlled at runtime.",
+      "kind": "missing-validation",
+      "languages": [
+        "python"
+      ],
+      "candidate": true,
+      "sources": [
+        {
+          "title": "CWE-322: Key Exchange without Entity Authentication",
+          "url": "https://cwe.mitre.org/data/definitions/322.html",
+          "accessed": "2026-12-15"
+        },
+        {
+          "title": "AsyncSSH source: known_hosts=None disables server host key validation",
+          "url": "https://github.com/ronf/asyncssh/blob/develop/asyncssh/connection.py",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-12-15",
+      "severity": "info",
+      "confidence": "medium",
+      "status": "unknown",
+      "inventory_only": true,
+      "at_argument": true,
+      "message": "SSH host key verification setting is controlled at runtime",
+      "patterns": [
+        {
+          "id": "python-runtime-ssh-known-hosts",
+          "languages": [
+            "python"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "asyncssh.connect"
+          ],
+          "requires_import": [
+            "asyncssh"
+          ],
+          "args": [
+            {
+              "name": "known_hosts",
+              "not_regex": "^(?i:none)$"
+            }
+          ],
+          "detail": "SSH host key verification depends on runtime setting"
         }
       ]
     }

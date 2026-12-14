@@ -41,15 +41,22 @@ type RepoOptions struct {
 	GoModules map[string]string
 }
 
+type fileImports struct {
+	file    string
+	mod     string
+	imports []observe.Observation
+}
+
 // Repo is the merged first-pass knowledge about a repository. It is read-only
 // after NewRepo and safe for concurrent use by Rewrite.
 type Repo struct {
-	opts       RepoOptions
-	defsByName map[string][]*Def  // lang \x00 name
-	defsByFile map[string][]*Def  // file
-	consts     map[string][]Const // lang \x00 name
-	wrappers   int
-	folded     int
+	opts            RepoOptions
+	defsByName      map[string][]*Def        // lang \x00 name
+	defsByFile      map[string][]*Def        // file
+	consts          map[string][]Const       // lang \x00 name
+	pyImportsByName map[string][]fileImports // last segment of python module -> imports
+	wrappers        int
+	folded          int
 
 	cfgOnce sync.Once
 	cfg     ConfigSource
@@ -103,7 +110,13 @@ func nameKey(lang, name string) string { return lang + "\x00" + name }
 
 // NewRepo merges the first-pass summaries.
 func NewRepo(sums []*FileSummary, opts RepoOptions) *Repo {
-	r := &Repo{opts: opts, defsByName: map[string][]*Def{}, defsByFile: map[string][]*Def{}, consts: map[string][]Const{}}
+	r := &Repo{
+		opts:            opts,
+		defsByName:      map[string][]*Def{},
+		defsByFile:      map[string][]*Def{},
+		consts:          map[string][]Const{},
+		pyImportsByName: map[string][]fileImports{},
+	}
 	for _, s := range sums {
 		if s == nil {
 			continue
@@ -122,6 +135,16 @@ func NewRepo(sums []*FileSummary, opts RepoOptions) *Repo {
 			c.dir = dir
 			c.q = qualifiedName(s.Lang, s.File, c.Class, c.Name)
 			r.consts[nameKey(s.Lang, lastSegment(c.Name))] = append(r.consts[nameKey(s.Lang, lastSegment(c.Name))], c)
+		}
+		if s.Lang == "python" && len(s.Imports) > 0 {
+			mod := pythonModule(s.File)
+			if mod != "" {
+				r.pyImportsByName[lastSegment(mod)] = append(r.pyImportsByName[lastSegment(mod)], fileImports{
+					file:    s.File,
+					mod:     mod,
+					imports: s.Imports,
+				})
+			}
 		}
 	}
 	r.expandWrappers()
@@ -162,20 +185,25 @@ func lastSegment(s string) string {
 // a constant. It follows the layout conventions of each language: a Python
 // module is its file path, a Java class lives in the directory of its package.
 // Go names are matched by directory instead (see match).
-func qualifiedName(lang, file, class, name string) string {
+func pythonModule(file string) string {
 	dir := path.Dir(file)
 	base := strings.TrimSuffix(path.Base(file), path.Ext(file))
+	var parts []string
+	if dir != "." {
+		parts = append(parts, strings.Split(dir, "/")...)
+	}
+	if base != "__init__" {
+		parts = append(parts, base)
+	}
+	return strings.Join(parts, ".")
+}
+
+func qualifiedName(lang, file, class, name string) string {
+	dir := path.Dir(file)
 	var mod string
 	switch lang {
 	case "python":
-		parts := []string{}
-		if dir != "." {
-			parts = append(parts, strings.Split(dir, "/")...)
-		}
-		if base != "__init__" {
-			parts = append(parts, base)
-		}
-		mod = strings.Join(parts, ".")
+		mod = pythonModule(file)
 	case "java":
 		if dir != "." {
 			mod = strings.ReplaceAll(dir, "/", ".")
@@ -453,6 +481,9 @@ type fileCtx struct {
 	// defs maps function \x00 class to the definition observation of the
 	// function (for the multi-hop note).
 	defs map[string]observe.Observation
+	// localNonEnvConsts records class \x00 name for constants defined in this
+	// file without an env lookup (so they shadow imported env settings).
+	localNonEnvConsts map[string]bool
 	// foldedAt are the positions of the sink calls of folded wrappers defined
 	// in this file; their own findings are replaced by those of the call sites.
 	foldedAt map[filePos]bool
@@ -473,17 +504,12 @@ type filePos struct {
 
 func assignKey(fn, class, name string) string { return fn + "\x00" + class + "\x00" + name }
 
-// Rewrite returns the observations the engine should match for one file, and
-// the notes for calls it could not decide. The input is not modified. The
-// output is sorted.
-func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note) {
-	if len(obs) == 0 {
-		return obs, nil
-	}
+func (r *Repo) newFileCtx(obs []observe.Observation) *fileCtx {
 	f := &fileCtx{
 		r: r, lang: obs[0].Lang, file: obs[0].File,
 		assigns: map[string][]observe.Observation{}, defs: map[string]observe.Observation{},
-		foldedAt: map[filePos]bool{}, foldedCalls: map[filePos]bool{}, loneAt: map[filePos]string{},
+		localNonEnvConsts: map[string]bool{},
+		foldedAt:          map[filePos]bool{}, foldedCalls: map[filePos]bool{}, loneAt: map[filePos]string{},
 		flows: newFlowSources(obs),
 	}
 	for _, o := range obs {
@@ -495,8 +521,27 @@ func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note
 			f.assigns[k] = append(f.assigns[k], o)
 		case observe.KindDefinition:
 			f.defs[o.Function+"\x00"+o.Class] = o
+		case observe.KindConstant:
+			if o.Env == nil {
+				name := o.Symbol
+				if o.Class != "" && strings.HasPrefix(name, o.Class+".") {
+					name = name[len(o.Class)+1:]
+				}
+				f.localNonEnvConsts[o.Class+"\x00"+name] = true
+			}
 		}
 	}
+	return f
+}
+
+// Rewrite returns the observations the engine should match for one file, and
+// the notes for calls it could not decide. The input is not modified. The
+// output is sorted.
+func (r *Repo) Rewrite(obs []observe.Observation) ([]observe.Observation, []Note) {
+	if len(obs) == 0 {
+		return obs, nil
+	}
+	f := r.newFileCtx(obs)
 	for _, d := range r.defsByFile[f.file] {
 		if !d.IsWrapper() {
 			continue
