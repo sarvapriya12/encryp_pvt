@@ -37,6 +37,7 @@
     "policies/eu.json": "8b0432d472cfeede5e5cce8f65c25521f9013156b9db73242bddd0116f5f93a7",
     "policies/nist.json": "808075fe8e665f246eb7d89b22c5efc4e27ee22e595c7351515cccdea57dbc3d",
     "policies/uk.json": "3405187841aa190c961af6a8ac426d538865bfc53ab4631f0e49182138a2646f",
+    "readers.json": "cefb3d10700fed2adbe51b3819ec7f3259ce0d99890ddbb36b5f7f766cfce838",
     "relations.json": "51298029d6f4d774bbd2a448417dbbcab431a67c3d7016eb71c8fb6a88711c26",
     "signals.json": "5220bbd7fcc12ad2acb5b693ceb1b64a1d56c1f957c9225801868ba601d11f75"
   }

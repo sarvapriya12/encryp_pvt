@@ -5,4 +5,6 @@ import (
 	"testing"
 )
 
-func FuzzCfgreader(f *testing.F) { creaderFuzz(f, "config", config.Reader{}) }
+func FuzzCfgreader(f *testing.F) {
+	creaderFuzz(f, "config", config.Reader{}.WithData(testReaderData(f)))
+}

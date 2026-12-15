@@ -19,6 +19,7 @@ import (
 	"encrypinv/internal/core/knowledge"
 	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readerdata"
 	"encrypinv/internal/core/readers/batch"
 	"encrypinv/internal/core/readers/c"
 	"encrypinv/internal/core/readers/component"
@@ -63,6 +64,13 @@ const (
 )
 
 // DefaultReaders returns the source, config, manifest and PEM readers.
+// configurable is implemented by a reader that takes the lists and rules it
+// needs (names of hashes, ciphers and protocols) from the knowledge base
+// instead of holding them in code.
+type configurable interface {
+	WithData(readerdata.Data) observe.Reader
+}
+
 func DefaultReaders() observe.Readers {
 	r := observe.Readers{
 		golang.Lang:  golang.New(),
@@ -185,6 +193,24 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 	maxSize := wo.MaxFileSize
 	if maxSize == 0 {
 		maxSize = walk.DefaultMaxFileSize
+	}
+	if kb != nil {
+		switch v := rd.(type) {
+		case observe.Readers:
+			if v != nil {
+				rdata := kb.ReaderData()
+				configured := make(observe.Readers, len(v))
+				for lang, r := range v {
+					if c, ok := r.(configurable); ok {
+						r = c.WithData(rdata)
+					}
+					configured[lang] = r
+				}
+				rd = configured
+			}
+		case configurable:
+			rd = v.WithData(kb.ReaderData())
+		}
 	}
 	if opts.Strict {
 		rd = observe.Checked(rd)
