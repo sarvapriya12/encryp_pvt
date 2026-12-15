@@ -40,15 +40,14 @@ internal/core/resolve/configread.go	lang-branch	3	seed
 internal/core/resolve/expand.go	magic-limit	2	seed
 internal/core/resolve/flow.go	magic-limit	3	seed
 internal/core/scan/entity.go	crypto-name	6	seed
-internal/core/scan/match.go	crypto-name	7	seed
+internal/core/scan/match.go	crypto-name	3	seed
 internal/core/scan/match.go	lang-branch	5	seed
 internal/core/scan/match.go	magic-limit	3	seed
 internal/core/scan/pem.go	crypto-name	2	seed
 internal/core/scan/pipeline.go	lang-branch	1	seed
 internal/core/scan/run.go	lang-branch	20	seed
 internal/core/scan/triage.go	crypto-name	7	seed
-internal/core/scan/value.go	crypto-name	9	seed
-internal/core/scan/value.go	lang-branch	1	seed
+internal/core/scan/value.go	crypto-name	6	seed
 internal/core/score/resolver.go	crypto-name	1	seed
 internal/core/score/score.go	crypto-name	1	seed
 internal/core/score/score.go	magic-limit	1	seed

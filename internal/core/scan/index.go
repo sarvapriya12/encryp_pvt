@@ -33,6 +33,21 @@ type Index struct {
 	namespaces map[string][]string
 	// inert lists symbols under a crypto namespace that are never crypto uses.
 	inert map[string]bool
+	// constructorNS holds, per language, the namespaces whose members are
+	// constructors that name an algorithm when passed as a value.
+	constructorNS map[string][]string
+	// paramSpecs are the constructors that only carry parameters of another call.
+	paramSpecs []knowledge.ParamSpec
+}
+
+// paramSpec returns the parameter specification a call to sym is, or nil.
+func (ix *Index) paramSpec(sym string) *knowledge.ParamSpec {
+	for i := range ix.paramSpecs {
+		if strings.HasSuffix(sym, ix.paramSpecs[i].SymbolSuffix) {
+			return &ix.paramSpecs[i]
+		}
+	}
+	return nil
 }
 
 // NewIndex builds the indexes of kb.
@@ -85,10 +100,17 @@ func NewIndexWith(kb *knowledge.KB, extra []knowledge.Binding) *Index {
 	}
 	for _, ns := range kb.Namespaces() {
 		ix.namespaces[ns.Language] = append(ix.namespaces[ns.Language], ns.Prefix)
+		if ns.ConstructorMembers {
+			if ix.constructorNS == nil {
+				ix.constructorNS = map[string][]string{}
+			}
+			ix.constructorNS[ns.Language] = append(ix.constructorNS[ns.Language], ns.Prefix)
+		}
 		for _, sym := range ns.Inert {
 			ix.inert[bindingKey(ns.Language, sym)] = true
 		}
 	}
+	ix.paramSpecs = kb.ParamSpecs()
 	for lang, ps := range ix.namespaces {
 		sort.Slice(ps, func(i, j int) bool {
 			if len(ps[i]) != len(ps[j]) {

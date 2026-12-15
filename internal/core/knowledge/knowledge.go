@@ -169,6 +169,7 @@ type KB struct {
 	constructions []Construction
 	namespaces    []Namespace
 	readerData    readerdata.Data
+	paramSpecs    []ParamSpec
 	files         []string // data files that were loaded, sorted
 }
 

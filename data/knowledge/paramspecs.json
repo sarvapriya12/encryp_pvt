@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "param_specs": [
+    {
+      "id": "java-ec-gen-parameter-spec",
+      "symbol_suffix": ".ECGenParameterSpec",
+      "fills": "curve",
+      "into_entities": ["ECC", "ECDSA", "ECDH"],
+      "sources": [
+        {
+          "title": "Java SE API: ECGenParameterSpec",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/spec/ECGenParameterSpec.html",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-06-30",
+      "verify": true
+    },
+    {
+      "id": "java-pbe-key-spec",
+      "symbol_suffix": ".PBEKeySpec",
+      "fills": "iterations",
+      "into_role": "kdf",
+      "sources": [
+        {
+          "title": "Java SE API: PBEKeySpec",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/spec/PBEKeySpec.html",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-06-30",
+      "verify": true
+    },
+    {
+      "id": "java-pbe-parameter-spec",
+      "symbol_suffix": ".PBEParameterSpec",
+      "fills": "iterations",
+      "into_role": "kdf",
+      "sources": [
+        {
+          "title": "Java SE API: PBEParameterSpec",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/spec/PBEParameterSpec.html",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "review_by": "2027-06-30",
+      "verify": true
+    }
+  ]
+}

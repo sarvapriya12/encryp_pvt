@@ -10,13 +10,17 @@ import (
 // Namespace is a cryptographic package or module prefix whose unbound calls are
 // reported as unmodeled-call leads rather than silently dropped.
 type Namespace struct {
-	ID       string         `json:"id"`
-	Language string         `json:"language"`
-	Prefix   string         `json:"prefix"`
-	Inert    []string       `json:"inert,omitempty"`
-	Sources  []Source       `json:"sources"`
-	ReviewBy string         `json:"review_by"`
-	Tests    NamespaceTests `json:"tests"`
+	ID       string   `json:"id"`
+	Language string   `json:"language"`
+	Prefix   string   `json:"prefix"`
+	Inert    []string `json:"inert,omitempty"`
+	// ConstructorMembers marks a namespace whose members (prefix.name, one
+	// level deep) are themselves constructors that name an algorithm when
+	// passed as a value, such as hashlib.sha256 given to an HMAC.
+	ConstructorMembers bool           `json:"constructor_members,omitempty"`
+	Sources            []Source       `json:"sources"`
+	ReviewBy           string         `json:"review_by"`
+	Tests              NamespaceTests `json:"tests"`
 }
 
 // NamespaceTests carries positive ("unmodeled") and negative ("none") code

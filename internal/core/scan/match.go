@@ -1097,22 +1097,33 @@ func (fc *fileCtx) absorbRestated() {
 	}
 }
 
-// absorbParamSpecs folds standalone Java parameter-spec constructors
-// (PBEKeySpec, PBEParameterSpec, ECGenParameterSpec) into a matching
-// cryptographic operation in the same function so parameters are kept without
-// emitting duplicate findings.
+// suppliesParam reports whether the component carries what the specification
+// fills: a curve entity, or an iteration count.
+func suppliesParam(spec *knowledge.ParamSpec, c comp) bool {
+	switch spec.Fills {
+	case knowledge.FillsCurve:
+		return c.ent.Type == "curve"
+	case knowledge.FillsIterations:
+		return c.iterations > 0
+	}
+	return false
+}
+
+// absorbParamSpecs folds standalone parameter-specification constructors (the
+// ParamSpec entries of the knowledge base, such as Java's PBEKeySpec) into a
+// matching cryptographic operation in the same function so parameters are kept
+// without emitting duplicate findings.
 func (fc *fileCtx) absorbParamSpecs() {
-	isParamSpec := func(sym string) bool {
-		return strings.HasSuffix(sym, ".PBEKeySpec") ||
-			strings.HasSuffix(sym, ".PBEParameterSpec") ||
-			strings.HasSuffix(sym, ".ECGenParameterSpec")
+	ix := fc.e.ix
+	if len(ix.paramSpecs) == 0 {
+		return
 	}
 	for j, p := range fc.memo {
 		if p == nil || !p.matched || p.status != finding.StatusResolved || fc.consumed[j] || p.refine || len(p.comps) != 1 {
 			continue
 		}
-		sym := fc.obs[j].Symbol
-		if !isParamSpec(sym) {
+		spec := ix.paramSpec(fc.obs[j].Symbol)
+		if spec == nil {
 			continue
 		}
 		pc := p.comps[0]
@@ -1122,32 +1133,23 @@ func (fc *fileCtx) absorbParamSpecs() {
 			if i == j || q == nil || !q.matched || q.status != finding.StatusResolved || fc.consumed[i] || q.refine || len(q.comps) != 1 {
 				continue
 			}
-			if fc.obs[i].Function != fc.obs[j].Function || isParamSpec(fc.obs[i].Symbol) {
+			if fc.obs[i].Function != fc.obs[j].Function || ix.paramSpec(fc.obs[i].Symbol) != nil {
 				continue
 			}
 			qc := q.comps[0]
-			switch {
-			case strings.HasSuffix(sym, ".ECGenParameterSpec") && pc.ent.Type == "curve":
-				if qc.ent.ID == "EC" || qc.ent.ID == "ECC" || qc.ent.ID == "ECDSA" || qc.ent.ID == "ECDH" {
-					if matchIdx >= 0 {
-						ambig = true
-					}
-					matchIdx = i
-				}
-			case (strings.HasSuffix(sym, ".PBEKeySpec") || strings.HasSuffix(sym, ".PBEParameterSpec")) && pc.iterations > 0:
-				if qc.role == "kdf" {
-					if matchIdx >= 0 {
-						ambig = true
-					}
-					matchIdx = i
-				}
+			if !suppliesParam(spec, pc) || !spec.Accepts(qc.ent.ID, qc.role) {
+				continue
 			}
+			if matchIdx >= 0 {
+				ambig = true
+			}
+			matchIdx = i
 		}
 		if matchIdx < 0 || ambig {
 			continue
 		}
 		qc := &fc.memo[matchIdx].comps[0]
-		if strings.HasSuffix(sym, ".ECGenParameterSpec") && qc.curve == "" {
+		if spec.Fills == knowledge.FillsCurve && qc.curve == "" {
 			qc.curve = pc.algorithm
 			qc.derived = true
 		} else if pc.iterations > 0 && qc.iterations == 0 {

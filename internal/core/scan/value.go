@@ -85,13 +85,14 @@ func (fc *fileCtx) value(i int, a observe.Arg) argVal {
 			v.prov = a.Provenance
 		case a.Kind == observe.ArgIdentifier:
 			v.names = fc.qualified(a.Value)
-			// Python's hmac digestmod accepts a hashlib constructor object.
-			// Only a verified import binding supplies the short hash name;
-			// an unrelated module's sha256 attribute proves nothing.
-			if fc.lang == "python" {
+			// A constructor object of a library namespace (Python's hmac
+			// digestmod accepts hashlib.sha256) names its algorithm. Only a
+			// verified import binding supplies the short name; an unrelated
+			// module's sha256 attribute proves nothing.
+			for _, ns := range fc.e.ix.constructorNS[fc.lang] {
 				for _, name := range append([]string(nil), v.names...) {
-					if strings.HasPrefix(name, "hashlib.") && !strings.Contains(strings.TrimPrefix(name, "hashlib."), ".") {
-						v.names = append(v.names, strings.TrimPrefix(name, "hashlib."))
+					if short, ok := strings.CutPrefix(name, ns+"."); ok && !strings.Contains(short, ".") {
+						v.names = append(v.names, short)
 					}
 				}
 			}

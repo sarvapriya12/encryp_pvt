@@ -1091,6 +1091,7 @@
       "id": "python-hashlib",
       "language": "python",
       "prefix": "hashlib",
+      "constructor_members": true,
       "sources": [
         {
           "title": "Python docs: hashlib",
