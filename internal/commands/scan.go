@@ -124,96 +124,32 @@ func scanCommand() Command {
 	}
 }
 
+// scanFlags holds the value of every flag of scan, after parsing and checking,
+// and the path to scan.
+type scanFlags struct {
+	format, view, policy, asOf            string
+	includeUnverified                     bool
+	evidenceDir, verifyWith, output       string
+	failOn, prefix, relTo, composite      string
+	mentions, stats, noSignals            bool
+	noResolve, noLibraries                bool
+	cfgPath                               string
+	noConfig                              bool
+	suppPath, baselinePath, writeBaseline string
+	noSuppress, showSuppressed            bool
+	showTrace, showCoverage               bool
+	workers                               int
+	maxSize                               int64
+	noGit, noIgnore, follow               bool
+	root                                  string
+	day                                   time.Time // the date the policy is applied
+}
+
 func runScan(ctx context.Context, env *Env, args []string) error {
-	fset := flag.NewFlagSet("scan", flag.ContinueOnError)
-	format := fset.String("format", "text", "text, json, sarif or cbom")
-	view := fset.String("view", "all", "text sections: all, review or background")
-	policy := fset.String("policy", "", "policy profile for verdicts (default nist)")
-	asOf := fset.String("as-of", "", "date the policy is applied, YYYY-MM-DD")
-	includeUnverified := fset.Bool("include-unverified", false, "apply rules not confirmed against a primary document")
-	evidenceDir := fset.String("evidence-dir", "", "directory of proof evidence files")
-	verifyWith := fset.String("verify-with", "", "proof engine binary to run")
-	output := fset.String("output", "", "write the report to a file")
-	failOn := fset.String("fail-on", scan.FailNone, "none, weak or quantum")
-	prefix := fset.String("path-prefix", "", "prefix for finding paths")
-	relTo := fset.String("rel-to", "", "make finding paths relative to this directory")
-	composite := fset.String("composite", scan.CompositeParts, "parts or primary")
-	mentions := fset.Bool("mentions", false, "report whole-name mentions")
-	stats := fset.Bool("stats", false, "print statistics on stderr")
-	noSignals := fset.Bool("no-signals", false, "do not report missing-crypto and insecure-config signals")
-	noResolve := fset.Bool("no-resolve", false, "do not look through wrappers, constants and config keys")
-	noLibraries := fset.Bool("no-libraries", false, "do not report imports of crypto libraries whose calls were not classified")
-	cfgPath := fset.String("config", "", "path of the .encryp.yml file")
-	noConfig := fset.Bool("no-config", false, "do not read .encryp.yml")
-	suppPath := fset.String("suppressions", "", "path of the suppressions file")
-	baselinePath := fset.String("baseline", "", "baseline file of accepted findings")
-	writeBaseline := fset.String("write-baseline", "", "write a baseline file")
-	noSuppress := fset.Bool("no-suppress", false, "ignore every suppression")
-	showSuppressed := fset.Bool("show-suppressed", false, "list suppressed findings in the text report")
-	showTrace := fset.Bool("show-trace", false, "print source paths in the text report")
-	showCoverage := fset.Bool("show-coverage", false, "list every file with a coverage gap")
-	workers := fset.Int("workers", 0, "files read at once")
-	maxSize := fset.Int64("max-size", 0, "size cap in bytes")
-	noGit := fset.Bool("no-git", false, "do not use git")
-	noIgnore := fset.Bool("no-ignore", false, "ignore no ignore files")
-	follow := fset.Bool("follow-symlinks", false, "follow symlinks inside the path")
-	pos, err := parse(fset, args, scanUsage, env.Stdout)
+	f, err := parseScanFlags(env, args)
 	if err != nil {
 		return err
 	}
-	if len(pos) > 1 {
-		return usageErrorf("scan takes one path, got %d", len(pos))
-	}
-	switch *format {
-	case "text", "json", "sarif", "cbom":
-	default:
-		return usageErrorf("--format must be text, json, sarif or cbom, got %q", *format)
-	}
-	if *view != "all" && *view != "review" && *view != "background" {
-		return usageErrorf("--view must be all, review or background, got %q", *view)
-	}
-	day := time.Now().UTC()
-	if *asOf != "" {
-		d, err := time.Parse("2006-01-02", *asOf)
-		if err != nil {
-			return usageErrorf("--as-of must be a date YYYY-MM-DD, got %q", *asOf)
-		}
-		day = d
-	}
-	switch *failOn {
-	case scan.FailNone, scan.FailWeak, scan.FailQuantum:
-	default:
-		return usageErrorf("--fail-on must be none, weak or quantum, got %q", *failOn)
-	}
-	switch *composite {
-	case scan.CompositeParts, scan.CompositePrimary:
-	default:
-		return usageErrorf("--composite must be parts or primary, got %q", *composite)
-	}
-	if *workers < 0 {
-		return usageErrorf("--workers must not be negative")
-	}
-	if *maxSize < -1 {
-		return usageErrorf("--max-size must be -1, 0 or a size in bytes")
-	}
-	if *prefix != "" && *relTo != "" {
-		return usageErrorf("use --path-prefix or --rel-to, not both")
-	}
-	if *prefix != "" && !scan.ValidPrefix(*prefix) {
-		return usageErrorf("--path-prefix must be a relative path without .. (got %q)", *prefix)
-	}
-	root := "."
-	if len(pos) == 1 {
-		root = pos[0]
-	}
-	if *relTo != "" {
-		p, err := prefixRelTo(root, *relTo)
-		if err != nil {
-			return usageErrorf("%v", err)
-		}
-		*prefix = p
-	}
-
 	kb, err := knowledge.Load(ActiveKnowledge(env))
 	if err != nil {
 		return fmt.Errorf("loading knowledge base: %w", err)
@@ -221,22 +157,155 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	if len(kb.Bindings()) == 0 {
 		fmt.Fprintln(env.Stderr, "warning: the knowledge base has no library bindings, so nothing can be reported")
 	}
-	if *writeBaseline != "" && *baselinePath != "" {
+	if f.writeBaseline != "" && f.baselinePath != "" {
 		return usageErrorf("use --baseline or --write-baseline, not both")
 	}
-	if *noConfig && *cfgPath != "" {
+	if f.noConfig && f.cfgPath != "" {
 		return usageErrorf("use --config or --no-config, not both")
 	}
-	opts := scan.Options{
-		Workers: *workers, PathPrefix: *prefix, Composite: *composite, Mentions: *mentions, NoSignals: *noSignals,
-		NoResolve: *noResolve, Libraries: !*noLibraries,
-		Walk: walk.Options{MaxFileSize: *maxSize, FollowSymlinks: *follow, NoIgnore: *noIgnore},
+	opts, err := f.options(env, kb)
+	if err != nil {
+		return err
 	}
-	if !*noConfig {
-		path, explicit := *cfgPath, *cfgPath != ""
+	profile, err := f.policyProfile(kb, opts)
+	if err != nil {
+		return err
+	}
+	res, err := scan.Run(ctx, f.root, kb, scan.DefaultReaders(), opts)
+	if err != nil {
+		if errors.Is(err, fs.ErrNotExist) || errors.Is(err, walk.ErrNotDirectory) {
+			return usageErrorf("%s", describePathError(f.root, err))
+		}
+		return err
+	}
+	res.Stats.Policy = profile
+	advise.Apply(kb, res.Document.Findings, advise.Options{Profile: profile, AsOf: f.day, IncludeUnverified: f.includeUnverified})
+	if err := applyProofs(ctx, env, kb, f.root, f.prefix, f.evidenceDir, f.verifyWith, res.Document.Findings); err != nil {
+		return err
+	}
+	for _, w := range res.Warnings {
+		fmt.Fprintf(env.Stderr, "warning: %s\n", w)
+	}
+	if err := f.writeReport(env, kb, res); err != nil {
+		return err
+	}
+	if f.writeBaseline != "" {
+		return f.writeBaselineFile(env, res)
+	}
+	if n := scan.FailOn(res.Document.Findings, f.failOn); n > 0 {
+		return &FindingsError{Msg: fmt.Sprintf("%d finding(s) at or above --fail-on %s", n, f.failOn)}
+	}
+	return nil
+}
+
+// parseScanFlags reads and checks the flags and the path. Every usage error is
+// found here, before anything is loaded.
+func parseScanFlags(env *Env, args []string) (*scanFlags, error) {
+	f := &scanFlags{}
+	fset := flag.NewFlagSet("scan", flag.ContinueOnError)
+	fset.StringVar(&f.format, "format", "text", "text, json, sarif or cbom")
+	fset.StringVar(&f.view, "view", "all", "text sections: all, review or background")
+	fset.StringVar(&f.policy, "policy", "", "policy profile for verdicts (default nist)")
+	fset.StringVar(&f.asOf, "as-of", "", "date the policy is applied, YYYY-MM-DD")
+	fset.BoolVar(&f.includeUnverified, "include-unverified", false, "apply rules not confirmed against a primary document")
+	fset.StringVar(&f.evidenceDir, "evidence-dir", "", "directory of proof evidence files")
+	fset.StringVar(&f.verifyWith, "verify-with", "", "proof engine binary to run")
+	fset.StringVar(&f.output, "output", "", "write the report to a file")
+	fset.StringVar(&f.failOn, "fail-on", scan.FailNone, "none, weak or quantum")
+	fset.StringVar(&f.prefix, "path-prefix", "", "prefix for finding paths")
+	fset.StringVar(&f.relTo, "rel-to", "", "make finding paths relative to this directory")
+	fset.StringVar(&f.composite, "composite", scan.CompositeParts, "parts or primary")
+	fset.BoolVar(&f.mentions, "mentions", false, "report whole-name mentions")
+	fset.BoolVar(&f.stats, "stats", false, "print statistics on stderr")
+	fset.BoolVar(&f.noSignals, "no-signals", false, "do not report missing-crypto and insecure-config signals")
+	fset.BoolVar(&f.noResolve, "no-resolve", false, "do not look through wrappers, constants and config keys")
+	fset.BoolVar(&f.noLibraries, "no-libraries", false, "do not report imports of crypto libraries whose calls were not classified")
+	fset.StringVar(&f.cfgPath, "config", "", "path of the .encryp.yml file")
+	fset.BoolVar(&f.noConfig, "no-config", false, "do not read .encryp.yml")
+	fset.StringVar(&f.suppPath, "suppressions", "", "path of the suppressions file")
+	fset.StringVar(&f.baselinePath, "baseline", "", "baseline file of accepted findings")
+	fset.StringVar(&f.writeBaseline, "write-baseline", "", "write a baseline file")
+	fset.BoolVar(&f.noSuppress, "no-suppress", false, "ignore every suppression")
+	fset.BoolVar(&f.showSuppressed, "show-suppressed", false, "list suppressed findings in the text report")
+	fset.BoolVar(&f.showTrace, "show-trace", false, "print source paths in the text report")
+	fset.BoolVar(&f.showCoverage, "show-coverage", false, "list every file with a coverage gap")
+	fset.IntVar(&f.workers, "workers", 0, "files read at once")
+	fset.Int64Var(&f.maxSize, "max-size", 0, "size cap in bytes")
+	fset.BoolVar(&f.noGit, "no-git", false, "do not use git")
+	fset.BoolVar(&f.noIgnore, "no-ignore", false, "ignore no ignore files")
+	fset.BoolVar(&f.follow, "follow-symlinks", false, "follow symlinks inside the path")
+	pos, err := parse(fset, args, scanUsage, env.Stdout)
+	if err != nil {
+		return nil, err
+	}
+	if len(pos) > 1 {
+		return nil, usageErrorf("scan takes one path, got %d", len(pos))
+	}
+	switch f.format {
+	case "text", "json", "sarif", "cbom":
+	default:
+		return nil, usageErrorf("--format must be text, json, sarif or cbom, got %q", f.format)
+	}
+	if f.view != "all" && f.view != "review" && f.view != "background" {
+		return nil, usageErrorf("--view must be all, review or background, got %q", f.view)
+	}
+	f.day = time.Now().UTC()
+	if f.asOf != "" {
+		d, err := time.Parse("2006-01-02", f.asOf)
+		if err != nil {
+			return nil, usageErrorf("--as-of must be a date YYYY-MM-DD, got %q", f.asOf)
+		}
+		f.day = d
+	}
+	switch f.failOn {
+	case scan.FailNone, scan.FailWeak, scan.FailQuantum:
+	default:
+		return nil, usageErrorf("--fail-on must be none, weak or quantum, got %q", f.failOn)
+	}
+	switch f.composite {
+	case scan.CompositeParts, scan.CompositePrimary:
+	default:
+		return nil, usageErrorf("--composite must be parts or primary, got %q", f.composite)
+	}
+	if f.workers < 0 {
+		return nil, usageErrorf("--workers must not be negative")
+	}
+	if f.maxSize < -1 {
+		return nil, usageErrorf("--max-size must be -1, 0 or a size in bytes")
+	}
+	if f.prefix != "" && f.relTo != "" {
+		return nil, usageErrorf("use --path-prefix or --rel-to, not both")
+	}
+	if f.prefix != "" && !scan.ValidPrefix(f.prefix) {
+		return nil, usageErrorf("--path-prefix must be a relative path without .. (got %q)", f.prefix)
+	}
+	f.root = "."
+	if len(pos) == 1 {
+		f.root = pos[0]
+	}
+	if f.relTo != "" {
+		p, err := prefixRelTo(f.root, f.relTo)
+		if err != nil {
+			return nil, usageErrorf("%v", err)
+		}
+		f.prefix = p
+	}
+	return f, nil
+}
+
+// options builds the scan options: the flags, the .encryp.yml file, the
+// suppression and baseline files.
+func (f *scanFlags) options(env *Env, kb *knowledge.KB) (scan.Options, error) {
+	opts := scan.Options{
+		Workers: f.workers, PathPrefix: f.prefix, Composite: f.composite, Mentions: f.mentions, NoSignals: f.noSignals,
+		NoResolve: f.noResolve, Libraries: !f.noLibraries,
+		Walk: walk.Options{MaxFileSize: f.maxSize, FollowSymlinks: f.follow, NoIgnore: f.noIgnore},
+	}
+	if !f.noConfig {
+		path, explicit := f.cfgPath, f.cfgPath != ""
 		if !explicit {
-			if p, ok := config.Find(root); ok {
-				if outsideLink(root, p) {
+			if p, ok := config.Find(f.root); ok {
+				if outsideLink(f.root, p) {
 					fmt.Fprintf(env.Stderr, "warning: ignoring %s: symlink resolves outside the scan root\n", filepath.Base(p))
 				} else {
 					path = p
@@ -249,23 +318,23 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 			case err == nil:
 				opts.Config = cfg
 			case errors.Is(err, fs.ErrNotExist):
-				return usageErrorf("--config %s does not exist", path)
+				return scan.Options{}, usageErrorf("--config %s does not exist", path)
 			default:
 				var ce *config.Error
 				if errors.As(err, &ce) {
-					return usageErrorf("%s", ce.Error())
+					return scan.Options{}, usageErrorf("%s", ce.Error())
 				}
-				return fmt.Errorf("reading %s: %w", path, err)
+				return scan.Options{}, fmt.Errorf("reading %s: %w", path, err)
 			}
 		}
 	}
-	if !*noSuppress {
+	if !f.noSuppress {
 		opts.Suppress.Inline = true
-		sp, explicit := *suppPath, *suppPath != ""
+		sp, explicit := f.suppPath, f.suppPath != ""
 		if !explicit {
-			p := filepath.Join(root, suppress.IgnoreFileName)
+			p := filepath.Join(f.root, suppress.IgnoreFileName)
 			if st, err := os.Stat(p); err == nil && !st.IsDir() {
-				if outsideLink(root, p) {
+				if outsideLink(f.root, p) {
 					fmt.Fprintf(env.Stderr, "warning: ignoring %s: symlink resolves outside the scan root\n", suppress.IgnoreFileName)
 				} else {
 					sp = p
@@ -275,34 +344,39 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 		if sp != "" {
 			data, tooLarge, err := utils.ReadCapped(sp, 1<<20)
 			if err != nil {
-				return usageErrorf("cannot read the suppressions file: %v", err)
+				return scan.Options{}, usageErrorf("cannot read the suppressions file: %v", err)
 			}
 			if tooLarge {
-				return usageErrorf("the suppressions file is larger than %d bytes", 1<<20)
+				return scan.Options{}, usageErrorf("the suppressions file is larger than %d bytes", 1<<20)
 			}
 			rules, err := suppress.ParseIgnoreFile(filepath.Base(sp), data)
 			if err != nil {
-				return usageErrorf("%v", err)
+				return scan.Options{}, usageErrorf("%v", err)
 			}
 			opts.Suppress.Rules, opts.Suppress.RulesSrc = rules, filepath.Base(sp)
 		}
-		if *baselinePath != "" {
-			data, err := os.ReadFile(*baselinePath)
+		if f.baselinePath != "" {
+			data, err := os.ReadFile(f.baselinePath)
 			if err != nil {
-				return usageErrorf("cannot read the baseline: %v", err)
+				return scan.Options{}, usageErrorf("cannot read the baseline: %v", err)
 			}
-			b, err := suppress.ParseBaseline(filepath.Base(*baselinePath), data)
+			b, err := suppress.ParseBaseline(filepath.Base(f.baselinePath), data)
 			if err != nil {
-				return usageErrorf("%v", err)
+				return scan.Options{}, usageErrorf("%v", err)
 			}
-			opts.Suppress.Baseline, opts.Suppress.BaselineSrc = b, filepath.Base(*baselinePath)
+			opts.Suppress.Baseline, opts.Suppress.BaselineSrc = b, filepath.Base(f.baselinePath)
 		}
 	}
-	if *noGit {
+	if f.noGit {
 		opts.Walk.Git = walk.GitOff
 	}
-	// The flag wins over .encryp.yml, which wins over the default.
-	profile := *policy
+	return opts, nil
+}
+
+// policyProfile is the policy to apply: the flag wins over .encryp.yml, which
+// wins over the default.
+func (f *scanFlags) policyProfile(kb *knowledge.KB, opts scan.Options) (string, error) {
+	profile := f.policy
 	if profile == "" && opts.Config != nil {
 		profile = opts.Config.Policy
 	}
@@ -310,35 +384,26 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 		profile = defaultPolicy
 	}
 	if _, ok := kb.Profile(profile); !ok {
-		return usageErrorf("unknown policy %q (known: %s)", profile, strings.Join(kb.Profiles(), ", "))
+		return "", usageErrorf("unknown policy %q (known: %s)", profile, strings.Join(kb.Profiles(), ", "))
 	}
-	res, err := scan.Run(ctx, root, kb, scan.DefaultReaders(), opts)
-	if err != nil {
-		if errors.Is(err, fs.ErrNotExist) || errors.Is(err, walk.ErrNotDirectory) {
-			return usageErrorf("%s", describePathError(root, err))
-		}
-		return err
-	}
-	res.Stats.Policy = profile
-	advise.Apply(kb, res.Document.Findings, advise.Options{Profile: profile, AsOf: day, IncludeUnverified: *includeUnverified})
-	if err := applyProofs(ctx, env, kb, root, *prefix, *evidenceDir, *verifyWith, res.Document.Findings); err != nil {
-		return err
-	}
-	for _, w := range res.Warnings {
-		fmt.Fprintf(env.Stderr, "warning: %s\n", w)
-	}
+	return profile, nil
+}
 
+// writeReport writes the report in the format asked for, to the output file or
+// standard output, and the statistics if they were asked for.
+func (f *scanFlags) writeReport(env *Env, kb *knowledge.KB, res *scan.Result) error {
+	var err error
 	var out io.Writer = env.Stdout
 	var file *os.File
-	if *output != "" {
-		file, err = createRegular(*output)
+	if f.output != "" {
+		file, err = createRegular(f.output)
 		if err != nil {
 			return fmt.Errorf("cannot write the report: %w", err)
 		}
 		out = file
 	}
 	var werr error
-	switch *format {
+	switch f.format {
 	case "json":
 		werr = finding.Encode(out, res.Document)
 	case "sarif":
@@ -350,7 +415,7 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	case "cbom":
 		werr = export.CBOM(out, kb, res.Document, env.Version)
 	default:
-		werr = writeScanTextViewOptions(out, res, *showSuppressed, *view, *showTrace, *showCoverage)
+		werr = writeScanTextViewOptions(out, res, f.showSuppressed, f.view, f.showTrace, f.showCoverage)
 	}
 	if file != nil {
 		if cerr := file.Close(); werr == nil {
@@ -361,33 +426,32 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 		return fmt.Errorf("writing the report: %w", werr)
 	}
 	if file != nil {
-		fmt.Fprintf(env.Stderr, "wrote %d findings to %s\n", res.Stats.Total, *output)
+		fmt.Fprintf(env.Stderr, "wrote %d findings to %s\n", res.Stats.Total, f.output)
 	}
-	if *stats {
+	if f.stats {
 		writeScanStats(env.Stderr, res.Stats)
 		for _, u := range res.Stats.UnusedSuppressions {
 			fmt.Fprintf(env.Stderr, "unused suppression: %s\n", u)
 		}
 	}
-	if *writeBaseline != "" {
-		bf, err := createRegular(*writeBaseline)
-		if err != nil {
-			return fmt.Errorf("cannot write the baseline: %w", err)
-		}
-		b := suppress.NewBaseline(res.Document.Findings)
-		werr := b.Write(bf)
-		if cerr := bf.Close(); werr == nil {
-			werr = cerr
-		}
-		if werr != nil {
-			return fmt.Errorf("writing the baseline: %w", werr)
-		}
-		fmt.Fprintf(env.Stderr, "wrote a baseline of %d finding(s) to %s\n", len(b.Entries), *writeBaseline)
-		return nil
+	return nil
+}
+
+// writeBaselineFile writes the baseline of the current findings.
+func (f *scanFlags) writeBaselineFile(env *Env, res *scan.Result) error {
+	bf, err := createRegular(f.writeBaseline)
+	if err != nil {
+		return fmt.Errorf("cannot write the baseline: %w", err)
 	}
-	if n := scan.FailOn(res.Document.Findings, *failOn); n > 0 {
-		return &FindingsError{Msg: fmt.Sprintf("%d finding(s) at or above --fail-on %s", n, *failOn)}
+	b := suppress.NewBaseline(res.Document.Findings)
+	werr := b.Write(bf)
+	if cerr := bf.Close(); werr == nil {
+		werr = cerr
 	}
+	if werr != nil {
+		return fmt.Errorf("writing the baseline: %w", werr)
+	}
+	fmt.Fprintf(env.Stderr, "wrote a baseline of %d finding(s) to %s\n", len(b.Entries), f.writeBaseline)
 	return nil
 }
 
