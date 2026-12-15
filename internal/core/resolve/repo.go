@@ -175,7 +175,11 @@ func NewRepo(sums []*FileSummary, opts RepoOptions) *Repo {
 }
 
 func lastSegment(s string) string {
-	if i := strings.LastIndexByte(s, '.'); i >= 0 {
+	i := strings.LastIndexByte(s, '.')
+	if j := strings.LastIndex(s, "::"); j >= 0 && j+1 > i {
+		return s[j+2:]
+	}
+	if i >= 0 {
 		return s[i+1:]
 	}
 	return s
@@ -208,6 +212,8 @@ func qualifiedName(lang, file, class, name string) string {
 		if dir != "." {
 			mod = strings.ReplaceAll(dir, "/", ".")
 		}
+	case "csharp":
+		return join(class, name)
 	default:
 		return ""
 	}
@@ -279,8 +285,10 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 				if d.File == file && !d.Method && d.Name == sym {
 					out = append(out, d)
 				}
-			case bare: // java: a method of this class or of an outer class
-				if d.File == file && d.Method && d.Name == sym && (d.Class == class || strings.HasPrefix(class, d.Class+".")) {
+			case bare: // java: a method of this class or of an outer class, or a top-level jvm-like function
+				if d.File == file && d.Name == sym &&
+					((d.Method && (d.Class == class || strings.HasPrefix(class, d.Class+"."))) ||
+						(!d.Method && d.Class == class && d.Name != d.Class)) {
 					out = append(out, d)
 				}
 			case self:
@@ -396,7 +404,7 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 		if len(ext) == 1 {
 			out = ext
 		}
-	case "csharp", "rust", "ruby":
+	case "csharp", "rust", "ruby", "php":
 		if lang == "ruby" {
 			sym = strings.TrimPrefix(sym, "self.")
 		}
@@ -477,6 +485,10 @@ type fileCtx struct {
 	lang    string
 	file    string
 	imports []observe.Observation
+	// index is built on the first constant lookup; linked holds the included
+	// files of languages where they do not depend on the name looked up.
+	index  *importIndex
+	linked map[string]map[string]bool
 	// assigns maps function \x00 class \x00 name to the assignment observations.
 	assigns map[string][]observe.Observation
 	// flows are the tables for following variables to their values.

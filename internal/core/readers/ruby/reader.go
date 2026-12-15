@@ -28,6 +28,14 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 		if t.Kind == 'i' && (t.Text == "require" || t.Text == "require_relative") && i+1 < len(ts) && ts[i+1].Kind == 's' {
 			s.Add(observe.KindImport, i, ts[i+1].Value, "", nil, s.Raw(i, i+1))
 		}
+		if t.Kind == 'i' && len(t.Text) > 0 && t.Text[0] >= 'A' && t.Text[0] <= 'Z' &&
+			(i == 0 || ts[i-1].Line < t.Line || ts[i-1].Text == ";" || ts[i-1].Text == "{") &&
+			i+2 < len(ts) && ts[i+1].Text == "=" && ts[i+2].Text != "=" && ts[i+2].Text != ">" {
+			end := stmtValueEnd(ts, i+2)
+			if end > i+2 {
+				s.Define(t.Text, ts[i+2:end], i)
+			}
+		}
 		if t.Kind == 'i' && i > 0 && ts[i-1].Text == "." && i+2 < len(ts) && ts[i+1].Text == "=" && ts[i+2].Text != "=" && ts[i+2].Text != ">" {
 			end := stmtValueEnd(ts, i+2)
 			if end > i+2 {

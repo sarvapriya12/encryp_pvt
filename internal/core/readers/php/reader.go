@@ -37,6 +37,23 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			}
 			continue
 		}
+		if t.Kind == 'i' && (t.Text == "require" || t.Text == "require_once" || t.Text == "include" || t.Text == "include_once") {
+			at := i + 1
+			if at < len(ts) && ts[at].Text == "(" {
+				at++
+			}
+			if at+2 < len(ts) && ts[at].Text == "__DIR__" && ts[at+1].Text == "." && ts[at+2].Kind == 's' {
+				// __DIR__ is the folder of this file, so the path is relative to it.
+				s.Add(observe.KindImport, i, "./"+strings.TrimPrefix(ts[at+2].Value, "/"), "", nil, s.Raw(i, at+2))
+				skip[i] = true
+			} else if i+1 < len(ts) && ts[i+1].Kind == 's' {
+				s.Add(observe.KindImport, i, ts[i+1].Value, "", nil, s.Raw(i, i+1))
+			} else if i+3 < len(ts) && ts[i+1].Text == "(" && ts[i+2].Kind == 's' && ts[i+3].Text == ")" {
+				s.Add(observe.KindImport, i, ts[i+2].Value, "", nil, s.Raw(i, i+3))
+				skip[i] = true
+			}
+			continue
+		}
 		if t.Kind == 'i' && t.Text == "const" && i+3 < len(ts) && ts[i+1].Kind == 'i' && ts[i+2].Text == "=" {
 			end := cfamily.ValueEnd(ts, i+3)
 			s.Define(ts[i+1].Text, ts[i+3:end], i+1)

@@ -3,6 +3,7 @@ package signals
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 
 	"encrypinv/internal/core/knowledge"
@@ -19,10 +20,15 @@ type fileInfo struct {
 	byName  map[string][]observe.Observation // assignments and constants
 	defs    map[string]observe.Observation   // function \x00 class
 	calls   map[string][]observe.Observation // last name -> calls
+	locals  map[string][]string              // name an import binds -> paths
+	// required remembers imports2 per prefix list: it is asked for every
+	// observation of the file.
+	required map[*string]bool
 }
 
 func newFileInfo(obs []observe.Observation) *fileInfo {
-	fi := &fileInfo{obs: obs, byName: map[string][]observe.Observation{}, defs: map[string]observe.Observation{}, calls: map[string][]observe.Observation{}}
+	fi := &fileInfo{obs: obs, byName: map[string][]observe.Observation{}, defs: map[string]observe.Observation{}, calls: map[string][]observe.Observation{},
+		locals: map[string][]string{}, required: map[*string]bool{}}
 	for _, o := range obs {
 		switch o.Kind {
 		case observe.KindAssignment, observe.KindConstant:
@@ -40,6 +46,9 @@ func newFileInfo(obs []observe.Observation) *fileInfo {
 			continue
 		}
 		fi.imports = append(fi.imports, o)
+		if local := importLocal(o); !slices.Contains(fi.locals[local], o.Symbol) {
+			fi.locals[local] = append(fi.locals[local], o.Symbol)
+		}
 		if strings.HasSuffix(o.Symbol, ".*") {
 			fi.wild = append(fi.wild, strings.TrimSuffix(o.Symbol, ".*"))
 		}
@@ -126,10 +135,8 @@ func (fi *fileInfo) forms(text string) []string {
 	dot := strings.IndexByte(text, '.')
 	if dot > 0 {
 		head, rest := text[:dot], text[dot:]
-		for _, imp := range fi.imports {
-			if importLocal(imp) == head {
-				add(imp.Symbol + rest)
-			}
+		for _, sym := range fi.locals[head] {
+			add(sym + rest)
 		}
 	}
 	for _, p := range fi.wild {
@@ -139,6 +146,18 @@ func (fi *fileInfo) forms(text string) []string {
 }
 
 func (fi *fileInfo) imports2(prefixes []string) bool {
+	if len(prefixes) == 0 {
+		return false
+	}
+	found, known := fi.required[&prefixes[0]]
+	if !known {
+		found = fi.importsAny(prefixes)
+		fi.required[&prefixes[0]] = found
+	}
+	return found
+}
+
+func (fi *fileInfo) importsAny(prefixes []string) bool {
 	for _, imp := range fi.imports {
 		for _, p := range prefixes {
 			if imp.Symbol == p || strings.HasPrefix(imp.Symbol, p+".") || strings.HasPrefix(imp.Symbol, p+"/") || (strings.HasSuffix(p, ".") && strings.HasPrefix(imp.Symbol, p)) {

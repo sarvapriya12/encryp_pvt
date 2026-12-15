@@ -107,37 +107,49 @@ func (fc *fileCtx) value(i int, a observe.Arg) argVal {
 // not bound by an import of the file, names nothing: a variable called md5 is
 // not the algorithm MD5.
 func (fc *fileCtx) qualified(text string) []string {
+	fc.indexImports()
 	dot := strings.IndexByte(text, '.')
 	if dot <= 0 {
 		// A bare name can still be an explicitly imported object, such as
 		// `from hashlib import sha256 as digest`.
-		for _, imp := range fc.imports {
-			if importLocalName(imp) == text && strings.Contains(imp.Symbol, ".") {
-				return []string{imp.Symbol}
+		for _, i := range fc.byLocal[text] {
+			if sym := fc.imports[i].Symbol; strings.Contains(sym, ".") {
+				return []string{sym}
 			}
 		}
 		return nil
 	}
 	head, rest := text[:dot], text[dot:]
 	var out []string
+	// A set, not a search of out: a file may open thousands of namespaces.
+	seen := map[string]bool{}
 	add := func(s string) {
-		for _, x := range out {
-			if x == s {
-				return
-			}
+		if !seen[s] {
+			seen[s] = true
+			out = append(out, s)
 		}
-		out = append(out, s)
 	}
-	bound := false
-	for _, imp := range fc.imports {
-		if local := importLocalName(imp); local == head {
-			bound = true
-			add(imp.Symbol + rest)
+	// prefixed is the first import that text is written out under.
+	prefixed := -1
+	for k := dot; k < len(text); k++ {
+		if text[k] != '.' {
+			continue
 		}
-		if strings.HasPrefix(text, imp.Symbol+".") {
-			bound = true
+		if i, ok := fc.bySymbol[text[:k]]; ok && (prefixed < 0 || i < prefixed) {
+			prefixed = i
+		}
+	}
+	bound := prefixed >= 0
+	// Forms are tried in the order the imports appear.
+	for _, i := range fc.byLocal[head] {
+		if prefixed >= 0 && prefixed < i {
 			add(text)
 		}
+		bound = true
+		add(fc.imports[i].Symbol + rest)
+	}
+	if prefixed >= 0 {
+		add(text)
 	}
 	for _, p := range fc.wild {
 		add(p + "." + text)
@@ -155,6 +167,23 @@ func (fc *fileCtx) qualified(text string) []string {
 		add(text)
 	}
 	return out
+}
+
+func (fc *fileCtx) indexImports() {
+	if fc.byLocal != nil {
+		return
+	}
+	fc.byLocal, fc.bySymbol = map[string][]int{}, map[string]int{}
+	seen := map[[2]string]bool{}
+	for i, imp := range fc.imports {
+		if k := [2]string{importLocalName(imp), imp.Symbol}; !seen[k] {
+			seen[k] = true
+			fc.byLocal[k[0]] = append(fc.byLocal[k[0]], i)
+		}
+		if _, ok := fc.bySymbol[imp.Symbol]; !ok {
+			fc.bySymbol[imp.Symbol] = i
+		}
+	}
 }
 
 // importLocalName is the name an import observation binds in its file: the

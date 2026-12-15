@@ -19,6 +19,9 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	s := cfamily.New(f, nil)
 	ts := s.Tokens
 	for i, t := range ts {
+		if t.Text == "mod" && i+2 < len(ts) && ts[i+1].Kind == 'i' && ts[i+2].Text == ";" {
+			s.Add(observe.KindImport, i, ts[i+1].Text, "mod", nil, s.Raw(i, i+2))
+		}
 		if t.Text == "use" {
 			end := i + 1
 			for end < len(ts) && ts[end].Text != ";" {

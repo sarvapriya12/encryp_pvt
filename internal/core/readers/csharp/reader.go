@@ -20,7 +20,31 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	ts := s.Tokens
 	var object []bool
 	inObject := false
+	var classStack []string
+	pendingClass := ""
+	currentClass := func() string {
+		var parts []string
+		for _, c := range classStack {
+			if c != "" {
+				parts = append(parts, c)
+			}
+		}
+		return strings.Join(parts, ".")
+	}
 	for i, t := range ts {
+		if t.Kind == 'i' && (t.Text == "class" || t.Text == "struct" || t.Text == "interface" || t.Text == "record" || t.Text == "namespace") &&
+			(i == 0 || ts[i-1].Text != ".") && i+1 < len(ts) && ts[i+1].Kind == 'i' {
+			cls := ts[i+1].Text
+			if t.Text == "namespace" {
+				for k := i + 2; k+1 < len(ts) && ts[k].Text == "." && ts[k+1].Kind == 'i'; k += 2 {
+					cls += "." + ts[k+1].Text
+				}
+			}
+			pendingClass = cls
+		}
+		if t.Text == ";" {
+			pendingClass = ""
+		}
 		if t.Text == "{" {
 			isNew := false
 			for k := i - 1; k >= 0 && k >= i-8 && ts[k].Text != ";" && ts[k].Text != "{"; k-- {
@@ -33,10 +57,15 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			if isNew {
 				inObject = true
 			}
+			classStack = append(classStack, pendingClass)
+			pendingClass = ""
 		}
 		if t.Text == "}" && len(object) > 0 {
 			inObject = object[len(object)-1]
 			object = object[:len(object)-1]
+		}
+		if t.Text == "}" && len(classStack) > 0 {
+			classStack = classStack[:len(classStack)-1]
 		}
 		if t.Text == "using" && i+1 < len(ts) {
 			end := i + 1
@@ -69,7 +98,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 				}
 				vEnd := cfamily.ValueEnd(ts, end+1)
 				if nameAt > i {
-					s.Define(ts[nameAt].Text, ts[end+1:vEnd], nameAt)
+					s.DefineClass(currentClass(), ts[nameAt].Text, ts[end+1:vEnd], nameAt)
 				}
 			}
 		}

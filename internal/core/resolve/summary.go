@@ -97,6 +97,9 @@ type Const struct {
 	Name       string
 	Value      string
 	Env        *observe.EnvSetting
+	// Local marks a constant declared inside a function: other files cannot
+	// see it.
+	Local bool
 
 	q   string
 	dir string
@@ -156,7 +159,7 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 				if o.Class != "" && strings.HasPrefix(name, o.Class+".") {
 					name = name[len(o.Class)+1:]
 				}
-				fs.Consts = append(fs.Consts, Const{Lang: lang, File: file, Line: o.Line, Class: o.Class, Name: name, Value: o.Value, Env: o.Env})
+				fs.Consts = append(fs.Consts, Const{Lang: lang, File: file, Line: o.Line, Class: o.Class, Name: name, Value: o.Value, Env: o.Env, Local: o.Function != ""})
 			}
 		}
 	}

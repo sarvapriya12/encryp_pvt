@@ -138,6 +138,8 @@ type fileCtx struct {
 	state       []uint8 // 0 new, 1 running, 2 done
 	consumed    []bool
 	typeFacts   map[string][]typeFact
+	byLocal     map[string][]int // name an import binds -> positions in imports
+	bySymbol    map[string]int   // imported path -> first position in imports
 }
 
 type configCallKey struct {

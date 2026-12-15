@@ -23,8 +23,33 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	s := cfamily.New(f, nil)
 	ts := s.Tokens
 	skip := map[int]bool{}
+	var classStack []string
+	pendingClass := ""
+	currentClass := func() string {
+		var parts []string
+		for _, c := range classStack {
+			if c != "" {
+				parts = append(parts, c)
+			}
+		}
+		return strings.Join(parts, ".")
+	}
 	for i := 0; i < len(ts); i++ {
 		t := ts[i]
+		if t.Kind == 'i' && (t.Text == "class" || t.Text == "object" || t.Text == "interface") && (i == 0 || ts[i-1].Text != ".") {
+			if t.Text == "object" && i > 0 && ts[i-1].Text == "companion" {
+				pendingClass = ""
+			} else if i+1 < len(ts) && ts[i+1].Kind == 'i' {
+				pendingClass = ts[i+1].Text
+			}
+		}
+		if t.Text == "{" {
+			classStack = append(classStack, pendingClass)
+			pendingClass = ""
+		}
+		if t.Text == "}" && len(classStack) > 0 {
+			classStack = classStack[:len(classStack)-1]
+		}
 		if t.Kind == 'i' && t.Text == "import" && isStmtStart(ts, i) && i+1 < len(ts) {
 			end := importEnd(ts, i)
 			if end > i+1 {
@@ -50,7 +75,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			if nameAt > i && eqAt > nameAt {
 				vEnd := valueEndLine(ts, eqAt+1)
 				if vEnd > eqAt+1 {
-					s.Define(ts[nameAt].Text, ts[eqAt+1:vEnd], nameAt)
+					s.DefineClass(currentClass(), ts[nameAt].Text, ts[eqAt+1:vEnd], nameAt)
 				}
 			}
 		}

@@ -86,11 +86,14 @@ func joinVia(a, b string) string {
 // when there is one, else the last element of the path without a Go major
 // version suffix.
 func importLocal(lang string, imp observe.Observation) string {
+	if lang == "rust" && imp.Value == "mod" {
+		return ""
+	}
 	if imp.Value != "" && imp.Value != "_" && imp.Value != "." {
 		return imp.Value
 	}
-	sym := strings.TrimSuffix(imp.Symbol, ".*")
-	elems := strings.FieldsFunc(sym, func(r rune) bool { return r == '/' || r == '.' })
+	sym := strings.TrimSuffix(strings.TrimSuffix(imp.Symbol, ".*"), "::*")
+	elems := strings.FieldsFunc(sym, func(r rune) bool { return r == '/' || r == '.' || r == ':' })
 	if len(elems) == 0 {
 		return ""
 	}
@@ -197,11 +200,105 @@ func (f *fileCtx) lookupEnvSetting(o observe.Observation, text string) (EnvMatch
 	}, true
 }
 
+// importIndex holds the imports of one file by what a lookup asks for, so that
+// the cost of a lookup does not grow with their number.
+type importIndex struct {
+	stars   []importRef            // wildcard imports
+	byLocal map[string][]importRef // name an import binds
+	bySym   map[string]int         // imported path -> first position
+	mods    map[string]bool        // Rust "mod name;"
+}
+
+type importRef struct {
+	pos    int
+	sym    string
+	symbol string // as written
+}
+
+func (f *fileCtx) imported() *importIndex {
+	if f.index != nil {
+		return f.index
+	}
+	x := &importIndex{byLocal: map[string][]importRef{}, bySym: map[string]int{}, mods: map[string]bool{}}
+	seen := map[[2]string]bool{}
+	for i, imp := range f.imports {
+		if f.lang == "rust" && imp.Value == "mod" {
+			x.mods[imp.Symbol] = true
+			continue
+		}
+		sym := strings.TrimSuffix(strings.TrimSuffix(imp.Symbol, ".*"), "::*")
+		if sym == "" {
+			continue
+		}
+		if f.lang == "python" && strings.HasPrefix(sym, ".") {
+			sym = resolvePyImport(f.file, sym)
+			if sym == "" {
+				continue
+			}
+		}
+		if _, ok := x.bySym[sym]; !ok {
+			x.bySym[sym] = i
+		}
+		ref := importRef{pos: i, sym: sym, symbol: imp.Symbol}
+		if strings.HasSuffix(imp.Symbol, ".*") || (f.lang == "rust" && strings.HasSuffix(imp.Symbol, "::*")) {
+			x.stars = append(x.stars, ref)
+			continue
+		}
+		local := importLocal(f.lang, imp)
+		if k := [2]string{local, sym}; !seen[k] {
+			seen[k] = true
+			x.byLocal[local] = append(x.byLocal[local], ref)
+		}
+	}
+	f.index = x
+	return x
+}
+
+// importQuals writes text out under the imports of the file, in the order the
+// imports appear.
+func (f *fileCtx) importQuals(text, head, rest string, add func(string)) {
+	x := f.imported()
+	type qual struct {
+		pos int
+		q   string
+	}
+	var found []qual
+	name := text
+	if rest != "" {
+		name = head
+	}
+	for _, ref := range x.byLocal[name] {
+		found = append(found, qual{ref.pos, ref.sym + rest})
+	}
+	for _, ref := range x.stars {
+		if strings.HasSuffix(ref.symbol, ".*") {
+			found = append(found, qual{ref.pos, ref.sym + "." + text})
+		} else {
+			found = append(found, qual{ref.pos, ref.sym + "::" + text})
+		}
+	}
+	for k := 1; k < len(text); k++ {
+		if text[k] == '.' || (f.lang == "rust" && strings.HasPrefix(text[k:], "::")) {
+			if pos, ok := x.bySym[text[:k]]; ok {
+				found = append(found, qual{pos, text})
+			}
+		}
+	}
+	sort.SliceStable(found, func(i, j int) bool { return found[i].pos < found[j].pos })
+	for _, q := range found {
+		add(q.q)
+	}
+}
+
 func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports bool, filter func(Const) bool) []Const {
 	r := f.r
 	head, rest := text, ""
 	if i := strings.IndexByte(text, '.'); i > 0 {
 		head, rest = text[:i], text[i:]
+	} else if f.lang == "rust" {
+		if i := strings.Index(text, "::"); i > 0 {
+			head, rest = text[:i], text[i:]
+		}
 	}
 	var quals []string
 	seenQual := map[string]bool{}
@@ -212,29 +309,7 @@ func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports b
 		seenQual[q] = true
 		quals = append(quals, q)
 	}
-	for _, imp := range f.imports {
-		sym := strings.TrimSuffix(imp.Symbol, ".*")
-		if sym == "" {
-			continue
-		}
-		if f.lang == "python" && strings.HasPrefix(sym, ".") {
-			sym = resolvePyImport(f.file, sym)
-			if sym == "" {
-				continue
-			}
-		}
-		switch {
-		case strings.HasSuffix(imp.Symbol, ".*"):
-			add(sym + "." + text)
-		case rest != "" && importLocal(f.lang, imp) == head:
-			add(sym + rest)
-		case rest == "" && importLocal(f.lang, imp) == text:
-			add(sym)
-		}
-		if strings.HasPrefix(text, sym+".") {
-			add(text)
-		}
-	}
+	f.importQuals(text, head, rest, add)
 	if followReexports && f.lang == "python" {
 		quals = r.expandPyReexports(quals)
 	}
@@ -242,6 +317,9 @@ func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports b
 	if dir == "." {
 		dir = ""
 	}
+	// fileLinks maps repo-relative file path -> set of allowed constant names
+	// (empty/nil set means any top-level constant in that file is linked).
+	fileLinks := f.linkedConstFiles(text, head, rest, quals)
 	type constKey struct {
 		file string
 		line int
@@ -256,59 +334,193 @@ func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports b
 			matches = append(matches, c)
 		}
 	}
-	// Check constants matching text's last segment (same-file, same-package, or direct import).
-	for _, c := range r.consts[nameKey(f.lang, lastSegment(text))] {
-		if !filter(c) {
-			continue
-		}
-		if c.File == f.file {
-			if includeSameFile {
-				if (rest == "" && c.Class == "" && c.Name == text) || (rest != "" && c.Class != "" && join(c.Class, c.Name) == text) {
+	langs := constLookupLangs(f.lang)
+	checkName := func(seg string, aliasOnly bool) {
+		for _, l := range langs {
+			for _, c := range r.consts[nameKey(l, seg)] {
+				if !filter(c) {
+					continue
+				}
+				if c.File == f.file {
+					if !aliasOnly && includeSameFile {
+						if (rest == "" && c.Class == "" && c.Name == text) || (rest != "" && c.Class != "" && join(c.Class, c.Name) == text) {
+							addMatch(c)
+						}
+					}
+					continue
+				}
+				if !c.Local && f.constMatches(c, text, rest, dir, quals, fileLinks, aliasOnly) {
 					addMatch(c)
 				}
 			}
-			continue
-		}
-		ok := false
-		for _, q := range quals {
-			if f.lang == "go" {
-				if i := strings.LastIndexByte(q, '.'); i > 0 && q[i+1:] == c.Name && c.dir != "" && (q[:i] == c.dir || strings.HasSuffix(q[:i], "/"+c.dir)) {
-					ok = true
-				}
-			} else if c.q == q || strings.HasSuffix(c.q, "."+q) {
-				ok = true
-			}
-		}
-		// without an import the name is looked up in the same package (same
-		// directory): Go package-level names, Java Class.NAME
-		if !ok && c.dir == dir {
-			switch f.lang {
-			case "go":
-				ok = rest == "" && c.Class == "" && c.Name == text
-			case "java":
-				ok = rest != "" && join(c.Class, c.Name) == text
-			}
-		}
-		if ok {
-			addMatch(c)
 		}
 	}
-	// Also check any re-exported qualified names whose last segment differs (e.g. aliased re-export).
+	checkName(lastSegment(text), false)
+	// Also check any re-exported or aliased qualified names whose last segment differs.
 	for _, q := range quals {
 		seg := lastSegment(q)
 		if seg == lastSegment(text) {
 			continue
 		}
-		for _, c := range r.consts[nameKey(f.lang, seg)] {
-			if !filter(c) || (c.File == f.file && !includeSameFile) {
-				continue
-			}
-			if c.q == q || strings.HasSuffix(c.q, "."+q) {
-				addMatch(c)
-			}
-		}
+		checkName(seg, true)
 	}
 	return matches
+}
+
+func constLookupLangs(lang string) []string {
+	switch lang {
+	case "c", "cpp":
+		return []string{"c", "cpp"}
+	case "javascript", "typescript":
+		return []string{"javascript", "typescript"}
+	default:
+		return []string{lang}
+	}
+}
+
+func resolveRelPath(fromFile, rel string) (string, bool) {
+	if rel == "" || path.IsAbs(rel) || strings.HasPrefix(rel, "/") {
+		return "", false
+	}
+	dir := path.Dir(fromFile)
+	if dir == "." {
+		dir = ""
+	}
+	p := path.Clean(path.Join(dir, rel))
+	if p == "." || p == ".." || strings.HasPrefix(p, "../") {
+		return "", false
+	}
+	return p, true
+}
+
+func (f *fileCtx) linkedConstFiles(text, head, rest string, quals []string) map[string]map[string]bool {
+	// C, C++, Ruby and PHP link whole files, whatever name is looked up.
+	whole := f.lang == "c" || f.lang == "cpp" || f.lang == "ruby" || f.lang == "php"
+	if whole {
+		if rest != "" {
+			return nil
+		}
+		if f.linked != nil {
+			return f.linked
+		}
+	}
+	links := map[string]map[string]bool{}
+	addFile := func(file, name string) {
+		if name == "" {
+			if _, ok := links[file]; !ok {
+				links[file] = nil
+			}
+			return
+		}
+		if links[file] == nil {
+			links[file] = map[string]bool{}
+		}
+		links[file][name] = true
+	}
+	switch f.lang {
+	case "javascript", "typescript":
+		exts := []string{".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"}
+		for _, q := range quals {
+			i := strings.LastIndexByte(q, '.')
+			if i <= 0 {
+				continue
+			}
+			mod, name := q[:i], q[i+1:]
+			if !strings.HasPrefix(mod, "./") && !strings.HasPrefix(mod, "../") {
+				continue
+			}
+			base, ok := resolveRelPath(f.file, mod)
+			if !ok {
+				continue
+			}
+			addFile(base, name)
+			for _, ext := range exts {
+				addFile(base+ext, name)
+				addFile(base+"/index"+ext, name)
+			}
+		}
+	case "c", "cpp":
+		for _, imp := range f.imports {
+			if !strings.Contains(imp.Raw, "\"") {
+				continue
+			}
+			if inc, ok := resolveRelPath(f.file, imp.Symbol); ok {
+				addFile(inc, "")
+			}
+		}
+	case "ruby":
+		for _, imp := range f.imports {
+			if !strings.HasPrefix(imp.Raw, "require_relative") && !strings.HasPrefix(imp.Symbol, "./") && !strings.HasPrefix(imp.Symbol, "../") {
+				continue
+			}
+			if target, ok := resolveRelPath(f.file, imp.Symbol); ok {
+				if !strings.HasSuffix(target, ".rb") {
+					target += ".rb"
+				}
+				addFile(target, "")
+			}
+		}
+	case "php":
+		for _, imp := range f.imports {
+			if !strings.HasPrefix(imp.Raw, "require") && !strings.HasPrefix(imp.Raw, "include") {
+				continue
+			}
+			if target, ok := resolveRelPath(f.file, imp.Symbol); ok {
+				addFile(target, "")
+			}
+		}
+	case "rust":
+		addRustMod := func(modPath, name string) {
+			modPath = strings.TrimPrefix(modPath, "self::")
+			if base, ok := resolveRelPath(f.file, strings.ReplaceAll(modPath, "::", "/")); ok {
+				addFile(base+".rs", name)
+				addFile(base+"/mod.rs", name)
+			}
+		}
+		for _, q := range quals {
+			if i := strings.LastIndex(q, "::"); i > 0 {
+				addRustMod(q[:i], q[i+2:])
+			}
+		}
+		if rest != "" && f.imported().mods[head] {
+			addRustMod(head, lastSegment(text))
+		}
+	}
+	if whole {
+		f.linked = links
+	}
+	return links
+}
+
+func (f *fileCtx) constMatches(c Const, text, rest, dir string, quals []string, fileLinks map[string]map[string]bool, aliasOnly bool) bool {
+	if c.Class == "" {
+		if names, ok := fileLinks[c.File]; ok {
+			return names == nil || names[c.Name]
+		}
+	}
+	for _, q := range quals {
+		if f.lang == "go" {
+			if i := strings.LastIndexByte(q, '.'); i > 0 && q[i+1:] == c.Name && c.dir != "" && (q[:i] == c.dir || strings.HasSuffix(q[:i], "/"+c.dir)) {
+				return true
+			}
+		} else if c.q == q || strings.HasSuffix(c.q, "."+q) {
+			return true
+		}
+	}
+	if aliasOnly {
+		return false
+	}
+	// without an import the name is looked up in the same package (same
+	// directory) or by explicit type qualifier (C#).
+	switch f.lang {
+	case "go":
+		return c.dir == dir && rest == "" && c.Class == "" && c.Name == text
+	case "java":
+		return c.dir == dir && rest != "" && join(c.Class, c.Name) == text
+	case "csharp":
+		return rest != "" && c.Class != "" && join(c.Class, c.Name) == text
+	}
+	return false
 }
 
 func (r *Repo) expandPyReexports(initial []string) []string {

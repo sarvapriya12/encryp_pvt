@@ -184,11 +184,12 @@ func (f *frame) chain() []map[string]*varInfo {
 }
 
 type fbState struct {
-	fn      string
-	cls     string
-	cname   string
-	inClass bool
-	fr      *frame
+	fn          string
+	cls         string
+	cname       string
+	inClass     bool
+	inInterface bool
+	fr          *frame
 }
 
 type fbPending struct {
@@ -599,7 +600,7 @@ func (b *fb) blockKind(stmt, i int, st fbState) (blkKind, fbState) {
 				cls = st.cls + "." + name
 			}
 			b.classPaths = append(b.classPaths, cls)
-			return blkClass, fbState{cls: cls, cname: name, inClass: true, fr: newFrame(st.fr)}
+			return blkClass, fbState{cls: cls, cname: name, inClass: true, inInterface: w == "interface", fr: newFrame(st.fr)}
 		}
 	}
 	prev := i - 1
@@ -774,6 +775,10 @@ func (b *fb) analyze(lo, hi int, st fbState) {
 		}
 		line := b.lineAtTok(nameIdx)
 		if st.inClass {
+			if st.inInterface {
+				d.final = true
+				d.static = true
+			}
 			fi := &fieldInfo{name: name, typ: typ, class: st.cls, final: d.final, static: d.static, x: x, line: line}
 			b.addField(fi)
 			b.declared[nameIdx] = true

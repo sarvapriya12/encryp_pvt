@@ -83,6 +83,11 @@ func (s *Source) Qualified(name string) string {
 }
 
 func (s *Source) Define(name string, value []Token, i int) bool {
+	return s.DefineClass("", name, value, i)
+}
+
+// DefineClass records a constant with an optional enclosing class/type qualifier.
+func (s *Source) DefineClass(class, name string, value []Token, i int) bool {
 	if name == "" || len(value) == 0 {
 		return false
 	}
@@ -90,8 +95,17 @@ func (s *Source) Define(name string, value []Token, i int) bool {
 	if !ok {
 		return false
 	}
-	s.Constants[name] = Constant{Value: v, Provenance: fmt.Sprintf("const %s at %s:%d", name, s.File.Path, s.Tokens[i].Line)}
+	prov := fmt.Sprintf("const %s at %s:%d", name, s.File.Path, s.Tokens[i].Line)
+	if class != "" {
+		prov = fmt.Sprintf("const %s.%s at %s:%d", class, name, s.File.Path, s.Tokens[i].Line)
+		s.Constants[class+"."+name] = Constant{Value: v, Provenance: prov}
+	}
+	s.Constants[name] = Constant{Value: v, Provenance: prov}
+	before := len(s.Obs)
 	s.Add(observe.KindConstant, i, name, v, nil, s.Raw(i, i+len(value)))
+	if len(s.Obs) > before && class != "" {
+		s.Obs[len(s.Obs)-1].Class = observe.Sanitize(class)
+	}
 	return true
 }
 
@@ -216,7 +230,7 @@ func (s *Source) Arguments(ts []Token) []observe.Arg {
 		}
 		part := ts[start:end]
 		name := ""
-		if len(part) > 2 && part[0].Kind == 'i' && (part[1].Text == ":" || part[1].Text == "=") {
+		if len(part) > 2 && part[0].Kind == 'i' && ((part[1].Text == ":" && part[2].Text != ":") || part[1].Text == "=") {
 			name = part[0].Text
 			part = part[2:]
 		}
