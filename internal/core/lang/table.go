@@ -5,13 +5,13 @@ var jsModuleExts = []string{".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"}
 
 var table = []Lang{
 	// Source languages
-	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}, Imports: Imports{Gated: true, RelativeDots: true}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathFileDotted, SelfReceivers: []string{"self", "cls"}, Bare: BareFunctionInFile, SelfParam: true, FlowSupported: true, ModuleLevelFlow: true, KeepUnreadableConsts: true, Reexports: true}},
+	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}, Syntax: Syntax{IndentBlocks: true, HashTripleSingle: true}, Imports: Imports{Gated: true, RelativeDots: true}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathFileDotted, SelfReceivers: []string{"self", "cls"}, Bare: BareFunctionInFile, SelfParam: true, FlowSupported: true, ModuleLevelFlow: true, KeepUnreadableConsts: true, Reexports: true}},
 	{ID: "java", Kind: KindSource, Exts: []string{".java"}, Imports: Imports{Implicit: []string{"java.lang"}}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathDirDotted, SelfReceivers: []string{"this"}, Bare: BareClassMember, Overloads: true, FlowSupported: true, ClassFieldFlow: true, Scope: ScopeSameDirType}},
-	{ID: "go", Kind: KindSource, Exts: []string{".go"}, Imports: Imports{MajorSuffix: true, Gated: true}, Resolve: Resolve{Def: DefPackageDir, FlowSupported: true, QualByDir: true, Scope: ScopeSameDirBare}},
-	{ID: "c", Kind: KindSource, Exts: []string{".c", ".h"}, Syntax: Syntax{CharRawPrefix: true, StaticDef: true}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
-	{ID: "cpp", Kind: KindSource, Exts: []string{".cc", ".cpp", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++", ".ipp", ".inl"}, Syntax: Syntax{CharRawPrefix: true, StaticDef: true}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
-	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}, Imports: Imports{ModulePrefix: "node:"}, Resolve: Resolve{Def: DefRelativeModule, ModuleExts: jsModuleExts, FlowSupported: true, ConstGroup: []string{"javascript", "typescript"}, Link: LinkRelativeModule}},
-	{ID: "typescript", Kind: KindSource, Exts: []string{".ts", ".mts", ".cts", ".tsx"}, Imports: Imports{ModulePrefix: "node:"}, Resolve: Resolve{Def: DefRelativeModule, ModuleExts: jsModuleExts, FlowSupported: true, ConstGroup: []string{"javascript", "typescript"}, Link: LinkRelativeModule}},
+	{ID: "go", Kind: KindSource, Exts: []string{".go"}, Syntax: Syntax{BacktickString: true}, Imports: Imports{MajorSuffix: true, Gated: true}, Resolve: Resolve{Def: DefPackageDir, FlowSupported: true, QualByDir: true, Scope: ScopeSameDirBare}},
+	{ID: "c", Kind: KindSource, Exts: []string{".c", ".h"}, Syntax: Syntax{CharRawPrefix: true, StaticDef: true, DigitSeparator: true, Preprocessor: true}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
+	{ID: "cpp", Kind: KindSource, Exts: []string{".cc", ".cpp", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++", ".ipp", ".inl"}, Syntax: Syntax{CharRawPrefix: true, StaticDef: true, DigitSeparator: true, Preprocessor: true}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
+	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}, Syntax: Syntax{BacktickString: true}, Imports: Imports{ModulePrefix: "node:"}, Resolve: Resolve{Def: DefRelativeModule, ModuleExts: jsModuleExts, FlowSupported: true, ConstGroup: []string{"javascript", "typescript"}, Link: LinkRelativeModule}},
+	{ID: "typescript", Kind: KindSource, Exts: []string{".ts", ".mts", ".cts", ".tsx"}, Syntax: Syntax{BacktickString: true}, Imports: Imports{ModulePrefix: "node:"}, Resolve: Resolve{Def: DefRelativeModule, ModuleExts: jsModuleExts, FlowSupported: true, ConstGroup: []string{"javascript", "typescript"}, Link: LinkRelativeModule}},
 	{
 		ID:       "component",
 		Kind:     KindSource,
@@ -20,7 +20,7 @@ var table = []Lang{
 		Coverage: "embedded-script-only",
 	},
 	{ID: "rust", Kind: KindSource, Exts: []string{".rs"}, Syntax: Syntax{RustLifetime: true, RefMutParam: true}, Imports: Imports{DeclValue: "mod", PathSep: "::"}, Resolve: Resolve{Def: DefSameFile, FlowSupported: true, Link: LinkModDecl}},
-	{ID: "csharp", Kind: KindSource, Exts: []string{".cs"}, Imports: Imports{UsingOpensNamespace: true}, Resolve: Resolve{Def: DefSameFile, ModulePath: ModulePathTypeOnly, FlowSupported: true, Scope: ScopeTypeQualified}},
+	{ID: "csharp", Kind: KindSource, Exts: []string{".cs"}, Syntax: Syntax{VerbatimAt: true}, Imports: Imports{UsingOpensNamespace: true}, Resolve: Resolve{Def: DefSameFile, ModulePath: ModulePathTypeOnly, FlowSupported: true, Scope: ScopeTypeQualified}},
 	{ID: "fsharp", Kind: KindSource, Exts: []string{".fs"}},
 	{ID: "vb", Kind: KindSource, Exts: []string{".vb"}, Syntax: Syntax{LineComments: []string{"'"}}},
 	{ID: "kotlin", Kind: KindSource, Exts: []string{".kt", ".kts"}, ObsLang: "java", Coverage: "token-reader", Syntax: Syntax{TripleQuote: true, DollarBraceInDouble: true, DollarVarInDouble: true, TrailingLambda: true}},

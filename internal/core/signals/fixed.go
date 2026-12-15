@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/knowledge"
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
 
@@ -113,7 +114,7 @@ func (fi *fileInfo) fixedVar(name string, at observe.Observation, depth int, see
 	if len(from) == 0 {
 		for _, x := range outer {
 			// a field or module value, set outside any function or as this.name
-			if x.Function == "" || at.Lang == "java" {
+			if x.Function == "" || lang.ResolveFacts(at.Lang).ClassFieldFlow {
 				from = append(from, x)
 			}
 		}

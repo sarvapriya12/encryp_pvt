@@ -5,6 +5,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"encrypinv/internal/core/lang"
 )
 
 // source is a file reduced to what fingerprints look at: the code with comments
@@ -35,9 +37,10 @@ type block struct {
 	start, end int
 }
 
-func read(content []byte, lang string) *source {
+func read(content []byte, langID string) *source {
+	syn := lang.SyntaxFacts(langID)
 	s := &source{}
-	s.strip(content, lang)
+	s.strip(content, syn)
 	s.lines = []int{0}
 	for i := 0; i < len(s.code); i++ {
 		if s.code[i] == '\n' {
@@ -45,10 +48,10 @@ func read(content []byte, lang string) *source {
 		}
 	}
 	s.scanNumbers()
-	if lang == "python" {
+	if syn.IndentBlocks {
 		s.indentBlocks()
 	} else {
-		s.braceBlocks(lang)
+		s.braceBlocks(syn)
 	}
 	return s
 }
@@ -72,7 +75,7 @@ func (s *source) function(off int) (block, bool) {
 }
 
 // strip blanks comments and the inside of string and character literals.
-func (s *source) strip(content []byte, lang string) {
+func (s *source) strip(content []byte, syn lang.Syntax) {
 	out := make([]byte, len(content))
 	copy(out, content)
 	blank := func(from, to int) {
@@ -82,7 +85,7 @@ func (s *source) strip(content []byte, lang string) {
 			}
 		}
 	}
-	hash := lang == "python"
+	hash := syn.HashTripleSingle
 	n := len(content)
 	for i := 0; i < n; i++ {
 		c := content[i]
@@ -102,12 +105,12 @@ func (s *source) strip(content []byte, lang string) {
 			j = min(j+2, n)
 			blank(i, j)
 			i = j - 1
-		case c == '"' || c == '\'' || (c == '`' && (lang == "go" || lang == "javascript" || lang == "typescript")):
+		case c == '"' || c == '\'' || (c == '`' && syn.BacktickString):
 			if c == '\'' {
-				if (lang == "c" || lang == "cpp") && i > 0 && i+1 < n && isHex(content[i-1]) && isHex(content[i+1]) {
+				if syn.DigitSeparator && i > 0 && i+1 < n && isHex(content[i-1]) && isHex(content[i+1]) {
 					continue // a digit separator
 				}
-				if lang == "rust" && !(i+2 < n && (content[i+1] == '\\' || content[i+2] == '\'')) {
+				if syn.RustLifetime && !(i+2 < n && (content[i+1] == '\\' || content[i+2] == '\'')) {
 					continue // a lifetime
 				}
 			}
@@ -117,7 +120,7 @@ func (s *source) strip(content []byte, lang string) {
 					quote = 3
 				}
 			}
-			verbatim := lang == "csharp" && i > 0 && content[i-1] == '@'
+			verbatim := syn.VerbatimAt && i > 0 && content[i-1] == '@'
 			multiline := quote == 3 || c == '`' || verbatim
 			j := i + quote
 			for j < n {
@@ -203,7 +206,7 @@ var (
 
 // braceBlocks finds function and loop bodies in brace languages, and in C also
 // the bodies of multi-line macros, which often hold cipher rounds.
-func (s *source) braceBlocks(lang string) {
+func (s *source) braceBlocks(syn lang.Syntax) {
 	type open struct {
 		b            block
 		isFunc, loop bool
@@ -211,7 +214,7 @@ func (s *source) braceBlocks(lang string) {
 	var stack []open
 	boundary, parens := 0, 0
 	code := s.code
-	if lang == "c" || lang == "cpp" {
+	if syn.Preprocessor {
 		// preprocessor lines are not part of any header
 		code = directiveRE.ReplaceAllStringFunc(code, blankKeepingLines)
 	}
@@ -269,7 +272,7 @@ func (s *source) braceBlocks(lang string) {
 			boundary, parens = i+1, 0
 		}
 	}
-	if lang == "c" || lang == "cpp" {
+	if syn.Preprocessor {
 		s.macros()
 	}
 }

@@ -33,9 +33,21 @@ func TestLangSyntaxFacts(t *testing.T) {
 	//   lexical/reader.go:141:     case "lua", "ruby", "perl", "powershell", "sql", "haskell", "elixir": NoSlashComments
 	//   lexical/reader.go:150-158: lineComment: "--" (lua, sql, haskell), "#" (ruby, perl, powershell, elixir), "'" (vb), default "//"
 	//   config/reader.go:50:       f.Lang == "config" && (path.Ext(f.Path) == ".tf" || path.Ext(f.Path) == ".hcl")
+	//   constructs/source.go:48:   lang == "python" (IndentBlocks)
+	//   constructs/source.go:85:   lang == "python" (HashTripleSingle)
+	//   constructs/source.go:105:  lang == "go" || lang == "javascript" || lang == "typescript" (BacktickString)
+	//   constructs/source.go:107:  lang == "c" || lang == "cpp" (DigitSeparator)
+	//   constructs/source.go:110:  lang == "rust" (RustLifetime)
+	//   constructs/source.go:120:  lang == "csharp" (VerbatimAt)
+	//   constructs/source.go:214,272: lang == "c" || lang == "cpp" (Preprocessor)
 	want := map[string]lang.Syntax{
-		"c":          {CharRawPrefix: true, StaticDef: true},
-		"cpp":        {CharRawPrefix: true, StaticDef: true},
+		"python":     {IndentBlocks: true, HashTripleSingle: true},
+		"go":         {BacktickString: true},
+		"javascript": {BacktickString: true},
+		"typescript": {BacktickString: true},
+		"csharp":     {VerbatimAt: true},
+		"c":          {CharRawPrefix: true, StaticDef: true, DigitSeparator: true, Preprocessor: true},
+		"cpp":        {CharRawPrefix: true, StaticDef: true, DigitSeparator: true, Preprocessor: true},
 		"rust":       {RustLifetime: true, RefMutParam: true},
 		"kotlin":     {TripleQuote: true, DollarBraceInDouble: true, DollarVarInDouble: true, TrailingLambda: true},
 		"scala":      {ScalaInterpPrefix: true, TripleQuote: true},

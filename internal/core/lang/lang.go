@@ -79,6 +79,24 @@ type Syntax struct {
 	// HCLBlockExts lists file extensions that should be parsed for HCL block
 	// headers when read by the config reader (".tf", ".hcl" for "config").
 	HCLBlockExts []string
+	// IndentBlocks: function bodies are delimited by indentation rather than
+	// braces (Python).
+	IndentBlocks bool
+	// HashTripleSingle: # starts a line comment instead of // and /* ... */,
+	// and ''' opens and closes a triple-single-quoted string literal (Python).
+	HashTripleSingle bool
+	// BacktickString: backticks delimit raw/template string literals
+	// (Go, JavaScript, TypeScript).
+	BacktickString bool
+	// DigitSeparator: single quote between hex digits is a numeric separator
+	// (C, C++).
+	DigitSeparator bool
+	// VerbatimAt: @"..." starts a multi-line verbatim string literal without
+	// backslash escapes (C#).
+	VerbatimAt bool
+	// Preprocessor: # directives and multi-line #define macros are handled
+	// outside brace blocks (C, C++).
+	Preprocessor bool
 }
 
 // Imports are the facts about how a language writes imports.
