@@ -49,6 +49,7 @@ func classifyFinding(f *finding.Finding, destination, securityCaller, configured
 			f.Triage, f.TriageReason = finding.TriageReview, "security-purpose-function"
 		} else {
 			f.Triage, f.TriageReason = finding.TriageBackground, "random-purpose-unresolved"
+			f.Purpose = finding.PurposeUnknown
 		}
 	case (f.Role == "hash" || f.Role == "digest") && brokenFlags(f.Flags) && !securityPurpose(f.Function) && !securityCaller:
 		// An unknown purpose does not make a broken digest safe, so it stays in
@@ -57,6 +58,7 @@ func classifyFinding(f *finding.Finding, destination, securityCaller, configured
 			f.Triage, f.TriageReason = finding.TriageReview, "security-destination"
 		} else {
 			f.Triage, f.TriageReason = finding.TriageReview, "weak-digest-purpose-unresolved"
+			f.Purpose = finding.PurposeUnknown
 		}
 	case f.Role == "hash" || f.Role == "digest":
 		if securityPurpose(f.Function) {
@@ -65,6 +67,7 @@ func classifyFinding(f *finding.Finding, destination, securityCaller, configured
 			f.Triage, f.TriageReason = finding.TriageReview, "security-purpose-call-chain"
 		} else {
 			f.Triage, f.TriageReason = finding.TriageBackground, "digest-purpose-unresolved"
+			f.Purpose = finding.PurposeUnknown
 		}
 	default:
 		f.Triage, f.TriageReason = finding.TriageReview, "security-operation"

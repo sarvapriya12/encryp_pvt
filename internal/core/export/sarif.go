@@ -185,6 +185,9 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 				"region":           region,
 			}}},
 		}
+		if f.Purpose != "" {
+			r["properties"].(m)["encryp-inv:purpose"] = f.Purpose
+		}
 		if f.TraceStatus != "" {
 			r["properties"].(m)["encryp-inv:traceStatus"] = f.TraceStatus
 		}

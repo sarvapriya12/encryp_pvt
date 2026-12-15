@@ -91,6 +91,9 @@ var Confidences = []string{"high", "medium", "low"}
 // Severity values. Severity is separate from confidence and from the rule id.
 var Severities = []string{"info", "low", "medium", "high", "critical"}
 
+// PurposeUnknown is the only purpose stated so far.
+const PurposeUnknown = "unknown"
+
 // Contexts say where in a repository a finding sits.
 var Contexts = []string{"security", "non-security", "test", "vendored"}
 
@@ -178,12 +181,15 @@ type Finding struct {
 	KeyBits        int    `json:"key_bits,omitempty"`
 	// Iterations is the work factor of a password-based derivation, when the
 	// code states it.
-	Iterations int         `json:"iterations,omitempty"`
-	Curve      string      `json:"curve,omitempty"`
-	Hash       string      `json:"hash,omitempty"`
-	Padding    string      `json:"padding,omitempty"`
-	Primitive  string      `json:"primitive,omitempty"`
-	Role       string      `json:"role,omitempty"`
+	Iterations int    `json:"iterations,omitempty"`
+	Curve      string `json:"curve,omitempty"`
+	Hash       string `json:"hash,omitempty"`
+	Padding    string `json:"padding,omitempty"`
+	Primitive  string `json:"primitive,omitempty"`
+	Role       string `json:"role,omitempty"`
+	// Purpose is "unknown" when the code does not show what the result is used
+	// for; empty means nothing is stated.
+	Purpose    string      `json:"purpose,omitempty"`
 	Evidence   string      `json:"evidence,omitempty"`
 	Flags      []string    `json:"flags,omitempty"`
 	Context    string      `json:"context,omitempty"`
@@ -279,6 +285,9 @@ func (f Finding) Validate() []string {
 	}
 	if f.Confidence != "" && !oneOf(f.Confidence, Confidences) {
 		p = append(p, fmt.Sprintf("unknown confidence %q", f.Confidence))
+	}
+	if f.Purpose != "" && f.Purpose != PurposeUnknown {
+		p = append(p, fmt.Sprintf("unknown purpose %q", f.Purpose))
 	}
 	if f.Context != "" && !oneOf(f.Context, Contexts) {
 		p = append(p, fmt.Sprintf("unknown context %q", f.Context))

@@ -34,6 +34,7 @@ Zero values mean "not stated" and are left out of the JSON. Field order below is
 | `kind` | `crypto-operation` or `security-control` | A security control may have no named algorithm. |
 | `triage` | `review` or `background` | Text shows both by default; `--view` filters text only. |
 | `triage_reason` | string | Machine-readable explanation. `security-purpose-function` is a name hint, not proof of value flow. |
+| `purpose` | `unknown` | Set when the code does not show what a hash or random value is used for. The algorithm can still be `resolved`. |
 | `severity_reason` | string | Explanation of a non-informational rank. |
 | `severity` | `info` `low` `medium` `high` `critical` | Impact judgement. Policy, not fact; filled by the advisor. Separate from confidence. |
 | `file` | string, required | Repo-relative path, see above. |

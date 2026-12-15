@@ -237,6 +237,9 @@ func severity(f *finding.Finding) (string, string) {
 		if f.Confidence == "low" {
 			return Medium, "unsafe-use-low-confidence"
 		}
+		if f.Purpose == finding.PurposeUnknown {
+			return High, "unsafe-use-purpose-unknown"
+		}
 		return High, "supported-unsafe-security-use"
 	case has("deprecated") || (has("quantum-vulnerable") && keyEstablishment):
 		return Medium, "dated-policy-or-classical-key-establishment"

@@ -62,7 +62,7 @@ encryp-inv scan --fail-on quantum    # also on quantum-vulnerable use
 - Applied configuration settings gate `--fail-on`.
 - Ambiguous findings gate `--fail-on` only on flags shared by all candidates.
 - An allowlist gates by what it permits: a weak algorithm fails `weak`; a quantum-vulnerable one (such as RS256) fails `quantum` only.
-- MD5, SHA-1 and other broken digests gate `--fail-on weak` even when the purpose is unknown, except in test and vendored code.
+- MD5, SHA-1 and other broken digests gate `--fail-on weak` even when the purpose is unknown (the finding says `"purpose": "unknown"`), except in test and vendored code.
 
 Exit codes: 0 ok, 1 findings, 2 usage error, 3 runtime error, 130 interrupted.
 

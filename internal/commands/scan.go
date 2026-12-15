@@ -556,6 +556,10 @@ func writeAdvice(w io.Writer, fs []finding.Finding) {
 
 // describeFinding is the one-cell description of a finding.
 func describeFinding(f finding.Finding) string {
+	if f.Purpose == finding.PurposeUnknown {
+		f.Purpose = ""
+		return describeFinding(f) + " (purpose unknown)"
+	}
 	if f.IsSignal() && f.Algorithm == "" && f.Status == finding.StatusResolved {
 		return "signal: " + clipText(f.Detail, 120)
 	}
