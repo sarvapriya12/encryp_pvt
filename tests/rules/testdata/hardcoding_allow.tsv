@@ -10,6 +10,7 @@ internal/core/export/sarif.go	magic-limit	1	seed
 internal/core/finding/finding.go	magic-limit	1	seed
 internal/core/knowledge/bindings.go	lang-branch	18	seed
 internal/core/knowledge/knowledge.go	lang-branch	2	seed
+internal/core/lang/table.go	crypto-name	6	file-format ids (pem, der, pkcs12, jks, pgp, ssh-key) in the language table; moved from walk/detect.go
 internal/core/observe/observe.go	magic-limit	1	seed
 internal/core/observe/trace.go	magic-limit	1	seed
 internal/core/readers/cfamily/assign.go	lang-branch	1	seed
