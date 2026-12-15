@@ -628,190 +628,31 @@ func hasAnyPrefix(s string, prefixes []string) bool {
 	return false
 }
 
-// evalBinding applies one binding to one observation.
+// evalBinding applies one binding to one observation. A binding either states
+// that the algorithm is unknown (unknownBinding) or names an entity, directly,
+// from an argument, or as a list of candidates (bindingComps); the facts the
+// call adds (applyEntityFacts, applyStates, applyParams) then complete it.
 func (fc *fileCtx) evalBinding(i int, o observe.Observation, b knowledge.Binding) *outcome {
 	if b.UnknownReason != "" {
-		out := unknownOutcome(b, o, b.UnknownReason)
-		if b.Match == "member-name" {
-			out.detail = "possible operation inferred from the exact call name; " + out.detail
-			out.conf = "low"
-		} else {
-			out.conf = "high" // the operation is known; only its algorithm is unknown
-		}
-		if ref := b.AllowedFrom; ref != nil {
-			if arg, ok := pickArg(argsOf(o), ref.Name, ref.Arg); ok {
-				if names, ok := literalNameList(arg.Value); ok {
-					for _, name := range names {
-						if entity, found := fc.lookupName(ref.Parse, name); found {
-							out.allowed = append(out.allowed, entity.ID)
-						} else {
-							out.detail += "; allowlist entry " + name + " is unresolved"
-						}
-					}
-					sort.Strings(out.allowed)
-					out.allowed = slices.Compact(out.allowed)
-				} else {
-					out.detail += "; allowlist expression is dynamic or not a literal list"
-				}
-			}
-		}
-		return out
+		return fc.unknownBinding(o, b)
 	}
-	ix := fc.e.ix
 	args := argsOf(o)
 	out := &outcome{matched: true, status: finding.StatusResolved, rule: b.ID, role: b.Role, kind: b.OperationKind, conf: "high", evidence: evidenceOf(o)}
-	var details []string
-
-	var comps []comp
-	var res *entRes
-	var alts [][]comp // entity_candidates: one expansion per candidate
-	if len(b.EntityCandidates) > 0 {
-		for _, id := range b.EntityCandidates {
-			if e, ok := ix.kb.Entity(id); ok {
-				alts = append(alts, ix.expand(e, b.Role))
-			}
-		}
-		if len(alts) < 2 {
-			return unknownOutcome(b, o, "the binding lists fewer than two known candidates")
-		}
-		comps = alts[0]
-	} else if b.ParamsOnly {
-		out.refine = true
-		comps = []comp{{role: b.Role}}
-	} else if b.Entity != "" {
-		ent, ok := ix.kb.Entity(b.Entity)
-		if !ok { // the loader rejects this; stay safe
-			return unknownOutcome(b, o, "binding names an unknown entity "+b.Entity)
-		}
-		comps = ix.expand(ent, b.Role)
-	} else {
-		ref := b.EntityFrom
-		var v argVal
-		arg, ok := pickArg(args, ref.Name, ref.Arg)
-		if ok {
-			v = fc.value(i, arg)
-			if ref.Prefix != "" {
-				for k := range v.names {
-					// a protocol prefix completes a bare version number ("1.2")
-					if ref.Parse == "protocol" && (v.names[k] == "" || v.names[k][0] < '0' || v.names[k][0] > '9') {
-						continue
-					}
-					v.names[k] = ref.Prefix + v.names[k]
-				}
-			}
-			var why string
-			res, why = fc.entityFrom(i, ref.Parse, v)
-			if res == nil {
-				why = fmt.Sprintf("%s of %s: %s", argLabel(ref.Name, ref.Arg), o.Symbol, why)
-				fam, known := ix.kb.Entity(ref.Fallback)
-				if !known {
-					return unknownOutcome(b, o, why)
-				}
-				res = &entRes{ent: fam, derived: true, notes: []string{why + "; reported as " + fam.ID}}
-			}
-		} else {
-			def, known := ix.kb.Entity(ref.Default)
-			if !known {
-				// the source line is not quoted: it may hold a secret
-				return unknownOutcome(b, o, fmt.Sprintf("%s is not present in the call to %s", argLabel(ref.Name, ref.Arg), o.Symbol))
-			}
-			res = &entRes{ent: def, derived: true, notes: []string{fmt.Sprintf("%s is the library default; the code does not state it", def.ID)}}
-		}
-		if res.bare && b.DefaultMode != "" && res.mode == nil && res.ent.Type == "block-cipher" {
-			if m, ok := ix.kb.Entity(b.DefaultMode); ok {
-				res.mode = &m
-				res.notes = append(res.notes, fmt.Sprintf("mode %s is the library default for a bare algorithm name; the code does not state it", m.ID))
-			}
-		}
-		role := b.Role
-		if ref.Parse == "cng-id" {
-			role = roleOfType(res.ent.Type, role)
-			out.role = role
-		}
-		comps = ix.expand(res.ent, role)
-		if v.prov != "" {
-			details = append(details, fmt.Sprintf("%q via %s", v.names[0], v.prov))
-		}
-		details = append(details, res.notes...)
-		if res.derived {
-			out.conf = lowerConf(out.conf, "medium")
-		}
+	comps, res, alts, details, early := fc.bindingComps(i, o, b, args, out)
+	if early != nil {
+		return early
 	}
 	if len(comps) == 0 {
 		return unknownOutcome(b, o, "the entity has no components")
 	}
-	ti := 0
-	for k, c := range comps {
-		if c.primary {
-			ti = k
-		}
-	}
-	if res != nil {
-		t := &comps[ti]
-		if res.mode != nil && t.mode == "" {
-			t.mode = res.mode.ID
-			t.extra = append(t.extra, *res.mode)
-		}
-		if res.hash != nil && t.hash == "" {
-			t.hash = res.hash.ID
-			t.extra = append(t.extra, *res.hash)
-		}
-		if res.padding != "" && t.padding == "" {
-			t.padding = res.padding
-		}
-		if res.keyBits != 0 && t.keyBits == 0 {
-			t.keyBits = res.keyBits
-		}
-	}
-	if st := b.States; st != nil {
-		t := &comps[ti]
-		if t.keyBits == 0 {
-			t.keyBits = st.KeyBits
-		}
-		if e, ok := ix.kb.Entity(st.Mode); ok && t.mode == "" {
-			t.mode = e.ID
-			t.extra = append(t.extra, e)
-		}
-		if e, ok := ix.kb.Entity(st.Hash); ok && t.hash == "" {
-			t.hash = e.ID
-			t.extra = append(t.extra, e)
-		}
-	}
-	for _, pr := range b.Params {
-		a, ok := pickArg(args, pr.Name, pr.Arg)
-		if !ok {
-			continue
-		}
-		v := fc.value(i, a)
-		if alts != nil {
-			for k := range alts {
-				pi := 0
-				for m, c := range alts[k] {
-					if c.primary {
-						pi = m
-					}
-				}
-				fc.applyParam(i, &alts[k][pi], pr, v)
-			}
-			continue
-		}
-		fc.applyParam(i, &comps[ti], pr, v)
-	}
+	ti := primaryIndex(comps)
+	applyEntityFacts(comps, ti, res)
+	fc.applyStates(comps, ti, b.States)
+	fc.applyParams(i, b, args, comps, alts, ti)
 	if alts != nil {
-		seen := map[string]bool{}
-		for _, alt := range alts {
-			c := primaryComp(alt)
-			if !seen[c.sig()] {
-				seen[c.sig()] = true
-				out.cands = append(out.cands, c)
-			}
-		}
-		if len(out.cands) >= 2 {
-			out.status, out.conf = finding.StatusAmbiguous, "low"
-			out.detail = joinNonEmpty(out.detail, "the call does not say which of these it is")
+		if fc.candidatesOutcome(out, alts) {
 			return out
 		}
-		out.cands = nil
 		comps = alts[0]
 	}
 	for k := range comps {
@@ -822,6 +663,225 @@ func (fc *fileCtx) evalBinding(i int, o observe.Observation, b knowledge.Binding
 	out.comps = comps
 	out.detail = strings.Join(details, "; ")
 	return out
+}
+
+// unknownBinding is the outcome of a binding that says the algorithm is not
+// known: the operation is, and the allowed algorithms are listed if the code
+// passes a literal list of them.
+func (fc *fileCtx) unknownBinding(o observe.Observation, b knowledge.Binding) *outcome {
+	out := unknownOutcome(b, o, b.UnknownReason)
+	if b.Match == "member-name" {
+		out.detail = "possible operation inferred from the exact call name; " + out.detail
+		out.conf = "low"
+	} else {
+		out.conf = "high" // the operation is known; only its algorithm is unknown
+	}
+	if ref := b.AllowedFrom; ref != nil {
+		if arg, ok := pickArg(argsOf(o), ref.Name, ref.Arg); ok {
+			if names, ok := literalNameList(arg.Value); ok {
+				for _, name := range names {
+					if entity, found := fc.lookupName(ref.Parse, name); found {
+						out.allowed = append(out.allowed, entity.ID)
+					} else {
+						out.detail += "; allowlist entry " + name + " is unresolved"
+					}
+				}
+				sort.Strings(out.allowed)
+				out.allowed = slices.Compact(out.allowed)
+			} else {
+				out.detail += "; allowlist expression is dynamic or not a literal list"
+			}
+		}
+	}
+	return out
+}
+
+// bindingComps finds the components a binding stands for: one expansion per
+// candidate entity (alts), the parameters only (refined later), the entity the
+// binding names, or the entity an argument names. A non-nil early outcome ends
+// the evaluation (the binding cannot be applied).
+func (fc *fileCtx) bindingComps(i int, o observe.Observation, b knowledge.Binding, args []observe.Arg, out *outcome) (comps []comp, res *entRes, alts [][]comp, details []string, early *outcome) {
+	ix := fc.e.ix
+	switch {
+	case len(b.EntityCandidates) > 0:
+		for _, id := range b.EntityCandidates {
+			if e, ok := ix.kb.Entity(id); ok {
+				alts = append(alts, ix.expand(e, b.Role))
+			}
+		}
+		if len(alts) < 2 {
+			return nil, nil, nil, nil, unknownOutcome(b, o, "the binding lists fewer than two known candidates")
+		}
+		return alts[0], nil, alts, nil, nil
+	case b.ParamsOnly:
+		out.refine = true
+		return []comp{{role: b.Role}}, nil, nil, nil, nil
+	case b.Entity != "":
+		ent, ok := ix.kb.Entity(b.Entity)
+		if !ok { // the loader rejects this; stay safe
+			return nil, nil, nil, nil, unknownOutcome(b, o, "binding names an unknown entity "+b.Entity)
+		}
+		return ix.expand(ent, b.Role), nil, nil, nil, nil
+	}
+	res, details, early = fc.entityFromArgument(i, o, b, args, out)
+	if early != nil {
+		return nil, nil, nil, nil, early
+	}
+	role := b.Role
+	if b.EntityFrom.Parse == "cng-id" {
+		role = roleOfType(res.ent.Type, role)
+		out.role = role
+	}
+	return ix.expand(res.ent, role), res, nil, details, nil
+}
+
+// entityFromArgument names the entity from the argument the binding points at,
+// from the binding's fallback family when the argument cannot be resolved, or
+// from its default when the argument is absent. The notes say which happened.
+func (fc *fileCtx) entityFromArgument(i int, o observe.Observation, b knowledge.Binding, args []observe.Arg, out *outcome) (res *entRes, details []string, early *outcome) {
+	ix := fc.e.ix
+	ref := b.EntityFrom
+	var v argVal
+	arg, ok := pickArg(args, ref.Name, ref.Arg)
+	if ok {
+		v = fc.value(i, arg)
+		if ref.Prefix != "" {
+			for k := range v.names {
+				// a protocol prefix completes a bare version number ("1.2")
+				if ref.Parse == "protocol" && (v.names[k] == "" || v.names[k][0] < '0' || v.names[k][0] > '9') {
+					continue
+				}
+				v.names[k] = ref.Prefix + v.names[k]
+			}
+		}
+		var why string
+		res, why = fc.entityFrom(i, ref.Parse, v)
+		if res == nil {
+			why = fmt.Sprintf("%s of %s: %s", argLabel(ref.Name, ref.Arg), o.Symbol, why)
+			fam, known := ix.kb.Entity(ref.Fallback)
+			if !known {
+				return nil, nil, unknownOutcome(b, o, why)
+			}
+			res = &entRes{ent: fam, derived: true, notes: []string{why + "; reported as " + fam.ID}}
+		}
+	} else {
+		def, known := ix.kb.Entity(ref.Default)
+		if !known {
+			// the source line is not quoted: it may hold a secret
+			return nil, nil, unknownOutcome(b, o, fmt.Sprintf("%s is not present in the call to %s", argLabel(ref.Name, ref.Arg), o.Symbol))
+		}
+		res = &entRes{ent: def, derived: true, notes: []string{fmt.Sprintf("%s is the library default; the code does not state it", def.ID)}}
+	}
+	if res.bare && b.DefaultMode != "" && res.mode == nil && res.ent.Type == "block-cipher" {
+		if m, ok := ix.kb.Entity(b.DefaultMode); ok {
+			res.mode = &m
+			res.notes = append(res.notes, fmt.Sprintf("mode %s is the library default for a bare algorithm name; the code does not state it", m.ID))
+		}
+	}
+	if v.prov != "" {
+		details = append(details, fmt.Sprintf("%q via %s", v.names[0], v.prov))
+	}
+	details = append(details, res.notes...)
+	if res.derived {
+		out.conf = lowerConf(out.conf, "medium")
+	}
+	return res, details, nil
+}
+
+// primaryIndex is the index of the primary component (the last one marked
+// primary, else the first).
+func primaryIndex(comps []comp) int {
+	ti := 0
+	for k, c := range comps {
+		if c.primary {
+			ti = k
+		}
+	}
+	return ti
+}
+
+// applyEntityFacts adds what the named entity carries (mode, hash, padding,
+// key size) to the primary component where the component does not state it.
+func applyEntityFacts(comps []comp, ti int, res *entRes) {
+	if res == nil {
+		return
+	}
+	t := &comps[ti]
+	if res.mode != nil && t.mode == "" {
+		t.mode = res.mode.ID
+		t.extra = append(t.extra, *res.mode)
+	}
+	if res.hash != nil && t.hash == "" {
+		t.hash = res.hash.ID
+		t.extra = append(t.extra, *res.hash)
+	}
+	if res.padding != "" && t.padding == "" {
+		t.padding = res.padding
+	}
+	if res.keyBits != 0 && t.keyBits == 0 {
+		t.keyBits = res.keyBits
+	}
+}
+
+// applyStates adds the key size, mode and hash a binding states as its own
+// defaults, where the component does not have them.
+func (fc *fileCtx) applyStates(comps []comp, ti int, st *knowledge.Stated) {
+	if st == nil {
+		return
+	}
+	ix := fc.e.ix
+	t := &comps[ti]
+	if t.keyBits == 0 {
+		t.keyBits = st.KeyBits
+	}
+	if e, ok := ix.kb.Entity(st.Mode); ok && t.mode == "" {
+		t.mode = e.ID
+		t.extra = append(t.extra, e)
+	}
+	if e, ok := ix.kb.Entity(st.Hash); ok && t.hash == "" {
+		t.hash = e.ID
+		t.extra = append(t.extra, e)
+	}
+}
+
+// applyParams reads the call's parameter arguments (key size, iterations, ...)
+// into the primary component, or into that of every candidate.
+func (fc *fileCtx) applyParams(i int, b knowledge.Binding, args []observe.Arg, comps []comp, alts [][]comp, ti int) {
+	for _, pr := range b.Params {
+		a, ok := pickArg(args, pr.Name, pr.Arg)
+		if !ok {
+			continue
+		}
+		v := fc.value(i, a)
+		if alts != nil {
+			for k := range alts {
+				fc.applyParam(i, &alts[k][primaryIndex(alts[k])], pr, v)
+			}
+			continue
+		}
+		fc.applyParam(i, &comps[ti], pr, v)
+	}
+}
+
+// candidatesOutcome collects the distinct primary components of the candidate
+// expansions. With two or more the outcome is ambiguous and the evaluation is
+// over (true); with one the caller goes on with the first expansion.
+func (fc *fileCtx) candidatesOutcome(out *outcome, alts [][]comp) bool {
+	seen := map[string]bool{}
+	for _, alt := range alts {
+		c := primaryComp(alt)
+		if !seen[c.sig()] {
+			seen[c.sig()] = true
+			out.cands = append(out.cands, c)
+		}
+	}
+	if len(out.cands) >= 2 {
+		out.status, out.conf = finding.StatusAmbiguous, "low"
+		out.detail = joinNonEmpty(out.detail, "the call does not say which of these it is")
+		return true
+	}
+	out.cands = nil
+	return false
 }
 
 func argLabel(name string, idx int) string {
