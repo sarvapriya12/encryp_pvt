@@ -54,7 +54,7 @@ func scoreCommand() Command {
 			if *truth == "" || *findings == "" {
 				return usageErrorf("score needs --truth <dir> and --findings <file>")
 			}
-			if *boot < 0 || *boot > 100000 {
+			if *boot < 0 || *boot > maxBootstrapLimit {
 				return usageErrorf("--bootstrap must be between 0 and 100000")
 			}
 

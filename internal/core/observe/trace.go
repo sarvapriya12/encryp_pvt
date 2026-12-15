@@ -5,9 +5,6 @@ import (
 	"strings"
 )
 
-// MaxTraceSteps bounds report size, including a final truncation marker.
-const MaxTraceSteps = 32
-
 // TraceStep is one source location on a supporting path. It contains no value.
 type TraceStep struct {
 	File   string `json:"file"`

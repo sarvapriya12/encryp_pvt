@@ -19,7 +19,7 @@ type parsedURL struct {
 // template placeholder in the host (http://%s/, http://${HOST}/) is not one.
 func parseURL(s string) (parsedURL, bool) {
 	s = strings.Trim(strings.TrimSpace(s), "\"'`")
-	if s == "" || len(s) > 2048 || !strings.Contains(s, "://") || strings.ContainsAny(s, " \t\r\n") {
+	if s == "" || len(s) > maxURLLength || !strings.Contains(s, "://") || strings.ContainsAny(s, " \t\r\n") {
 		return parsedURL{}, false
 	}
 	u, err := url.Parse(s)

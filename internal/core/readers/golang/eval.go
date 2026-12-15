@@ -7,15 +7,6 @@ import (
 	"strconv"
 )
 
-// Limits that keep constant folding cheap on hostile input.
-const (
-	maxEvalSteps  = 20000 // nodes visited by one top-level evaluation
-	maxEvalDepth  = 4000
-	maxFoldString = 4096 // bytes of a folded string
-	maxFoldBits   = 4096 // bits of a folded integer
-	maxShift      = 4096
-)
-
 // constSpec describes one const spec of a group: the expressions it uses
 // (inherited from the previous spec when it has none, as Go does) and its iota.
 type constSpec struct {

@@ -113,7 +113,7 @@ func rubyFunctions(s *cfamily.Source) {
 
 func stmtValueEnd(ts []cfamily.Token, start int) int {
 	end := start
-	for depth := 0; end < len(ts) && end-start <= 96; end++ {
+	for depth := 0; end < len(ts) && end-start <= maxStmtValueTokens; end++ {
 		x := ts[end].Text
 		if depth == 0 && (x == ";" || x == "," || x == ")" || x == "}" || x == "]") {
 			break

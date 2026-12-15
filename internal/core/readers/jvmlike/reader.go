@@ -106,10 +106,6 @@ var kotlinDeclPrev = map[string]bool{
 	"fun": true, "package": true, "import": true, ":": true,
 }
 
-// kotlinLambdaWindow is how many tokens a trailing lambda may span and still be
-// read as a call. It also bounds the work done for each opening brace.
-const kotlinLambdaWindow = 48
-
 // kotlinTrailingLambdas reads "name { a, b -> ... }" as a call to name with the
 // lambda as its argument. Class and function bodies follow a type name in the
 // same way, so only a short block that opens with a parameter list counts.

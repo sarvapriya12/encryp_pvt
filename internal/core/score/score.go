@@ -43,16 +43,15 @@ const (
 
 // FP reasons.
 const (
-	ReasonOnTN        = "on-tn-line"
-	ReasonGuessedUNK  = "guessed-unk"
-	ReasonOnUNK       = "on-unk-line"
-	ReasonWrong       = "wrong-answer"
-	ReasonDuplicate   = "duplicate"
-	ReasonUnlabelled  = "unlabelled"
-	unlabelledGroup   = "(unlabelled)"
-	noPrimitiveGroup  = "(none)"
-	unknownLangGroup  = "(unknown)"
-	maxBootstrapLimit = 100000
+	ReasonOnTN       = "on-tn-line"
+	ReasonGuessedUNK = "guessed-unk"
+	ReasonOnUNK      = "on-unk-line"
+	ReasonWrong      = "wrong-answer"
+	ReasonDuplicate  = "duplicate"
+	ReasonUnlabelled = "unlabelled"
+	unlabelledGroup  = "(unlabelled)"
+	noPrimitiveGroup = "(none)"
+	unknownLangGroup = "(unknown)"
 )
 
 type caseState struct {

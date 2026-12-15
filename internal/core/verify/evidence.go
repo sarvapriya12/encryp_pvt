@@ -44,18 +44,6 @@ import (
 // internal/kernel/prove.go, 2026-12-09). Any other value is rejected.
 var SupportedSchemas = []string{"0.6"}
 
-// Limits that keep a hostile evidence directory from costing memory or time.
-const (
-	// MaxEvidenceBytes is the largest evidence file that is read.
-	MaxEvidenceBytes = 4 << 20
-	// MaxEvidenceFiles is the most *.json files LoadDir looks at.
-	MaxEvidenceFiles = 5000
-	// maxClaimBytes bounds the scope text; a longer claim is rejected, not cut.
-	maxClaimBytes = 256
-	// maxFileHashes bounds target.file_hashes.
-	maxFileHashes = 512
-)
-
 // Languages in evidence files. The proof engine omits "language" for Go.
 const (
 	LangGo     = "go"
@@ -410,9 +398,8 @@ func contains(set []string, v string) bool {
 
 // clip shortens a value from an untrusted file before it goes into a message.
 func clip(s string) string {
-	const max = 60
-	if len(s) > max {
-		s = strings.ToValidUTF8(s[:max], "?") + "..."
+	if len(s) > maxClipBytes {
+		s = strings.ToValidUTF8(s[:maxClipBytes], "?") + "..."
 	}
 	return strings.Map(func(r rune) rune {
 		if r < 0x20 || r == 0x7f {

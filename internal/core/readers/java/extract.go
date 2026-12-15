@@ -8,9 +8,6 @@ import (
 	"encrypinv/internal/core/observe"
 )
 
-// maxDepth bounds recursion on hostile input (deeply nested expressions).
-const maxDepth = 4000
-
 var classKinds = map[string]bool{
 	"class_declaration":           true,
 	"interface_declaration":       true,

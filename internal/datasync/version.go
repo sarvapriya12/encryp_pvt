@@ -10,10 +10,6 @@ import (
 // compared component by component, a missing trailing component counting as 0
 // (2026.12 equals 2026.12.0). The syntax is deliberately narrow: the version
 // becomes a directory name in the cache, so only digits and dots may pass.
-const (
-	maxVersionParts = 4
-	maxVersionDigit = 9 // digits per component, so a component always fits an int
-)
 
 // Version is a parsed data version or tool version.
 type Version []int

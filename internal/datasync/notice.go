@@ -24,7 +24,6 @@ const (
 
 // Defaults for the notice.
 const (
-	DefaultNoticeTimeout  = 2 * time.Second
 	DefaultCheckInterval  = 24 * time.Hour
 	updateCommandHint     = "encryp-inv data update"
 	disableCommandHint    = "encryp-inv data notice off"

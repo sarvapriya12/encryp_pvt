@@ -14,8 +14,6 @@ import (
 )
 
 const (
-	// RequestTimeout bounds one whole request, including reading the reply.
-	RequestTimeout = 15 * time.Second
 	// maxReplyBytes caps what the client reads back from the server.
 	maxReplyBytes = 64 * 1024
 	userAgent     = "encryp-inv" // generic on purpose: no version, no platform

@@ -233,9 +233,6 @@ type Observation struct {
 	Trace []TraceStep `json:"trace,omitempty"`
 }
 
-// MaxRaw is the longest Raw or expression text a reader should keep.
-const MaxRaw = 200
-
 // ConfigListPrefix marks the observation of one item of a list of algorithm
 // names in a config file; the key says what the list is.
 const ConfigListPrefix = "list."

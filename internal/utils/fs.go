@@ -26,8 +26,8 @@ func RelSlash(root, path string) (string, error) {
 
 // IsBinary applies git's heuristic: a NUL byte in the first 8 KiB.
 func IsBinary(content []byte) bool {
-	if len(content) > 8192 {
-		content = content[:8192]
+	if len(content) > binarySniffBytes {
+		content = content[:binarySniffBytes]
 	}
 	return bytes.IndexByte(content, 0) >= 0
 }

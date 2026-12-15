@@ -66,8 +66,6 @@ type lexer struct {
 	err        error
 }
 
-const maxIndentLevels = 1000
-
 // lex tokenizes src[start:end]. With nested set it lexes an expression inside
 // an f-string hole: no layout tokens are produced.
 func lex(ctx context.Context, src string, start, end int, nested bool) ([]token, error) {
@@ -458,8 +456,6 @@ func (l *lexer) scanF(i int, q byte, triple, raw bool) (bodyEnd, tokEnd int, clo
 	}
 	return i, i, false, holes, true
 }
-
-const maxHoleNesting = 8
 
 // scanHole scans one replacement field starting at the '{' at open. It returns
 // the offset after the closing '}' and the holes found (this one first).

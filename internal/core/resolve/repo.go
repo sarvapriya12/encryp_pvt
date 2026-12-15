@@ -41,6 +41,8 @@ type RepoOptions struct {
 	// root) to its module path. When non-empty, Go package matching requires a
 	// matching module prefix instead of falling back to directory suffixes.
 	GoModules map[string]string
+	// Limits bounds flow and wrapper resolution; zero fields use DefaultLimits().
+	Limits Limits
 }
 
 type fileImports struct {
@@ -112,6 +114,7 @@ func nameKey(lang, name string) string { return lang + "\x00" + name }
 
 // NewRepo merges the first-pass summaries.
 func NewRepo(sums []*FileSummary, opts RepoOptions) *Repo {
+	opts.Limits = opts.Limits.withDefaults()
 	r := &Repo{
 		opts:            opts,
 		defsByName:      map[string][]*Def{},

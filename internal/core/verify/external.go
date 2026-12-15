@@ -15,12 +15,6 @@ import (
 	"encrypinv/internal/core/finding"
 )
 
-// Defaults for External.
-const (
-	DefaultExternalTimeout   = 5 * time.Minute
-	DefaultExternalMaxOutput = 1 << 20
-)
-
 // External runs the proof engine's own binary on one candidate function and
 // accepts the result only if it is evidence that passes exactly the checks
 // of a file read from an evidence directory: the binary is asked to write its
@@ -133,7 +127,7 @@ func (e External) Prove(ctx context.Context, repoRoot string, f finding.Finding,
 	cmd := exec.CommandContext(runCtx, bin, args...)
 	cmd.Dir = repoRoot
 	cmd.Env = append(append([]string{}, e.Env...), restrictEnv...)
-	cmd.WaitDelay = 2 * time.Second
+	cmd.WaitDelay = externalWaitDelay
 	var overflow overflowFlag
 	stdout := &cappedBuffer{max: maxOut, onOverflow: func() { overflow.set(); cancel() }}
 	stderr := &cappedBuffer{max: maxOut, onOverflow: func() { overflow.set(); cancel() }}

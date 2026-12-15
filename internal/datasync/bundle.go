@@ -21,7 +21,6 @@ import (
 const (
 	BundleFormat   = 1
 	MaxBundleBytes = 32 << 20 // whole bundle file
-	MaxBundleFiles = 256
 	MaxFileBytes   = 16 << 20
 )
 

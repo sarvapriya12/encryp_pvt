@@ -123,8 +123,6 @@ type Config struct {
 
 var topKeys = []string{"version", "policy", "ignore", "wrappers", "bindings"}
 
-const maxProblems = 20
-
 type collector struct {
 	file string
 	ps   []Problem

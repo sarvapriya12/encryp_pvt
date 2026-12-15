@@ -55,7 +55,7 @@ func (f *fileCtx) wrapperCall(o observe.Observation) ([]observe.Observation, boo
 	for _, d := range wrappers {
 		if d.Exhausted {
 			f.notes = append(f.notes, Note{File: o.File, Line: o.Line, Col: o.Col, Function: o.Function,
-				Rule: RuleWrapperDepth, Detail: fmt.Sprintf("the call %s reaches %s, but a wrapper chain exceeds %d call hops or the summary limit; algorithm unknown for the unresolved tail", o.Symbol, d.label(), maxWrapperHops)})
+				Rule: RuleWrapperDepth, Detail: fmt.Sprintf("the call %s reaches %s, but a wrapper chain exceeds %d call hops or the summary limit; algorithm unknown for the unresolved tail", o.Symbol, d.label(), r.opts.Limits.WrapperHops)})
 		}
 	}
 	if len(cands) > 1 {
