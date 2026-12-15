@@ -7,7 +7,9 @@ import (
 	"strconv"
 	"strings"
 
+	"encrypinv/internal/core/imports"
 	"encrypinv/internal/core/knowledge"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
 
@@ -155,12 +157,13 @@ func (fc *fileCtx) qualified(text string) []string {
 		add(p + "." + text)
 	}
 	// A C# using directive opens a namespace.
-	if fc.lang == "csharp" {
+	facts := langpkg.ImportFacts(fc.lang)
+	if facts.UsingOpensNamespace {
 		for _, imp := range fc.imports {
 			add(imp.Symbol + "." + text)
 		}
 	}
-	for _, p := range implicitImports[fc.lang] {
+	for _, p := range facts.Implicit {
 		add(p + "." + text)
 	}
 	if bound {
@@ -186,32 +189,12 @@ func (fc *fileCtx) indexImports() {
 	}
 }
 
-// importLocalName is the name an import observation binds in its file: the
-// alias when there is one, else the last element of the imported path without
-// a Go major-version suffix.
-func importLocalName(imp observe.Observation) string {
-	if imp.Value != "" && imp.Value != "_" && imp.Value != "." {
-		return imp.Value
-	}
-	sym := strings.TrimSuffix(imp.Symbol, ".*")
-	elems := strings.FieldsFunc(sym, func(r rune) bool { return r == '/' || r == '.' })
-	if len(elems) == 0 {
-		return ""
-	}
-	last := elems[len(elems)-1]
-	if len(elems) > 1 && isMajorVersion(last) && strings.Contains(sym, "/") {
-		last = elems[len(elems)-2]
-	}
-	return last
-}
+// scanImportRules: paths split at "/" and ".", ".*" is dropped, and a
+// trailing "v<number>" element binds no name, in every language.
+var scanImportRules = imports.Rules{Separators: "/.", Stars: []string{".*"}, Major: imports.MajorAtoi}
 
-func isMajorVersion(s string) bool {
-	if len(s) < 2 || s[0] != 'v' {
-		return false
-	}
-	_, err := strconv.Atoi(s[1:])
-	return err == nil
-}
+// importLocalName is the name an import observation binds in its file.
+func importLocalName(imp observe.Observation) string { return imports.LocalName(imp, scanImportRules) }
 
 // nestedCalls finds the call observations that an expression argument of the
 // observation at index i stands for: calls in the same function, after the

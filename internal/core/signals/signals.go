@@ -54,14 +54,7 @@ import (
 )
 
 // EnvMatch is a resolved environment-variable-backed setting for a runtime-controlled signal.
-type EnvMatch struct {
-	Name    string
-	Var     string
-	Default string
-	Helper  string
-	File    string
-	Line    int
-}
+type EnvMatch = observe.EnvMatch
 
 // EnvLookup resolves an identifier used in a signal observation to its env-backed setting.
 type EnvLookup func(o observe.Observation, name string) (EnvMatch, bool)

@@ -17,6 +17,7 @@ import (
 	"encrypinv/internal/core/constructs"
 	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/knowledge"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readers/batch"
 	"encrypinv/internal/core/readers/c"
@@ -92,10 +93,6 @@ func DefaultReaders() observe.Readers {
 		}
 	}
 	return r
-}
-
-func isJVMTokenLang(lang string) bool {
-	return lang == "kotlin" || lang == "scala" || lang == "groovy"
 }
 
 // readerLang selects the syntax reader from the walker's file kind. Manifest
@@ -285,13 +282,9 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 		// Embedded script observations use the TypeScript binding vocabulary.
 		// The component reader itself retains its input language for strict
 		// reader validation; the conversion happens only after it returns.
-		if lang == "component" || lang == "html" {
+		if vocab := langpkg.Get(lang).ObsLang; vocab != "" {
 			for i := range obs {
-				obs[i].Lang = "typescript"
-			}
-		} else if isJVMTokenLang(lang) {
-			for i := range obs {
-				obs[i].Lang = "java"
+				obs[i].Lang = vocab
 			}
 		}
 		if constructs.Reads(lang) {
@@ -326,10 +319,8 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 			}
 			if l := load(f); l.read {
 				lang := readerLang(f)
-				if lang == "component" || lang == "html" {
-					lang = "typescript"
-				} else if isJVMTokenLang(lang) {
-					lang = "java"
+				if vocab := langpkg.Get(lang).ObsLang; vocab != "" {
+					lang = vocab
 				}
 				sums[i] = resolve.Summarize(f.RelPath, lang, l.obs, index)
 			}
@@ -423,16 +414,7 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 			var envLookup signals.EnvLookup
 			if repo != nil {
 				if res := repo.EnvResolver(valid); res != nil {
-					envLookup = func(o observe.Observation, name string) (signals.EnvMatch, bool) {
-						m, ok := res(o, name)
-						if !ok {
-							return signals.EnvMatch{}, false
-						}
-						return signals.EnvMatch{
-							Name: m.Name, Var: m.Var, Default: m.Default,
-							Helper: m.Helper, File: m.File, Line: m.Line,
-						}, true
-					}
+					envLookup = res
 				}
 			}
 			r.findings = append(r.findings, sigEngine.MatchFileWithEnv(valid, f.Context, func(line int) bool { return lines[line] }, envLookup)...)
@@ -465,13 +447,13 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 			status = "skipped"
 		} else if r.invalid > 0 {
 			status, reason = "partial", SkipPartialReader
-		} else if wres.Files[i].Lang == "component" || wres.Files[i].Lang == "html" {
+		} else if cov := langpkg.Get(wres.Files[i].Lang).Coverage; cov == SkipEmbeddedOnly {
 			status, reason = "partial", SkipEmbeddedOnly
-		} else if wres.Files[i].Lang == "hcl" {
+		} else if cov == SkipHCLLimited {
 			status, reason = "partial", SkipHCLLimited
 		} else if walk.TemplateSource(wres.Files[i].RelPath) {
 			status, reason = "partial", SkipTemplateOnly
-		} else if rl := readerLang(wres.Files[i]); isJVMTokenLang(rl) || rl == "ruby" {
+		} else if langpkg.Get(readerLang(wres.Files[i])).Coverage == "token-reader" {
 			status, reason = "partial", SkipTokenReader
 		} else if readers, ok := rd.(observe.Readers); ok {
 			if _, lexicalOnly := readers[readerLang(wres.Files[i])].(lexical.Reader); lexicalOnly {

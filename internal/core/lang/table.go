@@ -2,13 +2,13 @@ package lang
 
 var table = []Lang{
 	// Source languages
-	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}},
-	{ID: "java", Kind: KindSource, Exts: []string{".java"}},
-	{ID: "go", Kind: KindSource, Exts: []string{".go"}},
+	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}, Imports: Imports{Gated: true}},
+	{ID: "java", Kind: KindSource, Exts: []string{".java"}, Imports: Imports{Implicit: []string{"java.lang"}}},
+	{ID: "go", Kind: KindSource, Exts: []string{".go"}, Imports: Imports{MajorSuffix: true, Gated: true}},
 	{ID: "c", Kind: KindSource, Exts: []string{".c", ".h"}},
 	{ID: "cpp", Kind: KindSource, Exts: []string{".cc", ".cpp", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++", ".ipp", ".inl"}},
-	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}},
-	{ID: "typescript", Kind: KindSource, Exts: []string{".ts", ".mts", ".cts", ".tsx"}},
+	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}, Imports: Imports{ModulePrefix: "node:"}},
+	{ID: "typescript", Kind: KindSource, Exts: []string{".ts", ".mts", ".cts", ".tsx"}, Imports: Imports{ModulePrefix: "node:"}},
 	{
 		ID:       "component",
 		Kind:     KindSource,
@@ -16,8 +16,8 @@ var table = []Lang{
 		ObsLang:  "typescript",
 		Coverage: "embedded-script-only",
 	},
-	{ID: "rust", Kind: KindSource, Exts: []string{".rs"}},
-	{ID: "csharp", Kind: KindSource, Exts: []string{".cs"}},
+	{ID: "rust", Kind: KindSource, Exts: []string{".rs"}, Imports: Imports{DeclValue: "mod"}},
+	{ID: "csharp", Kind: KindSource, Exts: []string{".cs"}, Imports: Imports{UsingOpensNamespace: true}},
 	{ID: "fsharp", Kind: KindSource, Exts: []string{".fs"}},
 	{ID: "vb", Kind: KindSource, Exts: []string{".vb"}},
 	{ID: "kotlin", Kind: KindSource, Exts: []string{".kt", ".kts"}, ObsLang: "java", Coverage: "token-reader"},
