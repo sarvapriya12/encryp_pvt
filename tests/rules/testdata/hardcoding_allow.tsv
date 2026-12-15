@@ -13,14 +13,10 @@ internal/core/knowledge/knowledge.go	lang-branch	2	seed
 internal/core/lang/table.go	crypto-name	7	file-format ids (pem, der, pkcs12, jks, pgp, ssh-key) and the implicit import java.lang: language facts in the language table
 internal/core/observe/observe.go	magic-limit	1	seed
 internal/core/observe/trace.go	magic-limit	1	seed
-internal/core/readers/cfamily/assign.go	lang-branch	1	seed
 internal/core/readers/cfamily/assign.go	magic-limit	1	seed
-internal/core/readers/cfamily/lex.go	lang-branch	19	seed
 internal/core/readers/cfamily/lex.go	magic-limit	1	seed
-internal/core/readers/cfamily/source.go	lang-branch	4	seed
 internal/core/readers/config/json.go	magic-limit	1	seed
 internal/core/readers/config/reader.go	crypto-name	1	seed
-internal/core/readers/config/reader.go	lang-branch	1	seed
 internal/core/readers/golang/eval.go	magic-limit	5	seed
 internal/core/readers/golang/names.go	magic-limit	1	seed
 internal/core/readers/golang/reader.go	magic-limit	2	seed
@@ -29,9 +25,7 @@ internal/core/readers/java/extract.go	magic-limit	1	seed
 internal/core/readers/java/fallback.go	magic-limit	5	seed
 internal/core/readers/java/fold.go	magic-limit	1	seed
 internal/core/readers/java/reader.go	magic-limit	2	seed
-internal/core/readers/jvmlike/reader.go	lang-branch	1	seed
 internal/core/readers/jvmlike/reader.go	magic-limit	1	seed
-internal/core/readers/lexical/reader.go	lang-branch	17	seed
 internal/core/readers/pem/reader.go	crypto-name	9	seed
 internal/core/readers/python/fold.go	magic-limit	3	seed
 internal/core/readers/python/lex.go	magic-limit	4	seed

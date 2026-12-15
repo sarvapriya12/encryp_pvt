@@ -1,6 +1,9 @@
 package cfamily
 
-import "encrypinv/internal/core/observe"
+import (
+	"encrypinv/internal/core/lang"
+	"encrypinv/internal/core/observe"
+)
 
 // maxAssignValue bounds the tokens of one reported value; a longer one is
 // reported as unread.
@@ -11,6 +14,7 @@ const maxAssignValue = 96
 // plain "=" is opaque, so nothing downstream takes it for known. Names that
 // Define already reported as constants are skipped.
 func (s *Source) Assignments() {
+	syn := lang.SyntaxFacts(s.File.Lang)
 	ts := s.Tokens
 	constants := map[[2]int]bool{}
 	for _, o := range s.Obs {
@@ -31,9 +35,9 @@ func (s *Source) Assignments() {
 			if eq := findTypedAssignEq(ts, i+2, t.Line); eq > 0 {
 				start, how, skipTo = eq+1, observe.AssignDeclare, eq
 			}
-		case len(next) == 1 && isAssignOp(next[0], s.File.Lang) && ts[i+2].Text == "=" && (i+3 >= len(ts) || ts[i+3].Text != "="):
+		case len(next) == 1 && isAssignOp(next[0], syn.DotAssign) && ts[i+2].Text == "=" && (i+3 >= len(ts) || ts[i+3].Text != "="):
 			start, compound = i+3, true
-		case len(next) == 2 && next[1] == '=' && isAssignOp(next[0], s.File.Lang):
+		case len(next) == 2 && next[1] == '=' && isAssignOp(next[0], syn.DotAssign):
 			start, compound = i+2, true
 		}
 		if start == 0 {
@@ -73,8 +77,8 @@ func (s *Source) Assignments() {
 	}
 }
 
-func isAssignOp(c byte, lang string) bool {
-	return isOperator(c) || (c == '.' && lang == "php")
+func isAssignOp(c byte, dotAssign bool) bool {
+	return isOperator(c) || (c == '.' && dotAssign)
 }
 
 func isTypedDeclStart(ts []Token, i int) bool {

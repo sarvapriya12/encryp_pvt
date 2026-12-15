@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
 )
@@ -59,7 +60,8 @@ func MaskDisabled(src []byte) []byte {
 	return out
 }
 
-func Lex(src []byte, lang string) []Token {
+func Lex(src []byte, langID string) []Token {
+	syn := lang.SyntaxFacts(langID)
 	var out []Token
 	var scan func([]byte, int)
 	scan = func(b []byte, base int) {
@@ -73,13 +75,13 @@ func Lex(src []byte, lang string) []Token {
 				i++
 				continue
 			}
-			if lang != "ruby" && c == '/' && i+1 < len(b) && b[i+1] == '/' {
+			if !syn.NoSlashComments && c == '/' && i+1 < len(b) && b[i+1] == '/' {
 				for i < len(b) && b[i] != '\r' && b[i] != '\n' {
 					i++
 				}
 				continue
 			}
-			if lang != "ruby" && c == '/' && i+1 < len(b) && b[i+1] == '*' {
+			if !syn.NoSlashComments && c == '/' && i+1 < len(b) && b[i+1] == '*' {
 				i += 2
 				for i+1 < len(b) && !(b[i] == '*' && b[i+1] == '/') {
 					i++
@@ -91,7 +93,7 @@ func Lex(src []byte, lang string) []Token {
 				}
 				continue
 			}
-			if (lang == "php" || lang == "ruby") && c == '#' && !(lang == "ruby" && i+1 < len(b) && b[i+1] == '{') {
+			if syn.HashComment && c == '#' && !(syn.HashBraceInterp && i+1 < len(b) && b[i+1] == '{') {
 				for i < len(b) && b[i] != '\r' && b[i] != '\n' {
 					i++
 				}
@@ -105,14 +107,14 @@ func Lex(src []byte, lang string) []Token {
 				}
 				// L"..", u"..", U".." and u8".." are string literals in C and C++:
 				// drop the encoding prefix so the literal reads as its value.
-				if (lang == "c" || lang == "cpp") && i < len(b) && (b[i] == '"' || b[i] == '\'') {
+				if syn.CharRawPrefix && i < len(b) && (b[i] == '"' || b[i] == '\'') {
 					switch string(b[start:i]) {
 					case "L", "u", "U", "u8":
 						continue
 					}
 				}
 				// s"..", f".." and raw".." are interpolated strings in Scala.
-				if lang == "scala" && i < len(b) && b[i] == '"' {
+				if syn.ScalaInterpPrefix && i < len(b) && b[i] == '"' {
 					switch string(b[start:i]) {
 					case "s", "f", "raw":
 						prefixStart = start
@@ -131,17 +133,17 @@ func Lex(src []byte, lang string) []Token {
 				out = append(out, Token{Text: observe.Sanitize(string(b[start:i])), Kind: 'n', Start: base + start, End: base + i})
 				continue
 			}
-			if c == '\'' && lang == "rust" && !(i+2 < len(b) && b[i+2] == '\'') {
+			if c == '\'' && syn.RustLifetime && !(i+2 < len(b) && b[i+2] == '\'') {
 				i++
 				out = append(out, Token{Text: "'", Kind: 'p', Start: base + start, End: base + i})
 				continue
 			}
 			if c == '"' || c == '\'' || c == '`' {
 				q := c
-				triple := (lang == "kotlin" || lang == "scala" || lang == "groovy") && q == '"' && i+2 < len(b) && b[i+1] == '"' && b[i+2] == '"'
-				dollarBrace := q == '`' || ((lang == "kotlin" || lang == "groovy" || curPrefix != "") && q == '"')
-				rubyBrace := lang == "ruby" && q == '"'
-				phpInterp := lang == "php" && q == '"'
+				triple := syn.TripleQuote && q == '"' && i+2 < len(b) && b[i+1] == '"' && b[i+2] == '"'
+				dollarBrace := q == '`' || ((syn.DollarBraceInDouble || curPrefix != "") && q == '"')
+				rubyBrace := syn.HashBraceInterp && q == '"'
+				phpInterp := syn.PHPInterp && q == '"'
 				csharpBrace := !dollarBrace && !rubyBrace && !phpInterp && q == '"' && start > 0 && b[start-1] == '$'
 				interpolated := dollarBrace || rubyBrace || phpInterp || csharpBrace
 				hasInterp := curPrefix != ""
@@ -159,7 +161,7 @@ func Lex(src []byte, lang string) []Token {
 						continue
 					}
 					if interpolated {
-						if depth == 0 && (lang == "kotlin" || lang == "groovy" || lang == "php") && q == '"' && b[i] == '$' {
+						if depth == 0 && syn.DollarVarInDouble && q == '"' && b[i] == '$' {
 							hasInterp = true
 						}
 						if depth == 0 && rubyBrace && b[i] == '#' && i+1 < len(b) && b[i+1] == '{' {

@@ -7,6 +7,7 @@ import (
 	"strings"
 	"unicode"
 
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readers/shell"
@@ -15,6 +16,19 @@ import (
 type Reader struct{}
 
 func New() observe.Reader { return Reader{} }
+
+func hasExt(p string, exts []string) bool {
+	if len(exts) == 0 {
+		return false
+	}
+	ext := path.Ext(p)
+	for _, e := range exts {
+		if ext == e {
+			return true
+		}
+	}
+	return false
+}
 
 func trimValue(s string) string {
 	s = strings.TrimSpace(strings.TrimSuffix(s, ";"))
@@ -28,6 +42,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	if strings.EqualFold(path.Ext(f.Path), ".json") && json.Valid(f.Content) {
 		return readJSON(ctx, f)
 	}
+	syn := lang.SyntaxFacts(f.Lang)
 	li := lines.NewLineIndex(f.Content)
 	var out []observe.Observation
 	var sections []string
@@ -47,7 +62,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 		// HCL blocks are structural declarations, not key/value lines. Emit
 		// their type and labels so the knowledge layer can decide which ones
 		// are security operations (for example Terraform resources).
-		if f.Lang == "config" && (path.Ext(f.Path) == ".tf" || path.Ext(f.Path) == ".hcl") {
+		if hasExt(f.Path, syn.HCLBlockExts) {
 			if blockType, labels, ok := hclBlockHeader(line); ok {
 				col := strings.Index(raw, strings.TrimSpace(raw)) + 1
 				o := f.New(observe.KindCall, n, col)

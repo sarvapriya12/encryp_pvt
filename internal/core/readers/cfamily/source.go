@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
 
@@ -417,6 +418,7 @@ var dropDefKeywords = map[string]bool{
 // definition with a brace body. Names defined more than once in a file are
 // omitted because Scopes merges their bodies under one Function name.
 func (s *Source) Definitions(style ParamStyle) {
+	syn := lang.SyntaxFacts(s.File.Lang)
 	ts := s.Tokens
 	type defCand struct {
 		idx, close int
@@ -464,7 +466,7 @@ func (s *Source) Definitions(style ParamStyle) {
 				if txt == ":" && !(k > 0 && ts[k-1].Text == ":") && !(k+1 < len(ts) && ts[k+1].Text == ":") {
 					break
 				}
-				if (s.File.Lang == "c" || s.File.Lang == "cpp") && txt == "static" {
+				if syn.StaticDef && txt == "static" {
 					isStatic = true
 				}
 				rawStart = k
@@ -477,7 +479,7 @@ func (s *Source) Definitions(style ParamStyle) {
 		if isStatic {
 			o.Value = "static"
 		}
-		o.Args = s.defParams(ts[c.idx+2:c.close], style)
+		o.Args = s.defParams(ts[c.idx+2:c.close], style, syn)
 		o.Raw = observe.ClipRaw(s.Raw(rawStart, c.close))
 		key := fmt.Sprintf("%s:%d:%d:%s", observe.KindDefinition, o.Line, o.Col, o.Symbol)
 		if !s.seen[key] {
@@ -508,7 +510,7 @@ func (s *Source) MarkFunction(def, open, close, end int, define bool) {
 	o := s.File.New(observe.KindDefinition, t.Line, t.Col)
 	o.Function = observe.Sanitize(name)
 	o.Symbol = observe.Sanitize(name)
-	o.Args = s.defParams(ts[open+1:close], FirstIdent)
+	o.Args = s.defParams(ts[open+1:close], FirstIdent, lang.SyntaxFacts(s.File.Lang))
 	o.Raw = observe.ClipRaw(s.Raw(def, close))
 	key := fmt.Sprintf("%s:%d:%d:%s", observe.KindDefinition, o.Line, o.Col, o.Symbol)
 	if !s.seen[key] {
@@ -532,14 +534,14 @@ func hasBraceBody(ts []Token, close int) bool {
 	return false
 }
 
-func (s *Source) defParams(ts []Token, style ParamStyle) []observe.Arg {
+func (s *Source) defParams(ts []Token, style ParamStyle, syn lang.Syntax) []observe.Arg {
 	parts := splitParams(ts)
 	if style == LastIdent && len(parts) == 1 && len(parts[0]) == 1 && parts[0][0].Text == "void" {
 		return nil
 	}
 	var out []observe.Arg
 	for _, p := range parts {
-		name := s.paramName(p, style)
+		name := s.paramName(p, style, syn)
 		out = append(out, observe.Arg{Kind: observe.ArgIdentifier, Value: observe.Sanitize(name)})
 	}
 	return out
@@ -598,8 +600,8 @@ func splitParams(ts []Token) [][]Token {
 	return parts
 }
 
-func (s *Source) paramName(part []Token, style ParamStyle) string {
-	if s.File.Lang == "php" {
+func (s *Source) paramName(part []Token, style ParamStyle, syn lang.Syntax) string {
+	if syn.DollarParam {
 		for idx, t := range part {
 			if t.Text == "=" {
 				break
@@ -614,7 +616,7 @@ func (s *Source) paramName(part []Token, style ParamStyle) string {
 		return "?"
 	}
 	if style == FirstIdent {
-		if s.File.Lang == "rust" {
+		if syn.RefMutParam {
 			for len(part) > 0 && (part[0].Text == "&" || part[0].Text == "mut") {
 				part = part[1:]
 			}

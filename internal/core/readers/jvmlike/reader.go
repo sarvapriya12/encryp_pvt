@@ -8,6 +8,7 @@ import (
 	"context"
 	"strings"
 
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readers/cfamily"
 )
@@ -85,7 +86,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	if err := s.Calls(ctx, skip); err != nil {
 		return nil, err
 	}
-	if f.Lang == "kotlin" {
+	if lang.SyntaxFacts(f.Lang).TrailingLambda {
 		kotlinTrailingLambdas(s, skip)
 	}
 	return s.Finish(), nil

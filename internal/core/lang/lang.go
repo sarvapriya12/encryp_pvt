@@ -22,8 +22,63 @@ type Lang struct {
 	Exts     []string
 	ObsLang  string
 	Coverage string
+	Syntax   Syntax
 	Imports  Imports
 	Resolve  Resolve
+}
+
+// Syntax are the lexical and syntactic facts of a language used by the readers.
+// The zero value represents a C-like language with // and /* comments and no
+// special string interpolation, prefix, or parameter syntax rules.
+type Syntax struct {
+	// NoSlashComments: // and /* ... */ are not comment delimiters (Ruby, Lua,
+	// Perl, PowerShell, SQL, Haskell, Elixir).
+	NoSlashComments bool
+	// HashComment: # starts a line comment in C-family lexing (PHP, Ruby).
+	HashComment bool
+	// HashBraceInterp: #{...} is interpolation inside double-quoted strings,
+	// and # followed by { is not a comment (Ruby).
+	HashBraceInterp bool
+	// CharRawPrefix: L, u, U, u8 before ' or " are encoding prefixes dropped
+	// before lexing the literal (C, C++).
+	CharRawPrefix bool
+	// ScalaInterpPrefix: s, f, raw before " start interpolated/raw strings (Scala).
+	ScalaInterpPrefix bool
+	// RustLifetime: ' followed by an identifier that is not a single-char
+	// literal is a lifetime punctuation token rather than a char literal (Rust).
+	RustLifetime bool
+	// TripleQuote: """ opens and closes a triple-quoted string literal
+	// (Kotlin, Scala, Groovy).
+	TripleQuote bool
+	// DollarBraceInDouble: ${...} interpolates inside double-quoted strings
+	// (Kotlin, Groovy).
+	DollarBraceInDouble bool
+	// PHPInterp: {$...} and ${...} interpolate inside double-quoted strings (PHP).
+	PHPInterp bool
+	// DollarVarInDouble: bare $name inside double-quoted strings marks the
+	// string as interpolated (Kotlin, Groovy, PHP).
+	DollarVarInDouble bool
+	// DotAssign: .= is a compound assignment operator (PHP).
+	DotAssign bool
+	// StaticDef: static before a function definition marks file-local linkage
+	// (C, C++).
+	StaticDef bool
+	// DollarParam: function parameters are $name or ...$name (PHP).
+	DollarParam bool
+	// RefMutParam: leading & or mut modifiers are stripped before the parameter
+	// name (Rust).
+	RefMutParam bool
+	// TrailingLambda: an identifier followed by a short { ... } block with a
+	// parameter list is read as a trailing-lambda call (Kotlin).
+	TrailingLambda bool
+	// BracketBlockComments: --[[ ... ]] and [[ ... ]] are block comments (Lua).
+	BracketBlockComments bool
+	// LineComments lists the line-comment prefixes for the lexical reader.
+	// Empty means the default ("//").
+	LineComments []string
+	// HCLBlockExts lists file extensions that should be parsed for HCL block
+	// headers when read by the config reader (".tf", ".hcl" for "config").
+	HCLBlockExts []string
 }
 
 // Imports are the facts about how a language writes imports.
@@ -219,6 +274,9 @@ func Get(id string) Lang {
 	}
 	return l
 }
+
+// SyntaxFacts returns the syntax facts of id (the zero value if unknown). It does not allocate.
+func SyntaxFacts(id string) Syntax { return byID[id].Syntax }
 
 // ImportFacts returns the import facts of id (the zero value if unknown). It does not allocate.
 func ImportFacts(id string) Imports { return byID[id].Imports }

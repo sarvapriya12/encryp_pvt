@@ -7,14 +7,22 @@ import (
 	"bytes"
 	"context"
 
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
+
+var defaultLineComments = []string{"//"}
 
 type Reader struct{}
 
 func New() observe.Reader { return Reader{} }
 
 func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+	syn := lang.SyntaxFacts(f.Lang)
+	lineComments := syn.LineComments
+	if len(lineComments) == 0 {
+		lineComments = defaultLineComments
+	}
 	var out []observe.Observation
 	var quote byte
 	var blockEnd string
@@ -54,22 +62,22 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 				i++
 				continue
 			}
-			if f.Lang == "lua" && has(line, i, "--[[") {
+			if syn.BracketBlockComments && has(line, i, "--[[") {
 				blockEnd = "]]"
 				i += 4
 				continue
 			}
-			if f.Lang == "lua" && has(line, i, "[[") {
+			if syn.BracketBlockComments && has(line, i, "[[") {
 				blockEnd = "]]"
 				i += 2
 				continue
 			}
-			if usesSlashComments(f.Lang) && has(line, i, "/*") {
+			if !syn.NoSlashComments && has(line, i, "/*") {
 				blockEnd = "*/"
 				i += 2
 				continue
 			}
-			if lineComment(f.Lang, line, i) {
+			if matchLineComment(lineComments, line, i) {
 				break
 			}
 			if line[i] == '\'' || line[i] == '"' || line[i] == '`' {
@@ -136,26 +144,13 @@ func has(line []byte, i int, s string) bool {
 	return i+len(s) <= len(line) && string(line[i:i+len(s)]) == s
 }
 
-func usesSlashComments(lang string) bool {
-	switch lang {
-	case "lua", "ruby", "perl", "powershell", "sql", "haskell", "elixir":
-		return false
-	default:
-		return true
+func matchLineComment(markers []string, line []byte, i int) bool {
+	for _, m := range markers {
+		if has(line, i, m) {
+			return true
+		}
 	}
-}
-
-func lineComment(lang string, line []byte, i int) bool {
-	switch lang {
-	case "lua", "sql", "haskell":
-		return has(line, i, "--")
-	case "ruby", "perl", "powershell", "elixir":
-		return line[i] == '#'
-	case "vb":
-		return line[i] == '\''
-	default:
-		return has(line, i, "//")
-	}
+	return false
 }
 
 func identStart(c byte) bool {
