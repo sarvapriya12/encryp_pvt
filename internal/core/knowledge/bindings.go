@@ -29,7 +29,7 @@ var Languages = map[string]bool{
 var ParseFormats = map[string]bool{
 	"name": true, "transformation": true, "oid": true, "jose-alg": true,
 	"cipher-suite": true, "ssh-name": true, "protocol": true, "curve": true,
-	"cng-id": true,
+	"cng-id": true, "openssl-id": true,
 }
 
 // ParamKinds says what a parameter argument means.

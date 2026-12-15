@@ -366,6 +366,58 @@
         }
       ],
       "review_by": "2027-06-14"
+    },
+    {
+      "id": "php-openssl-pkey-new",
+      "language": "php",
+      "library": "openssl",
+      "symbol": "openssl_pkey_new",
+      "role": "sign",
+      "entity_from": {
+        "arg": -1,
+        "name": "private_key_type",
+        "parse": "openssl-id"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "private_key_bits",
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php openssl_pkey_new([\"private_key_bits\" => 2048, \"private_key_type\" => OPENSSL_KEYTYPE_RSA]);",
+            "expect": "RSA"
+          },
+          {
+            "code": "<?php openssl_pkey_new([\"private_key_type\" => OPENSSL_KEYTYPE_EC]);",
+            "expect": "ECC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php $obj->openssl_pkey_new([\"private_key_type\" => OPENSSL_KEYTYPE_RSA]);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP Manual: openssl_pkey_new",
+          "url": "https://www.php.net/manual/en/function.openssl-pkey-new.php",
+          "accessed": "2026-12-15",
+          "verify": true
+        },
+        {
+          "title": "PHP Manual: OpenSSL Constants",
+          "url": "https://www.php.net/manual/en/openssl.constants.php",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
     }
   ]
 }

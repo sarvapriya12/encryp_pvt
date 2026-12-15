@@ -294,6 +294,9 @@
         "typescript",
         "rust",
         "csharp",
+        "php",
+        "ruby",
+        "kotlin",
         "config"
       ],
       "indicators": [
@@ -368,6 +371,9 @@
         "typescript",
         "rust",
         "csharp",
+        "php",
+        "ruby",
+        "kotlin",
         "config"
       ],
       "candidate": true,
@@ -514,6 +520,9 @@
         "typescript",
         "rust",
         "csharp",
+        "php",
+        "ruby",
+        "kotlin",
         "config"
       ],
       "candidate": true,
@@ -654,6 +663,9 @@
         "typescript",
         "rust",
         "csharp",
+        "php",
+        "ruby",
+        "kotlin",
         "config"
       ],
       "candidate": true,
@@ -785,6 +797,9 @@
         "typescript",
         "rust",
         "csharp",
+        "php",
+        "ruby",
+        "kotlin",
         "config"
       ],
       "candidate": true,
@@ -794,6 +809,18 @@
           "title": "CWE-295: Improper Certificate Validation",
           "url": "https://cwe.mitre.org/data/definitions/295.html",
           "accessed": "2026-12-09",
+          "verify": true
+        },
+        {
+          "title": "PHP Manual: curl_setopt",
+          "url": "https://www.php.net/manual/en/function.curl-setopt.php",
+          "accessed": "2026-12-15",
+          "verify": true
+        },
+        {
+          "title": "Ruby Net::HTTP documentation",
+          "url": "https://docs.ruby-lang.org/en/master/Net/HTTP.html",
+          "accessed": "2026-12-15",
           "verify": true
         }
       ],
@@ -961,7 +988,8 @@
         {
           "id": "java-lambda-verifier",
           "languages": [
-            "java"
+            "java",
+            "kotlin"
           ],
           "on": [
             "literal"
@@ -984,9 +1012,40 @@
           "detail": "a lambda that accepts every host name"
         },
         {
+          "id": "kotlin-lambda-verifier",
+          "languages": [
+            "java",
+            "kotlin"
+          ],
+          "on": [
+            "call"
+          ],
+          "keys": [
+            "setDefaultHostnameVerifier",
+            "setHostnameVerifier",
+            "hostnameVerifier",
+            "HostnameVerifier"
+          ],
+          "args": [
+            {
+              "regex": "^\\{(?:[^->{}]*->)?(?:return(?:@[A-Za-z_][A-Za-z0-9_]*)?)?true\\}$"
+            }
+          ],
+          "requires_import": [
+            "javax.net.ssl.HostnameVerifier",
+            "javax.net.ssl.HttpsURLConnection",
+            "javax.net.ssl.*",
+            "org.apache.http",
+            "okhttp3"
+          ],
+          "confidence": "medium",
+          "detail": "a Kotlin hostname verifier lambda that accepts every host name"
+        },
+        {
           "id": "java-allow-all-ctor",
           "languages": [
-            "java"
+            "java",
+            "kotlin"
           ],
           "on": [
             "call"
@@ -1000,7 +1059,8 @@
         {
           "id": "java-allow-all-arg",
           "languages": [
-            "java"
+            "java",
+            "kotlin"
           ],
           "on": [
             "call"
@@ -1207,6 +1267,126 @@
           "detail": "libcurl peer or host verification is set to 0"
         },
         {
+          "id": "php-curl-verify-off",
+          "languages": [
+            "php"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "curl_setopt"
+          ],
+          "args": [
+            {
+              "index": 1,
+              "equals": [
+                "CURLOPT_SSL_VERIFYPEER",
+                "CURLOPT_SSL_VERIFYHOST"
+              ]
+            },
+            {
+              "index": 2,
+              "regex": "^\\s*(0[lL]?|false)\\s*$"
+            }
+          ],
+          "detail": "PHP cURL peer or host verification is disabled"
+        },
+        {
+          "id": "php-curl-setopt-array-verifypeer-off",
+          "languages": [
+            "php"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "curl_setopt_array"
+          ],
+          "args": [
+            {
+              "name": "CURLOPT_SSL_VERIFYPEER",
+              "regex": "^\\s*(0[lL]?|false)\\s*$"
+            }
+          ],
+          "detail": "PHP cURL peer verification is disabled in curl_setopt_array"
+        },
+        {
+          "id": "php-curl-setopt-array-verifyhost-off",
+          "languages": [
+            "php"
+          ],
+          "on": [
+            "call"
+          ],
+          "symbols": [
+            "curl_setopt_array"
+          ],
+          "args": [
+            {
+              "name": "CURLOPT_SSL_VERIFYHOST",
+              "regex": "^\\s*(0[lL]?|false)\\s*$"
+            }
+          ],
+          "detail": "PHP cURL host verification is disabled in curl_setopt_array"
+        },
+        {
+          "id": "ruby-verify-mode-none",
+          "languages": [
+            "ruby"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "verify_mode"
+          ],
+          "value": {
+            "equals": [
+              "OpenSSL::SSL::VERIFY_NONE",
+              "VERIFY_NONE"
+            ]
+          },
+          "detail": "verify_mode is set to OpenSSL::SSL::VERIFY_NONE"
+        },
+        {
+          "id": "ruby-verify-false",
+          "languages": [
+            "ruby"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "verify_ssl"
+          ],
+          "value": {
+            "equals": [
+              "false"
+            ]
+          },
+          "detail": "TLS verification is disabled"
+        },
+        {
+          "id": "ruby-verify-option-false",
+          "languages": [
+            "ruby"
+          ],
+          "on": [
+            "config-key"
+          ],
+          "keys": [
+            "verify"
+          ],
+          "value": {
+            "equals": [
+              "false"
+            ]
+          },
+          "confidence": "medium",
+          "detail": "verify is set to false; in an HTTP client this turns certificate checks off"
+        },
+        {
           "id": "rust-accept-invalid",
           "languages": [
             "rust"
@@ -1306,6 +1486,9 @@
         "typescript",
         "rust",
         "csharp",
+        "php",
+        "ruby",
+        "kotlin",
         "config"
       ],
       "candidate": true,
@@ -1741,6 +1924,9 @@
         "typescript",
         "rust",
         "csharp",
+        "php",
+        "ruby",
+        "kotlin",
         "config"
       ],
       "candidate": true,

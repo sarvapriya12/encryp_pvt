@@ -60,7 +60,96 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	if err := s.Calls(ctx, skip); err != nil {
 		return nil, err
 	}
+	if f.Lang == "kotlin" {
+		kotlinTrailingLambdas(s, skip)
+	}
 	return s.Finish(), nil
+}
+
+var kotlinNonCallKeywords = map[string]bool{
+	"if": true, "else": true, "for": true, "while": true, "when": true,
+	"try": true, "catch": true, "finally": true, "fun": true, "class": true,
+	"object": true, "interface": true, "enum": true, "data": true, "sealed": true,
+	"annotation": true, "package": true, "import": true, "val": true, "var": true,
+	"return": true, "throw": true, "init": true, "get": true, "set": true,
+	"constructor": true, "companion": true, "do": true, "override": true,
+}
+
+var kotlinDeclPrev = map[string]bool{
+	"class": true, "interface": true, "object": true, "enum": true,
+	"fun": true, "package": true, "import": true, ":": true,
+}
+
+// kotlinLambdaWindow is how many tokens a trailing lambda may span and still be
+// read as a call. It also bounds the work done for each opening brace.
+const kotlinLambdaWindow = 48
+
+// kotlinTrailingLambdas reads "name { a, b -> ... }" as a call to name with the
+// lambda as its argument. Class and function bodies follow a type name in the
+// same way, so only a short block that opens with a parameter list counts.
+func kotlinTrailingLambdas(s *cfamily.Source, skip map[int]bool) {
+	ts := s.Tokens
+	for i := 0; i < len(ts); i++ {
+		if ts[i].Kind != 'i' || skip[i] || kotlinNonCallKeywords[ts[i].Text] {
+			continue
+		}
+		// "object : Name {" is an anonymous implementation, as "new Name() {" is
+		// in Java.
+		if i > 1 && ts[i-1].Text == ":" && ts[i-2].Text == "object" {
+			if i+1 < len(ts) && ts[i+1].Text == "{" {
+				s.Add(observe.KindCall, i, s.Qualified(ts[i].Text), "", nil, s.Raw(i-2, i))
+			}
+			continue
+		}
+		if i > 0 && kotlinDeclPrev[ts[i-1].Text] {
+			continue
+		}
+		// The later parts of a dotted name are read with its first part. A name
+		// after "()." is a chained call and is read on its own.
+		if i > 1 && ts[i-1].Text == "." && ts[i-2].Kind == 'i' {
+			continue
+		}
+		name := ts[i].Text
+		end := i + 1
+		for end+1 < len(ts) && ts[end].Text == "." && ts[end+1].Kind == 'i' {
+			name += "." + ts[end+1].Text
+			end += 2
+		}
+		if end >= len(ts) || ts[end].Text != "{" {
+			continue
+		}
+		last := kotlinLambdaEnd(ts, end)
+		if last < 0 {
+			continue
+		}
+		arg := s.Argument(ts[end : last+1])
+		s.Add(observe.KindCall, i, s.Qualified(name), "", []observe.Arg{arg}, s.Raw(i, last))
+	}
+}
+
+// kotlinLambdaEnd returns the closing brace of a short lambda that opens at
+// open and has "->" directly inside it, or -1.
+func kotlinLambdaEnd(ts []cfamily.Token, open int) int {
+	depth, arrow := 0, false
+	for k := open; k < len(ts) && k-open <= kotlinLambdaWindow; k++ {
+		switch ts[k].Text {
+		case "{":
+			depth++
+		case "}":
+			depth--
+			if depth == 0 {
+				if arrow {
+					return k
+				}
+				return -1
+			}
+		case "-":
+			if depth == 1 && k+1 < len(ts) && ts[k+1].Text == ">" {
+				arrow = true
+			}
+		}
+	}
+	return -1
 }
 
 func isStmtStart(ts []cfamily.Token, i int) bool {

@@ -15,7 +15,8 @@
       },
       "oids": ["1.2.840.113549.1.1.1"],
       "scoped_names": {
-        "cng": ["BCRYPT_RSA_ALGORITHM", "BCRYPT_RSA_SIGN_ALGORITHM", "RSA_SIGN"]
+        "cng": ["BCRYPT_RSA_ALGORITHM", "BCRYPT_RSA_SIGN_ALGORITHM", "RSA_SIGN"],
+        "openssl": ["OPENSSL_KEYTYPE_RSA"]
       },
       "quantum": "shor-vulnerable",
       "notes": "Security depends on the modulus size; see policy for floors. Used for encryption, key transport and signatures.",
@@ -246,7 +247,8 @@
       },
       "oids": ["1.2.840.10040.4.1"],
       "scoped_names": {
-        "cng": ["BCRYPT_DSA_ALGORITHM"]
+        "cng": ["BCRYPT_DSA_ALGORITHM"],
+        "openssl": ["OPENSSL_KEYTYPE_DSA"]
       },
       "quantum": "shor-vulnerable",
       "status": ["legacy"],
@@ -291,7 +293,8 @@
       },
       "oids": ["1.2.840.10046.2.1"],
       "scoped_names": {
-        "cng": ["BCRYPT_DH_ALGORITHM"]
+        "cng": ["BCRYPT_DH_ALGORITHM"],
+        "openssl": ["OPENSSL_KEYTYPE_DH"]
       },
       "quantum": "shor-vulnerable",
       "notes": "Finite-field Diffie-Hellman. Security depends on the group size; see the group entities and policy.",
@@ -475,6 +478,9 @@
       "names": {
         "jca": ["EC"],
         "openssl": ["EC"]
+      },
+      "scoped_names": {
+        "openssl": ["OPENSSL_KEYTYPE_EC"]
       },
       "oids": ["1.2.840.10045.2.1"],
       "quantum": "shor-vulnerable",
@@ -697,6 +703,9 @@
         "webcrypto": ["Ed25519"],
         "rustcrypto": []
       },
+      "scoped_names": {
+        "openssl": ["OPENSSL_KEYTYPE_ED25519"]
+      },
       "oids": ["1.3.101.112"],
       "quantum": "shor-vulnerable",
       "security_bits": 128,
@@ -715,6 +724,9 @@
       "names": {
         "jca": ["Ed448"],
         "openssl": ["ED448"]
+      },
+      "scoped_names": {
+        "openssl": ["OPENSSL_KEYTYPE_ED448"]
       },
       "oids": ["1.3.101.113"],
       "quantum": "shor-vulnerable",
@@ -735,6 +747,9 @@
         "ssh": [],
         "tls": ["x25519"]
       },
+      "scoped_names": {
+        "openssl": ["OPENSSL_KEYTYPE_X25519"]
+      },
       "oids": ["1.3.101.110"],
       "quantum": "shor-vulnerable",
       "security_bits": 128,
@@ -752,6 +767,9 @@
         "jca": ["X448"],
         "openssl": ["X448"],
         "tls": ["x448"]
+      },
+      "scoped_names": {
+        "openssl": ["OPENSSL_KEYTYPE_X448"]
       },
       "oids": ["1.3.101.111"],
       "quantum": "shor-vulnerable",

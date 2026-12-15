@@ -61,7 +61,127 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	if err := s.Calls(ctx, skip); err != nil {
 		return nil, err
 	}
-	return s.Finish(), nil
+	obs := s.Finish()
+	expandAssocArgs(s, obs)
+	return obs, nil
+}
+
+// expandAssocArgs extracts "key" => value pairs from PHP array-literal call
+// arguments into named observe.Arg entries so bindings and signals can address
+// associative options by key name. It reads the unclipped call tokens directly.
+func expandAssocArgs(s *cfamily.Source, obs []observe.Observation) {
+	ts := s.Tokens
+	type pos struct{ line, col int }
+	byPos := make(map[pos]int, len(ts))
+	for i, t := range ts {
+		p := pos{t.Line, t.Col}
+		if _, exists := byPos[p]; !exists {
+			byPos[p] = i
+		}
+	}
+	for oi := range obs {
+		o := &obs[oi]
+		if o.Kind != observe.KindCall {
+			continue
+		}
+		idx, ok := byPos[pos{o.Line, o.Col}]
+		if !ok {
+			continue
+		}
+		lp := -1
+		for k := idx; k < len(ts) && k < idx+32; k++ {
+			if ts[k].Text == "(" {
+				lp = k
+				break
+			}
+			if ts[k].Text == ";" || ts[k].Text == "{" || ts[k].Text == "}" {
+				break
+			}
+		}
+		if lp < 0 {
+			continue
+		}
+		rp := cfamily.Match(ts, lp, "(", ")")
+		if rp <= lp+1 {
+			continue
+		}
+		var extra []observe.Arg
+		splitTopLevelCommas(ts[lp+1:rp], func(arg []cfamily.Token) {
+			inner, ok := phpArrayTokens(arg)
+			if !ok {
+				return
+			}
+			splitTopLevelCommas(inner, func(part []cfamily.Token) {
+				if len(part) < 3 {
+					return
+				}
+				key := ""
+				switch {
+				case part[0].Kind == 's' && part[0].Value != "":
+					key = part[0].Value
+				case part[0].Kind == 'i' && !strings.HasPrefix(part[0].Text, "$"):
+					key = part[0].Text
+				default:
+					return
+				}
+				valStart := -1
+				if part[1].Text == "=>" {
+					valStart = 2
+				} else if len(part) >= 4 && part[1].Text == "=" && part[2].Text == ">" {
+					valStart = 3
+				}
+				if valStart < 0 || valStart >= len(part) {
+					return
+				}
+				na := s.Argument(part[valStart:])
+				na.Name = key
+				extra = append(extra, na)
+			})
+		})
+		if len(extra) > 0 {
+			o.Args = append(o.Args, extra...)
+		}
+	}
+}
+
+func phpArrayTokens(ts []cfamily.Token) ([]cfamily.Token, bool) {
+	if len(ts) >= 2 && ts[0].Text == "[" && ts[len(ts)-1].Text == "]" {
+		return ts[1 : len(ts)-1], true
+	}
+	if len(ts) >= 3 && ts[0].Kind == 'i' && strings.EqualFold(ts[0].Text, "array") && ts[1].Text == "(" && ts[len(ts)-1].Text == ")" {
+		return ts[2 : len(ts)-1], true
+	}
+	return nil, false
+}
+
+func splitTopLevelCommas(ts []cfamily.Token, fn func([]cfamily.Token)) {
+	start, par, brace, bracket := 0, 0, 0, 0
+	for i, t := range ts {
+		if t.Text == "," && par == 0 && brace == 0 && bracket == 0 {
+			if i > start {
+				fn(ts[start:i])
+			}
+			start = i + 1
+			continue
+		}
+		switch t.Text {
+		case "(":
+			par++
+		case ")":
+			par--
+		case "{":
+			brace++
+		case "}":
+			brace--
+		case "[":
+			bracket++
+		case "]":
+			bracket--
+		}
+	}
+	if start < len(ts) {
+		fn(ts[start:])
+	}
 }
 
 func isStmtStart(ts []cfamily.Token, i int) bool {

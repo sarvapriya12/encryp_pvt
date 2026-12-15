@@ -473,6 +473,36 @@ func (s *Source) Definitions(style ParamStyle) {
 	}
 }
 
+// MarkFunction records a function whose body Scopes cannot find because it is
+// not written with braces. def is the name token, open and close surround the
+// parameters and end is the last token of the body. Observations added later
+// inside the body carry the name. With define set, a KindDefinition is emitted.
+func (s *Source) MarkFunction(def, open, close, end int, define bool) {
+	ts := s.Tokens
+	name := ts[def].Text
+	s.definitions[def] = true
+	// Inner functions are marked first and keep their own tokens.
+	for k := def; k <= end && k < len(ts); k++ {
+		if s.functions[k] == "" {
+			s.functions[k] = name
+		}
+	}
+	if !define {
+		return
+	}
+	t := ts[def]
+	o := s.File.New(observe.KindDefinition, t.Line, t.Col)
+	o.Function = observe.Sanitize(name)
+	o.Symbol = observe.Sanitize(name)
+	o.Args = s.defParams(ts[open+1:close], FirstIdent)
+	o.Raw = observe.ClipRaw(s.Raw(def, close))
+	key := fmt.Sprintf("%s:%d:%d:%s", observe.KindDefinition, o.Line, o.Col, o.Symbol)
+	if !s.seen[key] {
+		s.seen[key] = true
+		s.Obs = append(s.Obs, o)
+	}
+}
+
 func hasBraceBody(ts []Token, close int) bool {
 	for j := close + 1; j < len(ts) && j < close+32; j++ {
 		if ts[j].Text == ";" {

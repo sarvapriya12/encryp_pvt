@@ -396,7 +396,10 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 		if len(ext) == 1 {
 			out = ext
 		}
-	case "csharp", "rust":
+	case "csharp", "rust", "ruby":
+		if lang == "ruby" {
+			sym = strings.TrimPrefix(sym, "self.")
+		}
 		if strings.ContainsAny(sym, ".:") {
 			break
 		}

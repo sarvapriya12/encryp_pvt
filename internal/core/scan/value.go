@@ -264,8 +264,11 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 		}
 		return nil, "nested call does not resolve"
 	}
-	if parse == "cng-id" {
-		return fc.cngIdentifier(v)
+	switch parse {
+	case "cng-id":
+		return fc.scopedIdentifier("cng", "CNG algorithm identifier", v)
+	case "openssl-id":
+		return fc.scopedIdentifier("openssl", "OpenSSL algorithm identifier", v)
 	}
 	if len(v.names) == 0 {
 		switch v.kind {
@@ -287,17 +290,17 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 	return nil, fmt.Sprintf("is not a known %s", parseLabel(parse))
 }
 
-// cngIdentifier reads a Windows CNG algorithm identifier: a BCRYPT_ macro,
-// which C code writes as a bare identifier, or the string it stands for. A bare
-// identifier resolves only through the CNG vocabulary, so a variable called md5
-// still names nothing.
-func (fc *fileCtx) cngIdentifier(v argVal) (*entRes, string) {
+// scopedIdentifier reads a bare ecosystem constant (a CNG BCRYPT_ macro or a
+// PHP OPENSSL_KEYTYPE_ constant) or a string literal naming it. A bare
+// identifier resolves only through that ecosystem's scoped vocabulary, so a
+// variable called md5 still names nothing.
+func (fc *fileCtx) scopedIdentifier(ecosystem, label string, v argVal) (*entRes, string) {
 	kb := fc.e.ix.kb
 	name, isString := v.text, v.kind == observe.ArgLiteral
 	if len(v.names) > 0 && (isString || v.prov != "") {
 		name, isString = v.names[0], true
 	}
-	if e, ok := kb.ResolveScoped("cng", name); ok {
+	if e, ok := kb.ResolveScoped(ecosystem, name); ok {
 		return &entRes{ent: e}, ""
 	}
 	if isString {
@@ -305,7 +308,7 @@ func (fc *fileCtx) cngIdentifier(v argVal) (*entRes, string) {
 			return &entRes{ent: e}, ""
 		}
 	}
-	return nil, "is not a known CNG algorithm identifier"
+	return nil, "is not a known " + label
 }
 
 // roleOfType is the role an entity plays when the call that names it is used

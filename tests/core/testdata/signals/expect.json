@@ -962,6 +962,56 @@
           "pattern": "c-aes-key"
         }
       ]
+    },
+    {
+      "file": "php/tls.php",
+      "hits": [
+        {
+          "line": 2,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "php-curl-verify-off"
+        },
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "php-curl-setopt-array-verifypeer-off"
+        },
+        {
+          "line": 4,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "php-curl-setopt-array-verifyhost-off"
+        }
+      ]
+    },
+    {
+      "file": "ruby/tls.rb",
+      "hits": [
+        {
+          "line": 2,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "ruby-verify-mode-none"
+        },
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "ruby-verify-option-false"
+        },
+        {
+          "line": 5,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "ruby-verify-false"
+        }
+      ]
+    },
+    {
+      "file": "kotlin/Tls.kt",
+      "hits": [
+        {
+          "line": 3,
+          "signal": "signal-tls-verification-disabled",
+          "pattern": "kotlin-lambda-verifier"
+        }
+      ]
     }
   ]
 }

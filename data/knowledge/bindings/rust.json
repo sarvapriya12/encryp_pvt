@@ -1233,6 +1233,1218 @@
         }
       ],
       "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-openssl-cipher-des-ecb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::des_ecb",
+      "role": "encrypt",
+      "entity": "DES",
+      "states": {
+        "mode": "ECB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::des_ecb(); }",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::des_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-des-cbc",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::des_cbc",
+      "role": "encrypt",
+      "entity": "DES",
+      "states": {
+        "mode": "CBC"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::des_cbc(); }",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::des_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-des-ede3",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::des_ede3",
+      "role": "encrypt",
+      "entity": "3DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::des_ede3(); }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::des_ede3(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-des-ede3-cbc",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::des_ede3_cbc",
+      "role": "encrypt",
+      "entity": "3DES",
+      "states": {
+        "mode": "CBC"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::des_ede3_cbc(); }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::des_ede3_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-des-ede3-ecb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::des_ede3_ecb",
+      "role": "encrypt",
+      "entity": "3DES",
+      "states": {
+        "mode": "ECB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::des_ede3_ecb(); }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::des_ede3_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-des-ede3-cfb64",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::des_ede3_cfb64",
+      "role": "encrypt",
+      "entity": "3DES",
+      "states": {
+        "mode": "CFB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::des_ede3_cfb64(); }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::des_ede3_cfb64(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-des-ede3-ofb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::des_ede3_ofb",
+      "role": "encrypt",
+      "entity": "3DES",
+      "states": {
+        "mode": "OFB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::des_ede3_ofb(); }",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::des_ede3_ofb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-rc4",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::rc4",
+      "role": "encrypt",
+      "entity": "RC4",
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::rc4(); }",
+            "expect": "RC4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::rc4(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-bf-cbc",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::bf_cbc",
+      "role": "encrypt",
+      "entity": "Blowfish",
+      "states": {
+        "mode": "CBC"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::bf_cbc(); }",
+            "expect": "Blowfish"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::bf_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-bf-ecb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::bf_ecb",
+      "role": "encrypt",
+      "entity": "Blowfish",
+      "states": {
+        "mode": "ECB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::bf_ecb(); }",
+            "expect": "Blowfish"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::bf_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-bf-cfb64",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::bf_cfb64",
+      "role": "encrypt",
+      "entity": "Blowfish",
+      "states": {
+        "mode": "CFB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::bf_cfb64(); }",
+            "expect": "Blowfish"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::bf_cfb64(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-bf-ofb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::bf_ofb",
+      "role": "encrypt",
+      "entity": "Blowfish",
+      "states": {
+        "mode": "OFB"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::bf_ofb(); }",
+            "expect": "Blowfish"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::bf_ofb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-ecb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_ecb",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_ecb(); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-192-ecb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_192_ecb",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_192_ecb(); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_192_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-ecb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_ecb",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_ecb(); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_ecb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-cbc",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_cbc",
+      "role": "encrypt",
+      "entity": "AES-CBC",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_cbc(); }",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-192-cbc",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_192_cbc",
+      "role": "encrypt",
+      "entity": "AES-CBC",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_192_cbc(); }",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_192_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-cbc",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_cbc",
+      "role": "encrypt",
+      "entity": "AES-CBC",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_cbc(); }",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_cbc(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-ctr",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_ctr",
+      "role": "encrypt",
+      "entity": "AES-CTR",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_ctr(); }",
+            "expect": "AES-CTR"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_ctr(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-192-ctr",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_192_ctr",
+      "role": "encrypt",
+      "entity": "AES-CTR",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_192_ctr(); }",
+            "expect": "AES-CTR"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_192_ctr(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-ctr",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_ctr",
+      "role": "encrypt",
+      "entity": "AES-CTR",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_ctr(); }",
+            "expect": "AES-CTR"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_ctr(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-cfb128",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_cfb128",
+      "role": "encrypt",
+      "entity": "AES-CFB",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_cfb128(); }",
+            "expect": "AES-CFB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_cfb128(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-192-cfb128",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_192_cfb128",
+      "role": "encrypt",
+      "entity": "AES-CFB",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_192_cfb128(); }",
+            "expect": "AES-CFB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_192_cfb128(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-cfb128",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_cfb128",
+      "role": "encrypt",
+      "entity": "AES-CFB",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_cfb128(); }",
+            "expect": "AES-CFB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_cfb128(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-ofb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_ofb",
+      "role": "encrypt",
+      "entity": "AES-OFB",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_ofb(); }",
+            "expect": "AES-OFB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_ofb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-192-ofb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_192_ofb",
+      "role": "encrypt",
+      "entity": "AES-OFB",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_192_ofb(); }",
+            "expect": "AES-OFB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_192_ofb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-ofb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_ofb",
+      "role": "encrypt",
+      "entity": "AES-OFB",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_ofb(); }",
+            "expect": "AES-OFB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_ofb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-gcm",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_gcm(); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_gcm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-192-gcm",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_192_gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_192_gcm(); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_192_gcm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-gcm",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_gcm(); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_gcm(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-ocb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_ocb",
+      "role": "encrypt",
+      "entity": "AES-OCB",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_ocb(); }",
+            "expect": "AES-OCB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_ocb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-ocb",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_ocb",
+      "role": "encrypt",
+      "entity": "AES-OCB",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_ocb(); }",
+            "expect": "AES-OCB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_ocb(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-128-xts",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_128_xts",
+      "role": "encrypt",
+      "entity": "AES-XTS",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_128_xts(); }",
+            "expect": "AES-XTS"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_128_xts(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-aes-256-xts",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::aes_256_xts",
+      "role": "encrypt",
+      "entity": "AES-XTS",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::aes_256_xts(); }",
+            "expect": "AES-XTS"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::aes_256_xts(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-chacha20",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::chacha20",
+      "role": "encrypt",
+      "entity": "ChaCha20",
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::chacha20(); }",
+            "expect": "ChaCha20"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::chacha20(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-openssl-cipher-chacha20-poly1305",
+      "language": "rust",
+      "library": "openssl",
+      "symbol": "openssl::symm::Cipher::chacha20_poly1305",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "use openssl::symm::Cipher;\nfn f() { Cipher::chacha20_poly1305(); }",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { my::Cipher::chacha20_poly1305(); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl crate: openssl::symm::Cipher",
+          "url": "https://docs.rs/openssl/latest/openssl/symm/struct.Cipher.html",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-15"
     }
   ]
 }
