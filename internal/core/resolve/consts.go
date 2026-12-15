@@ -205,8 +205,9 @@ func (f *fileCtx) imported() *importIndex {
 	}
 	x := &importIndex{byLocal: map[string][]importRef{}, bySym: map[string]int{}, mods: map[string]bool{}}
 	seen := map[[2]string]bool{}
+	facts := langpkg.ImportFacts(f.lang)
 	for i, imp := range f.imports {
-		if f.lang == "rust" && imp.Value == "mod" {
+		if facts.DeclValue != "" && imp.Value == facts.DeclValue {
 			x.mods[imp.Symbol] = true
 			continue
 		}
@@ -214,7 +215,7 @@ func (f *fileCtx) imported() *importIndex {
 		if sym == "" {
 			continue
 		}
-		if f.lang == "python" && strings.HasPrefix(sym, ".") {
+		if facts.RelativeDots && strings.HasPrefix(sym, ".") {
 			sym = resolvePyImport(f.file, sym)
 			if sym == "" {
 				continue
@@ -224,7 +225,7 @@ func (f *fileCtx) imported() *importIndex {
 			x.bySym[sym] = i
 		}
 		ref := importRef{pos: i, sym: sym, symbol: imp.Symbol}
-		if strings.HasSuffix(imp.Symbol, ".*") || (f.lang == "rust" && strings.HasSuffix(imp.Symbol, "::*")) {
+		if strings.HasSuffix(imp.Symbol, ".*") || (facts.PathSep != "" && strings.HasSuffix(imp.Symbol, facts.PathSep+"*")) {
 			x.stars = append(x.stars, ref)
 			continue
 		}
@@ -242,6 +243,7 @@ func (f *fileCtx) imported() *importIndex {
 // imports appear.
 func (f *fileCtx) importQuals(text, head, rest string, add func(string)) {
 	x := f.imported()
+	sep := langpkg.ImportFacts(f.lang).PathSep
 	type qual struct {
 		pos int
 		q   string
@@ -258,11 +260,11 @@ func (f *fileCtx) importQuals(text, head, rest string, add func(string)) {
 		if strings.HasSuffix(ref.symbol, ".*") {
 			found = append(found, qual{ref.pos, ref.sym + "." + text})
 		} else {
-			found = append(found, qual{ref.pos, ref.sym + "::" + text})
+			found = append(found, qual{ref.pos, ref.sym + sep + text})
 		}
 	}
 	for k := 1; k < len(text); k++ {
-		if text[k] == '.' || (f.lang == "rust" && strings.HasPrefix(text[k:], "::")) {
+		if text[k] == '.' || (sep != "" && strings.HasPrefix(text[k:], sep)) {
 			if pos, ok := x.bySym[text[:k]]; ok {
 				found = append(found, qual{pos, text})
 			}
@@ -279,8 +281,8 @@ func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports b
 	head, rest := text, ""
 	if i := strings.IndexByte(text, '.'); i > 0 {
 		head, rest = text[:i], text[i:]
-	} else if f.lang == "rust" {
-		if i := strings.Index(text, "::"); i > 0 {
+	} else if sep := langpkg.ImportFacts(f.lang).PathSep; sep != "" {
+		if i := strings.Index(text, sep); i > 0 {
 			head, rest = text[:i], text[i:]
 		}
 	}
@@ -294,7 +296,7 @@ func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports b
 		quals = append(quals, q)
 	}
 	f.importQuals(text, head, rest, add)
-	if followReexports && f.lang == "python" {
+	if followReexports && langpkg.ResolveFacts(f.lang).Reexports {
 		quals = r.expandPyReexports(quals)
 	}
 	dir := path.Dir(f.file)
@@ -351,15 +353,12 @@ func (f *fileCtx) matchingConsts(text string, includeSameFile, followReexports b
 	return matches
 }
 
-func constLookupLangs(lang string) []string {
-	switch lang {
-	case "c", "cpp":
-		return []string{"c", "cpp"}
-	case "javascript", "typescript":
-		return []string{"javascript", "typescript"}
-	default:
-		return []string{lang}
+// constLookupLangs are the languages whose constants a file of lang can see.
+func constLookupLangs(id string) []string {
+	if g := langpkg.ResolveFacts(id).ConstGroup; len(g) > 0 {
+		return g
 	}
+	return []string{id}
 }
 
 func resolveRelPath(fromFile, rel string) (string, bool) {
@@ -378,8 +377,9 @@ func resolveRelPath(fromFile, rel string) (string, bool) {
 }
 
 func (f *fileCtx) linkedConstFiles(text, head, rest string, quals []string) map[string]map[string]bool {
-	// C, C++, Ruby and PHP link whole files, whatever name is looked up.
-	whole := f.lang == "c" || f.lang == "cpp" || f.lang == "ruby" || f.lang == "php"
+	// Some languages (C, C++, Ruby, PHP) link whole files, whatever name is looked up.
+	rf := langpkg.ResolveFacts(f.lang)
+	whole := rf.WholeFile
 	if whole {
 		if rest != "" {
 			return nil
@@ -401,9 +401,9 @@ func (f *fileCtx) linkedConstFiles(text, head, rest string, quals []string) map[
 		}
 		links[file][name] = true
 	}
-	switch f.lang {
-	case "javascript", "typescript":
-		exts := []string{".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"}
+	switch rf.Link {
+	case langpkg.LinkRelativeModule:
+		exts := rf.ModuleExts
 		for _, q := range quals {
 			i := strings.LastIndexByte(q, '.')
 			if i <= 0 {
@@ -423,7 +423,7 @@ func (f *fileCtx) linkedConstFiles(text, head, rest string, quals []string) map[
 				addFile(base+"/index"+ext, name)
 			}
 		}
-	case "c", "cpp":
+	case langpkg.LinkQuotedInclude:
 		for _, imp := range f.imports {
 			if !strings.Contains(imp.Raw, "\"") {
 				continue
@@ -432,7 +432,7 @@ func (f *fileCtx) linkedConstFiles(text, head, rest string, quals []string) map[
 				addFile(inc, "")
 			}
 		}
-	case "ruby":
+	case langpkg.LinkRequireRelative:
 		for _, imp := range f.imports {
 			if !strings.HasPrefix(imp.Raw, "require_relative") && !strings.HasPrefix(imp.Symbol, "./") && !strings.HasPrefix(imp.Symbol, "../") {
 				continue
@@ -444,7 +444,7 @@ func (f *fileCtx) linkedConstFiles(text, head, rest string, quals []string) map[
 				addFile(target, "")
 			}
 		}
-	case "php":
+	case langpkg.LinkRequire:
 		for _, imp := range f.imports {
 			if !strings.HasPrefix(imp.Raw, "require") && !strings.HasPrefix(imp.Raw, "include") {
 				continue
@@ -453,7 +453,7 @@ func (f *fileCtx) linkedConstFiles(text, head, rest string, quals []string) map[
 				addFile(target, "")
 			}
 		}
-	case "rust":
+	case langpkg.LinkModDecl:
 		addRustMod := func(modPath, name string) {
 			modPath = strings.TrimPrefix(modPath, "self::")
 			if base, ok := resolveRelPath(f.file, strings.ReplaceAll(modPath, "::", "/")); ok {
@@ -482,8 +482,9 @@ func (f *fileCtx) constMatches(c Const, text, rest, dir string, quals []string, 
 			return names == nil || names[c.Name]
 		}
 	}
+	rf := langpkg.ResolveFacts(f.lang)
 	for _, q := range quals {
-		if f.lang == "go" {
+		if rf.QualByDir {
 			if i := strings.LastIndexByte(q, '.'); i > 0 && q[i+1:] == c.Name && c.dir != "" && (q[:i] == c.dir || strings.HasSuffix(q[:i], "/"+c.dir)) {
 				return true
 			}
@@ -496,12 +497,12 @@ func (f *fileCtx) constMatches(c Const, text, rest, dir string, quals []string, 
 	}
 	// without an import the name is looked up in the same package (same
 	// directory) or by explicit type qualifier (C#).
-	switch f.lang {
-	case "go":
+	switch rf.Scope {
+	case langpkg.ScopeSameDirBare:
 		return c.dir == dir && rest == "" && c.Class == "" && c.Name == text
-	case "java":
+	case langpkg.ScopeSameDirType:
 		return c.dir == dir && rest != "" && join(c.Class, c.Name) == text
-	case "csharp":
+	case langpkg.ScopeTypeQualified:
 		return rest != "" && c.Class != "" && join(c.Class, c.Name) == text
 	}
 	return false

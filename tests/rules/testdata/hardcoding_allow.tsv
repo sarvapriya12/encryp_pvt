@@ -44,13 +44,8 @@ internal/core/readers/shell/reader.go	crypto-name	59	seed
 internal/core/readers/shell/reader.go	magic-limit	1	seed
 internal/core/resolve/configfiles.go	crypto-name	2	seed
 internal/core/resolve/configread.go	lang-branch	3	seed
-internal/core/resolve/consts.go	lang-branch	25	seed
 internal/core/resolve/expand.go	magic-limit	2	seed
-internal/core/resolve/flow.go	lang-branch	14	seed
 internal/core/resolve/flow.go	magic-limit	3	seed
-internal/core/resolve/repo.go	lang-branch	24	seed
-internal/core/resolve/summary.go	lang-branch	2	seed
-internal/core/resolve/wrappers.go	lang-branch	3	seed
 internal/core/scan/entity.go	crypto-name	6	seed
 internal/core/scan/match.go	crypto-name	7	seed
 internal/core/scan/match.go	lang-branch	5	seed

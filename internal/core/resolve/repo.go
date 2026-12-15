@@ -3,11 +3,13 @@ package resolve
 import (
 	"fmt"
 	"path"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
 	"sync/atomic"
 
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
 
@@ -136,7 +138,7 @@ func NewRepo(sums []*FileSummary, opts RepoOptions) *Repo {
 			c.q = qualifiedName(s.Lang, s.File, c.Class, c.Name)
 			r.consts[nameKey(s.Lang, lastSegment(c.Name))] = append(r.consts[nameKey(s.Lang, lastSegment(c.Name))], c)
 		}
-		if s.Lang == "python" && len(s.Imports) > 0 {
+		if langpkg.ResolveFacts(s.Lang).Reexports && len(s.Imports) > 0 {
 			mod := pythonModule(s.File)
 			if mod != "" {
 				r.pyImportsByName[lastSegment(mod)] = append(r.pyImportsByName[lastSegment(mod)], fileImports{
@@ -205,14 +207,14 @@ func pythonModule(file string) string {
 func qualifiedName(lang, file, class, name string) string {
 	dir := path.Dir(file)
 	var mod string
-	switch lang {
-	case "python":
+	switch langpkg.ResolveFacts(lang).ModulePath {
+	case langpkg.ModulePathFileDotted:
 		mod = pythonModule(file)
-	case "java":
+	case langpkg.ModulePathDirDotted:
 		if dir != "." {
 			mod = strings.ReplaceAll(dir, "/", ".")
 		}
-	case "csharp":
+	case langpkg.ModulePathTypeOnly:
 		return join(class, name)
 	default:
 		return ""
@@ -245,9 +247,10 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 		return nil
 	}
 	var out []*Def
-	switch lang {
-	case "python", "java":
-		if lang == "python" && strings.HasPrefix(sym, ".") {
+	rf := langpkg.ResolveFacts(lang)
+	switch rf.Def {
+	case langpkg.DefQualified:
+		if langpkg.ImportFacts(lang).RelativeDots && strings.HasPrefix(sym, ".") {
 			n := 0
 			for n < len(sym) && sym[n] == '.' {
 				n++
@@ -278,10 +281,10 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 		if i := strings.IndexByte(sym, '.'); i > 0 && !strings.Contains(sym[i+1:], ".") {
 			recv, name = sym[:i], sym[i+1:]
 		}
-		self := (lang == "python" && (recv == "self" || recv == "cls")) || (lang == "java" && recv == "this")
+		self := slices.Contains(rf.SelfReceivers, recv)
 		for _, d := range r.defsByName[nameKey(lang, lastSegment(sym))] {
 			switch {
-			case bare && lang == "python":
+			case bare && rf.Bare == langpkg.BareFunctionInFile:
 				if d.File == file && !d.Method && d.Name == sym {
 					out = append(out, d)
 				}
@@ -301,7 +304,7 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 				}
 			}
 		}
-	case "go":
+	case langpkg.DefPackageDir:
 		if i := strings.LastIndexByte(sym, '.'); i < 0 {
 			dir := path.Dir(file)
 			if dir == "." {
@@ -347,10 +350,10 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 				}
 			}
 		}
-	case "javascript", "typescript":
+	case langpkg.DefRelativeModule:
 		if !strings.Contains(sym, ".") {
 			for _, d := range r.defsByFile[file] {
-				if (d.Lang == "javascript" || d.Lang == "typescript") && d.Name == sym {
+				if slices.Contains(rf.ConstGroup, d.Lang) && d.Name == sym {
 					out = append(out, d)
 				}
 			}
@@ -362,7 +365,7 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 			break
 		}
 		base := path.Join(path.Dir(file), mod)
-		exts := []string{".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"}
+		exts := rf.ModuleExts
 		cands := make([]string, 0, 1+2*len(exts))
 		cands = append(cands, base)
 		for _, ext := range exts {
@@ -378,12 +381,12 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 			}
 			seenFile[p] = true
 			for _, d := range r.defsByFile[p] {
-				if (d.Lang == "javascript" || d.Lang == "typescript") && d.Name == name {
+				if slices.Contains(rf.ConstGroup, d.Lang) && d.Name == name {
 					out = append(out, d)
 				}
 			}
 		}
-	case "c", "cpp":
+	case langpkg.DefFileOrUnique:
 		if strings.ContainsAny(sym, ".:") {
 			break
 		}
@@ -404,9 +407,9 @@ func (r *Repo) match(lang, file, sym, class string) []*Def {
 		if len(ext) == 1 {
 			out = ext
 		}
-	case "csharp", "rust", "ruby", "php":
-		if lang == "ruby" {
-			sym = strings.TrimPrefix(sym, "self.")
+	case langpkg.DefSameFile:
+		if rf.SelfPrefix != "" {
+			sym = strings.TrimPrefix(sym, rf.SelfPrefix)
 		}
 		if strings.ContainsAny(sym, ".:") {
 			break
