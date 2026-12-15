@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"path"
 	"path/filepath"
 	"runtime"
@@ -257,6 +258,10 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 		}
 		content, tooLarge, err := utils.ReadCapped(filepath.Join(abs, filepath.FromSlash(f.RelPath)), maxSize)
 		if err != nil {
+			var pe *os.PathError
+			if errors.As(err, &pe) {
+				err = pe.Err
+			}
 			l.skip, l.warning = SkipReadError, fmt.Sprintf("%s: cannot read: %v", f.RelPath, err)
 			return l
 		}

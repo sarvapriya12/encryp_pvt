@@ -102,7 +102,7 @@ Flags:
   --stats               print the run statistics on standard error (json format)
   --workers N           files read at once (default: CPU count, at most 8); the
                         output does not depend on it
-  --max-size BYTES      optional size cap (default: no cap; -1 also disables it)
+  --max-size BYTES      size cap in bytes (default: 1 MiB; -1 disables it)
   --no-git              do not use 'git ls-files'; use the built-in .gitignore matcher
   --no-ignore           ignore no ignore files at all (still skips .git)
   --follow-symlinks     follow symlinks that stay inside the path
@@ -235,7 +235,13 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	if !*noConfig {
 		path, explicit := *cfgPath, *cfgPath != ""
 		if !explicit {
-			path, _ = config.Find(root)
+			if p, ok := config.Find(root); ok {
+				if outsideLink(root, p) {
+					fmt.Fprintf(env.Stderr, "warning: ignoring %s: symlink resolves outside the scan root\n", filepath.Base(p))
+				} else {
+					path = p
+				}
+			}
 		}
 		if path != "" {
 			cfg, err := config.Load(path, kb)
@@ -257,14 +263,22 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 		opts.Suppress.Inline = true
 		sp, explicit := *suppPath, *suppPath != ""
 		if !explicit {
-			if st, err := os.Stat(filepath.Join(root, suppress.IgnoreFileName)); err == nil && !st.IsDir() {
-				sp = filepath.Join(root, suppress.IgnoreFileName)
+			p := filepath.Join(root, suppress.IgnoreFileName)
+			if st, err := os.Stat(p); err == nil && !st.IsDir() {
+				if outsideLink(root, p) {
+					fmt.Fprintf(env.Stderr, "warning: ignoring %s: symlink resolves outside the scan root\n", suppress.IgnoreFileName)
+				} else {
+					sp = p
+				}
 			}
 		}
 		if sp != "" {
-			data, err := os.ReadFile(sp)
+			data, tooLarge, err := utils.ReadCapped(sp, 1<<20)
 			if err != nil {
 				return usageErrorf("cannot read the suppressions file: %v", err)
+			}
+			if tooLarge {
+				return usageErrorf("the suppressions file is larger than %d bytes", 1<<20)
 			}
 			rules, err := suppress.ParseIgnoreFile(filepath.Base(sp), data)
 			if err != nil {
@@ -287,13 +301,6 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	if *noGit {
 		opts.Walk.Git = walk.GitOff
 	}
-	res, err := scan.Run(ctx, root, kb, scan.DefaultReaders(), opts)
-	if err != nil {
-		if errors.Is(err, fs.ErrNotExist) || errors.Is(err, walk.ErrNotDirectory) {
-			return usageErrorf("%s", describePathError(root, err))
-		}
-		return err
-	}
 	// The flag wins over .encryp.yml, which wins over the default.
 	profile := *policy
 	if profile == "" && opts.Config != nil {
@@ -304,6 +311,13 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	}
 	if _, ok := kb.Profile(profile); !ok {
 		return usageErrorf("unknown policy %q (known: %s)", profile, strings.Join(kb.Profiles(), ", "))
+	}
+	res, err := scan.Run(ctx, root, kb, scan.DefaultReaders(), opts)
+	if err != nil {
+		if errors.Is(err, fs.ErrNotExist) || errors.Is(err, walk.ErrNotDirectory) {
+			return usageErrorf("%s", describePathError(root, err))
+		}
+		return err
 	}
 	res.Stats.Policy = profile
 	advise.Apply(kb, res.Document.Findings, advise.Options{Profile: profile, AsOf: day, IncludeUnverified: *includeUnverified})
@@ -317,7 +331,7 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	var out io.Writer = env.Stdout
 	var file *os.File
 	if *output != "" {
-		file, err = os.Create(*output)
+		file, err = createRegular(*output)
 		if err != nil {
 			return fmt.Errorf("cannot write the report: %w", err)
 		}
@@ -356,7 +370,7 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 		}
 	}
 	if *writeBaseline != "" {
-		bf, err := os.Create(*writeBaseline)
+		bf, err := createRegular(*writeBaseline)
 		if err != nil {
 			return fmt.Errorf("cannot write the baseline: %w", err)
 		}
@@ -659,4 +673,28 @@ func suppressedTotal(st scan.Stats) int {
 		n += c
 	}
 	return n
+}
+
+func outsideLink(root, path string) bool {
+	info, err := os.Lstat(path)
+	if err != nil || info.Mode()&fs.ModeSymlink == 0 {
+		return false
+	}
+	realRoot, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		return true
+	}
+	target, err := filepath.EvalSymlinks(path)
+	if err != nil {
+		return true
+	}
+	_, err = utils.RelSlash(realRoot, target)
+	return err != nil
+}
+
+func createRegular(path string) (*os.File, error) {
+	if info, err := os.Lstat(path); err == nil && info.Mode()&fs.ModeSymlink != 0 {
+		return nil, fmt.Errorf("refusing to write through symlink %s", path)
+	}
+	return os.Create(path)
 }

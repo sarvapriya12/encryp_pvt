@@ -113,7 +113,7 @@
             }
           ],
           "message": {
-            "text": "unresolved cryptography used for hash. evidence: called. argument 0 of crypto.createHash: nested call pick() does not resolve."
+            "text": "unresolved cryptography used for hash. evidence: called. argument 0 of crypto.createHash: nested call does not resolve."
           },
           "properties": {
             "encryp-inv:kind": "",

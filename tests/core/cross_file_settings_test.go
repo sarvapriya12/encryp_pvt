@@ -121,7 +121,7 @@ func TestCrossFileEnvSettingsAndSSHSignals(t *testing.T) {
 		{19, "tls-setting-runtime-controlled", []string{"SAME_FILE_SSL is set from environment variable SAME_FILE_SSL, written default 'true' (app.py:13)"}, "app.py", "SAME_FILE_SSL"},
 		{20, "tls-setting-runtime-controlled", []string{"config.CHROMA_HTTP_SSL is set from environment variable CHROMA_HTTP_SSL, written default 'false' (config.py:4)"}, "config.py", "config.CHROMA_HTTP_SSL"},
 		{21, "tls-setting-runtime-controlled", []string{"REEXPORT_SSL is set from environment variable REEXPORT_SSL, written default 'false' (env.py:2)"}, "env.py", "REEXPORT_SSL"},
-		{22, "ssh-setting-runtime-controlled", []string{"SSH_KNOWN_HOSTS is set from environment variable SSH_KNOWN_HOSTS, written default '/etc/ssh/known_hosts' (config.py:7)"}, "config.py", "SSH_KNOWN_HOSTS"},
+		{22, "ssh-setting-runtime-controlled", []string{"SSH_KNOWN_HOSTS is set from environment variable SSH_KNOWN_HOSTS, a default is written (config.py:7)"}, "config.py", "SSH_KNOWN_HOSTS"},
 	}
 	for _, tc := range wantEnriched {
 		f, ok := byLine[tc.line]

@@ -2597,6 +2597,48 @@
         }
       ],
       "review_by": "2027-06-01"
+    },
+    {
+      "id": "csharp-hashalgorithm-create",
+      "language": "csharp",
+      "library": "System.Security.Cryptography",
+      "symbol": "HashAlgorithm.Create",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { HashAlgorithm.Create(\"SHA256\"); } }",
+            "expect": "SHA-256"
+          },
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { HashAlgorithm.Create(\"MD5\"); } }",
+            "expect": "MD5"
+          },
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { HashAlgorithm.Create(\"SHA1\"); } }",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "using System.Security.Cryptography;\nclass C { void F() { MyHashAlgorithm.Create(\"MD5\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: HashAlgorithm.Create method",
+          "url": "https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm.create",
+          "accessed": "2026-12-15",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
     }
   ]
 }

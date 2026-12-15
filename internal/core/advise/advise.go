@@ -225,10 +225,8 @@ func severity(f *finding.Finding) (string, string) {
 	if !open && f.Status != finding.StatusResolved {
 		return Info, ""
 	}
-	if f.TriageReason == "security-purpose-function" && (f.Role == "rng" || f.Role == "hash") {
-		if has("weak") || has("deprecated") {
-			return Low, "security-name-hint-needs-flow-review"
-		}
+	if f.TriageReason == "security-purpose-function" && (f.Role == "rng" || f.Role == "hash") &&
+		!has("weak") && !has("deprecated") && !disallowed {
 		return Info, ""
 	}
 	switch {

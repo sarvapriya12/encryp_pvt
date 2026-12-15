@@ -282,7 +282,7 @@ func entryColon(s string) int {
 func (p *yparser) splitEntry(l yline) (key, rest string, err error) {
 	c := entryColon(l.content)
 	if c < 0 {
-		return "", "", p.errf(l.no, "expected \"key: value\", got %q", clip(l.content))
+		return "", "", p.errf(l.no, "expected \"key: value\"")
 	}
 	rawKey := strings.TrimSpace(l.content[:c])
 	if rawKey == "" {
@@ -290,7 +290,7 @@ func (p *yparser) splitEntry(l yline) (key, rest string, err error) {
 	}
 	switch rawKey[0] {
 	case '&', '*', '!', '?', '[', '{', '|', '>', '%', '@', '`':
-		return "", "", p.errf(l.no, "unsupported YAML key %q (anchors, aliases, tags and complex keys are not supported)", clip(rawKey))
+		return "", "", p.errf(l.no, "unsupported YAML key (anchors, aliases, tags and complex keys are not supported)")
 	}
 	if rawKey == "<<" {
 		return "", "", p.errf(l.no, "merge keys (<<) are not supported")
@@ -316,7 +316,7 @@ func (p *yparser) unquote(line int, s string) (string, error) {
 	switch s[0] {
 	case '"':
 		if len(s) < 2 || s[len(s)-1] != '"' {
-			return "", p.errf(line, "unterminated or trailing text after a quoted string: %s", clip(s))
+			return "", p.errf(line, "unterminated or trailing text after a quoted string")
 		}
 		var b strings.Builder
 		in := s[1 : len(s)-1]
@@ -327,7 +327,7 @@ func (p *yparser) unquote(line int, s string) (string, error) {
 			}
 			i++
 			if i >= len(in) {
-				return "", p.errf(line, "dangling backslash in %s", clip(s))
+				return "", p.errf(line, "dangling backslash in quoted string")
 			}
 			switch in[i] {
 			case 'n':
@@ -337,13 +337,13 @@ func (p *yparser) unquote(line int, s string) (string, error) {
 			case '"', '\\', '/':
 				b.WriteByte(in[i])
 			default:
-				return "", p.errf(line, "unsupported escape \\%c in %s", in[i], clip(s))
+				return "", p.errf(line, "unsupported escape \\%c in quoted string", in[i])
 			}
 		}
 		return b.String(), nil
 	case '\'':
 		if len(s) < 2 || s[len(s)-1] != '\'' {
-			return "", p.errf(line, "unterminated or trailing text after a quoted string: %s", clip(s))
+			return "", p.errf(line, "unterminated or trailing text after a quoted string")
 		}
 		return strings.ReplaceAll(s[1:len(s)-1], "''", "'"), nil
 	}
@@ -356,7 +356,7 @@ func (p *yparser) value(line int, s string) (*node, error) {
 	case '|', '>':
 		return nil, p.errf(line, "block scalars (| and >) are not supported")
 	case '&', '*', '!':
-		return nil, p.errf(line, "anchors, aliases and tags are not supported: %s", clip(s))
+		return nil, p.errf(line, "anchors, aliases and tags are not supported")
 	case '{':
 		return nil, p.errf(line, "flow mappings ({...}) are not supported; use an indented block")
 	case '[':
@@ -365,7 +365,7 @@ func (p *yparser) value(line int, s string) (*node, error) {
 		return nil, p.errf(line, "reserved YAML indicator %q at the start of a value", s[:1])
 	}
 	if s[0] != '"' && s[0] != '\'' && entryColon(s) >= 0 {
-		return nil, p.errf(line, "a nested mapping must start on its own indented line (found %q)", clip(s))
+		return nil, p.errf(line, "a nested mapping must start on its own indented line")
 	}
 	text, err := p.unquote(line, s)
 	if err != nil {
@@ -376,7 +376,7 @@ func (p *yparser) value(line int, s string) (*node, error) {
 
 func (p *yparser) flowSeq(line int, s string) (*node, error) {
 	if s[len(s)-1] != ']' {
-		return nil, p.errf(line, "a flow sequence must close on the same line: %s", clip(s))
+		return nil, p.errf(line, "a flow sequence must close on the same line")
 	}
 	inner := s[1 : len(s)-1]
 	n := &node{kind: nSeq, line: line}
@@ -395,7 +395,7 @@ func (p *yparser) flowSeq(line int, s string) (*node, error) {
 		case c == '"' || c == '\'':
 			q = c
 		case c == '[' || c == '{':
-			return nil, p.errf(line, "nested flow collections are not supported: %s", clip(s))
+			return nil, p.errf(line, "nested flow collections are not supported")
 		case c == ',':
 			parts = append(parts, inner[start:i])
 			start = i + 1
@@ -411,7 +411,7 @@ func (p *yparser) flowSeq(line int, s string) (*node, error) {
 			if len(parts) == 1 {
 				break // []
 			}
-			return nil, p.errf(line, "empty item in the flow sequence %s", clip(s))
+			return nil, p.errf(line, "empty item in the flow sequence")
 		}
 		v, err := p.value(line, part)
 		if err != nil {

@@ -114,7 +114,7 @@ func TestSignalsEvidenceRedactsSecrets(t *testing.T) {
 			t.Errorf("detail leaks %q: %s", leak, d)
 		}
 	}
-	if !strings.Contains(d, "api.corp.net/v1") {
+	if !strings.Contains(d, "http://api.corp.net)") {
 		t.Errorf("detail lost the host: %s", d)
 	}
 	call = observe.Observation{Kind: observe.KindCall, Lang: "go", File: "x/f", Line: 4, Symbol: "net/http.Get",

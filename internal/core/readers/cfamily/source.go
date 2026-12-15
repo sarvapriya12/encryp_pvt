@@ -677,7 +677,7 @@ func (s *Source) Calls(ctx context.Context, skip map[int]bool) error {
 		if ts[i].Kind != 'i' || s.definitions[i] || skip[i] {
 			continue
 		}
-		if i > 0 && (ts[i-1].Text == "." || ts[i-1].Text == ":") {
+		if i > 0 && (ts[i-1].Text == "." || (i >= 2 && ts[i-2].Text == ":" && ts[i-1].Text == ":")) {
 			continue
 		}
 		if ts[i].Text == "if" || ts[i].Text == "for" || ts[i].Text == "while" || ts[i].Text == "switch" || ts[i].Text == "catch" || ts[i].Text == "sizeof" || ts[i].Text == "new" {

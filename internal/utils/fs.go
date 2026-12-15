@@ -45,7 +45,7 @@ func ReadCapped(path string, max int64) (content []byte, tooLarge bool, err erro
 		return nil, false, err
 	}
 	if !info.Mode().IsRegular() {
-		return nil, false, fmt.Errorf("%s is not a regular file", path)
+		return nil, false, fmt.Errorf("not a regular file")
 	}
 	if max >= 0 && info.Size() > max {
 		return nil, true, nil

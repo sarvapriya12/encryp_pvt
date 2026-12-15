@@ -97,7 +97,7 @@ func ParseIgnoreFile(name string, data []byte) ([]Rule, error) {
 		fields := strings.Fields(head)
 		switch {
 		case len(fields) != 2:
-			return nil, &Error{File: name, Line: i + 1, Msg: fmt.Sprintf("expected \"<path pattern> <rule> -- <reason>\", got %q", line)}
+			return nil, &Error{File: name, Line: i + 1, Msg: "expected \"<path pattern> <rule> -- <reason>\""}
 		case !hasReason || strings.TrimSpace(reason) == "":
 			return nil, &Error{File: name, Line: i + 1, Msg: "a suppression needs a reason after \"--\""}
 		}

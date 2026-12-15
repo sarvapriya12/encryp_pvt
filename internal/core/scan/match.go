@@ -127,16 +127,22 @@ func literalNameList(value string) ([]string, bool) {
 
 // fileCtx is the working state of matching one file.
 type fileCtx struct {
-	e          *Engine
-	obs        []observe.Observation
-	lang       string
-	imports    []observe.Observation
-	wild       []string
-	callsByRaw map[string][]int
-	memo       []*outcome
-	state      []uint8 // 0 new, 1 running, 2 done
-	consumed   []bool
-	typeFacts  map[string][]typeFact
+	e           *Engine
+	obs         []observe.Observation
+	lang        string
+	imports     []observe.Observation
+	wild        []string
+	callsByRaw  map[string][]int
+	configCalls map[configCallKey]bool
+	memo        []*outcome
+	state       []uint8 // 0 new, 1 running, 2 done
+	consumed    []bool
+	typeFacts   map[string][]typeFact
+}
+
+type configCallKey struct {
+	file, symbol string
+	line         int
 }
 
 type typeFact struct {
@@ -244,11 +250,12 @@ func (fc *fileCtx) leads() []finding.Lead {
 func (e *Engine) matchFile(obs []observe.Observation) *fileCtx {
 	fc := &fileCtx{
 		e: e, obs: obs, lang: obs[0].Lang,
-		callsByRaw: map[string][]int{},
-		memo:       make([]*outcome, len(obs)),
-		state:      make([]uint8, len(obs)),
-		consumed:   make([]bool, len(obs)),
-		typeFacts:  map[string][]typeFact{},
+		callsByRaw:  map[string][]int{},
+		configCalls: map[configCallKey]bool{},
+		memo:        make([]*outcome, len(obs)),
+		state:       make([]uint8, len(obs)),
+		consumed:    make([]bool, len(obs)),
+		typeFacts:   map[string][]typeFact{},
 	}
 	for i, o := range obs {
 		switch o.Kind {
@@ -260,6 +267,9 @@ func (e *Engine) matchFile(obs []observe.Observation) *fileCtx {
 		case observe.KindCall:
 			if o.Raw != "" {
 				fc.callsByRaw[o.Raw] = append(fc.callsByRaw[o.Raw], i)
+			}
+			if o.Lang == "config" {
+				fc.configCalls[configCallKey{o.File, o.Symbol, o.Line}] = true
 			}
 		}
 	}
@@ -427,10 +437,8 @@ func exampleConfig(file string) bool {
 func (fc *fileCtx) compute(i int) *outcome {
 	o := fc.obs[i]
 	if o.Lang == "config" && o.Kind == observe.KindConfigKey {
-		for _, other := range fc.obs {
-			if other.Kind == observe.KindCall && other.File == o.File && other.Line == o.Line && other.Symbol == o.Symbol {
-				return &outcome{} // the call carries the decomposed list once
-			}
+		if fc.configCalls[configCallKey{o.File, o.Symbol, o.Line}] {
+			return &outcome{} // the call carries the decomposed list once
 		}
 	}
 	switch {
@@ -595,7 +603,7 @@ func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *
 		outs = append(outs, out)
 	}
 	if len(unread) > 0 {
-		outs = append(outs, unknownOutcome(b, o, "list entries not recognised: "+strings.Join(unread, ", ")))
+		outs = append(outs, unknownOutcome(b, o, fmt.Sprintf("%d list entries not recognised", len(unread))))
 	}
 	if len(outs) == 0 {
 		if enabled == 0 && len(args) > ref.Arg {
@@ -837,7 +845,7 @@ func (fc *fileCtx) applyParam(i int, c *comp, pr knowledge.ParamRule, v argVal) 
 	switch pr.As {
 	case "key-bits", "key-bytes":
 		if !v.hasNum || v.num <= 0 {
-			note("%s is not a literal or a resolved constant: %s", pr.As, v.text)
+			note("%s is not a literal or a resolved constant", pr.As)
 			return
 		}
 		bits := int(v.num)

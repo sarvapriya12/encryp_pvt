@@ -43,7 +43,7 @@ func TestEscapedExecutableFilesAndExistingReaders(t *testing.T) {
 		"Dockerfile.fips":  "read:",
 		"regular.js":       "read:",
 		"regular.svelte":   "partial:embedded-script-only",
-		"large.js":         "read:",
+		"large.js":         "skipped:too-large",
 		"digests.lua":      "partial:lexical-calls-only",
 		"session-flow.ftl": "partial:embedded-script-only",
 		"late.ftl":         "partial:embedded-script-only",
@@ -52,7 +52,7 @@ func TestEscapedExecutableFilesAndExistingReaders(t *testing.T) {
 			t.Errorf("%s coverage = %q, want %q", file, got, want)
 		}
 	}
-	want := map[string]int{"session.ftl": 3, "load.js.tpl": 2, "Dockerfile.fips": 2, "regular.js": 1, "regular.svelte": 1, "large.js": 2, "digests.lua": 3, "session-flow.ftl": 9, "late.ftl": 2}
+	want := map[string]int{"session.ftl": 3, "load.js.tpl": 2, "Dockerfile.fips": 2, "regular.js": 1, "regular.svelte": 1, "digests.lua": 3, "session-flow.ftl": 9, "late.ftl": 2}
 	for _, f := range res.Document.Findings {
 		if line, ok := want[f.File]; ok && f.Line == line {
 			delete(want, f.File)

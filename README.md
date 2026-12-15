@@ -43,7 +43,7 @@ Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [secu
 ## How much to trust it
 
 - A finding says what the code contains. It is not proof of a vulnerability.
-- JSON findings carry a bounded, source-located `trace` and `trace_status`; `--show-trace` displays these in text. An `anchor-only` trace means the scanner recognized the call but has no supporting value path. Coverage records every visited file; `partial` means a reader returned invalid observations.
+- JSON findings carry a bounded, source-located `trace` and `trace_status`; `--show-trace` displays these in text. An `anchor-only` trace means the scanner recognized the call but has no supporting value path. Coverage records every visited file; `partial` means the file was only partially analyzed (a reader returned invalid observations, only embedded `<script>` or template blocks were read, HCL expressions were not fully resolved, or a token/lexical-only fallback reader was used).
 - **A clean report does not mean there is no weak cryptography.** It misses invented ciphers, much indirect use, and libraries it has no rules for.
 - Many facts about library APIs are marked unverified against their documentation.
 - Measured numbers, and how far to trust them, are in [result.md](result.md).

@@ -322,7 +322,7 @@ func TestScanengTransformation(t *testing.T) {
 		t.Errorf("parts: %+v", f)
 	}
 	f = one("AES/XYZ/NoPadding") // unknown mode: algorithm is still known, and the finding says so
-	if f.Status != "resolved" || f.Algorithm != "AES" || f.Mode != "" || f.Confidence != "medium" || !strings.Contains(f.Detail, "XYZ") {
+	if f.Status != "resolved" || f.Algorithm != "AES" || f.Mode != "" || f.Confidence != "medium" || !strings.Contains(f.Detail, "mode is not recognised") {
 		t.Errorf("unknown mode: %+v", f)
 	}
 	f = one("AES") // bare name: default applies

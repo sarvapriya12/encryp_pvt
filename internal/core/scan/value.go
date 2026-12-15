@@ -262,7 +262,7 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 			fc.consumeAll(v.nested)
 			return &entRes{ent: primaryComp(out.comps).ent}, ""
 		}
-		return nil, fmt.Sprintf("nested call %s does not resolve", v.text)
+		return nil, "nested call does not resolve"
 	}
 	if parse == "cng-id" {
 		return fc.cngIdentifier(v)
@@ -270,11 +270,11 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 	if len(v.names) == 0 {
 		switch v.kind {
 		case observe.ArgLiteral:
-			return nil, fmt.Sprintf("%s is not a name", v.text)
+			return nil, "is not a name"
 		case observe.ArgUnknown:
-			return nil, fmt.Sprintf("%s could not be read", v.text)
+			return nil, "could not be read"
 		}
-		return nil, fmt.Sprintf("%s is not a literal or a resolved constant", v.text)
+		return nil, "is not a literal or a resolved constant"
 	}
 	if parse == "transformation" {
 		return fc.transformation(v)
@@ -284,7 +284,7 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 			return &entRes{ent: e, keyBits: fc.e.ix.kb.NameKeyBits(n)}, ""
 		}
 	}
-	return nil, fmt.Sprintf("%q is not a known %s", v.names[0], parseLabel(parse))
+	return nil, fmt.Sprintf("is not a known %s", parseLabel(parse))
 }
 
 // cngIdentifier reads a Windows CNG algorithm identifier: a BCRYPT_ macro,
@@ -305,7 +305,7 @@ func (fc *fileCtx) cngIdentifier(v argVal) (*entRes, string) {
 			return &entRes{ent: e}, ""
 		}
 	}
-	return nil, fmt.Sprintf("%q is not a known CNG algorithm identifier", name)
+	return nil, "is not a known CNG algorithm identifier"
 }
 
 // roleOfType is the role an entity plays when the call that names it is used
@@ -380,7 +380,7 @@ func (fc *fileCtx) transformation(v argVal) (*entRes, string) {
 		if m, ok := kb.Resolve(strings.TrimSpace(parts[1])); ok && ix.isMode(m) {
 			r.mode = &m
 		} else {
-			r.notes = append(r.notes, fmt.Sprintf("mode %q is not recognised", strings.TrimSpace(parts[1])))
+			r.notes = append(r.notes, "mode is not recognised")
 			r.derived = true
 		}
 		if len(parts) == 3 {
@@ -388,7 +388,7 @@ func (fc *fileCtx) transformation(v argVal) (*entRes, string) {
 		}
 		return r, ""
 	}
-	return nil, fmt.Sprintf("%q is not a known transformation", v.names[0])
+	return nil, "is not a known transformation"
 }
 
 // jcaPadding reads the third part of a transformation. NoPadding states none;

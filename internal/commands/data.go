@@ -54,14 +54,13 @@ const (
 // maxImportFile bounds a file read for import and verify.
 const maxImportFile = datasync.MaxBundleBytes
 
-// ApplyGlobalFlags removes the global --offline flag from args (wherever it
-// stands before a "--") and, when it was given, returns an Env whose Getenv
-// reports ENCRYP_OFFLINE=1. Commands and the update notice read that one
-// variable, so --offline and ENCRYP_OFFLINE mean the same thing. The caller's
-// Env is not modified.
+// ApplyGlobalFlags removes the global --offline and --no-color flags from args
+// (wherever they stand before a "--") and, when given, returns an Env whose
+// Getenv reports ENCRYP_OFFLINE=1 / NO_COLOR=1. The caller's Env is not modified.
 func ApplyGlobalFlags(env *Env, args []string) (*Env, []string) {
 	var rest []string
 	offline := false
+	noColor := false
 	for i, a := range args {
 		if a == "--" {
 			rest = append(rest, args[i:]...)
@@ -73,16 +72,24 @@ func ApplyGlobalFlags(env *Env, args []string) (*Env, []string) {
 			continue
 		case "--offline=false", "-offline=false":
 			continue
+		case "--no-color", "-no-color", "--no-color=true":
+			noColor = true
+			continue
+		case "--no-color=false", "-no-color=false":
+			continue
 		}
 		rest = append(rest, a)
 	}
-	if !offline {
+	if !offline && !noColor {
 		return env, rest
 	}
 	e := *env
 	inner := env.Getenv
 	e.Getenv = func(k string) string {
-		if k == datasync.EnvOffline {
+		if offline && k == datasync.EnvOffline {
+			return "1"
+		}
+		if noColor && k == "NO_COLOR" {
 			return "1"
 		}
 		if inner == nil {

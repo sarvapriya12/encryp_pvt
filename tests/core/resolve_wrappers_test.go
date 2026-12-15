@@ -24,7 +24,7 @@ func TestResolveWrapperOneHopPython(t *testing.T) {
 	}
 	// a non-literal argument stays unknown and says how far the scanner got
 	u := resolveOne(t, res, "app/main.py", 19)
-	resolveWant(t, u, "unknown", "", "algo is not a literal")
+	resolveWant(t, u, "unknown", "", "is not a literal or a resolved constant")
 	// the definition's own finding is replaced by the call sites' findings
 	if fs := resolveAt(res, "util/crypto_utils.py", 6); len(fs) != 0 {
 		t.Errorf("the wrapper definition still reports a finding: %+v", fs)
@@ -133,7 +133,7 @@ public class Caller {
 	})
 	res := resolveScan(t, dir, scan.Options{})
 	resolveWant(t, resolveOne(t, res, "src/fx/Caller.java", 5), "resolved", "MD5", "through wrapper Hashing.digest")
-	resolveWant(t, resolveOne(t, res, "src/fx/Caller.java", 9), "unknown", "", "a is not a literal or a resolved constant")
+	resolveWant(t, resolveOne(t, res, "src/fx/Caller.java", 9), "unknown", "", "is not a literal or a resolved constant")
 	if fs := resolveAt(res, "src/fx/Hashing.java", 7); len(fs) != 0 {
 		t.Errorf("the wrapper definition still reports a finding: %+v", fs)
 	}

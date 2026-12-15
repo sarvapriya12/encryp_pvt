@@ -7,10 +7,14 @@ description, not legal advice.
 
 ## In short
 
-- `encryp-inv` does not phone home. It has no telemetry, no usage statistics, no
-  install counting, no account and no identifier. Scanning a repository never
-  uses the network.
-- The only thing it ever sends is a **review that you choose to send** with
+- `encryp-inv` has no telemetry, no usage statistics, no install counting, no
+  account and no identifier. Scanning a repository never sends repository
+  content or scan results over the network.
+- In interactive terminal (TTY) sessions for commands such as `scan` (at most
+  once a day), `encryp-inv` checks for signed knowledge-data updates in the
+  background unless disabled with `--offline`, `ENCRYP_OFFLINE=1`, or local
+  data settings.
+- The only data you can send is a **review that you choose to send** with
   `encryp-inv feedback`, after it has shown you the exact request and you have
   confirmed (or passed `--yes`).
 - A review is a rating (`good`, `okay` or `bad`) and an optional comment of up to
@@ -18,8 +22,12 @@ description, not legal advice.
 
 ## What is sent, and when
 
-Only when you run `encryp-inv feedback`. The command shows you this before it
-sends anything:
+- When you run `encryp-inv data update` (or when an interactive TTY session
+  performs the once-daily background update check, unless `--offline` or
+  `ENCRYP_OFFLINE=1` is set), the tool fetches the signed knowledge-data
+  manifest/bundle with no user or repository data.
+- When you run `encryp-inv feedback`, the command shows you this before it
+  sends anything:
 
 ```
 POST https://<feedback address>/v1/feedback

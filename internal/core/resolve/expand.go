@@ -56,32 +56,42 @@ func (r *Repo) expandWrappers() {
 			}
 			for _, e := range edges[d] {
 				c, target := e.call, e.target
+				var composed []SinkCall
+				hasFlow := false
 				for _, inner := range snapshot[target] {
 					if inner.Hops >= maxWrapperHops {
 						d.Exhausted = true
 						continue
 					}
-					sc, ok := composeSink(d, c, target, inner)
-					if !ok {
+					sc := composeSink(d, c, target, inner)
+					if len(sc.Flows) > 0 {
+						hasFlow = true
+					}
+					composed = append(composed, sc)
+				}
+				if !hasFlow {
+					continue
+				}
+				// Never mark a call folded unless every sink it stands for is kept.
+				var toAdd []SinkCall
+				for _, sc := range composed {
+					sig := sinkSignature(sc)
+					if seen[sig] {
 						continue
 					}
-					if seen[sinkSignature(sc)] {
-						if d.ComposedCalls == nil {
-							d.ComposedCalls = map[[2]int]bool{}
-						}
-						d.ComposedCalls[[2]int{c.Line, c.Col}] = true
-						continue
-					}
-					if len(d.Sinks) >= 64 {
-						d.Exhausted = true
-						break
-					}
-					seen[sinkSignature(sc)] = true
-					if d.ComposedCalls == nil {
-						d.ComposedCalls = map[[2]int]bool{}
-					}
-					d.ComposedCalls[[2]int{c.Line, c.Col}] = true
-					d.Sinks = append(d.Sinks, sc)
+					seen[sig] = true
+					toAdd = append(toAdd, sc)
+				}
+				if len(d.Sinks)+len(toAdd) > 64 {
+					d.Exhausted = true
+					break
+				}
+				if d.ComposedCalls == nil {
+					d.ComposedCalls = map[[2]int]bool{}
+				}
+				d.ComposedCalls[[2]int{c.Line, c.Col}] = true
+				if len(toAdd) > 0 {
+					d.Sinks = append(d.Sinks, toAdd...)
 					changed = true
 				}
 			}
@@ -125,7 +135,7 @@ func sinkSignature(sc SinkCall) string {
 	return fmt.Sprintf("%s:%d:%d:%s:%v:%v", o.File, o.Line, o.Col, o.Symbol, o.Args, sc.Flows)
 }
 
-func composeSink(outer *Def, call observe.Observation, innerDef *Def, inner SinkCall) (SinkCall, bool) {
+func composeSink(outer *Def, call observe.Observation, innerDef *Def, inner SinkCall) SinkCall {
 	sc := SinkCall{Obs: inner.Obs, Hops: inner.Hops + 1}
 	sc.Trace = trace.Append([]trace.Step{{File: call.File, Line: call.Line, Kind: "wrapper-call", Symbol: call.Symbol}}, inner.Trace...)
 	sc.Obs.Args = append([]observe.Arg(nil), inner.Obs.Args...)
@@ -151,5 +161,5 @@ func composeSink(outer *Def, call observe.Observation, innerDef *Def, inner Sink
 			sc.Obs.Args[flow.ArgIdx] = observe.Arg{Kind: observe.ArgUnknown, Value: "unresolved wrapper argument"}
 		}
 	}
-	return sc, len(sc.Flows) > 0
+	return sc
 }

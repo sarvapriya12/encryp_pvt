@@ -138,6 +138,23 @@
       "id": "ECB",
       "type": "mode",
       "aliases": ["ECB-mode"],
+      "names": {
+        "python": [
+          "Crypto.Cipher.AES.MODE_ECB",
+          "Cryptodome.Cipher.AES.MODE_ECB",
+          "Crypto.Cipher.DES.MODE_ECB",
+          "Cryptodome.Cipher.DES.MODE_ECB",
+          "Crypto.Cipher.DES3.MODE_ECB",
+          "Cryptodome.Cipher.DES3.MODE_ECB",
+          "Crypto.Cipher.Blowfish.MODE_ECB",
+          "Cryptodome.Cipher.Blowfish.MODE_ECB",
+          "Crypto.Cipher.CAST.MODE_ECB",
+          "Cryptodome.Cipher.CAST.MODE_ECB",
+          "Crypto.Cipher.ARC2.MODE_ECB",
+          "Cryptodome.Cipher.ARC2.MODE_ECB",
+          "cryptography.hazmat.primitives.ciphers.modes.ECB"
+        ]
+      },
       "quantum": "not-applicable",
       "status": ["pattern-leaking"],
       "notes": "Electronic Codebook: equal plaintext blocks give equal ciphertext blocks; no integrity.",

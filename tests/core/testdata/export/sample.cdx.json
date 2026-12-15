@@ -297,7 +297,7 @@
         },
         {
           "name": "encryp-inv:detail",
-          "value": "argument 0 of crypto.createHash: nested call pick() does not resolve"
+          "value": "argument 0 of crypto.createHash: nested call does not resolve"
         }
       ],
       "type": "cryptographic-asset"

@@ -47,7 +47,10 @@ import (
 
 	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/resolve"
+	"encrypinv/internal/utils"
 )
+
+const maxConfigBytes = 1 << 20
 
 // FileName is the name of the config file looked up at the scan root.
 const FileName = ".encryp.yml"
@@ -213,7 +216,7 @@ func asInt(c *collector, n *node, what string) (int, bool) {
 	}
 	v, err := strconv.Atoi(s)
 	if err != nil || n.quoted {
-		c.add(n.line, "%s must be an integer, got %q", what, s)
+		c.add(n.line, "%s must be an integer", what)
 		return 0, false
 	}
 	return v, true
@@ -483,12 +486,15 @@ func (cfg *Config) DeclaredWrappers() []resolve.DeclaredWrapper {
 	return out
 }
 
-// Load reads path and parses it. Pass the knowledge base to also validate the
-// values (it may be nil to check the syntax only).
+// Load reads path (capped at 1 MiB) and parses it. Pass the knowledge base to
+// also validate the values (it may be nil to check the syntax only).
 func Load(path string, kb *knowledge.KB) (*Config, error) {
-	data, err := os.ReadFile(path)
+	data, tooLarge, err := utils.ReadCapped(path, maxConfigBytes)
 	if err != nil {
 		return nil, err
+	}
+	if tooLarge {
+		return nil, fmt.Errorf("%s is larger than %d bytes", filepath.Base(path), maxConfigBytes)
 	}
 	cfg, err := Parse(filepath.Base(path), data)
 	if err != nil {

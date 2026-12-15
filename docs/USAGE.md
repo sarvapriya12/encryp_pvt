@@ -29,8 +29,8 @@ files wrapped in a template suffix are `partial: template-syntax-only`.
 HCL files are `partial: hcl-structure-limited`: simple resource headers and
 assignments are observed, but nested expressions and dynamic values are not
 fully interpreted.
-The default scan has no file size cap; `--max-size BYTES` sets an optional cap.
-Large files are still read into memory by the readers, so their memory cost is
+The default scan caps file size at 1 MiB; `--max-size BYTES` sets a custom cap
+and `--max-size -1` disables it. Large files read with a higher or disabled cap
 not bounded by a streaming parser.
 
 ### Reading a finding

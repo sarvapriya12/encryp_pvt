@@ -184,7 +184,7 @@ func TestWalkHugeFileIsOnlySniffed(t *testing.T) {
 	}
 	f.Close()
 	start := time.Now()
-	res := walkMust(t, root, walk.Options{Git: walk.GitOff})
+	res := walkMust(t, root, walk.Options{Git: walk.GitOff, MaxFileSize: -1})
 	if res.Files[0].SkipReason != "" || res.Files[0].Size != 3<<30 {
 		t.Fatalf("%+v", res.Files[0])
 	}

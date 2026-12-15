@@ -210,11 +210,41 @@ func envArgIdent(a *observe.Arg) string {
 }
 
 func formatEnvDetail(m EnvMatch) string {
-	s := fmt.Sprintf("; %s is set from environment variable %s, written default '%s'", m.Name, m.Var, m.Default)
+	s := fmt.Sprintf("; %s is set from environment variable %s, a default is written", m.Name, m.Var)
+	if isSafeDefaultLiteral(m.Default) {
+		s = fmt.Sprintf("; %s is set from environment variable %s, written default '%s'", m.Name, m.Var, m.Default)
+	}
 	if m.Helper != "" {
 		s += ", passed through " + m.Helper
 	}
 	return s + fmt.Sprintf(" (%s:%d)", m.File, m.Line)
+}
+
+func isSafeDefaultLiteral(v string) bool {
+	if v == "" {
+		return true
+	}
+	switch strings.ToLower(v) {
+	case "true", "false", "yes", "no", "on", "off", "none", "null", "nil":
+		return true
+	}
+	if len(v) > 10 {
+		return false
+	}
+	dot := false
+	for i, c := range v {
+		if i == 0 && (c == '-' || c == '+') && len(v) > 1 {
+			continue
+		}
+		if c == '.' && !dot && len(v) > 1 {
+			dot = true
+			continue
+		}
+		if c < '0' || c > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 func contextOf(tag string) string {
@@ -269,16 +299,12 @@ func (r *rule) finding(p *pattern, o observe.Observation, ev, cx string) finding
 	return f
 }
 
-// urlCreds and urlQuery find the credentials and the query of a URL in a text.
-var (
-	urlCreds = regexp.MustCompile(`(?i)([a-z][a-z0-9+.\-]*://)[^/\s@]*@`)
-	urlQuery = regexp.MustCompile(`(://[^\s"')?]*)\?[^\s"')]*`)
-)
+// urlRe matches URLs so scheme and host are kept while credentials, path, query and fragment are dropped.
+var urlRe = regexp.MustCompile(`(?i)([a-z][a-z0-9+.\-]*://)(?:[^/\s@]*@)?([^\s"'()/?#]+)(?:[^\s"'()]*)?`)
 
-// clean removes URL credentials and queries from an evidence text and clips it.
+// clean strips URL credentials, path, query, and fragment from evidence text and clips it.
 func clean(s string) string {
-	s = urlCreds.ReplaceAllString(s, "${1}***@")
-	s = urlQuery.ReplaceAllString(s, "${1}?...")
+	s = urlRe.ReplaceAllString(s, "${1}${2}")
 	return observe.ClipRaw(clip(s, 160))
 }
 
