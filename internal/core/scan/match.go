@@ -11,7 +11,6 @@ import (
 	"encrypinv/internal/core/knowledge"
 	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/readers/config"
 	"encrypinv/internal/core/trace"
 )
 
@@ -418,7 +417,7 @@ func evidenceOf(o observe.Observation) string {
 		return "mentioned"
 	case o.Kind == observe.KindConfigKey && o.Lang == "manifest":
 		return "mentioned"
-	case o.Lang == "config" && strings.HasPrefix(o.Symbol, config.ListPrefix):
+	case o.Lang == "config" && strings.HasPrefix(o.Symbol, observe.ConfigListPrefix):
 		return "mentioned" // a list of names under a key, not a setting known to be applied
 	case o.Lang == "config" && o.Kind == observe.KindConfigKey && exampleConfig(o.File):
 		return "mentioned"

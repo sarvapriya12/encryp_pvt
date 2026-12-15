@@ -16,7 +16,6 @@ import (
 	"encrypinv/internal/core/knowledge"
 	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/readers/lexical"
 	"encrypinv/internal/core/resolve"
 	"encrypinv/internal/core/signals"
 	"encrypinv/internal/core/suppress"
@@ -411,7 +410,7 @@ func (p *pipeline) coverageStatus(f walk.File, r fileResult) (status, reason str
 		return "partial", SkipTokenReader
 	}
 	if readers, ok := p.rd.(observe.Readers); ok {
-		if _, lexicalOnly := readers[readerLang(f)].(lexical.Reader); lexicalOnly {
+		if _, isLexical := readers[readerLang(f)].(lexicalOnly); isLexical {
 			return "partial", SkipLexicalOnly
 		}
 	}

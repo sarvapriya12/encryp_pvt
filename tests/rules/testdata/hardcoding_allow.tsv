@@ -31,6 +31,7 @@ internal/core/readers/python/parse_expr.go	magic-limit	2	seed
 internal/core/readers/python/parse_stmt.go	magic-limit	3	seed
 internal/core/readers/python/scope.go	magic-limit	1	seed
 internal/core/readers/python/walk.go	crypto-name	2	seed
+internal/core/readers/registry/registry.go	lang-branch	19	the table of readers by language id: this is the one place that names them
 internal/core/readers/ruby/reader.go	magic-limit	1	seed
 internal/core/readers/shell/reader.go	crypto-name	21	seed
 internal/core/readers/shell/reader.go	magic-limit	1	seed
@@ -44,7 +45,7 @@ internal/core/scan/match.go	lang-branch	5	seed
 internal/core/scan/match.go	magic-limit	3	seed
 internal/core/scan/pem.go	crypto-name	2	seed
 internal/core/scan/pipeline.go	lang-branch	1	seed
-internal/core/scan/run.go	lang-branch	20	seed
+internal/core/scan/run.go	lang-branch	1	seed
 internal/core/scan/triage.go	crypto-name	7	seed
 internal/core/scan/value.go	crypto-name	6	seed
 internal/core/score/resolver.go	crypto-name	1	seed

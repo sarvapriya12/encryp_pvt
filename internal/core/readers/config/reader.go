@@ -204,10 +204,6 @@ func hclIdentifier(s string) bool {
 	return true
 }
 
-// ListPrefix marks the observation of one item of a list of algorithm names
-// whose key says what the list is.
-const ListPrefix = "list."
-
 func listItem(f observe.File, kind, item string, line int, raw string) []observe.Observation {
 	item = trimValue(item)
 	// templates, mappings and prose are not names
@@ -219,7 +215,7 @@ func listItem(f observe.File, kind, item string, line int, raw string) []observe
 		col = 1
 	}
 	o := f.New(observe.KindCall, line, col)
-	o.Symbol = ListPrefix + kind
+	o.Symbol = observe.ConfigListPrefix + kind
 	o.Raw = observe.ClipRaw(raw)
 	o.MaxConfidence = "low" // a list a template or a tool may or may not use
 	o.Args = []observe.Arg{{Kind: observe.ArgLiteral, LitType: observe.LitString, Value: item}}

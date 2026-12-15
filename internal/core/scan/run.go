@@ -12,25 +12,7 @@ import (
 	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readerdata"
-	"encrypinv/internal/core/readers/batch"
-	"encrypinv/internal/core/readers/c"
-	"encrypinv/internal/core/readers/component"
-	"encrypinv/internal/core/readers/config"
-	"encrypinv/internal/core/readers/cpp"
-	"encrypinv/internal/core/readers/csharp"
-	"encrypinv/internal/core/readers/golang"
-	"encrypinv/internal/core/readers/java"
-	"encrypinv/internal/core/readers/js"
-	"encrypinv/internal/core/readers/jvmlike"
-	"encrypinv/internal/core/readers/lexical"
-	"encrypinv/internal/core/readers/manifest"
-	"encrypinv/internal/core/readers/pem"
-	"encrypinv/internal/core/readers/php"
-	"encrypinv/internal/core/readers/python"
-	"encrypinv/internal/core/readers/ruby"
-	"encrypinv/internal/core/readers/rust"
-	"encrypinv/internal/core/readers/shell"
-	"encrypinv/internal/core/readers/ts"
+	"encrypinv/internal/core/readers/registry"
 	"encrypinv/internal/core/resolve"
 	"encrypinv/internal/core/walk"
 )
@@ -58,38 +40,12 @@ type configurable interface {
 	WithData(readerdata.Data) observe.Reader
 }
 
+// lexicalOnly is implemented by a reader that has no syntax tree of its
+// language (see readers/lexical).
+type lexicalOnly interface{ LexicalOnly() }
+
 // DefaultReaders returns the source, config, manifest and PEM readers.
-func DefaultReaders() observe.Readers {
-	r := observe.Readers{
-		golang.Lang:  golang.New(),
-		"python":     python.New(),
-		"java":       java.Reader{},
-		"kotlin":     jvmlike.New(),
-		"scala":      jvmlike.New(),
-		"groovy":     jvmlike.New(),
-		"c":          c.New(),
-		"cpp":        cpp.New(),
-		"javascript": js.New(),
-		"typescript": ts.New(),
-		"component":  component.New(),
-		"html":       component.New(),
-		"batch":      batch.New(),
-		"rust":       rust.New(),
-		"csharp":     csharp.New(),
-		"php":        php.New(),
-		"ruby":       ruby.New(),
-		"config":     config.New(),
-		shell.Lang:   shell.New(),
-		"manifest":   manifest.New(),
-		"pem":        pem.New(),
-	}
-	for _, lang := range walk.SourceLanguages() {
-		if r[lang] == nil {
-			r[lang] = lexical.New()
-		}
-	}
-	return r
-}
+func DefaultReaders() observe.Readers { return registry.Default() }
 
 // readerLang selects the syntax reader from the walker's file kind. Manifest
 // and config files have many syntax names (JSON, TOML, nginx, requirements),

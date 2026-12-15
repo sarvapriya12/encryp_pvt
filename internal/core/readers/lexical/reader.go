@@ -17,6 +17,10 @@ type Reader struct{}
 
 func New() observe.Reader { return Reader{} }
 
+// LexicalOnly marks the reader as one that sees calls and strings but has no
+// syntax tree of its language, so the scan can report the coverage as partial.
+func (Reader) LexicalOnly() {}
+
 func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
 	syn := lang.SyntaxFacts(f.Lang)
 	lineComments := syn.LineComments

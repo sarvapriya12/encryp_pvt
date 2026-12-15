@@ -236,6 +236,10 @@ type Observation struct {
 // MaxRaw is the longest Raw or expression text a reader should keep.
 const MaxRaw = 200
 
+// ConfigListPrefix marks the observation of one item of a list of algorithm
+// names in a config file; the key says what the list is.
+const ConfigListPrefix = "list."
+
 // ClipRaw collapses runs of whitespace to one space and cuts s to at most
 // MaxRaw bytes on a rune boundary, adding "..." when it cut. The result is
 // always valid UTF-8.
