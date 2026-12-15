@@ -5,6 +5,7 @@ import (
 	"sort"
 	"strings"
 
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/trace"
 )
@@ -140,7 +141,7 @@ func (s *flowSearch) variable(name string, field bool, at observe.Observation, d
 	defer delete(s.seen, key)
 
 	src := s.f.flows
-	lang := s.f.lang
+	rf := langpkg.ResolveFacts(s.f.lang)
 	local := s.f.assigns[assignKey(at.Function, at.Class, name)]
 	declared := false
 	for _, a := range local {
@@ -164,13 +165,13 @@ func (s *flowSearch) variable(name string, field bool, at observe.Observation, d
 			return false
 		}
 		return s.callers(defs[0], param, depth)
-	case !field && (declared || (lang != "java" && len(local) > 0)):
+	case !field && (declared || (!rf.ClassFieldFlow && len(local) > 0)):
 		for _, a := range local {
 			if before(a, at) {
 				from = append(from, a)
 			}
 		}
-	case lang == "java":
+	case rf.ClassFieldFlow:
 		// a field: its initialiser and every method of the class that sets it
 		for _, a := range src.byClass[at.Class+"\x00"+name] {
 			switch {
@@ -180,7 +181,7 @@ func (s *flowSearch) variable(name string, field bool, at observe.Observation, d
 				from = append(from, a)
 			}
 		}
-	case lang == "python" && !field && at.Function != "":
+	case rf.ModuleLevelFlow && !field && at.Function != "":
 		// a module-level variable, only when no function ever assigns the name
 		for _, a := range src.byName[name] {
 			if a.Function != "" {
@@ -241,8 +242,7 @@ func (s *flowSearch) callers(def observe.Observation, pi, depth int) bool {
 // in. With several possible values for one argument it returns one observation
 // per value and the group name that ties them together.
 func (f *fileCtx) flow(o observe.Observation) ([]observe.Observation, string) {
-	if f.lang != "java" && f.lang != "python" && f.lang != "go" && f.lang != "javascript" && f.lang != "typescript" &&
-		f.lang != "c" && f.lang != "cpp" && f.lang != "csharp" && f.lang != "rust" && f.lang != "php" && f.lang != "ruby" {
+	if !langpkg.ResolveFacts(f.lang).FlowSupported {
 		return []observe.Observation{o}, ""
 	}
 	set := func(base observe.Observation, i int, value, from, name string, route []trace.Step) observe.Observation {

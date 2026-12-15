@@ -1,14 +1,17 @@
 package lang
 
+// jsModuleExts are tried, in this order, when a relative module path names a file without an extension.
+var jsModuleExts = []string{".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"}
+
 var table = []Lang{
 	// Source languages
-	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}, Imports: Imports{Gated: true}},
-	{ID: "java", Kind: KindSource, Exts: []string{".java"}, Imports: Imports{Implicit: []string{"java.lang"}}},
-	{ID: "go", Kind: KindSource, Exts: []string{".go"}, Imports: Imports{MajorSuffix: true, Gated: true}},
-	{ID: "c", Kind: KindSource, Exts: []string{".c", ".h"}},
-	{ID: "cpp", Kind: KindSource, Exts: []string{".cc", ".cpp", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++", ".ipp", ".inl"}},
-	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}, Imports: Imports{ModulePrefix: "node:"}},
-	{ID: "typescript", Kind: KindSource, Exts: []string{".ts", ".mts", ".cts", ".tsx"}, Imports: Imports{ModulePrefix: "node:"}},
+	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}, Imports: Imports{Gated: true, RelativeDots: true}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathFileDotted, SelfReceivers: []string{"self", "cls"}, Bare: BareFunctionInFile, SelfParam: true, FlowSupported: true, ModuleLevelFlow: true, KeepUnreadableConsts: true, Reexports: true}},
+	{ID: "java", Kind: KindSource, Exts: []string{".java"}, Imports: Imports{Implicit: []string{"java.lang"}}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathDirDotted, SelfReceivers: []string{"this"}, Bare: BareClassMember, Overloads: true, FlowSupported: true, ClassFieldFlow: true, Scope: ScopeSameDirType}},
+	{ID: "go", Kind: KindSource, Exts: []string{".go"}, Imports: Imports{MajorSuffix: true, Gated: true}, Resolve: Resolve{Def: DefPackageDir, FlowSupported: true, QualByDir: true, Scope: ScopeSameDirBare}},
+	{ID: "c", Kind: KindSource, Exts: []string{".c", ".h"}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
+	{ID: "cpp", Kind: KindSource, Exts: []string{".cc", ".cpp", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++", ".ipp", ".inl"}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
+	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}, Imports: Imports{ModulePrefix: "node:"}, Resolve: Resolve{Def: DefRelativeModule, ModuleExts: jsModuleExts, FlowSupported: true, ConstGroup: []string{"javascript", "typescript"}, Link: LinkRelativeModule}},
+	{ID: "typescript", Kind: KindSource, Exts: []string{".ts", ".mts", ".cts", ".tsx"}, Imports: Imports{ModulePrefix: "node:"}, Resolve: Resolve{Def: DefRelativeModule, ModuleExts: jsModuleExts, FlowSupported: true, ConstGroup: []string{"javascript", "typescript"}, Link: LinkRelativeModule}},
 	{
 		ID:       "component",
 		Kind:     KindSource,
@@ -16,16 +19,16 @@ var table = []Lang{
 		ObsLang:  "typescript",
 		Coverage: "embedded-script-only",
 	},
-	{ID: "rust", Kind: KindSource, Exts: []string{".rs"}, Imports: Imports{DeclValue: "mod"}},
-	{ID: "csharp", Kind: KindSource, Exts: []string{".cs"}, Imports: Imports{UsingOpensNamespace: true}},
+	{ID: "rust", Kind: KindSource, Exts: []string{".rs"}, Imports: Imports{DeclValue: "mod", PathSep: "::"}, Resolve: Resolve{Def: DefSameFile, FlowSupported: true, Link: LinkModDecl}},
+	{ID: "csharp", Kind: KindSource, Exts: []string{".cs"}, Imports: Imports{UsingOpensNamespace: true}, Resolve: Resolve{Def: DefSameFile, ModulePath: ModulePathTypeOnly, FlowSupported: true, Scope: ScopeTypeQualified}},
 	{ID: "fsharp", Kind: KindSource, Exts: []string{".fs"}},
 	{ID: "vb", Kind: KindSource, Exts: []string{".vb"}},
 	{ID: "kotlin", Kind: KindSource, Exts: []string{".kt", ".kts"}, ObsLang: "java", Coverage: "token-reader"},
 	{ID: "scala", Kind: KindSource, Exts: []string{".scala"}, ObsLang: "java", Coverage: "token-reader"},
 	{ID: "swift", Kind: KindSource, Exts: []string{".swift"}},
 	{ID: "groovy", Kind: KindSource, Exts: []string{".groovy", ".gradle"}, ObsLang: "java", Coverage: "token-reader"},
-	{ID: "ruby", Kind: KindSource, Exts: []string{".rb"}, Coverage: "token-reader"},
-	{ID: "php", Kind: KindSource, Exts: []string{".php"}},
+	{ID: "ruby", Kind: KindSource, Exts: []string{".rb"}, Coverage: "token-reader", Resolve: Resolve{Def: DefSameFile, SelfPrefix: "self.", FlowSupported: true, Link: LinkRequireRelative, WholeFile: true}},
+	{ID: "php", Kind: KindSource, Exts: []string{".php"}, Resolve: Resolve{Def: DefSameFile, FlowSupported: true, Link: LinkRequire, WholeFile: true}},
 	{ID: "perl", Kind: KindSource, Exts: []string{".pl", ".pm"}},
 	{ID: "lua", Kind: KindSource, Exts: []string{".lua"}},
 	{ID: "dart", Kind: KindSource, Exts: []string{".dart"}},

@@ -23,6 +23,7 @@ type Lang struct {
 	ObsLang  string
 	Coverage string
 	Imports  Imports
+	Resolve  Resolve
 }
 
 // Imports are the facts about how a language writes imports.
@@ -44,7 +45,143 @@ type Imports struct {
 	// UsingOpensNamespace: an import directive makes the names below it
 	// usable unqualified (C# using).
 	UsingOpensNamespace bool
+	// RelativeDots: an import may start with dots and then names a module
+	// relative to the importing file (Python "from .m import x").
+	RelativeDots bool
+	// PathSep is a path separator besides "." and "/" (Rust "::"); it also
+	// spells the wildcard import ("a::*").
+	PathSep string
 }
+
+// LinkMode says how a file of the language names the other files whose
+// constants it can see.
+type LinkMode int
+
+const (
+	// LinkNone: only imports (and the scope rules) connect files.
+	LinkNone LinkMode = iota
+	// LinkRelativeModule: an import of a relative module path ("./m"); the
+	// file is found by trying the usual extensions and an index file.
+	LinkRelativeModule
+	// LinkQuotedInclude: an include written with quotes names a file.
+	LinkQuotedInclude
+	// LinkRequireRelative: a relative require names a file; ".rb" is implied.
+	LinkRequireRelative
+	// LinkRequire: a require or include statement names a file.
+	LinkRequire
+	// LinkModDecl: a module declaration and a qualified path name a file.
+	LinkModDecl
+)
+
+// ScopeMode says which constants are visible without an import.
+type ScopeMode int
+
+const (
+	// ScopeNone: none.
+	ScopeNone ScopeMode = iota
+	// ScopeSameDirBare: a bare name in the same directory (Go package).
+	ScopeSameDirBare
+	// ScopeSameDirType: a Type.NAME written in full, same directory (Java package).
+	ScopeSameDirType
+	// ScopeTypeQualified: a Type.NAME written in full, any directory (C#).
+	ScopeTypeQualified
+)
+
+// Resolve are the facts the cross-file resolver needs about a language.
+type Resolve struct {
+	// ConstGroup lists the languages whose constants are looked up together
+	// (a header is shared by C and C++); empty means the language alone.
+	ConstGroup []string
+	// Link is how a file names the files it takes constants from.
+	Link LinkMode
+	// WholeFile: a link brings every constant of the file, whatever name is
+	// looked up.
+	WholeFile bool
+	// Reexports: a name can be re-exported through another module and the
+	// chain is followed (Python).
+	Reexports bool
+	// QualByDir: a qualified constant name matches through the directory of
+	// the package that defines it (Go).
+	QualByDir bool
+	// Scope is what is visible without an import.
+	Scope ScopeMode
+	// ModulePath is how a definition's qualified name is built.
+	ModulePath ModulePathMode
+	// ModuleExts are the extensions tried when a relative module path names a
+	// file without one.
+	ModuleExts []string
+	// Def is how a call symbol is matched to definitions in the repository.
+	Def DefMode
+	// SelfReceivers are the receiver names that mean "the current object"
+	// (self, cls, this).
+	SelfReceivers []string
+	// Bare says how a call without a dot is matched under Def == DefQualified.
+	Bare BareMode
+	// SelfPrefix is written before a method of the current object that needs
+	// no receiver name ("self." in Ruby); it is dropped before matching.
+	SelfPrefix string
+	// Overloads: methods of one name are told apart by their argument count.
+	Overloads bool
+	// SelfParam: the current object is the first parameter of a method
+	// (Python self, cls).
+	SelfParam bool
+	// FlowSupported: variable values are followed to a call (the languages
+	// whose readers report assignments and scopes well enough).
+	FlowSupported bool
+	// ClassFieldFlow: a name not declared in the function is a field of the
+	// class and every method that sets it is a source of its value.
+	ClassFieldFlow bool
+	// ModuleLevelFlow: a name not assigned in a function is a module-level
+	// variable, followed when no function ever assigns it.
+	ModuleLevelFlow bool
+	// KeepUnreadableConsts: a constant whose value cannot be read is still
+	// recorded, because a second definition of the name makes the first
+	// uncertain.
+	KeepUnreadableConsts bool
+}
+
+// ModulePathMode says how the qualified name of a definition is built.
+type ModulePathMode int
+
+const (
+	// ModulePathNone: definitions have no qualified name.
+	ModulePathNone ModulePathMode = iota
+	// ModulePathFileDotted: the path of the file, dotted (Python).
+	ModulePathFileDotted
+	// ModulePathDirDotted: the directory of the file, dotted (Java package).
+	ModulePathDirDotted
+	// ModulePathTypeOnly: the type and the name only (C# namespaces are not tracked).
+	ModulePathTypeOnly
+)
+
+// DefMode is how a call symbol is matched to a definition.
+type DefMode int
+
+const (
+	// DefNone: no cross-file matching.
+	DefNone DefMode = iota
+	// DefQualified: by the qualified name, whole segments only.
+	DefQualified
+	// DefPackageDir: by package directory and module path (Go).
+	DefPackageDir
+	// DefRelativeModule: a relative module path names the file (JS, TS).
+	DefRelativeModule
+	// DefFileOrUnique: the file itself, else the one non-static definition (C, C++).
+	DefFileOrUnique
+	// DefSameFile: only the file itself.
+	DefSameFile
+)
+
+// BareMode says how a call written without a dot is matched.
+type BareMode int
+
+const (
+	// BareClassMember: a method of this class or an outer class, or a
+	// top-level function of the class's file (Java and the JVM languages).
+	BareClassMember BareMode = iota
+	// BareFunctionInFile: a function of the same file that is not a method (Python).
+	BareFunctionInFile
+)
 
 var byID, byExt, allIDs, srcIDs = build()
 
@@ -85,6 +222,9 @@ func Get(id string) Lang {
 
 // ImportFacts returns the import facts of id (the zero value if unknown). It does not allocate.
 func ImportFacts(id string) Imports { return byID[id].Imports }
+
+// ResolveFacts returns the resolver facts of id (the zero value if unknown). It does not allocate.
+func ResolveFacts(id string) Resolve { return byID[id].Resolve }
 
 // ByExt returns the language id for a lower-case extension (with leading dot).
 func ByExt(ext string) (id string, ok bool) {

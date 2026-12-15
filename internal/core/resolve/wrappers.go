@@ -2,8 +2,10 @@ package resolve
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/trace"
 )
@@ -38,7 +40,7 @@ func (f *fileCtx) wrapperCall(o observe.Observation) ([]observe.Observation, boo
 		}
 		cands = append(cands, d)
 	}
-	if f.lang == "java" {
+	if langpkg.ResolveFacts(f.lang).Overloads {
 		cands = overloadsByArity(cands, len(o.Args))
 	}
 	var wrappers []*Def
@@ -115,7 +117,7 @@ func callArg(o observe.Observation, d *Def, pi int) (observe.Arg, string, bool) 
 		}
 	}
 	shift := 0
-	if d.Lang == "python" && d.Method && len(d.Params) > 0 && (d.Params[0] == "self" || d.Params[0] == "cls") {
+	if df := langpkg.ResolveFacts(d.Lang); df.SelfParam && d.Method && len(d.Params) > 0 && slices.Contains(df.SelfReceivers, d.Params[0]) {
 		shift = 1
 		// Class.method(obj, ...) passes the receiver explicitly
 		if i := strings.LastIndexByte(o.Symbol, '.'); i > 0 && d.Class != "" && lastSegment(o.Symbol[:i]) == lastSegment(d.Class) {
@@ -214,7 +216,7 @@ func (r *Repo) selfCall(d *Def, lang, file, function, class string, line int) bo
 	if d.File != file || d.Function != function || d.Class != class {
 		return false
 	}
-	if lang != "java" {
+	if !langpkg.ResolveFacts(lang).Overloads {
 		return true
 	}
 	if d.Line > line {

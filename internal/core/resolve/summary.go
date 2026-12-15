@@ -3,6 +3,7 @@ package resolve
 import (
 	"strings"
 
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/trace"
 )
@@ -136,7 +137,7 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 			k := fkey{o.Function, o.Class}
 			calls[k] = append(calls[k], i)
 			cn := calledName{Symbol: o.Symbol, Class: o.Class, Function: o.Function}
-			if o.Lang == "java" {
+			if langpkg.ResolveFacts(o.Lang).Overloads {
 				cn.Line = o.Line
 			}
 			if !seen[cn] {
@@ -154,7 +155,7 @@ func Summarize(file, lang string, obs []observe.Observation, sinks Sinks) *FileS
 		case observe.KindConstant:
 			// Python keeps unreadable constants too: a second definition of a
 			// name means an environment setting of that name is not certain.
-			if o.Value != "" || o.Env != nil || lang == "python" {
+			if o.Value != "" || o.Env != nil || langpkg.ResolveFacts(lang).KeepUnreadableConsts {
 				name := o.Symbol // the Python reader already prefixes a class constant with its class
 				if o.Class != "" && strings.HasPrefix(name, o.Class+".") {
 					name = name[len(o.Class)+1:]
