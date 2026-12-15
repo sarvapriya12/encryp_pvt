@@ -1,0 +1,55 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "python-hashlib-new",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "pkg/m.py",
+      "line": 4,
+      "col": 5,
+      "function": "wrap",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "pkg/m.py",
+          "line": 4,
+          "kind": "call",
+          "symbol": "hashlib.new"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of hashlib.new: is not a literal or a resolved constant; wrap (pkg/m.py:3) is a wrapper (its parameter flows into hashlib.new) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-d6e10b48a0dfb1b19d479a5b7f1b0f57"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "pkg/__init__.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read"
+    },
+    {
+      "file": "pkg/a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "pkg/m.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

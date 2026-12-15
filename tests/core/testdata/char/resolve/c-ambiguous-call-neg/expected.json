@@ -1,0 +1,84 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "c-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "h1.c",
+      "line": 2,
+      "col": 29,
+      "function": "inner",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "h1.c",
+          "line": 2,
+          "kind": "call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of EVP_get_digestbyname: is not a literal or a resolved constant; inner (h1.c:2) is a wrapper (its parameter flows into EVP_get_digestbyname) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-0d4dd01b9dfddbc455f16385e3d5744b"
+    },
+    {
+      "id": "F0002",
+      "rule": "c-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "h2.c",
+      "line": 2,
+      "col": 29,
+      "function": "inner",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "h2.c",
+          "line": 2,
+          "kind": "call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of EVP_get_digestbyname: is not a literal or a resolved constant; inner (h2.c:2) is a wrapper (its parameter flows into EVP_get_digestbyname) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-da5d55df1433b38b8ddec4ddb06c0419"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    },
+    {
+      "file": "h1.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    },
+    {
+      "file": "h2.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

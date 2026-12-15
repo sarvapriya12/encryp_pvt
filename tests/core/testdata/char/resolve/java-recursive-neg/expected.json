@@ -1,0 +1,42 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-MessageDigest-getInstance",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "A.java",
+      "line": 9,
+      "col": 23,
+      "function": "h",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "A.java",
+          "line": 9,
+          "kind": "call",
+          "symbol": "java.security.MessageDigest.getInstance"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of java.security.MessageDigest.getInstance: is not a literal or a resolved constant; A.h (A.java:4) is a wrapper (its parameter flows into java.security.MessageDigest.getInstance) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-f88bde073c5287ea6174889714f39d7c"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 6
+    }
+  ]
+}

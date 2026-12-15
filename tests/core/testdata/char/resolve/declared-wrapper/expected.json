@@ -1,0 +1,20 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_files": [
+    {
+      "file": ".encryp.yml",
+      "language": "yaml",
+      "kind": "config",
+      "status": "read",
+      "observations": 6
+    },
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "csharp-hashalgorithm-create",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "C.cs",
+      "line": 3,
+      "col": 42,
+      "function": "Inner",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "C.cs",
+          "line": 3,
+          "kind": "call",
+          "symbol": "HashAlgorithm.Create"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of HashAlgorithm.Create: is not a literal or a resolved constant; Inner (C.cs:3) is a wrapper (its parameter flows into HashAlgorithm.Create) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-1c209efbc45df60785bd42a45ea05ac5"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "C.cs",
+      "language": "csharp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    },
+    {
+      "file": "a.cs",
+      "language": "csharp",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    }
+  ]
+}

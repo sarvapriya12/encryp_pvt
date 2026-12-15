@@ -1,0 +1,68 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "javascript-crypto-createhash",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.js",
+      "line": 2,
+      "col": 1,
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.js",
+          "line": 2,
+          "kind": "wrapper-call",
+          "symbol": "./m.wrap"
+        },
+        {
+          "file": "m.js",
+          "line": 2,
+          "kind": "crypto-call",
+          "symbol": "crypto.createHash"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper wrap (m.js:2), which passes its parameter to crypto.createHash",
+      "confidence": "medium",
+      "fingerprint": "fp0-ff0b990ed05a7c069b3c4cf337b40413",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.js",
+      "language": "javascript",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "m.js",
+      "language": "javascript",
+      "kind": "source",
+      "status": "read",
+      "observations": 4
+    }
+  ]
+}

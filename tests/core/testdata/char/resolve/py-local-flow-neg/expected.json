@@ -1,0 +1,42 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "python-hashlib-new",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.py",
+      "line": 4,
+      "col": 5,
+      "function": "run",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.py",
+          "line": 4,
+          "kind": "call",
+          "symbol": "hashlib.new"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of hashlib.new: is not a literal or a resolved constant",
+      "confidence": "low",
+      "fingerprint": "fp0-b40fffef26f6700b5c154ab220f9b0cd"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 5
+    }
+  ]
+}

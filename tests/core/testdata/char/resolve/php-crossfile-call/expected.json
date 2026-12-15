@@ -1,0 +1,49 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "php-hash",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "helper.php",
+      "line": 2,
+      "col": 22,
+      "function": "inner",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "helper.php",
+          "line": 2,
+          "kind": "call",
+          "symbol": "hash"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of hash: is not a literal or a resolved constant; inner (helper.php:2) is a wrapper (its parameter flows into hash) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-ee903d3b3d17f4a24508ee2ff6269772"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.php",
+      "language": "php",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "helper.php",
+      "language": "php",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    }
+  ]
+}

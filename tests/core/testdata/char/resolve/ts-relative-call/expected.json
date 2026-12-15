@@ -1,0 +1,68 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "typescript-crypto-createhash",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.ts",
+      "line": 2,
+      "col": 1,
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.ts",
+          "line": 2,
+          "kind": "wrapper-call",
+          "symbol": "./m.wrap"
+        },
+        {
+          "file": "m.ts",
+          "line": 2,
+          "kind": "crypto-call",
+          "symbol": "crypto.createHash"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper wrap (m.ts:2), which passes its parameter to crypto.createHash",
+      "confidence": "medium",
+      "fingerprint": "fp0-12b43bb9fc8ce584278b620ab414e0a7",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.ts",
+      "language": "typescript",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "m.ts",
+      "language": "typescript",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+version: 1
+wrappers:
+  - call: acme.other
+    language: python
+    sink: hashlib.new
+    args: [0]

@@ -1,0 +1,68 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "php-hash",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.php",
+      "line": 3,
+      "col": 1,
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "consts.php",
+          "line": 2,
+          "kind": "constant",
+          "symbol": "ALG"
+        },
+        {
+          "file": "a.php",
+          "line": 3,
+          "kind": "call",
+          "symbol": "hash"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "\"md5\" via const ALG at consts.php:2",
+      "confidence": "medium",
+      "fingerprint": "fp0-929b37791f5ac9035bf2eea5417f3cb2",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.php",
+      "language": "php",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "consts.php",
+      "language": "php",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}
