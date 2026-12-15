@@ -1,0 +1,82 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "ruby-openssl-digest-new",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.rb",
+      "line": 3,
+      "col": 1,
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "consts.rb",
+          "line": 1,
+          "kind": "constant",
+          "symbol": "ALG"
+        },
+        {
+          "file": "a.rb",
+          "line": 3,
+          "kind": "call",
+          "symbol": "OpenSSL::Digest.new"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "\"MD5\" via const ALG at consts.rb:1",
+      "confidence": "medium",
+      "fingerprint": "fp0-3119f3520335637844f2b0e131173bc8",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    },
+    {
+      "file": "consts.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 3
+    },
+    {
+      "file": "consts.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 1
+    }
+  ]
+}

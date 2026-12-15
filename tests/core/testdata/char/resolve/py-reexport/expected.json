@@ -1,0 +1,93 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "tls-setting-runtime-controlled",
+      "kind": "security-control",
+      "triage": "background",
+      "triage_reason": "inventory-only",
+      "severity": "info",
+      "file": "a.py",
+      "line": 4,
+      "col": 5,
+      "function": "f",
+      "primitive": "protocol",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "pkg/inner.py",
+          "line": 2,
+          "kind": "constant",
+          "symbol": "REEXPORT_SSL"
+        },
+        {
+          "file": "a.py",
+          "line": 4,
+          "kind": "reported-use",
+          "symbol": "tls-setting-runtime-controlled"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "TLS verification setting is controlled at runtime: TLS verification depends on runtime variable (evidence: requests.get(verify=REEXPORT_SSL)); REEXPORT_SSL is set from environment variable REEXPORT_SSL, written default 'false' (pkg/inner.py:2)",
+      "confidence": "medium",
+      "fingerprint": "fp0-591d2faf0393121fefdfb40abf5356b8"
+    },
+    {
+      "id": "F0002",
+      "rule": "tls-transport-default-off",
+      "kind": "security-control",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "rule-assigned-severity",
+      "severity": "medium",
+      "file": "pkg/inner.py",
+      "line": 2,
+      "col": 16,
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "missing-crypto"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "pkg/inner.py",
+          "line": 2,
+          "kind": "reported-use",
+          "symbol": "tls-transport-default-off"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "possible missing protection: the connection is unencrypted unless the environment variable is set: environment lookup defaults TLS transport to off (evidence: os.getenv(false))",
+      "confidence": "medium",
+      "fingerprint": "fp0-eecde4dc7b5d20fbe4a7a9cb64387d79"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 4
+    },
+    {
+      "file": "pkg/__init__.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    },
+    {
+      "file": "pkg/inner.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

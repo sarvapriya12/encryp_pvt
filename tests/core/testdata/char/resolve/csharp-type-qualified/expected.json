@@ -1,0 +1,69 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "csharp-hashalgorithm-create",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.cs",
+      "line": 2,
+      "col": 22,
+      "function": "F",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "C.cs",
+          "line": 1,
+          "kind": "constant",
+          "symbol": "Alg"
+        },
+        {
+          "file": "a.cs",
+          "line": 2,
+          "kind": "call",
+          "symbol": "HashAlgorithm.Create"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "\"MD5\" via const C.Alg at C.cs:1",
+      "confidence": "medium",
+      "fingerprint": "fp0-af9e971a5fa2ae4675069411c1d77353",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "C.cs",
+      "language": "csharp",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    },
+    {
+      "file": "a.cs",
+      "language": "csharp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

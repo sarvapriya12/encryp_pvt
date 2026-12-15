@@ -1,0 +1,57 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-MessageDigest-getInstance",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "H.java",
+      "line": 3,
+      "col": 76,
+      "function": "digest",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "H.java",
+          "line": 3,
+          "kind": "call",
+          "symbol": "java.security.MessageDigest.getInstance"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of java.security.MessageDigest.getInstance: is not a literal or a resolved constant; H.digest (H.java:3) is a wrapper (its parameter flows into java.security.MessageDigest.getInstance) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-1cb0a7165f6e21939229c9470c4f1b6e"
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "A.kt",
+      "language": "kotlin",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.kt",
+      "language": "kotlin",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 2
+    },
+    {
+      "file": "H.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

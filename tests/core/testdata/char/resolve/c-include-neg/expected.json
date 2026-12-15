@@ -1,0 +1,49 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "c-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.c",
+      "line": 2,
+      "col": 16,
+      "function": "f",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.c",
+          "line": 2,
+          "kind": "call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of EVP_get_digestbyname: is not a literal or a resolved constant",
+      "confidence": "low",
+      "fingerprint": "fp0-e43968c7cfa0b0d466677b146537d670"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    },
+    {
+      "file": "x.h",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "ruby-openssl-digest-new",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.rb",
+      "line": 3,
+      "col": 3,
+      "function": "inner",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.rb",
+          "line": 3,
+          "kind": "call",
+          "symbol": "OpenSSL::Digest.new"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of OpenSSL::Digest.new: is not a literal or a resolved constant; inner (a.rb:2) is a wrapper (its parameter flows into OpenSSL::Digest.new) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-eabd6374f1e901bc4bb721ea2ab2d998"
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 4
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "ruby-openssl-digest-new",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.rb",
+      "line": 2,
+      "col": 1,
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.rb",
+          "line": 2,
+          "kind": "call",
+          "symbol": "OpenSSL::Digest.new"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of OpenSSL::Digest.new: is not a literal or a resolved constant",
+      "confidence": "low",
+      "fingerprint": "fp0-453d94b9823d6465ae1e041ed672ab09"
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    },
+    {
+      "file": "consts.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 2
+    },
+    {
+      "file": "consts.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 1
+    }
+  ]
+}

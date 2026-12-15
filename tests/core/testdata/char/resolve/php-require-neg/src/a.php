@@ -1,0 +1,2 @@
+<?php
+hash(ALG, $x);
