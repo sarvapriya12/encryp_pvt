@@ -40,6 +40,7 @@ type relationsFile struct {
 //	signals.json         missing-crypto signals (optional)
 //	constructions.json   fingerprints of hand-written cryptography (optional)
 //	namespaces.json      cryptographic package namespaces (optional)
+//	readers.json         reader lookup tables and config list rules (optional)
 //
 // Any inconsistency is an error: the knowledge base is data that people
 // review, and a silent skip would hide a mistake. Load does not check the lock
@@ -69,6 +70,7 @@ func Load(fsys fs.FS) (*KB, error) {
 	var sigs []signalFile
 	var cons []constructionFile
 	var nss []namespaceFile
+	var rds []readersFile
 	var errs []error
 	for _, name := range files {
 		switch {
@@ -142,8 +144,18 @@ func Load(fsys fs.FS) (*KB, error) {
 				errs = append(errs, err)
 			}
 			nss = append(nss, f)
+		case name == "readers.json":
+			var f readersFile
+			if err := decodeFile(fsys, name, &f); err != nil {
+				errs = append(errs, err)
+				continue
+			}
+			if err := checkVersion(name, f.SchemaVersion); err != nil {
+				errs = append(errs, err)
+			}
+			rds = append(rds, f)
 		default:
-			errs = append(errs, fmt.Errorf("%s: unexpected data file (known places: entities/, relations.json, policies/, bindings/, signals.json, constructions.json, namespaces.json)", name))
+			errs = append(errs, fmt.Errorf("%s: unexpected data file (known places: entities/, relations.json, policies/, bindings/, signals.json, constructions.json, namespaces.json, readers.json)", name))
 		}
 	}
 	if len(errs) > 0 {
@@ -186,6 +198,11 @@ func Load(fsys fs.FS) (*KB, error) {
 	}
 	for _, n := range nss {
 		if err := kb.addNamespaces(n); err != nil {
+			return nil, err
+		}
+	}
+	for _, rd := range rds {
+		if err := kb.addReaders(rd); err != nil {
 			return nil, err
 		}
 	}

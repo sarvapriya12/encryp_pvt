@@ -1,0 +1,97 @@
+// Package readerdata holds plain, knowledge-sourced lookup tables and rules
+// passed into readers so readers themselves carry no algorithm names.
+package readerdata
+
+import "strings"
+
+// Shell holds the OpenSSL flag, cipher, and protocol tables used by the shell reader.
+type Shell struct {
+	Digests        []string
+	Ciphers        []string
+	CipherPrefixes []string
+	Protocols      map[string]string
+}
+
+// ListRule classifies a configuration key as holding a list of algorithm names
+// of Kind when any clause in Any matches the lower-cased words of the key.
+type ListRule struct {
+	Kind string
+	Any  [][]string
+}
+
+// Data bundles the knowledge-sourced data consumed by readers.
+type Data struct {
+	Shell Shell
+	Lists []ListRule
+}
+
+// IsDigest reports whether s is a known digest command or flag name.
+func (d Data) IsDigest(s string) bool {
+	for _, name := range d.Shell.Digests {
+		if name == s {
+			return true
+		}
+	}
+	return false
+}
+
+// IsCipher reports whether s names a cipher (exact name first, then prefix).
+func (d Data) IsCipher(s string) bool {
+	for _, name := range d.Shell.Ciphers {
+		if name == s {
+			return true
+		}
+	}
+	for _, p := range d.Shell.CipherPrefixes {
+		if strings.HasPrefix(s, p) {
+			return true
+		}
+	}
+	return false
+}
+
+// Protocol maps a protocol flag (such as "-tls1_2") to its canonical name.
+func (d Data) Protocol(flag string) (string, bool) {
+	p, ok := d.Shell.Protocols[flag]
+	return p, ok && p != ""
+}
+
+// ListKind returns the list kind for a configuration key by evaluating Lists in order.
+func (d Data) ListKind(key string) string {
+	if len(d.Lists) == 0 {
+		return ""
+	}
+	words := map[string]bool{}
+	for _, w := range strings.FieldsFunc(strings.ToLower(key), func(r rune) bool {
+		return r == '_' || r == '-' || r == '.'
+	}) {
+		words[w] = true
+	}
+	for _, rule := range d.Lists {
+		for _, clause := range rule.Any {
+			if clauseMatches(words, clause) {
+				return rule.Kind
+			}
+		}
+	}
+	return ""
+}
+
+func clauseMatches(words map[string]bool, clause []string) bool {
+	if len(clause) == 0 {
+		return false
+	}
+	for _, term := range clause {
+		matched := false
+		for _, alt := range strings.Split(term, "|") {
+			if words[alt] {
+				matched = true
+				break
+			}
+		}
+		if !matched {
+			return false
+		}
+	}
+	return true
+}

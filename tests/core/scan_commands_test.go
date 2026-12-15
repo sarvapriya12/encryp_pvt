@@ -52,7 +52,7 @@ func FuzzShellReader(f *testing.F) {
 		f.Add([]byte(s))
 	}
 	f.Fuzz(func(t *testing.T, src []byte) {
-		obs, err := shell.New().Read(context.Background(), observe.File{Path: "a.sh", Lang: shell.Lang, Content: src})
+		obs, err := shell.Reader{}.WithData(testReaderData(t)).Read(context.Background(), observe.File{Path: "a.sh", Lang: shell.Lang, Content: src})
 		if err != nil {
 			t.Fatal(err)
 		}

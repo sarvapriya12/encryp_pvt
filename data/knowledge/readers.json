@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "openssl": {
+    "digests": [
+      "md2",
+      "md4",
+      "md5",
+      "sha1",
+      "sha224",
+      "sha256",
+      "sha384",
+      "sha512",
+      "sha512-224",
+      "sha512-256",
+      "sha3-224",
+      "sha3-256",
+      "sha3-384",
+      "sha3-512",
+      "shake128",
+      "shake256",
+      "ripemd160",
+      "rmd160",
+      "sm3",
+      "blake2b512",
+      "blake2s256",
+      "mdc2",
+      "whirlpool"
+    ],
+    "ciphers": [
+      "des",
+      "des3",
+      "desx",
+      "rc2",
+      "rc4",
+      "rc5",
+      "bf",
+      "blowfish",
+      "cast",
+      "cast5",
+      "idea",
+      "seed"
+    ],
+    "cipher_prefixes": [
+      "aes-",
+      "aes128",
+      "aes192",
+      "aes256",
+      "des-",
+      "desx-",
+      "rc2-",
+      "rc4-",
+      "rc5-",
+      "bf-",
+      "cast5-",
+      "idea-",
+      "seed-",
+      "sm4-",
+      "camellia",
+      "aria",
+      "chacha20"
+    ],
+    "protocols": {
+      "-ssl2": "SSLv2",
+      "-ssl3": "SSLv3",
+      "-tls1": "TLSv1",
+      "-tls1_1": "TLSv1.1",
+      "-tls1_2": "TLSv1.2",
+      "-tls1_3": "TLSv1.3",
+      "-dtls1": "DTLSv1",
+      "-dtls1_2": "DTLSv1.2"
+    },
+    "sources": [
+      {
+        "title": "OpenSSL 3.0 manual pages: openssl-dgst(1), openssl-enc(1), openssl-s_client(1)",
+        "url": "https://docs.openssl.org/3.0/man1/",
+        "accessed": "2026-12-15"
+      }
+    ],
+    "review_by": "2027-06-30",
+    "verify": true
+  },
+  "config_lists": {
+    "rules": [
+      {
+        "kind": "ssh-kex",
+        "any": [
+          ["kex"],
+          ["kexalgorithms"]
+        ]
+      },
+      {
+        "kind": "ssh-macs",
+        "any": [
+          ["ssh|sshd", "macs|mac"]
+        ]
+      },
+      {
+        "kind": "ssh-ciphers",
+        "any": [
+          ["ssh|sshd", "ciphers|cipher"]
+        ]
+      },
+      {
+        "kind": "ssh-hostkeys",
+        "any": [
+          ["hostkeyalgorithms"],
+          ["ssh|sshd", "host", "key", "algorithms"]
+        ]
+      },
+      {
+        "kind": "tls-ciphers",
+        "any": [
+          ["ciphers"],
+          ["ciphersuites"],
+          ["cipher", "suites"]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "OpenSSH sshd_config(5) and ssh_config(5) manual pages",
+        "url": "https://man.openbsd.org/sshd_config",
+        "accessed": "2026-12-15"
+      }
+    ],
+    "review_by": "2027-06-30",
+    "verify": true
+  }
+}

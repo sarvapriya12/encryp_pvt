@@ -10,6 +10,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"encrypinv/internal/core/readerdata"
 )
 
 // SchemaVersion is the data schema this package reads and writes. Every data
@@ -166,6 +168,7 @@ type KB struct {
 	fixedForms    []FixedForm
 	constructions []Construction
 	namespaces    []Namespace
+	readerData    readerdata.Data
 	files         []string // data files that were loaded, sorted
 }
 

@@ -7,7 +7,9 @@ import (
 	"testing"
 )
 
-func TestCfgreaderCorpus(t *testing.T) { creaderCorpus(t, "config", "config", config.Reader{}) }
+func TestCfgreaderCorpus(t *testing.T) {
+	creaderCorpus(t, "config", "config", config.Reader{}.WithData(testReaderData(t)))
+}
 
 func TestCfgreaderIdiom(t *testing.T) {
 	cases := []struct {
@@ -21,7 +23,7 @@ func TestCfgreaderIdiom(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.path, func(t *testing.T) {
-			o, e := observe.Checked(config.Reader{}).Read(context.Background(), observe.File{Path: tc.path, Lang: "config", Content: []byte(tc.src)})
+			o, e := observe.Checked(config.Reader{}.WithData(testReaderData(t))).Read(context.Background(), observe.File{Path: tc.path, Lang: "config", Content: []byte(tc.src)})
 			if e != nil {
 				t.Fatal(e)
 			}

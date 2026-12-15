@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readerdata"
 )
 
 // Lang is the language of the observations and of the bindings for them.
@@ -17,9 +18,17 @@ const Lang = "shell"
 // maxWords bounds the words of one command.
 const maxWords = 256
 
-type Reader struct{}
+type Reader struct {
+	data readerdata.Data
+}
 
 func New() observe.Reader { return Reader{} }
+
+// WithData returns a copy of the reader configured with knowledge-sourced tables.
+func (r Reader) WithData(d readerdata.Data) observe.Reader {
+	r.data = d
+	return r
+}
 
 type word struct {
 	text      string
@@ -27,7 +36,7 @@ type word struct {
 	variable  bool // contains an expansion
 }
 
-func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
 	f.Lang = Lang
 	var out []observe.Observation
 	aliases := map[string]string{}
@@ -36,7 +45,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			return nil, err
 		}
 		rememberProgramAlias(cmd, aliases)
-		out = append(out, read(f, cmd, aliases)...)
+		out = append(out, read(f, cmd, aliases, r.data)...)
 	}
 	observe.Sort(out)
 	return out, nil
@@ -282,9 +291,10 @@ func isNumber(s string) bool {
 }
 
 type emitter struct {
-	f   observe.File
-	raw string
-	out []observe.Observation
+	f    observe.File
+	raw  string
+	data readerdata.Data
+	out  []observe.Observation
 }
 
 func (e *emitter) call(symbol string, at word, args ...word) {
@@ -297,7 +307,7 @@ func (e *emitter) call(symbol string, at word, args ...word) {
 	e.out = append(e.out, o)
 }
 
-func read(f observe.File, cmd []word, aliases map[string]string) []observe.Observation {
+func read(f observe.File, cmd []word, aliases map[string]string, data readerdata.Data) []observe.Observation {
 	name, at, rest := program(cmd)
 	if strings.HasPrefix(name, "$") {
 		name = aliases[strings.Trim(name, "${}")]
@@ -309,7 +319,7 @@ func read(f observe.File, cmd []word, aliases map[string]string) []observe.Obser
 		// Emit ordinary commands without assigning them security meaning. A
 		// binding may describe a particular program/subcommand and guard its
 		// argument shape; unbound commands remain silent.
-		e := &emitter{f: f, raw: observe.ClipRaw(name)}
+		e := &emitter{f: f, raw: observe.ClipRaw(name), data: data}
 		if len(rest) > 0 && shellCommandName(rest[0].text) {
 			e.call(name+"."+rest[0].text, at, rest[1:]...)
 		} else {
@@ -321,7 +331,7 @@ func read(f observe.File, cmd []word, aliases map[string]string) []observe.Obser
 	for _, w := range rest {
 		parts = append(parts, w.text)
 	}
-	e := &emitter{f: f, raw: strings.Join(parts, " ")}
+	e := &emitter{f: f, raw: strings.Join(parts, " "), data: data}
 	if name == "sha256sum" {
 		symbol := "sha256sum.hash"
 		for _, w := range rest {
@@ -393,33 +403,6 @@ func part(w word, from int, text string) word {
 	return word{text: text, line: w.line, col: w.col + from, variable: strings.ContainsRune(text, '$')}
 }
 
-var digestFlags = map[string]bool{
-	"md2": true, "md4": true, "md5": true, "sha1": true, "sha224": true, "sha256": true, "sha384": true, "sha512": true,
-	"sha512-224": true, "sha512-256": true, "sha3-224": true, "sha3-256": true, "sha3-384": true, "sha3-512": true,
-	"shake128": true, "shake256": true, "ripemd160": true, "rmd160": true, "sm3": true, "blake2b512": true, "blake2s256": true,
-	"mdc2": true, "whirlpool": true,
-}
-
-// isCipher reports whether an option or subcommand names a cipher.
-func isCipher(s string) bool {
-	switch s {
-	case "des", "des3", "desx", "rc2", "rc4", "rc5", "bf", "blowfish", "cast", "cast5", "idea", "seed":
-		return true
-	}
-	for _, p := range []string{"aes-", "aes128", "aes192", "aes256", "des-", "desx-", "rc2-", "rc4-", "rc5-", "bf-", "cast5-",
-		"idea-", "seed-", "sm4-", "camellia", "aria", "chacha20"} {
-		if strings.HasPrefix(s, p) {
-			return true
-		}
-	}
-	return false
-}
-
-var protocolFlags = map[string]string{
-	"-ssl2": "SSLv2", "-ssl3": "SSLv3", "-tls1": "TLSv1", "-tls1_1": "TLSv1.1", "-tls1_2": "TLSv1.2", "-tls1_3": "TLSv1.3",
-	"-dtls1": "DTLSv1", "-dtls1_2": "DTLSv1.2",
-}
-
 // valued are the options whose next word is a value that is not cryptography.
 var valued = map[string]bool{
 	"-in": true, "-out": true, "-key": true, "-keyout": true, "-inkey": true, "-subj": true, "-days": true, "-config": true,
@@ -435,10 +418,10 @@ func (e *emitter) openssl(sub word, args []word, at word) {
 		return
 	}
 	lower := strings.ToLower(sub.text)
-	if digestFlags[lower] {
+	if e.data.IsDigest(lower) {
 		e.call("openssl.digest", sub, part(sub, 0, lower))
 	}
-	if isCipher(lower) {
+	if e.data.IsCipher(lower) {
 		e.call("openssl.cipher", sub, part(sub, 0, lower))
 	}
 	var (
@@ -507,11 +490,17 @@ func (e *emitter) openssl(sub word, args []word, at word) {
 		case valued[t] && has:
 			reading = reading || t == "-in"
 			i++
-		case protocolFlags[t] != "" && (sub.text == "s_client" || sub.text == "s_server" || sub.text == "ciphers"):
-			e.call("openssl.protocol", w, part(w, 0, protocolFlags[t]))
-		case strings.HasPrefix(t, "-") && digestFlags[t[1:]]:
+		case strings.HasPrefix(t, "-") && (sub.text == "s_client" || sub.text == "s_server" || sub.text == "ciphers"):
+			if proto, ok := e.data.Protocol(t); ok {
+				e.call("openssl.protocol", w, part(w, 0, proto))
+			} else if e.data.IsDigest(t[1:]) {
+				e.call("openssl.digest", w, part(w, 1, t[1:]))
+			} else if e.data.IsCipher(t[1:]) {
+				e.call("openssl.cipher", w, part(w, 1, t[1:]))
+			}
+		case strings.HasPrefix(t, "-") && e.data.IsDigest(t[1:]):
 			e.call("openssl.digest", w, part(w, 1, t[1:]))
-		case strings.HasPrefix(t, "-") && isCipher(t[1:]):
+		case strings.HasPrefix(t, "-") && e.data.IsCipher(t[1:]):
 			e.call("openssl.cipher", w, part(w, 1, t[1:]))
 		case !strings.HasPrefix(t, "-"):
 			last = w

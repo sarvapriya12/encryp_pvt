@@ -19,7 +19,7 @@ internal/core/readers/cfamily/lex.go	lang-branch	19	seed
 internal/core/readers/cfamily/lex.go	magic-limit	1	seed
 internal/core/readers/cfamily/source.go	lang-branch	4	seed
 internal/core/readers/config/json.go	magic-limit	1	seed
-internal/core/readers/config/reader.go	crypto-name	1	seed
+internal/core/readers/config/reader.go	crypto-name	0	seed
 internal/core/readers/config/reader.go	lang-branch	1	seed
 internal/core/readers/golang/eval.go	magic-limit	5	seed
 internal/core/readers/golang/names.go	magic-limit	1	seed
@@ -40,7 +40,7 @@ internal/core/readers/python/parse_stmt.go	magic-limit	3	seed
 internal/core/readers/python/scope.go	magic-limit	1	seed
 internal/core/readers/python/walk.go	crypto-name	2	seed
 internal/core/readers/ruby/reader.go	magic-limit	1	seed
-internal/core/readers/shell/reader.go	crypto-name	59	seed
+internal/core/readers/shell/reader.go	crypto-name	21	seed
 internal/core/readers/shell/reader.go	magic-limit	1	seed
 internal/core/resolve/configfiles.go	crypto-name	2	seed
 internal/core/resolve/configread.go	lang-branch	3	seed

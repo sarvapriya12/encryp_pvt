@@ -9,12 +9,21 @@ import (
 
 	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readerdata"
 	"encrypinv/internal/core/readers/shell"
 )
 
-type Reader struct{}
+type Reader struct {
+	data readerdata.Data
+}
 
 func New() observe.Reader { return Reader{} }
+
+// WithData returns a copy of the reader configured with knowledge-sourced rules.
+func (r Reader) WithData(d readerdata.Data) observe.Reader {
+	r.data = d
+	return r
+}
 
 func trimValue(s string) string {
 	s = strings.TrimSpace(strings.TrimSuffix(s, ";"))
@@ -24,7 +33,7 @@ func fields(s string) []string {
 	return strings.FieldsFunc(s, func(r rune) bool { return unicode.IsSpace(r) || r == ',' || r == ':' && !strings.Contains(s, "://") })
 }
 
-func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
 	if strings.EqualFold(path.Ext(f.Path), ".json") && json.Valid(f.Content) {
 		return readJSON(ctx, f)
 	}
@@ -94,7 +103,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			continue
 		}
 		if yaml {
-			if kind := listKind(key); kind != "" {
+			if kind := r.data.ListKind(key); kind != "" {
 				if val == "" {
 					list, listIndent = kind, indent
 				} else if inner, ok := strings.CutPrefix(val, "["); ok {
@@ -137,7 +146,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 		}
 	}
 	if base := strings.ToLower(path.Base(f.Path)); base == "dockerfile" || strings.HasPrefix(base, "dockerfile.") || strings.HasSuffix(base, ".dockerfile") {
-		cmds, err := shell.New().Read(ctx, f)
+		cmds, err := shell.Reader{}.WithData(r.data).Read(ctx, f)
 		if err != nil {
 			return nil, err
 		}
@@ -183,30 +192,6 @@ func hclIdentifier(s string) bool {
 // ListPrefix marks the observation of one item of a list of algorithm names
 // whose key says what the list is.
 const ListPrefix = "list."
-
-// listKind tells from a YAML key that its list holds algorithm names:
-// ssh_ciphers_66_default, sshd_kex, tls_cipher_suites.
-func listKind(key string) string {
-	words := map[string]bool{}
-	k := strings.ToLower(key)
-	for _, w := range strings.FieldsFunc(k, func(r rune) bool { return r == '_' || r == '-' || r == '.' }) {
-		words[w] = true
-	}
-	ssh := words["ssh"] || words["sshd"]
-	switch {
-	case words["kex"] || words["kexalgorithms"]:
-		return "ssh-kex"
-	case ssh && (words["macs"] || words["mac"]):
-		return "ssh-macs"
-	case ssh && (words["ciphers"] || words["cipher"]):
-		return "ssh-ciphers"
-	case words["hostkeyalgorithms"] || ssh && words["host"] && words["key"] && words["algorithms"]:
-		return "ssh-hostkeys"
-	case words["ciphers"] || words["ciphersuites"] || words["cipher"] && words["suites"]:
-		return "tls-ciphers"
-	}
-	return ""
-}
 
 func listItem(f observe.File, kind, item string, line int, raw string) []observe.Observation {
 	item = trimValue(item)
