@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"strings"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 type Reader struct{}
@@ -84,7 +84,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	li := walk.NewLineIndex(f.Content)
+	li := lines.NewLineIndex(f.Content)
 	name := strings.ToLower(path.Base(f.Path))
 	var out []observe.Observation
 	add := func(line, col int, sym, val, raw string) {
@@ -172,7 +172,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			}
 		}
 	case "app.csproj":
-		clean := walk.NewLineIndex(withoutXMLComments(f.Content))
+		clean := lines.NewLineIndex(withoutXMLComments(f.Content))
 		for n := 1; n <= clean.Count(); n++ {
 			raw := string(clean.Text(n))
 			if m := projectRef.FindStringSubmatchIndex(raw); m != nil {

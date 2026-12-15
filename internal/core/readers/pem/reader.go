@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 type Reader struct{}
@@ -174,7 +174,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	li := walk.NewLineIndex(f.Content)
+	li := lines.NewLineIndex(f.Content)
 	data := f.Content
 	offset := 0
 	var out []observe.Observation

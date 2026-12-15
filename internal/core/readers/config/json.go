@@ -6,8 +6,8 @@ import (
 	"encoding/json"
 	"strings"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 const maxJSONDepth = 64
@@ -16,9 +16,9 @@ const maxJSONDepth = 64
 // its dotted path. An array of scalars is one value; like the line reader it
 // also reports a companion call that carries the items.
 func readJSON(ctx context.Context, f observe.File) ([]observe.Observation, error) {
-	src, _ := walk.StripBOM(f.Content)
+	src, _ := lines.StripBOM(f.Content)
 	base := len(f.Content) - len(src)
-	li := walk.NewLineIndex(f.Content)
+	li := lines.NewLineIndex(f.Content)
 	dec := json.NewDecoder(bytes.NewReader(src))
 	dec.UseNumber()
 	var out []observe.Observation

@@ -56,8 +56,8 @@ import (
 	"strconv"
 	"strings"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 // Lang is the language name this reader is registered under.
@@ -115,7 +115,7 @@ func (r *Reader) ReadDetailed(ctx context.Context, f observe.File) (res Result, 
 		// Fragment without a package clause: the parser gives up after that
 		// error. Retry with a synthetic clause in front.
 		bom := 0
-		if rest, had := walk.StripBOM(f.Content); had {
+		if rest, had := lines.StripBOM(f.Content); had {
 			bom = len(f.Content) - len(rest)
 		}
 		const prefix = "package _;"
@@ -149,7 +149,7 @@ func (r *Reader) ReadDetailed(ctx context.Context, f observe.File) (res Result, 
 		ctx:      ctx,
 		f:        f,
 		tf:       tf,
-		li:       walk.NewLineIndex(f.Content),
+		li:       lines.NewLineIndex(f.Content),
 		src:      src,
 		delta:    delta,
 		imports:  map[string]string{},
@@ -176,7 +176,7 @@ type state struct {
 	ctx   context.Context
 	f     observe.File
 	tf    *token.File
-	li    *walk.LineIndex
+	li    *lines.LineIndex
 	src   []byte // what the parser saw; token offsets index into it
 	delta int    // len(src) - len(f.Content) at the start of the file
 	err   error

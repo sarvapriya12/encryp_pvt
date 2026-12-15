@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 // walk.go: turns the syntax tree into observations.
@@ -14,7 +14,7 @@ type walker struct {
 	ctx     context.Context
 	f       observe.File
 	src     string
-	li      *walk.LineIndex
+	li      *lines.LineIndex
 	out     []observe.Observation
 	classes map[string]*scope
 	ticks   int

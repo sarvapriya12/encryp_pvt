@@ -40,8 +40,8 @@ import (
 	"fmt"
 	"sort"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 // Reader implements observe.Reader for Python files.
@@ -68,7 +68,7 @@ func (Reader) Read(ctx context.Context, f observe.File) (obs []observe.Observati
 		}
 	}()
 	w.src = string(f.Content)
-	w.li = walk.NewLineIndex(f.Content)
+	w.li = lines.NewLineIndex(f.Content)
 	toks, lerr := lex(ctx, w.src, 0, len(w.src), false)
 	if lerr != nil {
 		return nil, lerr

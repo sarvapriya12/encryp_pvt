@@ -4,8 +4,8 @@ import (
 	"strconv"
 	"strings"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 // maxDepth bounds recursion on hostile input (deeply nested expressions).
@@ -64,7 +64,7 @@ type extractor struct {
 	f    observe.File
 	src  []byte
 	base int // bytes stripped from the start of the file (BOM)
-	li   *walk.LineIndex
+	li   *lines.LineIndex
 	imp  *imports
 	pkg  string
 
@@ -90,7 +90,7 @@ type extractor struct {
 func newExtractor(f observe.File, src []byte, base int) *extractor {
 	return &extractor{
 		f: f, src: src, base: base,
-		li:            walk.NewLineIndex(f.Content),
+		li:            lines.NewLineIndex(f.Content),
 		imp:           newImports(),
 		fields:        map[string]map[string]*fieldInfo{},
 		methodReturns: map[string]map[string]string{},

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"unicode"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readers/shell"
-	"encrypinv/internal/core/walk"
 )
 
 type Reader struct{}
@@ -28,7 +28,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	if strings.EqualFold(path.Ext(f.Path), ".json") && json.Valid(f.Content) {
 		return readJSON(ctx, f)
 	}
-	li := walk.NewLineIndex(f.Content)
+	li := lines.NewLineIndex(f.Content)
 	var out []observe.Observation
 	var sections []string
 	list, listIndent := "", 0 // the YAML key whose algorithm list is being read

@@ -50,8 +50,8 @@ import (
 	"fmt"
 	"time"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 // Lang is the language name used in observations.
@@ -113,7 +113,7 @@ func (r Reader) ReadResult(ctx context.Context, f observe.File) (Result, error) 
 	if f.Lang == "" {
 		f.Lang = Lang
 	}
-	src, hadBOM := walk.StripBOM(f.Content)
+	src, hadBOM := lines.StripBOM(f.Content)
 	base := 0
 	if hadBOM {
 		base = len(f.Content) - len(src)

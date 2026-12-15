@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readers/cfamily"
-	"encrypinv/internal/core/walk"
 )
 
 type Reader struct{}
@@ -19,7 +19,7 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	}
 	s := cfamily.New(f, cfamily.MaskDisabled(f.Content))
 	ts := s.Tokens
-	li := walk.NewLineIndex(f.Content)
+	li := lines.NewLineIndex(f.Content)
 	for i, t := range ts {
 		if t.Text == "#" && i+1 < len(ts) && ts[i+1].Text == "include" && ts[i+1].Line == t.Line {
 			raw := string(li.Text(t.Line))

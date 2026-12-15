@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
+	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
-	"encrypinv/internal/core/walk"
 )
 
 type Token struct {
@@ -28,7 +28,7 @@ func identPart(c byte) bool { return identStart(c) || c >= '0' && c <= '9' }
 // Other preprocessor conditions stay live because their value is unknown.
 func MaskDisabled(src []byte) []byte {
 	out := append([]byte(nil), src...)
-	li := walk.NewLineIndex(out)
+	li := lines.NewLineIndex(out)
 	var stack []bool
 	for n := 1; n <= li.Count(); n++ {
 		line := li.Text(n)
@@ -264,7 +264,7 @@ func Lex(src []byte, lang string) []Token {
 		}
 	}
 	scan(src, 0)
-	li := walk.NewLineIndex(src)
+	li := lines.NewLineIndex(src)
 	for i := range out {
 		out[i].Line, out[i].Col = li.Position(out[i].Start)
 	}
@@ -318,7 +318,7 @@ func Raw(src []byte, start, end int) string {
 func IsWord(t Token, s string) bool { return t.Kind == 'i' && t.Text == s }
 
 func StartsLine(src []byte, t Token) bool {
-	li := walk.NewLineIndex(src)
+	li := lines.NewLineIndex(src)
 	line := li.Text(t.Line)
 	col := t.Col - 1
 	if col < 0 || col > len(line) {
