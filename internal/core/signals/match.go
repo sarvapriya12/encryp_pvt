@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"encrypinv/internal/core/imports"
 	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/observe"
 )
@@ -102,23 +103,12 @@ func (fi *fileInfo) unixSocketReceiver(call observe.Observation) bool {
 	return client && unix
 }
 
-// importLocal is the name an import binds in its file: the alias, else the last
-// element of the path (without a Go major-version suffix).
-func importLocal(imp observe.Observation) string {
-	if imp.Value != "" && imp.Value != "_" && imp.Value != "." {
-		return imp.Value
-	}
-	sym := strings.TrimSuffix(imp.Symbol, ".*")
-	elems := strings.FieldsFunc(sym, func(r rune) bool { return r == '/' || r == '.' })
-	if len(elems) == 0 {
-		return ""
-	}
-	last := elems[len(elems)-1]
-	if len(elems) > 1 && strings.Contains(sym, "/") && len(last) > 1 && last[0] == 'v' && strings.Trim(last[1:], "0123456789") == "" {
-		last = elems[len(elems)-2]
-	}
-	return last
-}
+// importRules: paths split at "/" and ".", ".*" is dropped, and a trailing
+// "v<digits>" element binds no name, in every language.
+var importRules = imports.Rules{Separators: "/.", Stars: []string{".*"}, Major: imports.MajorDigits}
+
+// importLocal is the name an import binds in its file.
+func importLocal(imp observe.Observation) string { return imports.LocalName(imp, importRules) }
 
 // forms returns the spellings of a dotted name: as written, written out
 // through the imports of the file, and under each wildcard import.

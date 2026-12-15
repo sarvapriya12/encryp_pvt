@@ -3,9 +3,10 @@ package walk
 import (
 	"bytes"
 	"path"
-	"sort"
 	"strings"
 	"unicode"
+
+	"encrypinv/internal/core/lang"
 )
 
 // Kinds of file.
@@ -29,94 +30,9 @@ const (
 // LangUnknown is the language of a file nothing recognised.
 const LangUnknown = "unknown"
 
-// langByExt maps a lower-case extension (with the dot) to a language id.
-var langByExt = map[string]string{
-	".py": "python", ".pyw": "python", ".pyi": "python",
-	".java": "java",
-	".go":   "go",
-	".c":    "c", ".h": "c",
-	".cc": "cpp", ".cpp": "cpp", ".cxx": "cpp", ".c++": "cpp", ".hpp": "cpp", ".hh": "cpp", ".hxx": "cpp", ".h++": "cpp", ".ipp": "cpp", ".inl": "cpp",
-	".js": "javascript", ".mjs": "javascript", ".cjs": "javascript", ".jsx": "javascript",
-	".ts": "typescript", ".mts": "typescript", ".cts": "typescript", ".tsx": "typescript",
-	".svelte": "component", ".vue": "component",
-	".ftl": "component", ".hbs": "component", ".handlebars": "component",
-	".ejs": "component", ".erb": "component", ".twig": "component",
-	".liquid": "component", ".njk": "component", ".mustache": "component",
-	".rs": "rust",
-	".cs": "csharp",
-	".fs": "fsharp", ".vb": "vb",
-	".kt": "kotlin", ".kts": "kotlin",
-	".scala": "scala", ".swift": "swift", ".groovy": "groovy", ".gradle": "groovy",
-	".rb": "ruby", ".php": "php", ".pl": "perl", ".pm": "perl", ".lua": "lua", ".dart": "dart",
-	".ex": "elixir", ".exs": "elixir", ".erl": "erlang", ".hs": "haskell", ".clj": "clojure",
-	".sh": "shell", ".bash": "shell", ".zsh": "shell",
-	".ps1": "powershell", ".psm1": "powershell",
-	".bat": "batch", ".cmd": "batch",
-	".sql":  "sql",
-	".html": "html", ".htm": "html",
-	".css": "css",
-	// configuration formats
-	".json": "json", ".jsonc": "json", ".json5": "json",
-	".yaml": "yaml", ".yml": "yaml",
-	".toml": "toml",
-	".ini":  "ini", ".cfg": "ini",
-	".conf": "conf", ".cnf": "conf",
-	".properties": "properties",
-	".xml":        "xml", ".config": "xml",
-	".env": "env",
-	".tf":  "hcl", ".hcl": "hcl",
-	// data and documents
-	".jsonl": "jsonl", ".ndjson": "jsonl", ".csv": "csv",
-	".md": "markdown", ".markdown": "markdown", ".rst": "rst", ".adoc": "asciidoc", ".txt": "text",
-	// keys, certificates, keystores
-	".pem": "pem", ".crt": "pem", ".cer": "pem", ".key": "pem", ".csr": "pem", ".p8": "pem",
-	".der": "der", ".p12": "pkcs12", ".pfx": "pkcs12",
-	".jks": "jks", ".keystore": "jks", ".truststore": "jks",
-	".asc": "pgp", ".gpg": "pgp",
-}
-
-var kindByLang = map[string]string{
-	"python": KindSource, "java": KindSource, "go": KindSource, "c": KindSource, "cpp": KindSource,
-	"javascript": KindSource, "typescript": KindSource, "component": KindSource, "rust": KindSource, "csharp": KindSource,
-	"fsharp": KindSource, "vb": KindSource, "kotlin": KindSource, "scala": KindSource, "swift": KindSource,
-	"groovy": KindSource, "ruby": KindSource, "php": KindSource, "perl": KindSource, "lua": KindSource,
-	"dart": KindSource, "elixir": KindSource, "erlang": KindSource, "haskell": KindSource, "clojure": KindSource,
-	"shell": KindSource, "powershell": KindSource, "batch": KindSource, "sql": KindSource, "html": KindSource,
-	"json": KindConfig, "yaml": KindConfig, "toml": KindConfig, "ini": KindConfig, "conf": KindConfig,
-	"properties": KindConfig, "xml": KindConfig, "env": KindConfig, "hcl": KindConfig,
-	"nginx": KindConfig, "apache": KindConfig, "ssh-config": KindConfig, "dockerfile": KindConfig,
-	"markdown": KindDoc, "rst": KindDoc, "asciidoc": KindDoc, "text": KindDoc,
-	"pem": KindKey, "der": KindKey, "pkcs12": KindKey, "jks": KindKey, "pgp": KindKey, "ssh-key": KindKey,
-}
-
 // SourceLanguages returns the classified source languages in stable order.
 // Readers use this list to keep syntax fallback coverage aligned with detection.
-func SourceLanguages() []string {
-	var langs []string
-	for lang, kind := range kindByLang {
-		if kind == KindSource {
-			langs = append(langs, lang)
-		}
-	}
-	sort.Strings(langs)
-	return langs
-}
-
-// manifestByName maps a lower-case base name to the language of that manifest.
-var manifestByName = map[string]string{
-	"package.json": "json", "package-lock.json": "json", "npm-shrinkwrap.json": "json",
-	"composer.json": "json", "composer.lock": "json", "vcpkg.json": "json", "pipfile.lock": "json",
-	"yarn.lock": "yarn-lock", "pnpm-lock.yaml": "yaml", "pubspec.yaml": "yaml", "pubspec.lock": "yaml",
-	"go.mod": "gomod", "go.sum": "gosum", "go.work": "gomod",
-	"cargo.toml": "toml", "cargo.lock": "toml", "pyproject.toml": "toml", "poetry.lock": "toml", "pipfile": "toml",
-	"setup.cfg": "ini",
-	"pom.xml":   "xml", "packages.config": "xml", "directory.packages.props": "xml", "directory.build.props": "xml",
-	"build.gradle": "groovy", "settings.gradle": "groovy", "build.gradle.kts": "kotlin", "settings.gradle.kts": "kotlin",
-	"gemfile": "ruby", "gemfile.lock": "ruby", "podfile": "ruby", "podfile.lock": "yaml",
-	"package.swift": "swift", "build.sbt": "scala",
-	"cmakelists.txt": "cmake", "conanfile.txt": "conan", "conanfile.py": "python",
-	"requirements.txt": "requirements", "constraints.txt": "requirements", "requirements.in": "requirements",
-}
+func SourceLanguages() []string { return lang.SourceLanguages() }
 
 // manifestByExt maps extensions of project files that are manifests.
 var manifestByExt = map[string]string{
@@ -138,8 +54,8 @@ func TemplateSource(rel string) bool {
 	for _, suffix := range []string{".tpl", ".tmpl", ".j2", ".in"} {
 		if strings.HasSuffix(lower, suffix) {
 			inner := strings.TrimSuffix(lower, suffix)
-			lang := langByExt[path.Ext(inner)]
-			return kindOf(lang, KindOther) == KindSource && lang != ""
+			id := langOfExt(path.Ext(inner))
+			return kindOf(id, KindOther) == KindSource && id != ""
 		}
 	}
 	return false
@@ -153,12 +69,12 @@ var keyByName = map[string]bool{
 // Classify decides language, kind and context of a file from its repo-relative
 // slash path and the first bytes of its content (nil when unreadable). It is
 // pure: no I/O, same answer for the same input.
-func Classify(rel string, head []byte) (lang, kind, context string) {
-	lang, kind = detect(rel, head)
-	return lang, kind, ContextOf(rel)
+func Classify(rel string, head []byte) (id, kind, context string) {
+	id, kind = detect(rel, head)
+	return id, kind, ContextOf(rel)
 }
 
-func detect(rel string, head []byte) (lang, kind string) {
+func detect(rel string, head []byte) (id, kind string) {
 	base := rel
 	if i := strings.LastIndexByte(rel, '/'); i >= 0 {
 		base = rel[i+1:]
@@ -167,7 +83,7 @@ func detect(rel string, head []byte) (lang, kind string) {
 	ext := path.Ext(lower)
 	head = bytes.TrimPrefix(head, []byte("\xef\xbb\xbf"))
 
-	if l, ok := manifestByName[lower]; ok {
+	if l, ok := lang.ManifestKind(lower); ok {
 		return l, KindManifest
 	}
 	if strings.HasPrefix(lower, "requirements") && strings.HasSuffix(lower, ".txt") ||
@@ -185,7 +101,7 @@ func detect(rel string, head []byte) (lang, kind string) {
 	}
 	if TemplateSource(rel) {
 		inner := lower[:strings.LastIndexByte(lower, '.')]
-		l := langByExt[path.Ext(inner)]
+		l := langOfExt(path.Ext(inner))
 		return l, KindSource
 	}
 	if lower == ".env" || strings.HasPrefix(lower, ".env.") {
@@ -200,7 +116,7 @@ func detect(rel string, head []byte) (lang, kind string) {
 		}
 		return "pem", KindKey
 	}
-	if l, ok := langByExt[ext]; ok {
+	if l, ok := lang.ByExt(ext); ok {
 		if l == "c" && ext == ".h" && looksCpp(head) {
 			l = "cpp"
 		}
@@ -238,11 +154,17 @@ var assetExt = map[string]bool{
 	".mp3": true, ".mp4": true, ".wav": true, ".ogg": true, ".webm": true,
 }
 
-func kindOf(lang, def string) string {
-	if k, ok := kindByLang[lang]; ok {
+func kindOf(id, def string) string {
+	if k := lang.Kind(id); k != "" {
 		return k
 	}
 	return def
+}
+
+// langOfExt is the language id of a lower-case extension, or "".
+func langOfExt(ext string) string {
+	id, _ := lang.ByExt(ext)
+	return id
 }
 
 // sniffKey recognises key material by its first bytes: a PEM armour line or an

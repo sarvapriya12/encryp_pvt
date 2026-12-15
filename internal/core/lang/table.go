@@ -4,7 +4,7 @@ var table = []Lang{
 	// Source languages
 	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}},
 	{ID: "java", Kind: KindSource, Exts: []string{".java"}},
-	{ID: "go", Kind: KindSource, Exts: []string{".go"}},
+	{ID: "go", Kind: KindSource, Exts: []string{".go"}, Imports: Imports{MajorSuffix: true}},
 	{ID: "c", Kind: KindSource, Exts: []string{".c", ".h"}},
 	{ID: "cpp", Kind: KindSource, Exts: []string{".cc", ".cpp", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++", ".ipp", ".inl"}},
 	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}},
@@ -16,7 +16,7 @@ var table = []Lang{
 		ObsLang:  "typescript",
 		Coverage: "embedded-script-only",
 	},
-	{ID: "rust", Kind: KindSource, Exts: []string{".rs"}},
+	{ID: "rust", Kind: KindSource, Exts: []string{".rs"}, Imports: Imports{DeclValue: "mod"}},
 	{ID: "csharp", Kind: KindSource, Exts: []string{".cs"}},
 	{ID: "fsharp", Kind: KindSource, Exts: []string{".fs"}},
 	{ID: "vb", Kind: KindSource, Exts: []string{".vb"}},

@@ -22,6 +22,17 @@ type Lang struct {
 	Exts     []string
 	ObsLang  string
 	Coverage string
+	Imports  Imports
+}
+
+// Imports are the facts about how a language writes imports.
+type Imports struct {
+	// MajorSuffix: an import path may end in a major-version element ("/v2")
+	// that is not the name the import binds (Go modules).
+	MajorSuffix bool
+	// DeclValue is the Value of an observation that declares a module instead
+	// of importing a name (Rust "mod name;").
+	DeclValue string
 }
 
 var byID, byExt, allIDs, srcIDs = build()
@@ -60,6 +71,9 @@ func Get(id string) Lang {
 	}
 	return l
 }
+
+// ImportFacts returns the import facts of id (the zero value if unknown). It does not allocate.
+func ImportFacts(id string) Imports { return byID[id].Imports }
 
 // ByExt returns the language id for a lower-case extension (with leading dot).
 func ByExt(ext string) (id string, ok bool) {

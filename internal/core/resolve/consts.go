@@ -4,9 +4,10 @@ import (
 	"fmt"
 	"path"
 	"sort"
-	"strconv"
 	"strings"
 
+	"encrypinv/internal/core/imports"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/trace"
 )
@@ -82,34 +83,24 @@ func joinVia(a, b string) string {
 	return a + "; " + b
 }
 
-// importLocal is the name an import observation binds in its file: the alias
-// when there is one, else the last element of the path without a Go major
-// version suffix.
+// importLocal is the name an import observation binds in its file; the rule
+// is in package imports, the language's facts in package lang.
 func importLocal(lang string, imp observe.Observation) string {
-	if lang == "rust" && imp.Value == "mod" {
-		return ""
-	}
-	if imp.Value != "" && imp.Value != "_" && imp.Value != "." {
-		return imp.Value
-	}
-	sym := strings.TrimSuffix(strings.TrimSuffix(imp.Symbol, ".*"), "::*")
-	elems := strings.FieldsFunc(sym, func(r rune) bool { return r == '/' || r == '.' || r == ':' })
-	if len(elems) == 0 {
-		return ""
-	}
-	last := elems[len(elems)-1]
-	if lang == "go" && len(elems) > 1 && strings.Contains(sym, "/") && isMajor(last) {
-		last = elems[len(elems)-2]
-	}
-	return last
+	return imports.LocalName(imp, importRules(lang))
 }
 
-func isMajor(s string) bool {
-	if len(s) < 2 || s[0] != 'v' {
-		return false
+var wildcardSuffixes = []string{".*", "::*"}
+
+// importRules are the import rules of resolution: paths split at "/", "." and
+// ":", both wildcard spellings are dropped, and the language says whether a
+// major-version element or a module declaration binds no name.
+func importRules(id string) imports.Rules {
+	facts := langpkg.ImportFacts(id)
+	r := imports.Rules{Separators: "/.:", Stars: wildcardSuffixes, DeclValue: facts.DeclValue}
+	if facts.MajorSuffix {
+		r.Major = imports.MajorAtoi
 	}
-	_, err := strconv.Atoi(s[1:])
-	return err == nil
+	return r
 }
 
 // lookupConst finds the value of the identifier text among the constants of
