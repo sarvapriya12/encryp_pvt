@@ -1,0 +1,55 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "c-md5",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.c",
+      "line": 6,
+      "col": 5,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.c",
+          "line": 6,
+          "kind": "call",
+          "symbol": "MD5"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-014a4ce5872025f7afac5785d759a8ce",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

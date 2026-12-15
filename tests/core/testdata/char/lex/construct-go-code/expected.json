@@ -1,0 +1,45 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "handwritten-aes-tables",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "mention-only",
+      "severity": "info",
+      "file": "a.go",
+      "line": 3,
+      "col": 18,
+      "algorithm": "AES",
+      "primitive": "block-cipher",
+      "role": "encrypt",
+      "evidence": "mentioned",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.go",
+          "line": 3,
+          "kind": "reported-use",
+          "symbol": "handwritten-aes-tables"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "possible hand-written implementation: entries of the AES lookup tables",
+      "confidence": "low",
+      "fingerprint": "fp0-9edc7a7e30fc505a7a8348b8bcdd3efe"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.go",
+      "language": "go",
+      "kind": "source",
+      "status": "read"
+    }
+  ]
+}

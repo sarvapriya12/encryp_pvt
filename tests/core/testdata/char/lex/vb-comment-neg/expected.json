@@ -1,0 +1,20 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "a.vb",
+      "language": "vb",
+      "reason": "lexical-calls-only"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.vb",
+      "language": "vb",
+      "kind": "source",
+      "status": "partial",
+      "reason": "lexical-calls-only"
+    }
+  ]
+}

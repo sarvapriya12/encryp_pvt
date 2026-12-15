@@ -1,0 +1,55 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "php-md5",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.php",
+      "line": 3,
+      "col": 10,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.php",
+          "line": 3,
+          "kind": "call",
+          "symbol": "md5"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-a6feef6a445db299214d809ccb8a4f97",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.php",
+      "language": "php",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

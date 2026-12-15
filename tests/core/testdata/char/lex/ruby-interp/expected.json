@@ -1,0 +1,63 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "ruby-digest-md5-digest",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.rb",
+      "line": 3,
+      "col": 10,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.rb",
+          "line": 3,
+          "kind": "call",
+          "symbol": "Digest::MD5.digest"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-20ea42ce06f3efefdf455c80f01b43e0",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 4
+    }
+  ]
+}

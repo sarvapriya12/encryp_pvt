@@ -1,0 +1,20 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "a.hs",
+      "language": "haskell",
+      "reason": "lexical-calls-only"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.hs",
+      "language": "haskell",
+      "kind": "source",
+      "status": "partial",
+      "reason": "lexical-calls-only"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "generic-verify-otp-call-effect",
+      "kind": "security-control",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "file": "a.swift",
+      "line": 1,
+      "col": 9,
+      "role": "verify",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.swift",
+          "line": 1,
+          "kind": "call",
+          "symbol": "auth.verify_otp"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "possible operation inferred from the exact call name; the call name indicates an OTP check, but its implementation, algorithm and effective result are unresolved",
+      "confidence": "low",
+      "fingerprint": "fp0-35932c7aa85ebef79222031da939376e"
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.swift",
+      "language": "swift",
+      "reason": "lexical-calls-only"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.swift",
+      "language": "swift",
+      "kind": "source",
+      "status": "partial",
+      "reason": "lexical-calls-only",
+      "observations": 1
+    }
+  ]
+}

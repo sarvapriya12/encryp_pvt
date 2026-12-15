@@ -1,0 +1,21 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "a.scala",
+      "language": "scala",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.scala",
+      "language": "scala",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 5
+    }
+  ]
+}

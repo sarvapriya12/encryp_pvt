@@ -1,0 +1,48 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "generic-verify-otp-call-effect",
+      "kind": "security-control",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "file": "a.ps1",
+      "line": 1,
+      "col": 6,
+      "role": "verify",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.ps1",
+          "line": 1,
+          "kind": "call",
+          "symbol": "auth.verify_otp"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "possible operation inferred from the exact call name; the call name indicates an OTP check, but its implementation, algorithm and effective result are unresolved",
+      "confidence": "low",
+      "fingerprint": "fp0-508ba401accb4781c50aa8aa25cfdd5d"
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.ps1",
+      "language": "powershell",
+      "reason": "lexical-calls-only"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.ps1",
+      "language": "powershell",
+      "kind": "source",
+      "status": "partial",
+      "reason": "lexical-calls-only",
+      "observations": 1
+    }
+  ]
+}

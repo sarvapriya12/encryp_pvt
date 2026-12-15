@@ -1,0 +1,21 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "a.groovy",
+      "language": "groovy",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.groovy",
+      "language": "groovy",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 4
+    }
+  ]
+}

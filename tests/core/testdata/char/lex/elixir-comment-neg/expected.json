@@ -1,0 +1,20 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "a.ex",
+      "language": "elixir",
+      "reason": "lexical-calls-only"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.ex",
+      "language": "elixir",
+      "kind": "source",
+      "status": "partial",
+      "reason": "lexical-calls-only"
+    }
+  ]
+}

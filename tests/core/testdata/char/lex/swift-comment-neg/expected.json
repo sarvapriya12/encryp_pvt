@@ -1,0 +1,20 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "a.swift",
+      "language": "swift",
+      "reason": "lexical-calls-only"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.swift",
+      "language": "swift",
+      "kind": "source",
+      "status": "partial",
+      "reason": "lexical-calls-only"
+    }
+  ]
+}
