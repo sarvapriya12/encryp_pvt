@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"encrypinv/internal/core/imports"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
 
@@ -46,6 +47,38 @@ func TestImportsLocalNameRules(t *testing.T) {
 	for _, c := range cases {
 		if got := imports.LocalName(c.imp, c.r); got != c.want {
 			t.Errorf("%s: LocalName(%+v) = %q, want %q", c.name, c.imp, got, c.want)
+		}
+	}
+}
+
+// The language facts the scan and resolve stages read, pinned as they were
+// when they were written as `lang ==` branches.
+func TestLangImportFacts(t *testing.T) {
+	t.Parallel()
+	for _, id := range []string{"python", "go"} {
+		if !langpkg.ImportFacts(id).Gated {
+			t.Errorf("%s must be import-gated", id)
+		}
+	}
+	for _, id := range langpkg.IDs() {
+		f := langpkg.ImportFacts(id)
+		if (id == "python" || id == "go") != f.Gated {
+			t.Errorf("%s: Gated = %v", id, f.Gated)
+		}
+		if (id == "go") != f.MajorSuffix {
+			t.Errorf("%s: MajorSuffix = %v", id, f.MajorSuffix)
+		}
+		if (id == "rust") != (f.DeclValue == "mod") || (id != "rust" && f.DeclValue != "") {
+			t.Errorf("%s: DeclValue = %q", id, f.DeclValue)
+		}
+		if (id == "csharp") != f.UsingOpensNamespace {
+			t.Errorf("%s: UsingOpensNamespace = %v", id, f.UsingOpensNamespace)
+		}
+		if want := id == "javascript" || id == "typescript"; want != (f.ModulePrefix == "node:") || (!want && f.ModulePrefix != "") {
+			t.Errorf("%s: ModulePrefix = %q", id, f.ModulePrefix)
+		}
+		if want := id == "java"; want != (len(f.Implicit) == 1 && f.Implicit[0] == "java.lang") || (!want && len(f.Implicit) != 0) {
+			t.Errorf("%s: Implicit = %v", id, f.Implicit)
 		}
 	}
 }

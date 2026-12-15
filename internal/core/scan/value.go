@@ -9,6 +9,7 @@ import (
 
 	"encrypinv/internal/core/imports"
 	"encrypinv/internal/core/knowledge"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
 
@@ -156,12 +157,13 @@ func (fc *fileCtx) qualified(text string) []string {
 		add(p + "." + text)
 	}
 	// A C# using directive opens a namespace.
-	if fc.lang == "csharp" {
+	facts := langpkg.ImportFacts(fc.lang)
+	if facts.UsingOpensNamespace {
 		for _, imp := range fc.imports {
 			add(imp.Symbol + "." + text)
 		}
 	}
-	for _, p := range implicitImports[fc.lang] {
+	for _, p := range facts.Implicit {
 		add(p + "." + text)
 	}
 	if bound {

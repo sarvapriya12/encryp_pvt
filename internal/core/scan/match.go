@@ -9,6 +9,7 @@ import (
 
 	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/knowledge"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readers/config"
 	"encrypinv/internal/core/trace"
@@ -461,7 +462,7 @@ func (fc *fileCtx) compute(i int) *outcome {
 	if len(bs) == 0 {
 		return &outcome{}
 	}
-	if o.Kind != observe.KindImport && o.Via == "" && importGated[o.Lang] && fc.e.ix.exact(o.Lang, o.Symbol) && !covered(o.Symbol, fc.imports) {
+	if o.Kind != observe.KindImport && o.Via == "" && langpkg.ImportFacts(o.Lang).Gated && fc.e.ix.exact(o.Lang, o.Symbol) && !covered(o.Symbol, fc.imports) {
 		return &outcome{}
 	}
 	outs := make([]*outcome, 0, len(bs))

@@ -133,14 +133,7 @@ func (f *fileCtx) lookupConst(text string) (val, prov, note string, source trace
 }
 
 // EnvMatch is a resolved environment-variable-backed setting.
-type EnvMatch struct {
-	Name    string
-	Var     string
-	Default string
-	Helper  string
-	File    string
-	Line    int
-}
+type EnvMatch = observe.EnvMatch
 
 // EnvResolver returns a lookup function for environment-backed settings
 // visible from obs, using the same import and shadowing rules as lookupConst.

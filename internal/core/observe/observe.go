@@ -259,3 +259,15 @@ func Sanitize(s string) string {
 	}
 	return strings.ToValidUTF8(s, "�")
 }
+
+// EnvMatch is a setting backed by an environment variable, found where the
+// setting is defined (possibly in another file) and shared by the stages that
+// resolve it and the stages that report it.
+type EnvMatch struct {
+	Name    string
+	Var     string
+	Default string
+	Helper  string
+	File    string
+	Line    int
+}

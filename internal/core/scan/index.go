@@ -5,15 +5,10 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/knowledge"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/resolve"
 )
-
-// implicitImports are the packages a language imports without saying so. They
-// are language rules (Java: java.lang), not algorithm knowledge.
-var implicitImports = map[string][]string{
-	"java": {"java.lang"},
-}
 
 // Index holds the lookup tables built once from a knowledge base and shared,
 // read-only, by every file match.
@@ -120,8 +115,9 @@ func bindingKey(lang, full string) string { return lang + "\x00" + full }
 // under every wildcard import of the file and the language's implicit imports.
 // The result is sorted by binding ID.
 func (ix *Index) candidates(lang, symbol string, wildcards []string) []knowledge.Binding {
-	if lang == "javascript" || lang == "typescript" {
-		symbol = strings.TrimPrefix(symbol, "node:") // "node:crypto" is the module "crypto"
+	facts := langpkg.ImportFacts(lang)
+	if facts.ModulePrefix != "" {
+		symbol = strings.TrimPrefix(symbol, facts.ModulePrefix) // "node:crypto" is the module "crypto"
 	}
 	if symbol == "" {
 		return nil
@@ -142,7 +138,7 @@ func (ix *Index) candidates(lang, symbol string, wildcards []string) []knowledge
 	for _, p := range wildcards {
 		try(p)
 	}
-	for _, p := range implicitImports[lang] {
+	for _, p := range facts.Implicit {
 		try(p)
 	}
 	if len(out) == 0 {
@@ -161,15 +157,6 @@ func (ix *Index) candidates(lang, symbol string, wildcards []string) []knowledge
 func (ix *Index) exact(lang, symbol string) bool {
 	return len(ix.bindings[bindingKey(lang, symbol)]) > 0
 }
-
-// importGated lists the languages in which a qualified symbol is only trusted
-// when the file imports its root: the readers qualify a name through the
-// file's imports, but a local variable that happens to be spelled like a
-// library (cryptography.hazmat.primitives.hashes.SHA256() with no import) stays
-// as written and would read exactly like the bound symbol. Java is not gated:
-// the reader leaves a fully qualified name in the source as written and that is
-// a legitimate way to call it.
-var importGated = map[string]bool{"python": true, "go": true}
 
 // covered reports whether one of the imports makes the symbol legitimate: the
 // symbol is the import or lies below it (import a.b, symbol a.b.c).
@@ -249,8 +236,8 @@ func (ix *Index) libraryImport(lang, sym string) (why string, ok bool) {
 // sym is not listed inert, len(ix.candidates(lang, sym, nil)) == 0,
 // and for importGated languages covered(sym, imports).
 func (ix *Index) unmodeled(lang, sym string, imports []observe.Observation) (prefix string, ok bool) {
-	if lang == "javascript" || lang == "typescript" {
-		sym = strings.TrimPrefix(sym, "node:")
+	if prefix := langpkg.ImportFacts(lang).ModulePrefix; prefix != "" {
+		sym = strings.TrimPrefix(sym, prefix)
 	}
 	if sym == "" {
 		return "", false
@@ -275,7 +262,7 @@ func (ix *Index) unmodeled(lang, sym string, imports []observe.Observation) (pre
 	if head, _, chained := strings.Cut(sym, "()"); chained && len(ix.candidates(lang, head, nil)) != 0 {
 		return "", false
 	}
-	if importGated[lang] && !covered(sym, imports) {
+	if langpkg.ImportFacts(lang).Gated && !covered(sym, imports) {
 		return "", false
 	}
 	return prefix, true

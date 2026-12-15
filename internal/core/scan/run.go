@@ -414,16 +414,7 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 			var envLookup signals.EnvLookup
 			if repo != nil {
 				if res := repo.EnvResolver(valid); res != nil {
-					envLookup = func(o observe.Observation, name string) (signals.EnvMatch, bool) {
-						m, ok := res(o, name)
-						if !ok {
-							return signals.EnvMatch{}, false
-						}
-						return signals.EnvMatch{
-							Name: m.Name, Var: m.Var, Default: m.Default,
-							Helper: m.Helper, File: m.File, Line: m.Line,
-						}, true
-					}
+					envLookup = res
 				}
 			}
 			r.findings = append(r.findings, sigEngine.MatchFileWithEnv(valid, f.Context, func(line int) bool { return lines[line] }, envLookup)...)

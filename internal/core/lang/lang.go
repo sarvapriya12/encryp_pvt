@@ -33,6 +33,17 @@ type Imports struct {
 	// DeclValue is the Value of an observation that declares a module instead
 	// of importing a name (Rust "mod name;").
 	DeclValue string
+	// Implicit are the packages the language imports without saying so.
+	Implicit []string
+	// ModulePrefix is a scheme written before a module name that is not part
+	// of it ("node:crypto" is the module "crypto").
+	ModulePrefix string
+	// Gated: a qualified name is trusted only when an import of the file
+	// covers it (otherwise it may be a local name that merely looks the same).
+	Gated bool
+	// UsingOpensNamespace: an import directive makes the names below it
+	// usable unqualified (C# using).
+	UsingOpensNamespace bool
 }
 
 var byID, byExt, allIDs, srcIDs = build()
