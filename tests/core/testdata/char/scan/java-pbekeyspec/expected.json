@@ -1,0 +1,48 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-javax-crypto-SecretKeyFactory-getInstance",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "policy-or-protection-review",
+      "severity": "low",
+      "file": "A.java",
+      "line": 7,
+      "col": 26,
+      "function": "f",
+      "algorithm": "PBKDF2-HMAC-SHA-1",
+      "iterations": 1000,
+      "primitive": "kdf",
+      "role": "kdf",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "A.java",
+          "line": 7,
+          "kind": "call",
+          "symbol": "javax.crypto.SecretKeyFactory.getInstance"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-42149e5cc003efaea6f1b856951a96fe"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 5
+    }
+  ]
+}

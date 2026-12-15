@@ -1,0 +1,50 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "csharp-rfc2898derivebytes-pbkdf2",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "policy-or-protection-review",
+      "severity": "low",
+      "file": "A.cs",
+      "line": 5,
+      "col": 9,
+      "function": "F",
+      "algorithm": "PBKDF2",
+      "iterations": 100000,
+      "hash": "SHA-1",
+      "primitive": "kdf",
+      "role": "kdf",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "A.cs",
+          "line": 5,
+          "kind": "call",
+          "symbol": "Rfc2898DeriveBytes.Pbkdf2"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "iterations=100000",
+      "confidence": "high",
+      "fingerprint": "fp0-019b8e45d03b63eb22ee1ce84a4d8afd"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.cs",
+      "language": "csharp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

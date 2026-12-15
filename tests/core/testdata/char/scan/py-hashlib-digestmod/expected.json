@@ -1,0 +1,82 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "python-hmac-new",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "policy-or-protection-review",
+      "severity": "low",
+      "file": "a.py",
+      "line": 5,
+      "col": 5,
+      "function": "f",
+      "algorithm": "HMAC",
+      "hash": "MD5",
+      "primitive": "mac",
+      "role": "mac",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.py",
+          "line": 5,
+          "kind": "call",
+          "symbol": "hmac.new"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-d76ffb600a2526dababf80e38f805e77"
+    },
+    {
+      "id": "F0002",
+      "rule": "python-hmac-new",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "policy-or-protection-review",
+      "severity": "low",
+      "file": "a.py",
+      "line": 6,
+      "col": 5,
+      "function": "f",
+      "algorithm": "HMAC",
+      "hash": "SHA-1",
+      "primitive": "mac",
+      "role": "mac",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.py",
+          "line": 6,
+          "kind": "call",
+          "symbol": "hmac.new"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-41e534c64ba817b18496f803c3a882fa"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 5
+    }
+  ]
+}

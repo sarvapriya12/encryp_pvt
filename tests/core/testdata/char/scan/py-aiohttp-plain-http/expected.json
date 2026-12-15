@@ -1,0 +1,46 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "signal-plaintext-http",
+      "kind": "security-control",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "rule-assigned-severity",
+      "severity": "medium",
+      "file": "a.py",
+      "line": 5,
+      "col": 11,
+      "function": "f",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "missing-crypto"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.py",
+          "line": 5,
+          "kind": "reported-use",
+          "symbol": "signal-plaintext-http"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "possible missing protection: an http:// endpoint sends data without TLS: a call is given a string that is a plain http:// URL (evidence: session.get(http://app.acme.org))",
+      "confidence": "medium",
+      "fingerprint": "fp0-070dfdbd08429f134ff500cebf4c62cd"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 5
+    }
+  ]
+}

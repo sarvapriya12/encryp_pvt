@@ -1,0 +1,58 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "config-ssl-protocols",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "supported-unsafe-security-use",
+      "severity": "high",
+      "file": "app.conf",
+      "line": 1,
+      "col": 1,
+      "algorithm": "TLS-1.0",
+      "primitive": "protocol",
+      "role": "encrypt",
+      "evidence": "called",
+      "flags": [
+        "deprecated"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "app.conf",
+          "line": 1,
+          "kind": "config-key",
+          "symbol": "ssl_protocols"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-dae9c1f2a2f63fbe2a9b9527c089da53",
+      "policy": [
+        {
+          "profile": "nist",
+          "rule": "nist-tls-1-0-disallowed-gov",
+          "kind": "disallowed",
+          "effective": "2019-08-01",
+          "in_force": true,
+          "statement": "Government-only servers shall not use TLS 1.0; discouraged elsewhere",
+          "source": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf"
+        }
+      ]
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "app.conf",
+      "language": "conf",
+      "kind": "config",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}
