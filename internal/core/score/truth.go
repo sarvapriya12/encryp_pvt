@@ -178,8 +178,8 @@ func LoadTruth(fsys fs.FS) (*Truth, error) {
 	}
 	if len(problems) > 0 {
 		sort.Strings(problems)
-		if len(problems) > 20 {
-			problems = append(problems[:20], fmt.Sprintf("... and %d more", len(problems)-20))
+		if len(problems) > maxTruthProblems {
+			problems = append(problems[:maxTruthProblems], fmt.Sprintf("... and %d more", len(problems)-maxTruthProblems))
 		}
 		return nil, errors.New("invalid ground truth:\n  " + strings.Join(problems, "\n  "))
 	}

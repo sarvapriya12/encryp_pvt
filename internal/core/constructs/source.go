@@ -239,8 +239,8 @@ func (s *source) braceBlocks(syn lang.Syntax) {
 				from := 0
 				if k := keywordRE.FindAllStringIndex(header, -1); k != nil {
 					from = k[len(k)-1][0]
-				} else if len(header) > 600 {
-					from = len(header) - 600
+				} else if len(header) > maxHeaderLookback {
+					from = len(header) - maxHeaderLookback
 				}
 				clean := annotationRE.ReplaceAllStringFunc(header[from:], blankKeepingLines)
 				for _, m := range headerNameRE.FindAllStringSubmatchIndex(clean, -1) {

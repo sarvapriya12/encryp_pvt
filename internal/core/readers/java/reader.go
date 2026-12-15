@@ -57,12 +57,6 @@ import (
 // Lang is the language name used in observations.
 const Lang = "java"
 
-// Defaults for the zero Reader.
-const (
-	DefaultTimeout       = 10 * time.Second
-	DefaultMaxParseBytes = 2 << 20
-)
-
 // Reader reads Java files. The zero value is ready to use and safe for
 // concurrent use.
 type Reader struct {
@@ -122,8 +116,8 @@ func (r Reader) ReadResult(ctx context.Context, f observe.File) (Result, error) 
 		return Result{Skipped: "empty"}, nil
 	}
 	head := src
-	if len(head) > 8000 {
-		head = head[:8000]
+	if len(head) > maxHeaderBytes {
+		head = head[:maxHeaderBytes]
 	}
 	if bytes.IndexByte(head, 0) >= 0 {
 		return Result{Skipped: "binary"}, nil

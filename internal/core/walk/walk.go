@@ -40,9 +40,6 @@ const (
 // is 0. A negative value disables the cap.
 const DefaultMaxFileSize int64 = 1 << 20
 
-// maxDepth bounds directory nesting; deeper directories are not entered.
-const maxDepth = 200
-
 // headSize is how much of each file is read for the binary check and sniffing.
 const headSize = 8192
 
@@ -141,8 +138,8 @@ func Walk(ctx context.Context, root string, opts Options) (*Result, error) {
 	workers := opts.Workers
 	if workers <= 0 {
 		workers = runtime.GOMAXPROCS(0)
-		if workers > 8 {
-			workers = 8
+		if workers > DefaultWorkerCap {
+			workers = DefaultWorkerCap
 		}
 	}
 

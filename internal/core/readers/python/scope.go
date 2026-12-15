@@ -144,8 +144,6 @@ func (sc *scope) collect(list []*stmt) {
 	}
 }
 
-const maxAliasDepth = 8
-
 // lookupName resolves a bare name through imports and simple aliases. ok is
 // false when the name is unbound, shadowed or ambiguous; the caller then keeps
 // the name as written.

@@ -1086,7 +1086,7 @@ func (fc *fileCtx) absorbRestated() {
 			q := fc.memo[i]
 			if q == nil || !q.matched || q.status != finding.StatusResolved || fc.consumed[i] || len(q.comps) != 1 ||
 				fc.obs[i].Function != fc.obs[j].Function || fc.obs[i].Raw == fc.obs[j].Raw || fc.obs[i].Line > fc.obs[j].Line ||
-				fc.obs[j].Line-fc.obs[i].Line > 20 {
+				fc.obs[j].Line-fc.obs[i].Line > maxRestateLineGap {
 				continue
 			}
 			if strings.Contains(fc.obs[i].Raw, fc.obs[j].Raw) && q.comps[0].sig() == p.comps[0].sig() && q.comps[0].role == p.comps[0].role {
@@ -1263,9 +1263,6 @@ func (fc *fileCtx) fieldOfComposite(i int) bool {
 	return false
 }
 
-// maxCompositeReach bounds how far back a config-key looks for its literal.
-const maxCompositeReach = 4000
-
 func contextOf(tag string) string {
 	switch tag {
 	case "test", "vendored":
@@ -1400,7 +1397,7 @@ func (fc *fileCtx) mentions(cx string) []finding.Finding {
 		default:
 			continue
 		}
-		if name == "" || len(name) > 128 {
+		if name == "" || len(name) > maxMentionNameLen {
 			continue
 		}
 		e, ok := ix.kb.Resolve(name)

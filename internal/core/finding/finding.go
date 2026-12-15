@@ -367,9 +367,6 @@ func (f Finding) Validate() []string {
 	return p
 }
 
-// maxProblems caps how many problems a validation error lists.
-const maxProblems = 20
-
 // Validate checks the document header and every finding.
 func (d *Document) Validate() error {
 	var problems []string

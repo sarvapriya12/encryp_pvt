@@ -5,8 +5,6 @@ package python
 // scan that still finds the calls written in it (Python 2 print statements and
 // other malformed code are common in real repositories).
 
-const maxFallbackSteps = 200000
-
 func (p *parser) try(f func()) (ok bool) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -43,7 +41,7 @@ func (p *parser) parseStmts(untilDedent bool) []*stmt {
 			}
 		case tkIndent:
 			p.i++
-			if p.depth > 150 {
+			if p.depth > maxStmtDepth {
 				// absurd nesting: flatten instead of recursing further
 				continue
 			}
@@ -155,7 +153,7 @@ func (p *parser) parseBody() []*stmt {
 			p.i++
 			p.depth++
 			defer func() { p.depth-- }()
-			if p.depth > 150 {
+			if p.depth > maxStmtDepth {
 				return nil
 			}
 			return p.parseStmts(true)

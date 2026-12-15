@@ -30,7 +30,6 @@ const (
 	powVersion       = "1"
 	powDomain        = "encryp-feedback-pow-v1\n"
 	DefaultPoWBits   = 20
-	MaxPoWBits       = 26 // the client refuses to work harder than this
 	powCheckInterval = 4096
 )
 

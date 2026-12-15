@@ -15,9 +15,6 @@ import (
 // Lang is the language of the observations and of the bindings for them.
 const Lang = "shell"
 
-// maxWords bounds the words of one command.
-const maxWords = 256
-
 type Reader struct {
 	data readerdata.Data
 }

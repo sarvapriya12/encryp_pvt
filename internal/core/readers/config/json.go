@@ -10,8 +10,6 @@ import (
 	"encrypinv/internal/core/observe"
 )
 
-const maxJSONDepth = 64
-
 // readJSON reports every scalar of a valid JSON document as a config key with
 // its dotted path. An array of scalars is one value; like the line reader it
 // also reports a companion call that carries the items.

@@ -386,7 +386,7 @@ var notCallWords = map[string]bool{
 // the tokens in between cannot be a type argument list.
 func (b *fb) genericEnd(i int) int {
 	depth := 0
-	for k := i; k < len(b.toks) && k-i < 60; k++ {
+	for k := i; k < len(b.toks) && k-i < maxGenericTokens; k++ {
 		switch {
 		case b.is(k, "<"):
 			depth++
@@ -406,7 +406,7 @@ func (b *fb) genericEnd(i int) int {
 // genericStart is the reverse of genericEnd: the '<' matching the '>' at gt.
 func (b *fb) genericStart(gt int) int {
 	depth := 0
-	for k := gt; k >= 0 && gt-k < 60; k-- {
+	for k := gt; k >= 0 && gt-k < maxGenericTokens; k-- {
 		switch {
 		case b.is(k, ">"):
 			depth++
@@ -1136,7 +1136,7 @@ func (b *fb) maybeCall(open int) {
 // such as "new T(...)." and "a.b(...)." to the first token of the whole
 // expression.
 func (b *fb) exprStart(j int) int {
-	for n := 0; n < 16 && b.is(j-1, "."); n++ {
+	for n := 0; n < maxExprChain && b.is(j-1, "."); n++ {
 		k := j - 2
 		if b.is(k, ")") && b.mate[k] > 0 {
 			k = b.mate[k] - 1
@@ -1389,10 +1389,6 @@ func (b *fb) emitReassignments() {
 		}
 	}
 }
-
-// maxValueTokens bounds the right-hand side that is read, so that a hostile
-// chain of assignments cannot make the pass quadratic.
-const maxValueTokens = 64
 
 // exprEnd is the token after the expression that starts at lo, or -1 when it is
 // longer than maxValueTokens.

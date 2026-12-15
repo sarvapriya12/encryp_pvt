@@ -303,8 +303,8 @@ func (p *yparser) splitEntry(l yline) (key, rest string, err error) {
 }
 
 func clip(s string) string {
-	if len(s) > 40 {
-		return s[:40] + "..."
+	if len(s) > maxYAMLClipLen {
+		return s[:maxYAMLClipLen] + "..."
 	}
 	return s
 }

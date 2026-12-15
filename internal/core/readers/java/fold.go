@@ -53,8 +53,6 @@ func (v fval) text() string {
 	return v.s
 }
 
-const maxFoldDepth = 40
-
 // lookupFunc resolves a name to a folded constant value and the provenance
 // entries that explain it, such as "const MODE at Ciphers.java:10" (the
 // constant itself first, then the constants its own initializer used).

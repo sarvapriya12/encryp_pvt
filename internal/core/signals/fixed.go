@@ -15,11 +15,6 @@ import (
 // be traced is not fixed, and an array that other code receives before the use
 // may have been overwritten, so it is not fixed either.
 
-const (
-	maxFixedDepth = 4
-	maxFixedSites = 32
-)
-
 type fixedForm struct {
 	langs      map[string]bool
 	re         *regexp.Regexp

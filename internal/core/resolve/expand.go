@@ -8,8 +8,6 @@ import (
 	"encrypinv/internal/core/trace"
 )
 
-const maxWrapperHops = 8
-
 // expandWrappers composes direct parameter-to-sink summaries. Each round
 // reads a snapshot of the preceding round, so cycles terminate and the hop
 // limit cannot be crossed by iteration order.
@@ -43,7 +41,7 @@ func (r *Repo) expandWrappers() {
 			}
 		}
 	}
-	for round := 2; round <= maxWrapperHops; round++ {
+	for round := 2; round <= r.opts.Limits.WrapperHops; round++ {
 		snapshot := map[*Def][]SinkCall{}
 		for _, d := range defs {
 			snapshot[d] = append([]SinkCall(nil), d.Sinks...)
@@ -59,7 +57,7 @@ func (r *Repo) expandWrappers() {
 				var composed []SinkCall
 				hasFlow := false
 				for _, inner := range snapshot[target] {
-					if inner.Hops >= maxWrapperHops {
+					if inner.Hops >= r.opts.Limits.WrapperHops {
 						d.Exhausted = true
 						continue
 					}
@@ -82,7 +80,7 @@ func (r *Repo) expandWrappers() {
 					seen[sig] = true
 					toAdd = append(toAdd, sc)
 				}
-				if len(d.Sinks)+len(toAdd) > 64 {
+				if len(d.Sinks)+len(toAdd) > maxWrapperSinks {
 					d.Exhausted = true
 					break
 				}
@@ -101,7 +99,7 @@ func (r *Repo) expandWrappers() {
 		}
 	}
 	// Surface an unresolved tail at every caller of a depth-limited wrapper.
-	for round := 0; round < maxWrapperHops; round++ {
+	for round := 0; round < r.opts.Limits.WrapperHops; round++ {
 		changed := false
 		for _, d := range defs {
 			if d.Exhausted {
@@ -114,7 +112,7 @@ func (r *Repo) expandWrappers() {
 					break
 				}
 				for _, sc := range target.Sinks {
-					if sc.Hops >= maxWrapperHops {
+					if sc.Hops >= r.opts.Limits.WrapperHops {
 						d.Exhausted, changed = true, true
 						break
 					}

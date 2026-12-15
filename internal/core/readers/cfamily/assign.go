@@ -5,10 +5,6 @@ import (
 	"encrypinv/internal/core/observe"
 )
 
-// maxAssignValue bounds the tokens of one reported value; a longer one is
-// reported as unread.
-const maxAssignValue = 96
-
 // Assignments reports every change of a plain variable: a declaration with a
 // value, a plain or compound assignment. A value that is too long or not a
 // plain "=" is opaque, so nothing downstream takes it for known. Names that

@@ -30,8 +30,6 @@ const (
 
 	// MaxManifestBytes caps the envelope read from the network or a file.
 	MaxManifestBytes = 64 * 1024
-	// MaxSummaryRunes caps the human summary shown in notices.
-	MaxSummaryRunes = 500
 	// MaxValidity is the longest life a manifest may claim. A manifest that
 	// never expires would defeat freeze protection, so a signed expires_at
 	// further away than this is rejected.

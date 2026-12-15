@@ -19,12 +19,6 @@ import (
 // leaves the argument unresolved. A parameter that is passed straight into a
 // sink is not handled here; that is the wrapper rewrite.
 
-const (
-	maxFlowDepth   = 8
-	maxFlowValues  = 4
-	maxFlowSources = 32
-)
-
 // flowSources are the per-file tables the value search needs.
 type flowSources struct {
 	byClass map[string][]observe.Observation // class \x00 name -> assignments
@@ -72,7 +66,7 @@ func (s *flowSearch) add(value, from string) bool {
 			return true
 		}
 	}
-	if len(s.vals) == maxFlowValues {
+	if len(s.vals) == s.f.r.opts.Limits.FlowValues {
 		return false
 	}
 	s.vals = append(s.vals, value)
@@ -115,7 +109,7 @@ func (s *flowSearch) value(a observe.Arg, at observe.Observation, depth int) boo
 		return s.add(a.Resolved, fmt.Sprintf("line %d", at.Line))
 	}
 	name, field, ok := plainName(a)
-	return ok && depth < maxFlowDepth && s.variable(name, field, at, depth+1)
+	return ok && depth < s.f.r.opts.Limits.FlowDepth && s.variable(name, field, at, depth+1)
 }
 
 func isParam(def observe.Observation, name string) int {
@@ -192,7 +186,7 @@ func (s *flowSearch) variable(name string, field bool, at observe.Observation, d
 			}
 		}
 	}
-	if len(from) == 0 || len(from) > maxFlowSources {
+	if len(from) == 0 || len(from) > s.f.r.opts.Limits.FlowSources {
 		return false
 	}
 	for _, a := range from {
@@ -226,7 +220,7 @@ func (s *flowSearch) callers(def observe.Observation, pi, depth int) bool {
 		d.Params = append(d.Params, strings.TrimLeft(p.Value, "*"))
 	}
 	sites := s.f.flows.calls[def.Function]
-	if len(sites) == 0 || len(sites) > maxFlowSources {
+	if len(sites) == 0 || len(sites) > s.f.r.opts.Limits.FlowSources {
 		return false
 	}
 	for _, c := range sites {

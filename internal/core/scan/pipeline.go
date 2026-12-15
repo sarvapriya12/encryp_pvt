@@ -117,8 +117,8 @@ func workerCount(requested int) int {
 		return requested
 	}
 	n := runtime.GOMAXPROCS(0)
-	if n > 8 {
-		n = 8
+	if n > DefaultWorkerCap {
+		n = DefaultWorkerCap
 	}
 	return n
 }

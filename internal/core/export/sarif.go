@@ -15,9 +15,6 @@ import (
 	"encrypinv/internal/core/finding"
 )
 
-// MaxSARIFResults is GitHub code scanning's limit on results in one run.
-const MaxSARIFResults = 25000
-
 type m = map[string]any
 
 // Describe names what a finding is in a few words.

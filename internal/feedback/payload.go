@@ -11,8 +11,6 @@ import (
 
 // Limits shared with the Worker (deploy/feedback-worker/src/logic.ts).
 const (
-	// MaxCommentRunes is the longest comment, counted in Unicode code points.
-	MaxCommentRunes = 1000
 	// MaxBodyBytes is the largest request body the client will build. The
 	// Worker rejects anything larger. 1000 code points encode to at most 6000
 	// bytes of JSON (control characters become \u00XX), so 8 KiB is ample.

@@ -19,10 +19,8 @@ import (
 //   - every reply is size-limited while it is read
 //   - the reply is untrusted until the signature and hash checks pass
 const (
-	UserAgent     = "encryp-inv" // generic on purpose
-	maxRedirects  = 5
-	ManifestFile  = "manifest.json"
-	DefaultBudget = 60 * time.Second
+	UserAgent    = "encryp-inv" // generic on purpose
+	ManifestFile = "manifest.json"
 )
 
 // ErrFetch wraps transport and HTTP-level failures.
@@ -53,7 +51,7 @@ func (f *Fetcher) client() *http.Client {
 	}
 	if c.Transport == nil {
 		tr := http.DefaultTransport.(*http.Transport).Clone()
-		tr.ResponseHeaderTimeout = 15 * time.Second
+		tr.ResponseHeaderTimeout = responseHeaderTimeout
 		c.Transport = tr
 	}
 	c.Jar = nil // no cookies, ever

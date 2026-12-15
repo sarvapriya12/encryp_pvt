@@ -335,9 +335,6 @@ func (s *state) off(p token.Pos) int {
 // at returns the 1-based line and byte column of p.
 func (s *state) at(p token.Pos) (line, col int) { return s.li.Position(s.off(p)) }
 
-// maxSource bounds how much source text is looked at to build one Raw.
-const maxSource = 1024
-
 // text returns the clipped source text between two positions.
 func (s *state) text(from, to token.Pos) string {
 	a := int(from) - s.tf.Base()

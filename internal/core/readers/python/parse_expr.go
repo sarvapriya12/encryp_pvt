@@ -19,11 +19,6 @@ type parser struct {
 	steps int
 }
 
-const (
-	maxExprDepth = 200
-	maxChain     = 20000 // longest operator or trailer chain parsed as one expression
-)
-
 func (p *parser) fail() { panic(parseErr{p.cur().start}) }
 
 func (p *parser) cur() *token {

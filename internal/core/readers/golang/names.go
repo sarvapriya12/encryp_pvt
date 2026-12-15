@@ -8,9 +8,6 @@ import (
 	"encrypinv/internal/core/observe"
 )
 
-// maxNameDepth bounds how much of a call chain a symbol spells out.
-const maxNameDepth = 24
-
 // importOf returns the import path an identifier names, when it is an import
 // of this file and not shadowed by a declaration.
 func (s *state) importOf(id *ast.Ident) (string, bool) {
