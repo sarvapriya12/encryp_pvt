@@ -163,7 +163,12 @@ type Binding struct {
 	DefaultMode string `json:"default_mode,omitempty"`
 	// States is what the symbol's own name says (EVP_aes_256_gcm, Aes256Gcm,
 	// pbkdf2_hmac::<Sha256>), applied to the entity.
-	States   *Stated      `json:"states,omitempty"`
+	States *Stated `json:"states,omitempty"`
+	// TypeArg reads the first generic argument of the call (Hkdf::<Sha256>::new)
+	// as a stated fact: "hash" or "key_bits". The symbol is written without type
+	// arguments; a call that has them matches it when no binding has the symbol
+	// as written. An argument the data does not name states nothing.
+	TypeArg  string       `json:"type_arg,omitempty"`
 	Params   []ParamRule  `json:"params,omitempty"`
 	Tests    BindingTests `json:"tests"`
 	Notes    string       `json:"notes,omitempty"`
@@ -306,6 +311,12 @@ func (kb *KB) addBindings(f bindingFile) error {
 			if h, ok := kb.entities[st.Hash]; st.Hash != "" && (!ok || h.Type != "hash" && h.Type != "xof") {
 				errs = append(errs, fmt.Errorf("%s: states.hash %q is not a hash entity", who, st.Hash))
 			}
+		}
+		if b.TypeArg != "" && !TypeArgKinds[b.TypeArg] {
+			errs = append(errs, fmt.Errorf("%s: unknown type_arg %q", who, b.TypeArg))
+		}
+		if b.TypeArg != "" && strings.Contains(b.Symbol, "<") {
+			errs = append(errs, fmt.Errorf("%s: type_arg needs a symbol written without type arguments", who))
 		}
 		if b.DefaultMode != "" {
 			if m, ok := kb.entities[b.DefaultMode]; !ok || m.Type != "mode" {

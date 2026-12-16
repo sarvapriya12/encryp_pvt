@@ -18,8 +18,9 @@ internal/core/readers/shell/reader.go	crypto-name	21	seed
 internal/core/resolve/configfiles.go	crypto-name	2	seed
 internal/core/resolve/configread.go	lang-branch	3	seed
 internal/core/scan/entity.go	crypto-name	6	seed
-internal/core/scan/match.go	crypto-name	3	seed
-internal/core/scan/match.go	lang-branch	5	seed
+internal/core/scan/match.go	lang-branch	1	seed
+internal/core/scan/match_binding.go	crypto-name	3	seed
+internal/core/scan/match_eval.go	lang-branch	4	seed
 internal/core/scan/pem.go	crypto-name	2	seed
 internal/core/scan/pipeline.go	lang-branch	1	seed
 internal/core/scan/run.go	lang-branch	1	seed

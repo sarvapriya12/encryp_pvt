@@ -190,7 +190,7 @@ const (
 )
 
 // FailOn counts the findings that meet a threshold. weak: findings flagged
-// weak or deprecated; quantum: those plus findings flagged quantum-vulnerable.
+// weak, deprecated or insecure-config; quantum: those plus findings flagged quantum-vulnerable.
 // The flags come from the facts of the matched entities and from the policy
 // verdicts that advise.Apply adds. An ambiguous finding carries a flag only
 // when every candidate has it. An allowlist counts by what it permits:
@@ -211,7 +211,9 @@ func FailOn(fs []finding.Finding, threshold string) int {
 		hit := false
 		for _, fl := range f.Flags {
 			switch fl {
-			case "weak", "deprecated", "possible-weak":
+			case "weak", "deprecated", "possible-weak", "insecure-config":
+				// A setting that switches protection off (verification
+				// disabled, plain http) is as weak as a broken algorithm.
 				hit = true
 			case "quantum-vulnerable", "possible-quantum-vulnerable":
 				hit = hit || threshold == FailQuantum

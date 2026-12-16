@@ -750,7 +750,9 @@ func (s *Source) Calls(ctx context.Context, skip map[int]bool) error {
 				}
 			}
 			if ts[end].Text == ":" && end+2 < len(ts) && ts[end+1].Text == ":" && ts[end+2].Text == "<" {
-				if close := Match(ts, end+2, "<", ">"); close >= 0 && close+1 < len(ts) && ts[close+1].Text == "(" {
+				// A turbofish is followed by a call or by the rest of the path
+				// (Hkdf::<Sha256>::new(...)).
+				if close := Match(ts, end+2, "<", ">"); close >= 0 && close+1 < len(ts) && (ts[close+1].Text == "(" || (ts[close+1].Text == ":" && close+3 < len(ts) && ts[close+2].Text == ":" && ts[close+3].Kind == 'i')) {
 					name += Join(ts[end : close+1])
 					end = close + 1
 					continue

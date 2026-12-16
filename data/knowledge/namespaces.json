@@ -686,6 +686,10 @@
           {
             "code": "import \"crypto/x509\"\nfunc f(der []byte) { _, _ = x509.CreateCertificateRequest(nil, nil, der) }",
             "expect": "unmodeled"
+          },
+          {
+            "code": "import \"crypto/x509\"\nfunc f(der []byte) { _, _ = x509.ParseCertificate(der) }",
+            "expect": "unmodeled"
           }
         ],
         "negative": [
@@ -704,10 +708,6 @@
         "crypto/x509.MarshalPKCS8PrivateKey",
         "crypto/x509.MarshalPKIXPublicKey",
         "crypto/x509.NewCertPool",
-        "crypto/x509.ParseCertificate",
-        "crypto/x509.ParseCertificateRequest",
-        "crypto/x509.ParsePKCS8PrivateKey",
-        "crypto/x509.ParsePKIXPublicKey",
         "crypto/x509/pkix.AlgorithmIdentifier",
         "crypto/x509/pkix.AlgorithmIdentifier.Algorithm.Equal",
         "crypto/x509/pkix.Extension",

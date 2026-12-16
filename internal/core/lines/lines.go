@@ -1,3 +1,6 @@
+// Package lines handles the line structure of source bytes: BOM removal, line
+// splitting and offset-to-line lookup. Every reader shares it so line numbers
+// agree across stages.
 package lines
 
 import (

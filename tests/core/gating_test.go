@@ -21,7 +21,7 @@ func TestGating(t *testing.T) {
 		{"md5 in test code", "tests/test_app.py", "import hashlib\ndef create_user(password):\n    return hashlib.md5(password.encode())\n", 3, 0, 0, "info"},
 		{"sha256 with unknown purpose", "app.py", "import hashlib\ndef bucket(x):\n    return hashlib.sha256(x)\n", 3, 0, 0, "info"},
 		{"jwt allowlist permits none", "app.py", "import jwt\njwt.decode(t, k, algorithms=[\"none\", \"HS256\"])\n", 2, 1, 1, ""},
-		{"signal keeps its rule severity", "app.py", "import requests\nrequests.get(u, verify=False)\n", 2, 0, 0, "high"},
+		{"insecure-config signal keeps its severity and gates", "app.py", "import requests\nrequests.get(u, verify=False)\n", 2, 1, 1, "high"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

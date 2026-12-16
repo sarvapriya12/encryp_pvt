@@ -332,9 +332,17 @@ func TestSignalsNoSignalsFlag(t *testing.T) {
 	if !strings.Contains(text, "signal: possible insecure configuration") {
 		t.Errorf("text output does not describe the signal:\n%s", text)
 	}
-	// A signal alone never fails --fail-on (it is no algorithm finding).
-	if code, _ := run("--fail-on", "weak"); code != 0 {
-		t.Errorf("--fail-on weak with only a signal: exit %d", code)
+	// An insecure-config signal (verification switched off) fails --fail-on:
+	// a gate that passes on disabled TLS verification gates nothing. A
+	// missing-crypto signal alone does not, and --no-signals removes both.
+	if code, _ := run("--fail-on", "weak"); code != 1 {
+		t.Errorf("--fail-on weak with an insecure-config signal: exit %d, want 1", code)
+	}
+	if code, _ := run("--fail-on", "quantum"); code != 1 {
+		t.Errorf("--fail-on quantum with an insecure-config signal: exit %d, want 1", code)
+	}
+	if code, _ := run("--fail-on", "weak", "--no-signals"); code != 0 {
+		t.Errorf("--fail-on weak --no-signals: exit %d, want 0", code)
 	}
 }
 

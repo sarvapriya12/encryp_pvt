@@ -147,6 +147,13 @@ func (ix *Index) candidates(lang, symbol string, wildcards []string) []knowledge
 	if bs := ix.bindings[bindingKey(lang, symbol)]; len(bs) > 0 {
 		return bs
 	}
+	// A call with type arguments (Hkdf::<Sha256>::new) falls back to the
+	// binding written without them; the written symbol always wins.
+	if bare := knowledge.StripTypeArgs(symbol); bare != symbol {
+		if bs := ix.bindings[bindingKey(lang, bare)]; len(bs) > 0 {
+			return bs
+		}
+	}
 	seen := map[string]bool{}
 	var out []knowledge.Binding
 	try := func(prefix string) {

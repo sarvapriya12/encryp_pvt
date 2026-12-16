@@ -45,3 +45,16 @@ func TestRustreaderIdiom(t *testing.T) {
 		}
 	}
 }
+
+// A turbofish that is followed by more path, not by a call, is still one call:
+// Hkdf::<Sha256>::new(...) and cbc::Encryptor::<Aes256>::new(...) were dropped.
+func TestRustreaderTurbofishThenPath(t *testing.T) {
+	src := []byte("use hkdf::Hkdf;\nuse sha2::Sha256;\nfn f(k:&[u8]) {\n let h = Hkdf::<Sha256>::new(None, k);\n let e = cbc::Encryptor::<Aes256>::new(k, k);\n let v = Vec::<u8>::new();\n let ok = a < b && c > d;\n}\n")
+	o, e := observe.Checked(rust.Reader{}).Read(context.Background(), observe.File{Path: "a.rs", Lang: "rust", Content: src})
+	if e != nil {
+		t.Fatal(e)
+	}
+	creaderExact(t, o, observe.KindCall, "hkdf::Hkdf::<Sha256>::new", 1)
+	creaderExact(t, o, observe.KindCall, "cbc::Encryptor::<Aes256>::new", 1)
+	creaderExact(t, o, observe.KindCall, "Vec::<u8>::new", 1)
+}
