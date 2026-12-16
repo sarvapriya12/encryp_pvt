@@ -6,9 +6,9 @@ Read this first, then `docs/brain.md` (decisions, research, current state), `doc
 
 `encryp-inv`: a local, open-source CLI that scans a source repository (never executing it), reports where cryptography is used, what is weak or quantum-vulnerable, what to replace it with, and where protection may be missing. Written in Go, one static binary, no cgo, minimal dependencies.
 
-## Independence (hard rule)
+## Self-contained (hard rule)
 
-This is its **own project**. It must **never import anything from `D:\Encryp\ProjectEncryp`** (the proof engine, module `encryp`). Copying or adapting code from there is allowed, but the copy lives here and is modified here. No `replace` directives, no shared module. Module name: `encrypinv`.
+This is a **single, self-contained module** (`encrypinv`). It imports no other local project, uses no `replace` directives and no shared module. The one optional link to a proof engine is by files and an external program the user names (`scan --evidence-dir`, `--verify-with`, see `docs/PROOF_INTEGRATION.md`); the proof engine itself is not part of this repository and not needed to build, test or run it.
 
 ## Layout (base structure; Go flavour)
 

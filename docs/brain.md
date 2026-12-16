@@ -6,6 +6,8 @@ Last updated: 2026-12-09. Read `CLAUDE.md` first for the rules. This file holds 
 
 ## 1. Origin and relationship to ProjectEncryp
 
+> 2026-12-16: the user deleted `ProjectEncryp` (it was not under version control; it went to the Windows Recycle Bin). This project never depended on it. `CLAUDE.md` now says "self-contained" instead of "independent"; the proof hand-off (`--evidence-dir`, `--verify-with`) stays as an optional link to any external proof engine. The text below is the 2026-12-09 state.
+
 - `D:\Encryp\ProjectEncryp` (module `encryp`) is a **proof engine**: proves cryptographic implementations equal to versioned math models (36 models, 12 of 58 families, 28 of 158 identities proved; Go/Python/C via LLVM IR; claim gate `kernel.Claim`; whole-message hash proofs for ten hashes in Go). Its tests pass with and without Z3. It is the differentiator for later (`verified` evidence level).
 - **This project** (`D:\Encryp\Encryp`, module `encrypinv`) is a separate product: a cryptographic **inventory** scanner. Decision (user, 2026-12-09): separate project, no imports from ProjectEncryp; copying/adapting code is fine.
 - Product name is still open (candidates: QEDCipher, Provecrypt, Witnesscrypt, KernelCipher; domains unverified). Binary is currently `encryp-inv`.

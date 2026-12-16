@@ -1,6 +1,6 @@
 # Proof-engine integration (stage 13)
 
-`encryp-inv` can show a finding at the evidence level `verified` without importing the proof engine. It reads the evidence files the engine writes, checks them, and ties each one to the exact bytes of the scanned source file. The code is `internal/core/verify`. Nothing here proves anything: the proof engine (a separate project, `D:\Encryp\ProjectEncryp`, module `encryp`) does that, and `encryp-inv` never imports it (CLAUDE.md, independence rule; no `replace`, no shared module).
+`encryp-inv` can show a finding at the evidence level `verified` without importing a proof engine. It reads the evidence files an external proof engine writes, checks them, and ties each one to the exact bytes of the scanned source file. The code is `internal/core/verify`. Nothing here proves anything: an external proof engine does that, and `encryp-inv` never imports one (no `replace`, no shared module). The proof engine this was designed against (a separate project, module `encryp`) was removed from the author's machine on 2026-12-16; the evidence files under `tests/core/testdata/evidence` are real output from it, kept byte for byte, and are now the reference for the format.
 
 Status: library built and tested; `scan --evidence-dir` and `--verify-with` are wired (2026-12-10). **Limit:** the scanner reports only some hand-written implementations (`implemented` findings), which are what the engine proves, and attaching evidence to them has not been tested. `--evidence-digests` and `--evidence-pins` are not exposed.
 
@@ -17,7 +17,7 @@ A changed file never inherits `verified`: the hash no longer matches, the findin
 
 ## Sources read (read only, never imported or copied into Go code)
 
-All under `D:\Encryp\ProjectEncryp\`, read 2026-12-09:
+All under the proof engine's own folder (no longer on disk, see above), read 2026-12-09:
 
 | File | What it gave |
 |---|---|
