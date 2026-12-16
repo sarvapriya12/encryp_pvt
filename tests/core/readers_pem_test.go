@@ -14,7 +14,7 @@ func TestPemreaderCorpus(t *testing.T) { creaderCorpus(t, "pem", "pem", pem.Read
 func TestPemreaderFacts(t *testing.T) {
 	root := os.Getenv("ENCRYP_TEST_REPOS")
 	if root == "" {
-		root = filepath.Join("..", "..", "..", "test_repos")
+		root = filepath.Join("..", "..", "_workspace", "test_repos")
 	}
 	root = filepath.Join(root, "pem")
 	rows := []struct{ file, typ, bits, curve, oid string }{

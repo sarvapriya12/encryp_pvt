@@ -61,8 +61,8 @@ func scoreCorpusDir() string {
 	dir := os.Getenv("ENCRYP_TEST_REPOS")
 	if dir == "" {
 		for _, candidate := range []string{
-			filepath.Join("..", "..", "..", "test_repos"),
-			filepath.Join("..", "..", "..", "..", "test_repos"),
+			filepath.Join("..", "..", "_workspace", "test_repos"),
+			filepath.Join("..", "..", "..", "_workspace", "test_repos"),
 		} {
 			if _, err := os.Stat(filepath.Join(candidate, "python", "ground_truth.jsonl")); err == nil {
 				dir = candidate

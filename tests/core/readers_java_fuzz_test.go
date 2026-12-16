@@ -34,7 +34,7 @@ func FuzzJavareaderRead(f *testing.F) {
 	} {
 		f.Add([]byte(s))
 	}
-	if b, err := os.ReadFile(filepath.Join("..", "..", "..", "test_repos", "java", "src", "main", "java", "fx", "Ciphers.java")); err == nil {
+	if b, err := os.ReadFile(filepath.Join("..", "..", "_workspace", "test_repos", "java", "src", "main", "java", "fx", "Ciphers.java")); err == nil {
 		f.Add(b)
 	}
 	f.Add([]byte(javareaderSample))

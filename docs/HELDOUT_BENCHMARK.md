@@ -8,7 +8,7 @@ Release requires useful-operation precision and recall of at least 80% in the po
 
 ## Pinned products and diagnostic scans
 
-Repositories and scan artifacts live in `D:\Encryp\holdout-products`, outside the scanner project. The repositories were checked out to these commits and were not built, imported or executed. The scans below used the updated readers before the later `js-sha256` and `uuid` v4 bindings; they are coverage diagnostics, not final scored results. The selection manifests remain unlabeled and record the current knowledge lock SHA-256 `84e72b5d68cc13bf2e12a948e77df2af7da596dc8a3d66bf909f16a8b25c0b2a` before labeling.
+Repositories and scan artifacts live in `D:\Encryp\Encryp\_workspace\holdout-products`, outside the scanner project. The repositories were checked out to these commits and were not built, imported or executed. The scans below used the updated readers before the later `js-sha256` and `uuid` v4 bindings; they are coverage diagnostics, not final scored results. The selection manifests remain unlabeled and record the current knowledge lock SHA-256 `84e72b5d68cc13bf2e12a948e77df2af7da596dc8a3d66bf909f16a8b25c0b2a` before labeling.
 
 | Product | Commit | Review | Background | Leads | Coverage gaps | Unsupported or unclassified | Files seen | Unknown findings |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -23,7 +23,7 @@ The final stripped Windows CLI is 21,209,600 bytes. Keycloak and Mattermost scan
 
 ## Audited development repository
 
-A read-only rescan of the earlier audited repository using `--no-suppress --as-of 2026-12-12` is saved as `D:\Encryp\scan-post-final.json`. Against the audit's verified lower-bound inventory of 614 distinct operation/control `file:line` anchors, the scanner now anchors 359 (58.5%), up from 296 (48.2%). The 63 recovered anchors are three hashes and 60 random-number/UUID uses, mostly incidental Background inventory. The prior Unix-socket HTTP false alarm at `backend/open_webui/utils/machines/managed.py:236` is absent, and six dependency declarations are leads rather than operation findings. This comparison does not validate algorithm details, severity or held-out useful precision and recall. The final report has 4,836 visible file-coverage gaps, including partially parsed Svelte, Vue and HTML files.
+A read-only rescan of the earlier audited repository using `--no-suppress --as-of 2026-12-12` is saved as `D:\Encryp\Encryp\_workspace\scan-post-final.json`. Against the audit's verified lower-bound inventory of 614 distinct operation/control `file:line` anchors, the scanner now anchors 359 (58.5%), up from 296 (48.2%). The 63 recovered anchors are three hashes and 60 random-number/UUID uses, mostly incidental Background inventory. The prior Unix-socket HTTP false alarm at `backend/open_webui/utils/machines/managed.py:236` is absent, and six dependency declarations are leads rather than operation findings. This comparison does not validate algorithm details, severity or held-out useful precision and recall. The final report has 4,836 visible file-coverage gaps, including partially parsed Svelte, Vue and HTML files.
 
 The same rescan resolves `hmac.new(..., hashlib.sha256)` at `backend/open_webui/utils/auth.py:64` as HMAC with a SHA-256 digest, correcting one algorithm-detail error from the audit.
 

@@ -36,7 +36,7 @@ func FuzzPyreaderRead(f *testing.F) {
 		f.Add([]byte(s))
 	}
 	for _, name := range []string{"aes_modes.py", "asym.py", "hashes.py", "indirect.py", "signals.py", "handwritten.py"} {
-		if b, err := os.ReadFile(filepath.Join("..", "..", "..", "test_repos", "python", "app", name)); err == nil {
+		if b, err := os.ReadFile(filepath.Join("..", "..", "_workspace", "test_repos", "python", "app", name)); err == nil {
 			f.Add(b)
 		}
 	}

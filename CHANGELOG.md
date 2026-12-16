@@ -11,3 +11,6 @@ First version. Nothing has been published.
 - Output: text, JSON, SARIF 2.1.0, CycloneDX 1.7.
 - `scan --evidence-dir` and `--verify-with` for proof-engine evidence.
 - `knowledge`, `files`, `score`, `data` (signed data updates, not yet switched on), `feedback` (not yet connected to a server), `completion`.
+- `--fail-on weak` and `quantum` also fail on resolved `insecure-config` signals (verification switched off), not only on weak algorithms.
+- Bindings may be written without type arguments (`hkdf::Hkdf::new`) and read the hash or key size from them (`type_arg`); first set: RustCrypto hkdf, hmac, cbc, aes-gcm-siv, argon2, ctr.
+- Rust calls with a turbofish before more path (`Hkdf::<Sha256>::new`) are read as calls; `crypto/x509.Parse*` now produce leads instead of nothing.

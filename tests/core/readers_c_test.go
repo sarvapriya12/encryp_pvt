@@ -79,7 +79,7 @@ func creaderCorpus(t *testing.T, dir, lang string, rd observe.Reader) (int, int)
 	t.Helper()
 	root := os.Getenv("ENCRYP_TEST_REPOS")
 	if root == "" {
-		root = filepath.Join("..", "..", "..", "test_repos")
+		root = filepath.Join("..", "..", "_workspace", "test_repos")
 	}
 	root = filepath.Join(root, dir)
 	b, err := os.ReadFile(filepath.Join(root, "cases.json"))

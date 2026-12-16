@@ -141,7 +141,7 @@ the restructure: corpus strict TP 161, FP 29, FN 17 (precision 0.847, recall
 0.904, F1 0.875), audited repository 547 of 648 lines. Nothing improved and
 nothing got worse. Go tests pass in both builds. Hard-coded language branches
 fell from 229 to 51, crypto names in code from 138 to 90, magic limits from 97
-to 29; the full table is in `D:\Encryp\refactor\metrics.md`. Not run: `-race`,
+to 29; the full table is in `D:\Encryp\Encryp\_workspace\refactor\metrics.md`. Not run: `-race`,
 CI, Linux and macOS. Not started: the detection improvements (Swift and Dart
 bindings, Scala and Groovy syntax, cross-file helper calls for C#, PHP, Ruby and
 Rust, the C++ digit separator `1'000`).

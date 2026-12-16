@@ -97,7 +97,7 @@ last-check                time of the last check attempt
 
 ## What a request contains
 
-One `GET` per file: path only, headers `User-Agent: encryp-inv`, `Accept: application/json` and the transport's `Accept-Encoding`. No tool version, platform, identifier, cookie, query string or Referer (redirects strip it). https only (plain http only for a loopback host, for local mirrors and tests); redirects only to https, at most five. The host and any network in between still see the client's IP address and the request time; this document does not claim otherwise, and Cloudflare's own retention was **not verified** (brain.md section 5). Users who object use `--offline` and `data import`.
+One `GET` per file: path only, headers `User-Agent: encryp-inv`, `Accept: application/json` and the transport's `Accept-Encoding`. No tool version, platform, identifier, cookie, query string or Referer (redirects strip it). https only (plain http only for a loopback host, for local mirrors and tests); redirects only to https, at most five. The host and any network in between still see the client's IP address and the request time; this document does not claim otherwise, and Cloudflare's own retention was **not verified** (docs/brain.md section 5). Users who object use `--offline` and `data import`.
 
 ## Hosting layout (placeholders; unverified details stay here, not in code)
 

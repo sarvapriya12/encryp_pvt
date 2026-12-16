@@ -1,6 +1,6 @@
 # Encryp Inventory: a cryptographic inventory, advisor and update system on top of the proof engine
 
-> Planning document only. No code is written by this plan. Research date: 2026-12-09. Facts from the web research are marked **[verify]** where they could not be confirmed from a primary source; re-check them against the primary document before they are encoded as data.
+> The original plan (2026-12-09). The scanner is built; for what exists now read [ARCHITECTURE.md](ARCHITECTURE.md), [result.md](result.md) and [brain.md](brain.md). Kept for the reasoning behind the design. Original note: no code is written by this plan. Research date: 2026-12-09. Facts from the web research are marked **[verify]** where they could not be confirmed from a primary source; re-check them against the primary document before they are encoded as data.
 
 ## 1. Context
 

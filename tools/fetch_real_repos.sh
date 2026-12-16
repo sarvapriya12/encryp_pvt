@@ -2,14 +2,14 @@
 # Fetches public repositories used to try the scanner on real code. They are
 # read only: nothing in them is ever built, installed or run.
 #
-# Usage: tools/fetch_real_repos.sh [destination]   (default: ../real_repos)
+# Usage: tools/fetch_real_repos.sh [destination]   (default: _workspace/real_repos)
 #
 # The destination is outside this project and outside the labelled corpus.
 # Repositories already present are left alone. fetched.tsv records the commit
 # each one is at.
 set -u
 
-dest="${1:-$(cd "$(dirname "$0")/../.." && pwd)/real_repos}"
+dest="${1:-$(cd "$(dirname "$0")/.." && pwd)/_workspace/real_repos}"
 mkdir -p "$dest"
 
 export GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1

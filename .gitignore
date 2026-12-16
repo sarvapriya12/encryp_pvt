@@ -5,6 +5,8 @@ bin/encryp-inv-bin.exe
 # Test and tool output
 coverage.out
 *.test
+# Local workspace: test corpora, cloned repositories, benchmark scripts, research
+/_workspace/
 # Editor and OS
 .vscode/
 .idea/

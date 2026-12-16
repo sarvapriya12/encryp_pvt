@@ -35,7 +35,7 @@ func FuzzGoreaderRead(f *testing.F) {
 		if b, err := os.ReadFile(filepath.Join(dir, "go", "app", "crypto.go")); err == nil {
 			seeds = append(seeds, string(b))
 		}
-	} else if b, err := os.ReadFile(filepath.Join("..", "..", "..", "test_repos", "go", "app", "crypto.go")); err == nil {
+	} else if b, err := os.ReadFile(filepath.Join("..", "..", "_workspace", "test_repos", "go", "app", "crypto.go")); err == nil {
 		seeds = append(seeds, string(b))
 	}
 	for _, s := range seeds {

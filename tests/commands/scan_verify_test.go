@@ -22,7 +22,7 @@ func verifyRun(t *testing.T, args ...string) (int, string, string) {
 
 func TestScanEvidenceFlags(t *testing.T) {
 	t.Parallel()
-	evidence := filepath.Join("..", "..", "testdata", "evidence")
+	evidence := filepath.Join("..", "core", "testdata", "evidence")
 	sources := filepath.Join(evidence, "sources")
 	code, out, errOut := verifyRun(t, "scan", sources, "--format", "json", "--evidence-dir", filepath.Join(evidence, "valid"))
 	if code != 0 || !strings.Contains(errOut, "evidence:") || !strings.Contains(out, "findings/v1") {

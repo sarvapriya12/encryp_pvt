@@ -14,7 +14,7 @@ import (
 	"encrypinv/internal/core/verify"
 )
 
-const verifyFixtures = "../../testdata/evidence"
+const verifyFixtures = "testdata/evidence"
 
 func verifyFixture(t testing.TB, rel string) []byte {
 	t.Helper()

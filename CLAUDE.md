@@ -1,6 +1,6 @@
 # CLAUDE.md: working rules for this project
 
-Read this first, then `brain.md` (decisions, research, current state) and `docs/PLAN.md` (the full plan).
+Read this first, then `docs/brain.md` (decisions, research, current state), `docs/ARCHITECTURE.md` (where things live) and `docs/PLAN.md` (the original plan).
 
 ## What this is
 
@@ -16,20 +16,22 @@ This is its **own project**. It must **never import anything from `D:\Encryp\Pro
 bin/                  entry-point wrappers (encryp-inv, encryp-inv.cmd); build on first use
 main.go               tiny: wires the process into commands.Run, exits with its result
 internal/commands/    CLI: command table, flag parsing, output, exit-code mapping. No business logic.
-internal/core/        business logic. Knows nothing about flags, stdout, or os.Args.
-  knowledge/          the cryptography knowledge base: load, validate, resolve, replacements
+internal/core/        business logic, one package per pipeline stage (see docs/ARCHITECTURE.md).
+                      Knows nothing about flags, stdout, or os.Args.
 internal/utils/       logging, terminal/colour detection, file helpers
+internal/datasync/    signed data updates (one of the two packages allowed to use the network)
+internal/feedback/    user-triggered review (the other)
 data/                 embedded knowledge data (JSON) + data.go
-tests/                commands/, core/, utils/ (external test packages)
-docs/PLAN.md          full plan and phases
-docs/history/         development notes, one folder per stage: plan.md + answers/
+tests/                commands/, core/, datasync/, e2e/, feedback/, rules/, utils/ (external test packages)
 tools/                real-repository fetch and report scripts, data bundle tool
-result.md             latest measured results and open gaps
+deploy/               the feedback worker (Cloudflare)
+docs/                 start at docs/README.md: guides, reference, project state, history
+_workspace/           git-ignored: test corpora, cloned repositories, benchmark and research scripts
 ```
 
-Test repos (ground truth for the scanner) live **outside** this project in `D:\Encryp\test_repos\`.
+Test repos, benchmarks and research notes live in `_workspace/` (git-ignored, ignored by the Go tooling because of the underscore): `test_repos/` is the ground truth for the scanner, `real_repos/` and `holdout-products/` are public projects cloned for benchmarks, `refactor/` holds the gate scripts and baseline, `research/` the research. See `_workspace/README.md`.
 
-## CLI rules (from research; see brain.md)
+## CLI rules (from research; see docs/brain.md)
 
 1. `main` only calls `commands.Run(ctx, args, env)` and `os.Exit`s with the result. `Run` never calls `os.Exit`.
 2. Core packages never touch `os.Stdout`, `os.Args` or `os.Getenv`; they take options and `io.Writer`s. Env, stdin/out/err and TTY state are injected through `commands.Env`.
@@ -62,13 +64,13 @@ Test repos (ground truth for the scanner) live **outside** this project in `D:\E
 
 - Tests live in `tests/<area>/` as external packages importing `encrypinv/internal/...`.
 - Table-driven, `t.Parallel` where safe; golden files in `testdata/` with an `-update` flag once output formats exist; testscript for end-to-end later; fuzz every parser; `go test -race -cover ./...` on Linux, macOS and Windows.
-- Run before finishing any change: `gofmt -l .` (must print nothing), `go vet ./...`, `go test ./... -count=1`.
+- Run before finishing any change: `gofmt -l internal tests tools main.go` (must print nothing; do not run it on `_workspace/`, it holds other people's code), `go vet ./...`, `go test ./... -count=1`.
 - `-race` cannot run on this Windows machine (the installed MinGW gcc is 32-bit only, and zig cc fails to link the race runtime). Run `go test -race ./...` in Linux/macOS CI instead; do not claim race-freedom from local runs.
-- The corpus check: `python D:\Encryp\test_repos\tools\gen_ground_truth.py --check` must pass after any corpus edit.
+- The corpus check: `python _workspace/test_repos/tools/gen_ground_truth.py --check` must pass after any corpus edit.
 - A new knowledge entry needs: at least one source (title, URL, accessed date), a `review_by` date, a quantum status where it applies, and a test if it adds a rule (replacement, composite, alias).
 
 ## Working style
 
 - Plan and discuss before building anything big; the user wants to be consulted on design.
-- Do not add dependencies without a reason written in `brain.md`.
-- Keep `brain.md` current: record decisions, what was verified vs not, and the next step, so a new session can resume without the conversation.
+- Do not add dependencies without a reason written in `docs/brain.md`.
+- Keep `docs/brain.md` current: record decisions, what was verified vs not, and the next step, so a new session can resume without the conversation.

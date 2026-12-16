@@ -85,7 +85,7 @@ func goreaderCorpusDir(t testing.TB) string {
 		dir = os.Getenv("ENCRYP_CORPUS")
 	}
 	if dir == "" {
-		dir = filepath.Join("..", "..", "..", "test_repos")
+		dir = filepath.Join("..", "..", "_workspace", "test_repos")
 	}
 	dir = filepath.Join(dir, "go")
 	if st, err := os.Stat(filepath.Join(dir, "ground_truth.jsonl")); err != nil || st.IsDir() {

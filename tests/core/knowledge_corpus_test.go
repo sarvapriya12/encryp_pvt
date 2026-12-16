@@ -26,7 +26,7 @@ var knCorpusJOSE = map[string]bool{"none": true}
 // With ENCRYP_CORPUS pointing at the test repos, every recognised
 // expected.algorithm resolves in the knowledge base. Run:
 //
-//	ENCRYP_CORPUS=D:\Encryp\test_repos go test ./tests/core -run Corpus -count=1
+//	ENCRYP_CORPUS=D:\Encryp\Encryp\_workspace\test_repos go test ./tests/core -run Corpus -count=1
 func TestKnowledgeCorpusCoverage(t *testing.T) {
 	root := os.Getenv("ENCRYP_CORPUS")
 	if root == "" {

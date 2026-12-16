@@ -22,7 +22,7 @@ archives:
     format_overrides:
       - goos: windows
         formats: [zip]
-    files: [LICENSE, THIRD_PARTY_NOTICES.md, third_party_notices/*, README.md, PRIVACY.md]
+    files: [LICENSE, THIRD_PARTY_NOTICES.md, docs/third_party/licenses/*, README.md, PRIVACY.md]
 
 checksum:
   name_template: checksums.txt

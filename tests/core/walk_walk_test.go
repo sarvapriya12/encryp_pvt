@@ -560,7 +560,7 @@ func walkCorpusRoot(t *testing.T) string {
 	t.Helper()
 	dir := os.Getenv("ENCRYP_CORPUS")
 	if dir == "" {
-		dir = filepath.Join("..", "..", "..", "test_repos")
+		dir = filepath.Join("..", "..", "_workspace", "test_repos")
 	}
 	if st, err := os.Stat(dir); err != nil || !st.IsDir() {
 		t.Skipf("test corpus not found at %s (set ENCRYP_CORPUS)", dir)

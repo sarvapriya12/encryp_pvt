@@ -149,7 +149,7 @@ Owned by whoever edits `internal/commands/scan.go` and `internal/core/scan` next
 
 ## Tests
 
-`tests/core/verify_*_test.go`, fixtures in `testdata/evidence/` with `PROVENANCE.md`:
+`tests/core/verify_*_test.go`, fixtures in `tests/core/testdata/evidence/` with `PROVENANCE.md`:
 
 - valid evidence (Python, Go one-file, Go 12-file package, LLVM IR) upgrades the finding; fingerprint, `Validate` and idempotence checked;
 - modified source (byte flip, appended newline, CRLF, BOM, emptied) never upgrades and is reported stale, for all four fixtures; an edit in any one of the 11 sibling files of the Go package, or an unreadable sibling, blocks it;

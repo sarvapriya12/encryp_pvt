@@ -88,7 +88,7 @@ func javareaderCorpus(t testing.TB) (string, []javareaderTruth) {
 		dir = os.Getenv("ENCRYP_CORPUS")
 	}
 	if dir == "" {
-		dir = filepath.Join("..", "..", "..", "test_repos")
+		dir = filepath.Join("..", "..", "_workspace", "test_repos")
 	}
 	dir = filepath.Join(dir, "java")
 	fh, err := os.Open(filepath.Join(dir, "ground_truth.jsonl"))
