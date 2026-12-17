@@ -79,7 +79,10 @@ func NoticeDisabledReason(getenv func(string) string, isTTY, settingEnabled bool
 // Settings is the small user setting file for this package. It lives in the
 // user config directory, not the cache, so clearing the cache keeps the choice.
 type Settings struct {
-	UpdateCheck *bool `json:"update_check,omitempty"` // nil means on
+	UpdateCheck       *bool      `json:"update_check,omitempty"` // nil means on
+	SkippedVersion    string     `json:"skipped_version,omitempty"`
+	SnoozedUntil      *time.Time `json:"snoozed_until,omitempty"`
+	SnoozedForVersion string     `json:"snoozed_for_version,omitempty"`
 }
 
 // UpdateCheckEnabled reports the setting (default on).
@@ -149,6 +152,7 @@ type Notifier struct {
 	Getenv         func(string) string
 	IsTTY          bool
 	SettingEnabled bool
+	Settings       Settings         // optional; suppresses notice for skipped/snoozed versions
 	Now            func() time.Time // nil means time.Now
 	Timeout        time.Duration    // 0 means DefaultNoticeTimeout
 	Interval       time.Duration    // 0 means DefaultCheckInterval
@@ -156,11 +160,13 @@ type Notifier struct {
 
 // Job is one run's notice. A nil *Job is valid and does nothing.
 type Job struct {
-	store   *Store
-	done    chan struct{} // nil when no network check was started
-	cancel  context.CancelFunc
-	started time.Time
-	timeout time.Duration
+	store    *Store
+	settings Settings
+	now      func() time.Time
+	done     chan struct{} // nil when no network check was started
+	cancel   context.CancelFunc
+	started  time.Time
+	timeout  time.Duration
 }
 
 // Start decides, without blocking, whether this run may check. If the check is
@@ -181,7 +187,7 @@ func (n *Notifier) Start(ctx context.Context) *Job {
 	if interval <= 0 {
 		interval = DefaultCheckInterval
 	}
-	j := &Job{store: n.Store, timeout: timeout, started: time.Now(), cancel: func() {}}
+	j := &Job{store: n.Store, settings: n.Settings, now: now, timeout: timeout, started: time.Now(), cancel: func() {}}
 	if n.Fetcher == nil {
 		return j
 	}
@@ -222,11 +228,8 @@ func (j *Job) Cancel() {
 	}
 }
 
-// Finish waits for a running check only for what is left of its time budget,
-// then prints the notice, if any, to w (stderr). The notice comes from the
-// cached, re-verified manifest, so it repeats on every run until the user
-// updates.
-func (j *Job) Finish(w io.Writer) {
+// Wait waits for a running check only for what is left of its time budget.
+func (j *Job) Wait() {
 	if j == nil {
 		return
 	}
@@ -241,7 +244,22 @@ func (j *Job) Finish(w io.Writer) {
 		}
 		j.cancel()
 	}
-	if m := j.store.Pending(); m != nil {
+}
+
+// Finish waits for a running check only for what is left of its time budget,
+// then prints the notice, if any, to w (stderr). The notice comes from the
+// cached, re-verified manifest, so it repeats on every run until the user
+// updates.
+func (j *Job) Finish(w io.Writer) {
+	if j == nil {
+		return
+	}
+	j.Wait()
+	now := time.Now
+	if j.now != nil {
+		now = j.now
+	}
+	if m := j.store.Pending(); m != nil && ShouldNotify(m, j.settings, now()) {
 		summary := m.Summary
 		if r := []rune(summary); len(r) > maxNoticeSummaryRunes {
 			summary = string(r[:maxNoticeSummaryRunes])

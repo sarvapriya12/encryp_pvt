@@ -18,12 +18,14 @@ var version = ""
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	env := &commands.Env{
-		Stdin:   os.Stdin,
-		Stdout:  os.Stdout,
-		Stderr:  os.Stderr,
-		Getenv:  os.Getenv,
-		Version: version,
-		IsTTY:   utils.IsTerminal(os.Stdout),
+		Stdin:     os.Stdin,
+		Stdout:    os.Stdout,
+		Stderr:    os.Stderr,
+		Getenv:    os.Getenv,
+		Version:   version,
+		IsTTY:     utils.IsTerminal(os.Stdout),
+		StdinTTY:  utils.IsTerminal(os.Stdin),
+		StderrTTY: utils.IsTerminal(os.Stderr),
 	}
 	code := commands.Run(ctx, os.Args[1:], env)
 	stop()
