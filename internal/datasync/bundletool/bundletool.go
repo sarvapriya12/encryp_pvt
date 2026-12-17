@@ -38,9 +38,11 @@ const usage = `Usage: bundle <command> [flags]
           -severity normal|critical   default normal
           -summary <text>             one line shown in update notices (plain text, 500 characters)
           -schema <n>                 default: the schema this tool reads
-  verify  -manifest <file> -bundle <file> -pub <hex> [-pub <hex>] [-data <dir>]
-          check signature, hash, size, layout and data; with -data also rebuild the bundle
-          from the tree and compare (reproducibility)
+  verify        -manifest <file> -bundle <file> -pub <hex> [-pub <hex>] [-data <dir>]
+                check signature, hash, size, layout and data; with -data also rebuild the bundle
+                from the tree and compare (reproducibility)
+  export-public -tiers <file> -out <dir> [-data <dir>]
+                export a validated public-tier subset of the knowledge tree and lock it
 
 The bundle holds JSON data only. Proof models are never put in a bundle.`
 
@@ -69,6 +71,8 @@ func Run(args []string, stdout, stderr io.Writer, now func() time.Time) int {
 		err = build(args[1:], stdout, now)
 	case "verify":
 		err = verify(args[1:], stdout, now)
+	case "export-public":
+		err = exportPublic(args[1:], stdout)
 	default:
 		fmt.Fprintf(stderr, "error: unknown command %q\n\n%s\n", args[0], usage)
 		return 2
