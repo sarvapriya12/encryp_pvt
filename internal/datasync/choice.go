@@ -127,6 +127,23 @@ func ReadChoiceAnswer(r io.Reader) string {
 	return line
 }
 
+// readAnswer waits for a line or for ctx to end. A read from a terminal cannot
+// be cancelled, so it runs on its own goroutine: Ctrl-C arrives as a cancelled
+// context and nothing is ever typed. The goroutine ends with the process.
+func readAnswer(ctx context.Context, r io.Reader) string {
+	if ctx.Err() != nil {
+		return ""
+	}
+	ch := make(chan string, 1)
+	go func() { ch <- ReadChoiceAnswer(r) }()
+	select {
+	case line := <-ch:
+		return line
+	case <-ctx.Done():
+		return ""
+	}
+}
+
 // PromptOptions configures RunChoice.
 type PromptOptions struct {
 	Store        *Store
@@ -154,13 +171,7 @@ func RunChoice(ctx context.Context, opt PromptOptions) (ChoiceAction, error) {
 		return ChoiceNone, nil
 	}
 	fmt.Fprint(opt.Err, ChoicePrompt(m, opt.Store.Current()))
-	var answer string
-	if ctx.Err() == nil {
-		answer = ReadChoiceAnswer(opt.In)
-	}
-	if ctx.Err() != nil {
-		answer = ""
-	}
+	answer := readAnswer(ctx, opt.In)
 	action, next := DecideChoice(m, opt.Settings, t, answer)
 	switch action {
 	case ChoiceUpdate:
