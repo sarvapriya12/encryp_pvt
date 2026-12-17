@@ -30,6 +30,7 @@ type discoverer struct {
 	warnings []string
 	missing  int
 	visited  map[string]bool // real directories walked (only with FollowSymlinks)
+	kept     []string        // ignored files Options.KeepIgnored selected
 }
 
 func (d *discoverer) warn(format string, a ...any) {
@@ -142,6 +143,10 @@ func (d *discoverer) walkDir(ctx context.Context, absDir, relDir, realDir string
 			}
 		case mode.IsRegular():
 			if ignored(rel, false) {
+				byGitignore := ei == nil || !ei.matchSelf(rel, false)
+				if byGitignore && d.opts.KeepIgnored != nil && d.opts.KeepIgnored(rel) {
+					d.kept = append(d.kept, rel)
+				}
 				continue
 			}
 			c := candidate{rel: rel, abs: abs}

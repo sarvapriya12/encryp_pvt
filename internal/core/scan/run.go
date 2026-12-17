@@ -129,7 +129,7 @@ func Run(ctx context.Context, root string, kb *knowledge.KB, rd observe.Reader, 
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
-		repo = p.buildRepo(wres.Files, sums)
+		repo = p.buildRepo(wres.Files, wres.GitIgnored, sums)
 	}
 	results := p.matchFiles(wres.Files, repo)
 	if err := ctx.Err(); err != nil {

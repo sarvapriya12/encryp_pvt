@@ -71,6 +71,11 @@ type Options struct {
 	// NoIgnore lists every file except .git: no .gitignore, no git, no
 	// .encrypinvignore.
 	NoIgnore bool
+	// KeepIgnored selects regular files that a .gitignore excludes and that are
+	// to be named in Result.GitIgnored. They are never listed in Result.Files.
+	// It is only asked when the list does not come from git, where a committed
+	// file that matches a .gitignore rule cannot be told from an untracked one.
+	KeepIgnored func(rel string) bool
 }
 
 // File is one listed file.
@@ -102,6 +107,9 @@ type Result struct {
 	// Warnings are non-fatal problems (unreadable directory, git failure that
 	// forced the fallback), sorted. They never contain absolute paths.
 	Warnings []string `json:"warnings"`
+	// GitIgnored are the .gitignore-excluded paths Options.KeepIgnored selected,
+	// sorted.
+	GitIgnored []string `json:"-"`
 }
 
 // ErrNotDirectory is returned when the root is not a directory.
@@ -183,7 +191,8 @@ func Walk(ctx context.Context, root string, opts Options) (*Result, error) {
 	}
 	warnings := append([]string{}, d.warnings...)
 	sort.Strings(warnings)
-	return &Result{Files: files, Stats: stats, Warnings: warnings}, nil
+	sort.Strings(d.kept)
+	return &Result{Files: files, Stats: stats, Warnings: warnings, GitIgnored: d.kept}, nil
 }
 
 func dedupe(c []candidate) []candidate {

@@ -125,3 +125,44 @@ class Helper {
 		t.Fatalf("a call site with a readable value must keep its resolved finding: %+v", res.Document.Findings)
 	}
 }
+
+// A committed properties file can match a .gitignore rule. Without git it is
+// still consulted for the values code reads, and is not scanned itself.
+func TestIgnoredConfigFileIsConsultedWithoutGit(t *testing.T) {
+	t.Parallel()
+	code := `import java.util.Properties;
+import javax.crypto.Cipher;
+class A {
+    void f(Properties p) throws Exception {
+        String alg = p.getProperty("app.cipher", "AES/ECB/PKCS5Padding");
+        Cipher.getInstance(alg);
+    }
+}
+`
+	cases := []struct {
+		name, file, content string
+		want                string
+	}{
+		{"properties", "app.properties", "app.cipher=AES/GCM/NoPadding\n", finding.StatusAmbiguous},
+		{"env files stay unread", ".env", "app.cipher=AES/GCM/NoPadding\n", finding.StatusResolved},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			dir := resolveTree(t, map[string]string{"A.java": code, tc.file: tc.content, ".gitignore": tc.file + "\n"})
+			res := resolveScan(t, dir, scan.Options{})
+			found := false
+			for _, f := range res.Document.Findings {
+				if f.File == tc.file {
+					t.Errorf("an ignored file must not produce findings: %+v", f)
+				}
+				if f.File == "A.java" && f.Line == 6 && f.Status == tc.want {
+					found = true
+				}
+			}
+			if !found {
+				t.Fatalf("no %s finding at A.java:6: %+v", tc.want, res.Document.Findings)
+			}
+		})
+	}
+}

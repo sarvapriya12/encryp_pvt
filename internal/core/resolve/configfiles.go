@@ -43,6 +43,14 @@ func IsConfigName(p string) bool {
 	return configFormat(p) != ""
 }
 
+// IsSharedConfigName reports whether p is a config file of a kind projects
+// commit: .properties and YAML. Env files are left out, because they are where
+// untracked secrets live.
+func IsSharedConfigName(p string) bool {
+	f := configFormat(p)
+	return f != "" && f != "env"
+}
+
 func configFormat(p string) string {
 	base := path.Base(p)
 	lower := strings.ToLower(base)

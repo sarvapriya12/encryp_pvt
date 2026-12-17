@@ -63,6 +63,10 @@ func newPipeline(ctx context.Context, root string, kb *knowledge.KB, rd observe.
 	if opts.Workers > 0 {
 		wo.Workers = opts.Workers
 	}
+	// Without git, a .gitignore rule may hide a config file that is committed.
+	// Such files are consulted for the values code reads from them, and are
+	// not scanned themselves.
+	wo.KeepIgnored = resolve.IsSharedConfigName
 	wres, err := walk.Walk(ctx, root, wo)
 	if err != nil {
 		return nil, nil, err
@@ -261,7 +265,7 @@ func (p *pipeline) summaries(files []walk.File) []*resolve.FileSummary {
 
 // buildRepo joins the summaries into the repository view: wrappers, constants,
 // Go module paths and the config files that settings are looked up in.
-func (p *pipeline) buildRepo(files []walk.File, sums []*resolve.FileSummary) *resolve.Repo {
+func (p *pipeline) buildRepo(files []walk.File, ignoredConfig []string, sums []*resolve.FileSummary) *resolve.Repo {
 	ropts := resolve.RepoOptions{Sinks: p.index}
 	if p.opts.Config != nil {
 		ropts.Declared = p.opts.Config.DeclaredWrappers()
@@ -270,16 +274,20 @@ func (p *pipeline) buildRepo(files []walk.File, sums []*resolve.FileSummary) *re
 		ropts.GoModules = goMods
 	}
 	ropts.Config = func() resolve.ConfigSource {
-		var cfg []resolve.ConfigFile
+		var paths []string
 		for _, f := range files {
-			if f.SkipReason != "" || !resolve.IsConfigName(f.RelPath) {
-				continue
+			if f.SkipReason == "" && resolve.IsConfigName(f.RelPath) {
+				paths = append(paths, f.RelPath)
 			}
-			content, tooLarge, err := utils.ReadCapped(filepath.Join(p.abs, filepath.FromSlash(f.RelPath)), p.maxSize)
+		}
+		paths = append(paths, ignoredConfig...)
+		var cfg []resolve.ConfigFile
+		for _, rel := range paths {
+			content, tooLarge, err := utils.ReadCapped(filepath.Join(p.abs, filepath.FromSlash(rel)), p.maxSize)
 			if err != nil || tooLarge {
 				continue
 			}
-			cfg = append(cfg, resolve.ConfigFile{Path: f.RelPath, Content: content})
+			cfg = append(cfg, resolve.ConfigFile{Path: rel, Content: content})
 		}
 		return resolve.NewConfigIndex(cfg)
 	}
