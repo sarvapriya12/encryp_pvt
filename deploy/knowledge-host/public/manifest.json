@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "payload": "PLACEHOLDER_REPLACE_WITH_bundle_build_OUTPUT",
+  "signatures": [
+    {
+      "key": "primary",
+      "sig": "PLACEHOLDER_SIGN_OFFLINE_WITH_tools_bundle"
+    }
+  ]
+}

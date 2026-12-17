@@ -127,6 +127,23 @@ The real signing key is **never in the repository** and never on a networked bui
 4. `bundle verify -manifest dist/manifest.json -bundle dist/knowledge-2026.12.2.json -pub <primary hex> -data data/knowledge` also rebuilds the bundle from the tree and compares bytes. Anyone can repeat this from the public repository, since the bundle depends only on the file contents.
 5. Upload the bundle, then the manifest, to every host.
 
+## Publishing a release
+
+Two distribution channels use the same manifest/bundle format (`deploy/knowledge-host/`):
+
+- **`core`**: the public subset exported by `go run ./tools/bundle export-public --tiers tools/bundle/tiers/public.json --out dist/public-knowledge` (see `docs/PUBLIC_TIER.md`).
+- **`full`**: the complete knowledge base in `data/knowledge/`.
+
+> **OPEN DECISION:** Who may download the `full` channel (open to everyone, or gated behind a token) is an open decision for the project owner. No access control is implemented; update checks remain a plain `GET` with no user or tool identifiers (`PRIVACY.md`).
+
+To publish a release for a channel (`core` or `full`):
+
+1. **Validate and export:** run `go run . knowledge check` and `go test ./...`. For `core`, run `bundle export-public`.
+2. **Build and sign offline:** on the offline signing machine, run `bundle build -data <dir> -out dist/<channel> -version <V> -key /secure/primary.pem -summary "..."` (strictly greater `<V>` than the last published release).
+3. **Verify:** run `bundle verify -manifest dist/<channel>/manifest.json -bundle dist/<channel>/knowledge-<V>.json -pub <primary hex> -data <dir>` to confirm signature, hash, and byte-reproducibility.
+4. **Upload:** upload `knowledge-<V>.json` first, then `manifest.json` last, to the channel's static host (`deploy/knowledge-host/README.md`).
+5. **Rollback:** because client version checks strictly reject older versions (`ErrRollback`), rolling back a published release means publishing a newer version number `<V+1>` built from the previous good data tree (or users running `encryp-inv data rollback` locally to return to their previous cached version).
+
 ## Expiry policy
 
 - Default validity 90 days (`-valid-days`). The client refuses a manifest that claims more than 400 days, so a signer mistake cannot switch freeze protection off.
