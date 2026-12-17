@@ -87,6 +87,8 @@ func (w *walker) Visit(n ast.Node) ast.Visitor {
 		}
 	case *ast.CallExpr:
 		w.call(x, fn)
+	case *ast.SelectorExpr:
+		w.reference(x, fn)
 	case *ast.CompositeLit:
 		w.composite(x, fn)
 	case *ast.ValueSpec:
@@ -184,6 +186,59 @@ func (w *walker) call(x *ast.CallExpr, fn string) {
 		o.Args = append(o.Args, s.arg(a, ""))
 	}
 	s.out = append(s.out, o)
+}
+
+// isCallFun reports whether x is the callee of an immediately enclosing call
+// expression (ignoring enclosing parentheses or generic index wrappers).
+func (w *walker) isCallFun(x *ast.SelectorExpr) bool {
+	var cur ast.Expr = x
+	for i := len(w.stack) - 1; i >= 0; i-- {
+		switch p := w.stack[i].(type) {
+		case *ast.ParenExpr:
+			if p.X == cur {
+				cur = p
+				continue
+			}
+		case *ast.IndexExpr:
+			if p.X == cur {
+				cur = p
+				continue
+			}
+		case *ast.IndexListExpr:
+			if p.X == cur {
+				cur = p
+				continue
+			}
+		case *ast.CallExpr:
+			return p.Fun == cur
+		}
+		return false
+	}
+	return false
+}
+
+// reference emits a KindReference when x is a non-call selector rooted at a
+// file import matching a knowledge-listed reference symbol.
+func (w *walker) reference(x *ast.SelectorExpr, fn string) {
+	if w.isCallFun(x) || len(w.s.data.References[Lang]) == 0 {
+		return
+	}
+	id, ok := x.X.(*ast.Ident)
+	if !ok {
+		return
+	}
+	p, ok := w.s.importOf(id)
+	if !ok {
+		return
+	}
+	sym := observe.Sanitize(p) + "." + observe.Sanitize(x.Sel.Name)
+	if !w.s.data.IsReference(Lang, sym) {
+		return
+	}
+	o := w.new(observe.KindReference, x.Pos(), fn)
+	o.Symbol = sym
+	o.Raw = w.s.nodeText(x)
+	w.s.out = append(w.s.out, o)
 }
 
 // simpleChain reports whether e is a dotted name rooted at an identifier.

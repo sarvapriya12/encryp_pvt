@@ -137,6 +137,16 @@ func (kb *KB) ReaderData() readerdata.Data {
 		}
 		lists[i] = readerdata.ListRule{Kind: r.Kind, Any: any}
 	}
+	refs := make(map[string]map[string]string)
+	for _, b := range kb.bindings {
+		if !b.Reference {
+			continue
+		}
+		if refs[b.Language] == nil {
+			refs[b.Language] = make(map[string]string)
+		}
+		refs[b.Language][b.Symbol] = b.Library
+	}
 	return readerdata.Data{
 		Shell: readerdata.Shell{
 			Digests:        slices.Clone(kb.readerData.Shell.Digests),
@@ -144,6 +154,7 @@ func (kb *KB) ReaderData() readerdata.Data {
 			CipherPrefixes: slices.Clone(kb.readerData.Shell.CipherPrefixes),
 			Protocols:      maps.Clone(kb.readerData.Shell.Protocols),
 		},
-		Lists: lists,
+		Lists:      lists,
+		References: refs,
 	}
 }

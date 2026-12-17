@@ -52,6 +52,7 @@ import (
 
 	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readerdata"
 )
 
 // Lang is the language name used in observations.
@@ -69,9 +70,17 @@ type Reader struct {
 	// tokenizer. Zero means DefaultMaxParseBytes. The walker's own size cap
 	// (walk.DefaultMaxFileSize) still decides which files are read at all.
 	MaxParseBytes int
+
+	data readerdata.Data
 }
 
 var _ observe.Reader = Reader{}
+
+// WithData returns a reader configured with knowledge-sourced tables.
+func (r Reader) WithData(d readerdata.Data) observe.Reader {
+	r.data = d
+	return r
+}
 
 // Result is what ReadResult returns besides the observations.
 type Result struct {
@@ -95,7 +104,10 @@ func TreeParserLinked() bool { return treeParserLinked }
 // Read implements observe.Reader.
 func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
 	res, err := r.ReadResult(ctx, f)
-	return res.Observations, err
+	if err != nil {
+		return res.Observations, err
+	}
+	return append(res.Observations, nameReferences(res.Observations, r.data)...), nil
 }
 
 // ReadResult reads one file and reports whether the result is partial. It

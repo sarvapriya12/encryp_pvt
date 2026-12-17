@@ -8,6 +8,7 @@ import (
 
 	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/knowledge"
+	"encrypinv/internal/core/observe"
 )
 
 // correlate gives a mode of operation its cipher. A call that names only a
@@ -20,6 +21,7 @@ func (fc *fileCtx) correlate() {
 	fc.modes()
 	fc.absorbRestated()
 	fc.absorbParamSpecs()
+	fc.absorbReferences()
 }
 
 // recvOf is the receiver type of a method symbol: everything before the last dot.
@@ -253,4 +255,60 @@ func (fc *fileCtx) modes() {
 			out.detail = fmt.Sprintf("mode %s may belong to any of %s", mc.mode, strings.Join(names, ", "))
 		}
 	}
+}
+
+// absorbReferences folds a matched reference observation into the call that
+// already reports the site. A symbol written inside a reported call
+// (key.Sign(r, d, crypto.SHA256), mldsa.Verify(..., &mldsa.Options{})) is an
+// argument of that operation and never a second finding. A symbol that is only
+// on the same line as a call is folded in when the call reports the same entity.
+func (fc *fileCtx) absorbReferences() {
+	for j, p := range fc.memo {
+		if p == nil || !p.matched || fc.consumed[j] || fc.obs[j].Kind != observe.KindReference || len(p.comps) != 1 {
+			continue
+		}
+		ref, r := p.comps[0].ent, fc.obs[j]
+		for i, q := range fc.memo {
+			c := fc.obs[i]
+			if i == j || q == nil || !q.matched || fc.consumed[i] || c.Kind != observe.KindCall || c.Function != r.Function {
+				continue
+			}
+			if c.Line > r.Line || r.Line-c.Line > maxRestateLineGap {
+				continue
+			}
+			inside := r.Raw != "" && strings.Contains(c.Raw, r.Raw)
+			if inside || (c.Line == r.Line && outcomeMentionsEntity(q, ref)) {
+				fc.consumed[j] = true
+				break
+			}
+		}
+	}
+}
+
+func outcomeMentionsEntity(out *outcome, ref knowledge.Entity) bool {
+	if out == nil || !out.matched {
+		return false
+	}
+	checkComp := func(c comp) bool {
+		if c.ent.ID == ref.ID || c.hash == ref.ID || c.mode == ref.ID || c.curve == ref.ID || c.padding == ref.ID {
+			return true
+		}
+		for _, ex := range c.extra {
+			if ex.ID == ref.ID {
+				return true
+			}
+		}
+		return false
+	}
+	for _, c := range out.comps {
+		if checkComp(c) {
+			return true
+		}
+	}
+	for _, c := range out.cands {
+		if checkComp(c) {
+			return true
+		}
+	}
+	return false
 }

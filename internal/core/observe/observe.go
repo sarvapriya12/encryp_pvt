@@ -90,6 +90,9 @@ const (
 	KindConfigKey  Kind = "config-key"
 	KindDependency Kind = "dependency"
 	KindPEM        Kind = "pem"
+	// KindReference is a knowledge-listed non-call library symbol use
+	// (such as crypto.SHA256 in Go or ml_kem::MlKem768 in Rust).
+	KindReference Kind = "reference"
 	// KindDefinition and KindAssignment feed the weakness package (wrapper
 	// summaries, config lookup); see the package documentation.
 	KindDefinition Kind = "definition"
@@ -107,7 +110,7 @@ const (
 )
 
 // Kinds lists every valid kind in canonical order.
-var Kinds = []Kind{KindCall, KindImport, KindLiteral, KindConstant, KindConfigKey, KindDependency, KindPEM, KindDefinition, KindAssignment}
+var Kinds = []Kind{KindCall, KindImport, KindLiteral, KindConstant, KindConfigKey, KindDependency, KindPEM, KindReference, KindDefinition, KindAssignment}
 
 // Valid reports whether k is one of the defined kinds.
 func (k Kind) Valid() bool { return kindRank(k) >= 0 }

@@ -34,7 +34,7 @@ func (fc *fileCtx) consumeAll(idx []int) {
 
 func evidenceOf(o observe.Observation) string {
 	switch {
-	case o.Kind == observe.KindImport:
+	case o.Kind == observe.KindImport || o.Kind == observe.KindReference:
 		return "mentioned"
 	case o.Kind == observe.KindConfigKey && o.Lang == "manifest":
 		return "mentioned"
@@ -65,7 +65,7 @@ func (fc *fileCtx) compute(i int) *outcome {
 		}
 	}
 	switch {
-	case o.Kind == observe.KindCall || o.Kind == observe.KindConfigKey:
+	case o.Kind == observe.KindCall || o.Kind == observe.KindConfigKey || o.Kind == observe.KindReference:
 	case o.Kind == observe.KindImport && fc.e.opts.Mentions:
 		// An import names a library: evidence is "mentioned", never "called".
 	default:
@@ -82,11 +82,14 @@ func (fc *fileCtx) compute(i int) *outcome {
 	if len(bs) == 0 {
 		return &outcome{}
 	}
-	if o.Kind != observe.KindImport && o.Via == "" && langpkg.ImportFacts(o.Lang).Gated && fc.e.ix.exact(o.Lang, o.Symbol) && !covered(o.Symbol, fc.imports) {
+	if o.Kind != observe.KindImport && o.Kind != observe.KindReference && o.Via == "" && langpkg.ImportFacts(o.Lang).Gated && fc.e.ix.exact(o.Lang, o.Symbol) && !covered(o.Symbol, fc.imports) {
 		return &outcome{}
 	}
 	outs := make([]*outcome, 0, len(bs))
 	for _, b := range bs {
+		if b.Reference != (o.Kind == observe.KindReference) {
+			continue
+		}
 		if b.Match == "member-name" && o.Kind != observe.KindCall {
 			continue
 		}

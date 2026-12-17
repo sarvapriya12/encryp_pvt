@@ -1,0 +1,12 @@
+package fx;
+
+import java.security.Key;
+
+class NotNames {
+    void all() {
+        new Signer("SHA256");
+        new Signer("uses HmacSHA256 internally");
+        new IllegalArgumentException("HmacSHA256");
+        log.info("SHA256withRSA");
+    }
+}

@@ -648,6 +648,62 @@
         "hits": [],
         "forbid_entities": ["ECDSA"]
       }
-    }
+    },
+  {
+   "id": "java-name-references",
+   "title": "JCA names passed to a constructor",
+   "lookup_library": "",
+   "kinds": [
+    "reference"
+   ],
+   "bindings": [
+    "java-name-hmacmd5",
+    "java-name-hmacsha1",
+    "java-name-hmacsha224",
+    "java-name-hmacsha256",
+    "java-name-hmacsha3-256",
+    "java-name-hmacsha384",
+    "java-name-hmacsha512",
+    "java-name-hmacsha512-256",
+    "java-name-md5withrsa",
+    "java-name-sha1withecdsa",
+    "java-name-sha1withrsa",
+    "java-name-sha256withdsa",
+    "java-name-sha256withecdsa",
+    "java-name-sha256withrsa",
+    "java-name-sha384withecdsa",
+    "java-name-sha384withrsa",
+    "java-name-sha512withecdsa",
+    "java-name-sha512withrsa"
+   ],
+   "positive": {
+    "file": "java-name-references.pos.java.txt",
+    "hits": [
+     "java-name-hmacmd5=HMAC-MD5",
+     "java-name-hmacsha1=HMAC-SHA-1",
+     "java-name-hmacsha224=HMAC-SHA-224",
+     "java-name-hmacsha256=HMAC-SHA-256",
+     "java-name-hmacsha3-256=HMAC-SHA3-256",
+     "java-name-hmacsha384=HMAC-SHA-384",
+     "java-name-hmacsha512-256=HMAC-SHA-512/256",
+     "java-name-hmacsha512=HMAC-SHA-512",
+     "java-name-md5withrsa=MD5withRSA",
+     "java-name-sha1withecdsa=SHA1withECDSA",
+     "java-name-sha1withrsa=SHA1withRSA",
+     "java-name-sha256withdsa=SHA256withDSA",
+     "java-name-sha256withecdsa=SHA256withECDSA",
+     "java-name-sha256withrsa=SHA256withRSA",
+     "java-name-sha384withecdsa=SHA384withECDSA",
+     "java-name-sha384withrsa=SHA384withRSA",
+     "java-name-sha512withecdsa=SHA512withECDSA",
+     "java-name-sha512withrsa=SHA512withRSA"
+    ]
+   },
+   "negative": {
+    "file": "java-name-references.neg.java.txt",
+    "hits": [],
+    "forbid_entities": []
+   }
+  }
   ]
 }

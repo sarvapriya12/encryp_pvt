@@ -21,7 +21,7 @@ func observeGoodCall() observe.Observation {
 
 func TestObserveKindsAreValidAndDistinct(t *testing.T) {
 	t.Parallel()
-	want := []string{"call", "import", "literal", "constant", "config-key", "dependency", "pem", "definition", "assignment"}
+	want := []string{"call", "import", "literal", "constant", "config-key", "dependency", "pem", "reference", "definition", "assignment"}
 	if len(observe.Kinds) != len(want) {
 		t.Fatalf("Kinds has %d entries, want %d", len(observe.Kinds), len(want))
 	}

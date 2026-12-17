@@ -7106,6 +7106,595 @@
     }
    ],
    "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa-Options",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.Options",
+   "role": "sign",
+   "reference": true,
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "var _ = &mldsa.Options{}",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "var _ = &other.Options{}",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa Options type",
+     "url": "https://pkg.go.dev/crypto/mldsa#Options",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-md4",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.MD4",
+   "role": "hash",
+   "reference": true,
+   "entity": "MD4",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.MD4",
+      "expect": "MD4"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.MD4",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-md5",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.MD5",
+   "role": "hash",
+   "reference": true,
+   "entity": "MD5",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.MD5",
+      "expect": "MD5"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.MD5",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha1",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA1",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA-1",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA1",
+      "expect": "SHA-1"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA1",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha224",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA224",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA-224",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA224",
+      "expect": "SHA-224"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA224",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha256",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA256",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA-256",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA256",
+      "expect": "SHA-256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA256",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha384",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA384",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA-384",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA384",
+      "expect": "SHA-384"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA384",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha512",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA512",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA-512",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA512",
+      "expect": "SHA-512"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA512",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-ripemd160",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.RIPEMD160",
+   "role": "hash",
+   "reference": true,
+   "entity": "RIPEMD-160",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.RIPEMD160",
+      "expect": "RIPEMD-160"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.RIPEMD160",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha3-224",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA3_224",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA3-224",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA3_224",
+      "expect": "SHA3-224"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA3_224",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha3-256",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA3_256",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA3-256",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA3_256",
+      "expect": "SHA3-256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA3_256",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha3-384",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA3_384",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA3-384",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA3_384",
+      "expect": "SHA3-384"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA3_384",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha3-512",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA3_512",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA3-512",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA3_512",
+      "expect": "SHA3-512"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA3_512",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha512-224",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA512_224",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA-512/224",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA512_224",
+      "expect": "SHA-512/224"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA512_224",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-sha512-256",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.SHA512_256",
+   "role": "hash",
+   "reference": true,
+   "entity": "SHA-512/256",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.SHA512_256",
+      "expect": "SHA-512/256"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.SHA512_256",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-blake2s-256",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.BLAKE2s_256",
+   "role": "hash",
+   "reference": true,
+   "entity": "BLAKE2s",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.BLAKE2s_256",
+      "expect": "BLAKE2s"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.BLAKE2s_256",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-blake2b-256",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.BLAKE2b_256",
+   "role": "hash",
+   "reference": true,
+   "entity": "BLAKE2b",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.BLAKE2b_256",
+      "expect": "BLAKE2b"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.BLAKE2b_256",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-blake2b-384",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.BLAKE2b_384",
+   "role": "hash",
+   "reference": true,
+   "entity": "BLAKE2b",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.BLAKE2b_384",
+      "expect": "BLAKE2b"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.BLAKE2b_384",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-hash-blake2b-512",
+   "language": "go",
+   "library": "crypto",
+   "symbol": "crypto.BLAKE2b_512",
+   "role": "hash",
+   "reference": true,
+   "entity": "BLAKE2b",
+   "tests": {
+    "positive": [
+     {
+      "code": "h := crypto.BLAKE2b_512",
+      "expect": "BLAKE2b"
+     }
+    ],
+    "negative": [
+     {
+      "code": "h := other.BLAKE2b_512",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto Hash constants",
+     "url": "https://pkg.go.dev/crypto#Hash",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
   }
  ]
 }

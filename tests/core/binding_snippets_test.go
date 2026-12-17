@@ -21,7 +21,7 @@ func TestBindingSnippetsRun(t *testing.T) {
 		t.Fatal(err)
 	}
 	engine := scan.NewEngine(scan.NewIndex(kb), scan.MatchOptions{})
-	readers := scan.DefaultReaders()
+	readers := scan.WithReaderData(scan.DefaultReaders(), kb).(observe.Readers)
 	langs := map[string]bool{"c": true, "cpp": true, "javascript": true, "typescript": true, "rust": true, "csharp": true, "php": true, "ruby": true}
 	found := func(lang, code string) map[string]bool {
 		obs, err := readers.Read(context.Background(), observe.File{Path: "sample", Lang: lang, Content: []byte(code)})

@@ -58,6 +58,7 @@ import (
 
 	"encrypinv/internal/core/lines"
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readerdata"
 )
 
 // Lang is the language name this reader is registered under.
@@ -68,10 +69,17 @@ const maxLiteral = 16 << 10
 
 // Reader implements observe.Reader for Go. The zero value is ready to use and
 // is safe for concurrent use.
-type Reader struct{}
+type Reader struct {
+	data readerdata.Data
+}
 
 // New returns a Go reader.
 func New() *Reader { return &Reader{} }
+
+// WithData returns a Go reader configured with knowledge-sourced tables.
+func (r *Reader) WithData(d readerdata.Data) observe.Reader {
+	return &Reader{data: d}
+}
 
 // Result is what ReadDetailed returns besides the observations.
 type Result struct {
@@ -152,6 +160,7 @@ func (r *Reader) ReadDetailed(ctx context.Context, f observe.File) (res Result, 
 		li:       lines.NewLineIndex(f.Content),
 		src:      src,
 		delta:    delta,
+		data:     r.data,
 		imports:  map[string]string{},
 		ambig:    map[string]bool{},
 		consts:   map[*ast.ValueSpec]*constSpec{},
@@ -179,6 +188,7 @@ type state struct {
 	li    *lines.LineIndex
 	src   []byte // what the parser saw; token offsets index into it
 	delta int    // len(src) - len(f.Content) at the start of the file
+	data  readerdata.Data
 	err   error
 	nodes int
 

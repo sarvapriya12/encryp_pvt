@@ -23,6 +23,16 @@ type ListRule struct {
 type Data struct {
 	Shell Shell
 	Lists []ListRule
+	// References maps a language to its reference symbols, each with the
+	// library its binding belongs to.
+	References map[string]map[string]string
+}
+
+// IsReference reports whether symbol is a knowledge-listed reference binding
+// for lang (for example "crypto.SHA256" in Go or "ml_kem::MlKem768" in Rust).
+func (d Data) IsReference(lang, symbol string) bool {
+	_, ok := d.References[lang][symbol]
+	return ok
 }
 
 // IsDigest reports whether s is a known digest command or flag name.

@@ -91,11 +91,11 @@ func scanbindReadFile(t testing.TB, lang, name string) []observe.Observation {
 	var r observe.Reader
 	switch lang {
 	case "go":
-		r = golang.New()
+		r = golang.New().WithData(scanbindLoad(t).ReaderData())
 	case "python":
 		r = python.New()
 	case "java":
-		r = java.Reader{}
+		r = java.Reader{}.WithData(scanbindLoad(t).ReaderData())
 	default:
 		t.Fatalf("no reader for %s", lang)
 	}

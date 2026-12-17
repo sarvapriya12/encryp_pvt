@@ -79,7 +79,7 @@ func newPipeline(ctx context.Context, root string, kb *knowledge.KB, rd observe.
 		maxSize = walk.DefaultMaxFileSize
 	}
 	if kb != nil {
-		rd = withReaderData(rd, kb)
+		rd = WithReaderData(rd, kb)
 	}
 	if opts.Strict {
 		rd = observe.Checked(rd)
@@ -122,9 +122,9 @@ func workerCount(requested int) int {
 	return n
 }
 
-// withReaderData gives every reader that takes its name lists from the
+// WithReaderData gives every reader that takes its name lists from the
 // knowledge base the data of kb.
-func withReaderData(rd observe.Reader, kb *knowledge.KB) observe.Reader {
+func WithReaderData(rd observe.Reader, kb *knowledge.KB) observe.Reader {
 	switch v := rd.(type) {
 	case observe.Readers:
 		if v == nil {
@@ -555,6 +555,7 @@ func (p *pipeline) finish(wres *walk.Result, results []fileResult, repo *resolve
 	c := p.collect(wres, results)
 	prefix := cleanPrefix(p.opts.PathPrefix)
 	c.addPrefix(prefix)
+	c.all = anchorUnreadSinks(c.all)
 	setTraceStatus(c.all)
 	finding.Finalize(c.all)
 	st := &c.stats

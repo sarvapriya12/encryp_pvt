@@ -3320,6 +3320,564 @@
     }
    ],
    "review_by": "2027-12-15"
-  }
+  },
+    {
+      "id": "java-name-hmacmd5",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacMD5",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacMD5\"); } }",
+            "expect": "HMAC-MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacMD5\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-hmacsha1",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacSHA1",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacSHA1\"); } }",
+            "expect": "HMAC-SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacSHA1\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-hmacsha224",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacSHA224",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-SHA-224",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacSHA224\"); } }",
+            "expect": "HMAC-SHA-224"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacSHA224\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-hmacsha256",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacSHA256",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacSHA256\"); } }",
+            "expect": "HMAC-SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacSHA256\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-hmacsha3-256",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacSHA3-256",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-SHA3-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacSHA3-256\"); } }",
+            "expect": "HMAC-SHA3-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacSHA3-256\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-hmacsha384",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacSHA384",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-SHA-384",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacSHA384\"); } }",
+            "expect": "HMAC-SHA-384"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacSHA384\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-hmacsha512",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacSHA512",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacSHA512\"); } }",
+            "expect": "HMAC-SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacSHA512\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-hmacsha512-256",
+      "language": "java",
+      "library": "javax.crypto",
+      "symbol": "HmacSHA512/256",
+      "role": "mac",
+      "reference": true,
+      "entity": "HMAC-SHA-512/256",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"HmacSHA512/256\"); } }",
+            "expect": "HMAC-SHA-512/256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"HmacSHA512/256\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-md5withrsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "MD5withRSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "MD5withRSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"MD5withRSA\"); } }",
+            "expect": "MD5withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"MD5withRSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha1withecdsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA1withECDSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA1withECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA1withECDSA\"); } }",
+            "expect": "SHA1withECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA1withECDSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha1withrsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA1withRSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA1withRSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA1withRSA\"); } }",
+            "expect": "SHA1withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA1withRSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha256withdsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA256withDSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA256withDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA256withDSA\"); } }",
+            "expect": "SHA256withDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA256withDSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha256withecdsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA256withECDSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA256withECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA256withECDSA\"); } }",
+            "expect": "SHA256withECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA256withECDSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha256withrsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA256withRSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA256withRSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA256withRSA\"); } }",
+            "expect": "SHA256withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA256withRSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha384withecdsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA384withECDSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA384withECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA384withECDSA\"); } }",
+            "expect": "SHA384withECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA384withECDSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha384withrsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA384withRSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA384withRSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA384withRSA\"); } }",
+            "expect": "SHA384withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA384withRSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha512withecdsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA512withECDSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA512withECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA512withECDSA\"); } }",
+            "expect": "SHA512withECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA512withECDSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    },
+    {
+      "id": "java-name-sha512withrsa",
+      "language": "java",
+      "library": "java.security",
+      "symbol": "SHA512withRSA",
+      "role": "sign",
+      "reference": true,
+      "entity": "SHA512withRSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Key;\nclass T { Object f() { return new Signer(\"SHA512withRSA\"); } }",
+            "expect": "SHA512withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class T { Object f() { return new Signer(\"SHA512withRSA\"); } }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names (JDK 21)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "review_by": "2027-12-18"
+    }
  ]
 }

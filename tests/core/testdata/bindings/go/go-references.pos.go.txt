@@ -1,0 +1,28 @@
+package fx
+
+import (
+	"crypto"
+	"crypto/mldsa"
+)
+
+func refs() {
+	_ = crypto.MD4
+	_ = crypto.MD5
+	_ = crypto.SHA1
+	_ = crypto.SHA224
+	_ = crypto.SHA256
+	_ = crypto.SHA384
+	_ = crypto.SHA512
+	_ = crypto.RIPEMD160
+	_ = crypto.SHA3_224
+	_ = crypto.SHA3_256
+	_ = crypto.SHA3_384
+	_ = crypto.SHA3_512
+	_ = crypto.SHA512_224
+	_ = crypto.SHA512_256
+	_ = crypto.BLAKE2s_256
+	_ = crypto.BLAKE2b_256
+	_ = crypto.BLAKE2b_384
+	_ = crypto.BLAKE2b_512
+	_ = &mldsa.Options{}
+}

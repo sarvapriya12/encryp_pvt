@@ -1,0 +1,16 @@
+package fx
+
+import (
+	"crypto"
+	"crypto/mldsa"
+	other "example.com/crypto"
+)
+
+func nonRefs() {
+	_ = other.MD5
+	_ = other.SHA256
+	_ = other.Options{}
+	_ = mldsa.Verify
+	_ = crypto.Hash(0)
+	_ = mldsa.GenerateKey
+}

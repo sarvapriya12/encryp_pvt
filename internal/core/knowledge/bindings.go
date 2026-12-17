@@ -168,12 +168,15 @@ type Binding struct {
 	// as a stated fact: "hash" or "key_bits". The symbol is written without type
 	// arguments; a call that has them matches it when no binding has the symbol
 	// as written. An argument the data does not name states nothing.
-	TypeArg  string       `json:"type_arg,omitempty"`
-	Params   []ParamRule  `json:"params,omitempty"`
-	Tests    BindingTests `json:"tests"`
-	Notes    string       `json:"notes,omitempty"`
-	Sources  []Source     `json:"sources"`
-	ReviewBy string       `json:"review_by"`
+	TypeArg string `json:"type_arg,omitempty"`
+	// Reference marks a symbol used as a value/type reference (such as
+	// crypto.SHA256 or ml_kem::MlKem768) rather than a call.
+	Reference bool         `json:"reference,omitempty"`
+	Params    []ParamRule  `json:"params,omitempty"`
+	Tests     BindingTests `json:"tests"`
+	Notes     string       `json:"notes,omitempty"`
+	Sources   []Source     `json:"sources"`
+	ReviewBy  string       `json:"review_by"`
 }
 
 type bindingFile struct {
@@ -239,6 +242,16 @@ func (kb *KB) addBindings(f bindingFile) error {
 		}
 		if b.ReceiverType != "" && !strings.HasPrefix(b.Symbol, b.ReceiverType+".") {
 			errs = append(errs, fmt.Errorf("%s: receiver_type must prefix symbol", who))
+		}
+		if b.Reference {
+			if b.Entity == "" {
+				errs = append(errs, fmt.Errorf("%s: reference binding requires entity", who))
+			}
+			if b.Match != "" || b.UnknownReason != "" || b.EntityFrom != nil || len(b.EntityCandidates) > 0 ||
+				b.ParamsOnly || b.TypeArg != "" || b.AllowedFrom != nil || b.DefaultMode != "" ||
+				b.AnyArgPrefix != "" || b.AnyArgEquals != "" || len(b.Params) > 0 || b.States != nil {
+				errs = append(errs, fmt.Errorf("%s: reference binding cannot set call-only fields", who))
+			}
 		}
 		switch {
 		case b.UnknownReason != "":

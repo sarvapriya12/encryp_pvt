@@ -2445,6 +2445,192 @@
         }
       ],
       "review_by": "2027-06-15"
+    },
+    {
+      "id": "rust-ml-kem-MlKem512",
+      "language": "rust",
+      "library": "ml_kem",
+      "symbol": "ml_kem::MlKem512",
+      "role": "key-agree",
+      "reference": true,
+      "entity": "ML-KEM-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "use ml_kem::MlKem512;\nfn f() { let _k: Option<MlKem512> = None; }",
+            "expect": "ML-KEM-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { let _k: Option<my::MlKem512> = None; }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ml-kem crate: MlKem512 (FIPS 203)",
+          "url": "https://docs.rs/ml-kem/latest/ml_kem/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-12-17"
+    },
+    {
+      "id": "rust-ml-kem-MlKem768",
+      "language": "rust",
+      "library": "ml_kem",
+      "symbol": "ml_kem::MlKem768",
+      "role": "key-agree",
+      "reference": true,
+      "entity": "ML-KEM-768",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { let _k: Option<ml_kem::MlKem768> = None; }",
+            "expect": "ML-KEM-768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { let _k: Option<my::MlKem768> = None; }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ml-kem crate: MlKem768 (FIPS 203)",
+          "url": "https://docs.rs/ml-kem/latest/ml_kem/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-12-17"
+    },
+    {
+      "id": "rust-ml-kem-MlKem1024",
+      "language": "rust",
+      "library": "ml_kem",
+      "symbol": "ml_kem::MlKem1024",
+      "role": "key-agree",
+      "reference": true,
+      "entity": "ML-KEM-1024",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { let _k: Option<ml_kem::MlKem1024> = None; }",
+            "expect": "ML-KEM-1024"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { let _k: Option<my::MlKem1024> = None; }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ml-kem crate: MlKem1024 (FIPS 203)",
+          "url": "https://docs.rs/ml-kem/latest/ml_kem/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-12-17"
+    },
+    {
+      "id": "rust-ml-dsa-MlDsa44",
+      "language": "rust",
+      "library": "ml_dsa",
+      "symbol": "ml_dsa::MlDsa44",
+      "role": "sign",
+      "reference": true,
+      "entity": "ML-DSA-44",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { let _s: Option<ml_dsa::MlDsa44> = None; }",
+            "expect": "ML-DSA-44"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { let _s: Option<my::MlDsa44> = None; }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ml-dsa crate: MlDsa44 (FIPS 204)",
+          "url": "https://docs.rs/ml-dsa/latest/ml_dsa/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-12-17"
+    },
+    {
+      "id": "rust-ml-dsa-MlDsa65",
+      "language": "rust",
+      "library": "ml_dsa",
+      "symbol": "ml_dsa::MlDsa65",
+      "role": "sign",
+      "reference": true,
+      "entity": "ML-DSA-65",
+      "tests": {
+        "positive": [
+          {
+            "code": "use ml_dsa::MlDsa65;\nfn f() { let _s: Option<MlDsa65> = None; }",
+            "expect": "ML-DSA-65"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { let _s: Option<my::MlDsa65> = None; }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ml-dsa crate: MlDsa65 (FIPS 204)",
+          "url": "https://docs.rs/ml-dsa/latest/ml_dsa/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-12-17"
+    },
+    {
+      "id": "rust-ml-dsa-MlDsa87",
+      "language": "rust",
+      "library": "ml_dsa",
+      "symbol": "ml_dsa::MlDsa87",
+      "role": "sign",
+      "reference": true,
+      "entity": "ML-DSA-87",
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f() { let _s: Option<ml_dsa::MlDsa87> = None; }",
+            "expect": "ML-DSA-87"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f() { let _s: Option<my::MlDsa87> = None; }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ml-dsa crate: MlDsa87 (FIPS 204)",
+          "url": "https://docs.rs/ml-dsa/latest/ml_dsa/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-12-17"
     }
   ]
 }

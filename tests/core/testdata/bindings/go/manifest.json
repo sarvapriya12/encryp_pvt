@@ -1216,6 +1216,64 @@
      "ML-DSA-87"
     ]
    }
+  },
+  {
+   "id": "go-references",
+   "title": "library symbols used as values",
+   "lookup_library": "",
+   "kinds": [
+    "reference"
+   ],
+   "bindings": [
+    "go-crypto-mldsa-Options",
+    "go-crypto-hash-md4",
+    "go-crypto-hash-md5",
+    "go-crypto-hash-sha1",
+    "go-crypto-hash-sha224",
+    "go-crypto-hash-sha256",
+    "go-crypto-hash-sha384",
+    "go-crypto-hash-sha512",
+    "go-crypto-hash-ripemd160",
+    "go-crypto-hash-sha3-224",
+    "go-crypto-hash-sha3-256",
+    "go-crypto-hash-sha3-384",
+    "go-crypto-hash-sha3-512",
+    "go-crypto-hash-sha512-224",
+    "go-crypto-hash-sha512-256",
+    "go-crypto-hash-blake2s-256",
+    "go-crypto-hash-blake2b-256",
+    "go-crypto-hash-blake2b-384",
+    "go-crypto-hash-blake2b-512"
+   ],
+   "positive": {
+    "file": "go-references.pos.go.txt",
+    "hits": [
+     "go-crypto-hash-blake2b-256=BLAKE2b",
+     "go-crypto-hash-blake2b-384=BLAKE2b",
+     "go-crypto-hash-blake2b-512=BLAKE2b",
+     "go-crypto-hash-blake2s-256=BLAKE2s",
+     "go-crypto-hash-md4=MD4",
+     "go-crypto-hash-md5=MD5",
+     "go-crypto-hash-ripemd160=RIPEMD-160",
+     "go-crypto-hash-sha1=SHA-1",
+     "go-crypto-hash-sha224=SHA-224",
+     "go-crypto-hash-sha256=SHA-256",
+     "go-crypto-hash-sha3-224=SHA3-224",
+     "go-crypto-hash-sha3-256=SHA3-256",
+     "go-crypto-hash-sha3-384=SHA3-384",
+     "go-crypto-hash-sha3-512=SHA3-512",
+     "go-crypto-hash-sha384=SHA-384",
+     "go-crypto-hash-sha512-224=SHA-512/224",
+     "go-crypto-hash-sha512-256=SHA-512/256",
+     "go-crypto-hash-sha512=SHA-512",
+     "go-crypto-mldsa-Options=ML-DSA"
+    ]
+   },
+   "negative": {
+    "file": "go-references.neg.go.txt",
+    "hits": [],
+    "forbid_entities": []
+   }
   }
  ]
 }
