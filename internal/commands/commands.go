@@ -23,12 +23,14 @@ const (
 // Env is everything a command may touch outside its own arguments. Tests build
 // one with buffers; main builds one from the real process.
 type Env struct {
-	Stdin   io.Reader
-	Stdout  io.Writer // reports and data
-	Stderr  io.Writer // logs, progress, errors
-	Getenv  func(string) string
-	Version string // set at build time; may be empty
-	IsTTY   bool   // stdout is a terminal
+	Stdin     io.Reader
+	Stdout    io.Writer // reports and data
+	Stderr    io.Writer // logs, progress, errors
+	Getenv    func(string) string
+	Version   string // set at build time; may be empty
+	IsTTY     bool   // stdout is a terminal
+	StdinTTY  bool   // stdin is a terminal
+	StderrTTY bool   // stderr is a terminal
 }
 
 // Command is one entry in the table.
@@ -84,7 +86,10 @@ func Run(ctx context.Context, args []string, env *Env) int {
 		if c.Name != args[0] {
 			continue
 		}
-		finish := StartUpdateNotice(ctx, env, c.Name) // background, at most once a day, TTY only (stage 11)
+		finish := func() {}
+		if !writesMachineStdout(c.Name, args[1:]) {
+			finish = StartUpdateNotice(ctx, env, c.Name) // background, at most once a day, TTY only (stage 11)
+		}
 		err := c.Run(ctx, env, args[1:])
 		finish()
 		return exitCode(ctx, env, err)

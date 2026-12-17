@@ -15,6 +15,7 @@ import (
 
 	"encrypinv/data"
 	"encrypinv/internal/datasync"
+	"encrypinv/internal/utils"
 )
 
 const dataUsage = `Usage: encryp-inv data <subcommand> [flags]
@@ -169,7 +170,8 @@ func ActiveKnowledge(env *Env) fs.FS {
 }
 
 // StartUpdateNotice starts the once-a-day background check for one command
-// and returns the function that prints the notice when the command is done.
+// and returns the function that prints the notice (or interactive choice prompt
+// when stdin and stderr are terminals) when the command is done.
 // It does nothing for the data command itself, version and feedback, and
 // nothing when the notice is disabled (offline, opt-out variable, CI, not a
 // terminal, user setting, no signing keys embedded). It never blocks the
@@ -190,21 +192,96 @@ func StartUpdateNotice(ctx context.Context, env *Env, command string) (finish fu
 	}
 	settings, _ := datasync.LoadSettings(settingsFile)
 	n := &datasync.Notifier{
-		Store: st, Getenv: env.Getenv, IsTTY: env.IsTTY, SettingEnabled: settings.UpdateCheckEnabled(),
+		Store: st, Getenv: env.Getenv, IsTTY: env.IsTTY, SettingEnabled: settings.UpdateCheckEnabled(), Settings: settings,
 	}
+	var fetcher *datasync.Fetcher
 	if keys, _ := cfg.Keys(); len(keys) > 0 {
 		if f, err := datasync.NewFetcher(cfg.BaseURL); err == nil {
 			n.Fetcher = f
+			fetcher = f
 		}
 	}
 	job := n.Start(ctx)
+	if job == nil {
+		return noop
+	}
 	return func() {
 		if ctx.Err() != nil {
 			job.Cancel()
 			return
 		}
+		if canPromptUpdate(env) {
+			job.Wait()
+			_, _ = datasync.RunChoice(ctx, datasync.PromptOptions{
+				Store:        st,
+				Fetcher:      fetcher,
+				Settings:     settings,
+				SettingsPath: settingsFile,
+				In:           env.Stdin,
+				Err:          env.Stderr,
+			})
+			return
+		}
 		job.Finish(env.Stderr)
 	}
+}
+
+func canPromptUpdate(env *Env) bool {
+	if env == nil || !env.IsTTY || env.Stdin == nil || env.Stderr == nil {
+		return false
+	}
+	stdinTTY := env.StdinTTY
+	if !stdinTTY {
+		if f, ok := env.Stdin.(*os.File); ok {
+			stdinTTY = utils.IsTerminal(f)
+		}
+	}
+	stderrTTY := env.StderrTTY
+	if !stderrTTY {
+		if f, ok := env.Stderr.(*os.File); ok {
+			stderrTTY = utils.IsTerminal(f)
+		}
+	}
+	return stdinTTY && stderrTTY
+}
+
+func writesMachineStdout(command string, args []string) bool {
+	asJSON := false
+	formatVal := ""
+	hasOutput := false
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		if a == "--" {
+			break
+		}
+		switch {
+		case a == "--json" || a == "-json" || a == "--json=true" || a == "-json=true":
+			asJSON = true
+		case a == "--json=false" || a == "-json=false":
+			asJSON = false
+		case command == "scan" && (a == "--format" || a == "-format") && i+1 < len(args):
+			i++
+			formatVal = args[i]
+		case command == "scan" && (strings.HasPrefix(a, "--format=") || strings.HasPrefix(a, "-format=")):
+			_, formatVal, _ = strings.Cut(a, "=")
+		case command == "scan" && (a == "--output" || a == "-output") && i+1 < len(args):
+			i++
+			hasOutput = args[i] != ""
+		case command == "scan" && (strings.HasPrefix(a, "--output=") || strings.HasPrefix(a, "-output=")):
+			_, v, _ := strings.Cut(a, "=")
+			hasOutput = v != ""
+		}
+	}
+	if asJSON {
+		return true
+	}
+	if command == "scan" && !hasOutput {
+		switch formatVal {
+		case "json", "sarif", "cbom":
+			return true
+		}
+	}
+	return false
 }
 
 func dataCommand() Command {
@@ -237,12 +314,12 @@ func dataCommand() Command {
 				if len(pos) != 1 {
 					return usageErrorf("usage: encryp-inv data update [--check] [--url <base>]")
 				}
-				return dataUpdate(ctx, env, st, cfg, *urlFlag, *checkOnly)
+				return dataUpdate(ctx, env, st, cfg, settingsFile, *urlFlag, *checkOnly)
 			case "import":
 				if len(pos) != 2 {
 					return usageErrorf("usage: encryp-inv data import <bundle-file> [--manifest <file>]")
 				}
-				return dataImport(env, st, pos[1], *manifestFlag)
+				return dataImport(env, st, settingsFile, pos[1], *manifestFlag)
 			case "verify":
 				if len(pos) > 2 {
 					return usageErrorf("usage: encryp-inv data verify [<bundle-file>] [--manifest <file>]")
@@ -277,22 +354,25 @@ type pendingJSON struct {
 }
 
 type statusJSON struct {
-	Source          string       `json:"source"`
-	Version         string       `json:"version"`
-	BaselineVersion string       `json:"baseline_version"`
-	Previous        string       `json:"previous,omitempty"`
-	IssuedAt        string       `json:"issued_at,omitempty"`
-	ExpiresAt       string       `json:"expires_at,omitempty"`
-	Expired         bool         `json:"expired,omitempty"`
-	Note            string       `json:"note,omitempty"`
-	Problem         string       `json:"problem,omitempty"`
-	UpdateCheck     string       `json:"update_check"`
-	LastCheck       string       `json:"last_check,omitempty"`
-	UpdateAvailable *pendingJSON `json:"update_available,omitempty"`
-	SigningKeys     int          `json:"signing_keys"`
-	ExtraKeys       int          `json:"extra_keys_from_environment,omitempty"`
-	BaseURL         string       `json:"base_url"`
-	CacheDir        string       `json:"cache_dir"`
+	Source            string       `json:"source"`
+	Version           string       `json:"version"`
+	BaselineVersion   string       `json:"baseline_version"`
+	Previous          string       `json:"previous,omitempty"`
+	IssuedAt          string       `json:"issued_at,omitempty"`
+	ExpiresAt         string       `json:"expires_at,omitempty"`
+	Expired           bool         `json:"expired,omitempty"`
+	Note              string       `json:"note,omitempty"`
+	Problem           string       `json:"problem,omitempty"`
+	UpdateCheck       string       `json:"update_check"`
+	LastCheck         string       `json:"last_check,omitempty"`
+	SkippedVersion    string       `json:"skipped_version,omitempty"`
+	SnoozedUntil      string       `json:"snoozed_until,omitempty"`
+	SnoozedForVersion string       `json:"snoozed_for_version,omitempty"`
+	UpdateAvailable   *pendingJSON `json:"update_available,omitempty"`
+	SigningKeys       int          `json:"signing_keys"`
+	ExtraKeys         int          `json:"extra_keys_from_environment,omitempty"`
+	BaseURL           string       `json:"base_url"`
+	CacheDir          string       `json:"cache_dir"`
 }
 
 func dataStatus(env *Env, st *datasync.Store, cfg datasync.Config, settingsFile string, asJSON bool) error {
@@ -323,6 +403,13 @@ func dataStatus(env *Env, st *datasync.Store, cfg datasync.Config, settingsFile 
 	}
 	if t, ok := st.LastCheck(); ok {
 		out.LastCheck = t.UTC().Format(time.RFC3339)
+	}
+	if settings.SkippedVersion != "" {
+		out.SkippedVersion = settings.SkippedVersion
+	}
+	if settings.SnoozedUntil != nil && time.Now().Before(*settings.SnoozedUntil) {
+		out.SnoozedUntil = settings.SnoozedUntil.UTC().Format(time.RFC3339)
+		out.SnoozedForVersion = settings.SnoozedForVersion
 	}
 	if m := st.Pending(); m != nil {
 		out.UpdateAvailable = &pendingJSON{Version: m.Version, Severity: m.Severity, Summary: m.Summary}
@@ -360,6 +447,12 @@ func dataStatus(env *Env, st *datasync.Store, cfg datasync.Config, settingsFile 
 	if out.UpdateAvailable != nil {
 		fmt.Fprintf(w, "update available: %s (%s) %s\n", out.UpdateAvailable.Version, out.UpdateAvailable.Severity, out.UpdateAvailable.Summary)
 	}
+	if out.SkippedVersion != "" {
+		fmt.Fprintf(w, "skipped version: %s\n", out.SkippedVersion)
+	}
+	if out.SnoozedUntil != "" {
+		fmt.Fprintf(w, "snoozed until:   %s (for %s)\n", out.SnoozedUntil, out.SnoozedForVersion)
+	}
 	if out.SigningKeys == 0 {
 		fmt.Fprintf(w, "signing keys:    none embedded yet (placeholder build); updates are disabled, import is disabled\n")
 	}
@@ -371,7 +464,7 @@ func dataStatus(env *Env, st *datasync.Store, cfg datasync.Config, settingsFile 
 	return nil
 }
 
-func dataUpdate(ctx context.Context, env *Env, st *datasync.Store, cfg datasync.Config, urlFlag string, checkOnly bool) error {
+func dataUpdate(ctx context.Context, env *Env, st *datasync.Store, cfg datasync.Config, settingsFile, urlFlag string, checkOnly bool) error {
 	if isOffline(env) {
 		return usageErrorf("offline mode: no network request is made. Use `encryp-inv data import <bundle>` with a bundle obtained elsewhere")
 	}
@@ -395,6 +488,7 @@ func dataUpdate(ctx context.Context, env *Env, st *datasync.Store, cfg datasync.
 	case res.UpToDate:
 		fmt.Fprintf(env.Stdout, "up to date: %s\n", res.Manifest.Version)
 	case res.Installed:
+		clearChoiceSettings(settingsFile, res.Manifest.Version)
 		fmt.Fprintf(env.Stdout, "installed %s (was %s); `encryp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
 		if res.Manifest.Summary != "" {
 			fmt.Fprintf(env.Stdout, "%s\n", res.Manifest.Summary)
@@ -440,7 +534,7 @@ func readLimited(path string, limit int64) ([]byte, error) {
 	return b, nil
 }
 
-func dataImport(env *Env, st *datasync.Store, bundlePath, manifestPath string) error {
+func dataImport(env *Env, st *datasync.Store, settingsFile, bundlePath, manifestPath string) error {
 	m, b, err := readPackage(bundlePath, manifestPath)
 	if err != nil {
 		return err
@@ -453,8 +547,26 @@ func dataImport(env *Env, st *datasync.Store, bundlePath, manifestPath string) e
 		fmt.Fprintf(env.Stdout, "already using %s\n", res.Manifest.Version)
 		return nil
 	}
+	clearChoiceSettings(settingsFile, res.Manifest.Version)
 	fmt.Fprintf(env.Stdout, "installed %s (was %s); `encryp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
 	return nil
+}
+
+func clearChoiceSettings(settingsFile, version string) {
+	if settingsFile == "" {
+		return
+	}
+	s, err := datasync.LoadSettings(settingsFile)
+	if err != nil {
+		return
+	}
+	if s.SkippedVersion == "" && s.SnoozedUntil == nil && s.SnoozedForVersion == "" {
+		return
+	}
+	next := datasync.ClearChoiceForVersion(s, version)
+	if next.SkippedVersion != s.SkippedVersion || next.SnoozedForVersion != s.SnoozedForVersion || (next.SnoozedUntil == nil) != (s.SnoozedUntil == nil) {
+		_ = datasync.SaveSettings(settingsFile, next)
+	}
 }
 
 func dataVerifyFiles(env *Env, st *datasync.Store, bundlePath, manifestPath string) error {

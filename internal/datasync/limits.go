@@ -20,6 +20,12 @@ const MaxSummaryRunes = 500
 // DefaultNoticeTimeout bounds how long the background update notice check may take.
 const DefaultNoticeTimeout = 2 * time.Second
 
+// DefaultSnoozeDuration is how long "Remind me later" snoozes the update prompt.
+const DefaultSnoozeDuration = 24 * time.Hour
+
+// maxChoiceAnswerBytes bounds the input line read from stdin for an update choice prompt.
+const maxChoiceAnswerBytes = 256
+
 const (
 	// maxVersionParts caps the number of dot-separated components in a data version.
 	maxVersionParts = 4
