@@ -28,11 +28,13 @@
         "jca": ["HmacSHA1"],
         "ssh": ["hmac-sha1", "hmac-sha1-etm@openssh.com"]
       },
+      "oids": ["1.2.840.113549.2.7"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-1.",
       "sources": [
         {"title": "OpenBSD sshd_config(5), MACs", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
         {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {"title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1 (Appendix B.1)", "url": "https://www.rfc-editor.org/rfc/rfc8018", "accessed": "2026-12-17"},
         {
           "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
           "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
@@ -47,10 +49,12 @@
       "names": {
         "jca": ["HmacSHA224"]
       },
+      "oids": ["1.2.840.113549.2.8"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-224.",
       "sources": [
         {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {"title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1 (Appendix B.1)", "url": "https://www.rfc-editor.org/rfc/rfc8018", "accessed": "2026-12-17"},
         {
           "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
           "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
@@ -67,11 +71,13 @@
         "ssh": ["hmac-sha2-256", "hmac-sha2-256-etm@openssh.com"],
         "jose": ["HS256"]
       },
+      "oids": ["1.2.840.113549.2.9"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-256.",
       "sources": [
         {"title": "OpenBSD sshd_config(5), MACs", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
         {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {"title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1 (Appendix B.1)", "url": "https://www.rfc-editor.org/rfc/rfc8018", "accessed": "2026-12-17"},
         {
           "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
           "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
@@ -87,10 +93,12 @@
         "jca": ["HmacSHA384"],
         "jose": ["HS384"]
       },
+      "oids": ["1.2.840.113549.2.10"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-384.",
       "sources": [
         {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {"title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1 (Appendix B.1)", "url": "https://www.rfc-editor.org/rfc/rfc8018", "accessed": "2026-12-17"},
         {
           "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
           "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
@@ -107,11 +115,13 @@
         "ssh": ["hmac-sha2-512", "hmac-sha2-512-etm@openssh.com"],
         "jose": ["HS512"]
       },
+      "oids": ["1.2.840.113549.2.11"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-512.",
       "sources": [
         {"title": "OpenBSD sshd_config(5), MACs", "url": "https://man.openbsd.org/sshd_config.5", "accessed": "2026-12-10"},
         {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {"title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1 (Appendix B.1)", "url": "https://www.rfc-editor.org/rfc/rfc8018", "accessed": "2026-12-17"},
         {
           "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
           "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",
@@ -126,10 +136,12 @@
       "names": {
         "jca": ["HmacSHA512/256"]
       },
+      "oids": ["1.2.840.113549.2.13"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-512/256.",
       "sources": [
         {"title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication", "url": "https://www.rfc-editor.org/rfc/rfc2104", "accessed": "2026-12-09"},
+        {"title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1 (Appendix B.1)", "url": "https://www.rfc-editor.org/rfc/rfc8018", "accessed": "2026-12-17"},
         {
           "title": "FIPS 198-1: The Keyed-Hash Message Authentication Code (HMAC)",
           "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf",

@@ -23,6 +23,10 @@ func (fc *fileCtx) pemFindings(ctx string) []finding.Finding {
 		for _, a := range o.Args {
 			facts[a.Name] = a.Value
 		}
+		if facts["keystore"] != "" {
+			out = append(out, fc.keystoreFindings(o, ctx, facts)...)
+			continue
+		}
 		if facts["kind"] == "crl" {
 			if f, ok := fc.crlFinding(o, ctx, facts["signature_oid"]); ok {
 				out = append(out, f)

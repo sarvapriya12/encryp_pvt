@@ -55,6 +55,7 @@ func TestLangTable(t *testing.T) {
 		".pem": "pem", ".crt": "pem", ".cer": "pem", ".key": "pem", ".csr": "pem", ".p8": "pem",
 		".der": "der", ".p12": "pkcs12", ".pfx": "pkcs12",
 		".jks": "jks", ".keystore": "jks", ".truststore": "jks",
+		".jceks": "jceks", ".bks": "bks",
 		".asc": "pgp", ".gpg": "pgp",
 	}
 
@@ -69,7 +70,7 @@ func TestLangTable(t *testing.T) {
 		"properties": walk.KindConfig, "xml": walk.KindConfig, "env": walk.KindConfig, "hcl": walk.KindConfig,
 		"nginx": walk.KindConfig, "apache": walk.KindConfig, "ssh-config": walk.KindConfig, "dockerfile": walk.KindConfig,
 		"markdown": walk.KindDoc, "rst": walk.KindDoc, "asciidoc": walk.KindDoc, "text": walk.KindDoc,
-		"pem": walk.KindKey, "der": walk.KindKey, "pkcs12": walk.KindKey, "jks": walk.KindKey, "pgp": walk.KindKey, "ssh-key": walk.KindKey,
+		"pem": walk.KindKey, "der": walk.KindKey, "pkcs12": walk.KindKey, "jks": walk.KindKey, "jceks": walk.KindKey, "bks": walk.KindKey, "pgp": walk.KindKey, "ssh-key": walk.KindKey,
 	}
 
 	manifestByName := map[string]string{

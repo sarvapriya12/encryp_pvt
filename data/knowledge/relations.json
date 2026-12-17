@@ -891,12 +891,139 @@
         {"entity": "DES", "role": "encrypt"},
         {"entity": "CBC", "role": "encrypt"}
       ]
+    },
+    {
+      "id": "pbeWithSHAAnd128BitRC4",
+      "parts": [
+        {"entity": "RC4", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithSHAAnd40BitRC4",
+      "parts": [
+        {"entity": "RC4", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithSHAAnd3-KeyTripleDES-CBC",
+      "parts": [
+        {"entity": "3DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithSHAAnd2-KeyTripleDES-CBC",
+      "parts": [
+        {"entity": "3DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithSHAAnd128BitRC2-CBC",
+      "parts": [
+        {"entity": "RC2", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithSHAAnd40BitRC2-CBC",
+      "parts": [
+        {"entity": "RC2", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithMD2AndDES-CBC",
+      "parts": [
+        {"entity": "DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "MD2", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithMD5AndDES-CBC",
+      "parts": [
+        {"entity": "DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "MD5", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithMD2AndRC2-CBC",
+      "parts": [
+        {"entity": "RC2", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "MD2", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithMD5AndRC2-CBC",
+      "parts": [
+        {"entity": "RC2", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "MD5", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithSHA1AndDES-CBC",
+      "parts": [
+        {"entity": "DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "pbeWithSHA1AndRC2-CBC",
+      "parts": [
+        {"entity": "RC2", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"},
+        {"entity": "SHA-1", "role": "hash"}
+      ]
+    },
+    {
+      "id": "rc2CBC",
+      "parts": [
+        {"entity": "RC2", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "aes128-CBC-PAD",
+      "parts": [
+        {"entity": "AES-128", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "aes192-CBC-PAD",
+      "parts": [
+        {"entity": "AES-192", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
+      "id": "aes256-CBC-PAD",
+      "parts": [
+        {"entity": "AES-256", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
     }
   ],
   "replaced_by": [
     {
       "from": "SHA-1",
       "role": "hash",
+      "to": ["SHA-256"]
+    },
+    {
+      "from": "SHA-1",
+      "role": "mac",
       "to": ["SHA-256"]
     },
     {

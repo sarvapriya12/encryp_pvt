@@ -167,9 +167,20 @@ func langOfExt(ext string) string {
 	return id
 }
 
-// sniffKey recognises key material by its first bytes: a PEM armour line or an
-// OpenSSH public key.
+// sniffKey recognises key material by its first bytes: a PEM armour line, an
+// OpenSSH public key, or binary keystore headers (JKS, JCEKS, PKCS#12 PFX).
 func sniffKey(head []byte) string {
+	if len(head) >= 4 {
+		switch {
+		case head[0] == 0xfe && head[1] == 0xed && head[2] == 0xfe && head[3] == 0xed:
+			return "jks"
+		case head[0] == 0xce && head[1] == 0xce && head[2] == 0xce && head[3] == 0xce:
+			return "jceks"
+		}
+	}
+	if sniffPKCS12Prefix(head) {
+		return "pkcs12"
+	}
 	h := bytes.TrimLeft(head, " \t\r\n")
 	if bytes.HasPrefix(h, []byte("-----BEGIN ")) {
 		return "pem"
@@ -180,6 +191,39 @@ func sniffKey(head []byte) string {
 		}
 	}
 	return ""
+}
+
+// derSeqContent returns the slice inside a DER SEQUENCE header (tag 0x30) when
+// head starts with one, or nil otherwise.
+func derSeqContent(b []byte) []byte {
+	if len(b) < 2 || b[0] != 0x30 {
+		return nil
+	}
+	l := b[1]
+	if l&0x80 == 0 {
+		return b[2:]
+	}
+	n := int(l & 0x7f)
+	if n == 0 || n > 4 || len(b) < 2+n {
+		return nil
+	}
+	return b[2+n:]
+}
+
+// sniffPKCS12Prefix reports whether head begins with a DER PKCS#12 PFX
+// structure: SEQUENCE { version INTEGER 3, authSafe ContentInfo (pkcs7-data or
+// pkcs7-signedData) }.
+func sniffPKCS12Prefix(head []byte) bool {
+	body := derSeqContent(head)
+	if len(body) < 3 || body[0] != 0x02 || body[1] != 0x01 || body[2] != 0x03 {
+		return false
+	}
+	authSafe := derSeqContent(body[3:])
+	pkcs7Prefix := []byte{0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x07}
+	if len(authSafe) < 11 || !bytes.HasPrefix(authSafe, pkcs7Prefix) {
+		return false
+	}
+	return authSafe[10] == 0x01 || authSafe[10] == 0x02
 }
 
 // looksCpp separates C++ headers from C headers using constructs C lacks.

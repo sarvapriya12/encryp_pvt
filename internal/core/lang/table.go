@@ -74,6 +74,8 @@ var table = []Lang{
 	{ID: "der", Kind: KindKey, Exts: []string{".der"}},
 	{ID: "pkcs12", Kind: KindKey, Exts: []string{".p12", ".pfx"}},
 	{ID: "jks", Kind: KindKey, Exts: []string{".jks", ".keystore", ".truststore"}},
+	{ID: "jceks", Kind: KindKey, Exts: []string{".jceks"}},
+	{ID: "bks", Kind: KindKey, Exts: []string{".bks"}},
 	{ID: "pgp", Kind: KindKey, Exts: []string{".asc", ".gpg"}},
 	{ID: "ssh-key", Kind: KindKey},
 

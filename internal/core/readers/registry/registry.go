@@ -16,6 +16,7 @@ import (
 	"encrypinv/internal/core/readers/java"
 	"encrypinv/internal/core/readers/js"
 	"encrypinv/internal/core/readers/jvmlike"
+	"encrypinv/internal/core/readers/keystore"
 	"encrypinv/internal/core/readers/lexical"
 	"encrypinv/internal/core/readers/manifest"
 	"encrypinv/internal/core/readers/pem"
@@ -52,6 +53,10 @@ func Default() observe.Readers {
 		shell.Lang:   shell.New(),
 		"manifest":   manifest.New(),
 		"pem":        pem.New(),
+		"pkcs12":     keystore.New(),
+		"jks":        keystore.New(),
+		"jceks":      keystore.New(),
+		"bks":        keystore.New(),
 	}
 	for _, id := range lang.SourceLanguages() {
 		if r[id] == nil {

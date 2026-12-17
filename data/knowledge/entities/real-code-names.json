@@ -1292,12 +1292,20 @@
      "des-cbc"
     ]
    },
+   "oids": [
+    "1.3.14.3.2.7"
+   ],
    "quantum": "grover-reduced",
    "sources": [
     {
      "title": "OpenSSL manual: EVP_des_cbc",
      "url": "https://docs.openssl.org/3.0/man3/EVP_des_cbc/",
      "accessed": "2026-12-14"
+    },
+    {
+     "title": "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1 (Appendix B.2.1)",
+     "url": "https://www.rfc-editor.org/rfc/rfc8018",
+     "accessed": "2026-12-17"
     }
    ],
    "review_by": "2027-06-14"

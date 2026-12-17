@@ -251,11 +251,18 @@ func classifyOne(c candidate, maxSize int64, buf []byte) File {
 	return f
 }
 
-// binaryKeyFile reports whether a binary file is one the key reader parses: a
-// certificate or key in DER form, which almost always holds a zero byte.
+// binaryKeyFile reports whether a binary file is one the key or keystore
+// readers parse: a DER certificate/key (ASN.1 SEQUENCE), or a keystore
+// classified by extension or magic bytes.
 func binaryKeyFile(rel string, head []byte) bool {
 	lang, kind, _ := Classify(rel, head)
-	return kind == KindKey && (lang == "der" || lang == "pem") && len(head) > 1 && head[0] == 0x30 // an ASN.1 SEQUENCE
+	if kind != KindKey {
+		return false
+	}
+	if lang == "der" || lang == "pem" {
+		return len(head) > 1 && head[0] == 0x30 // an ASN.1 SEQUENCE
+	}
+	return lang == "pkcs12" || lang == "jks" || lang == "jceks" || lang == "bks"
 }
 
 // readHead opens a regular file and reads up to len(buf) bytes. It returns the
