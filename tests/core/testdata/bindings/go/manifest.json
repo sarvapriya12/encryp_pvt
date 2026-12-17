@@ -1012,7 +1012,8 @@
     "go-golang-org-x-crypto-blake2b",
     "go-golang-org-x-crypto-blake2s",
     "go-golang-org-x-crypto-curve25519",
-    "go-golang-org-x-crypto-sha3"
+    "go-golang-org-x-crypto-sha3",
+    "go-crypto-mldsa"
    ],
    "positive": {
     "file": "go-imports.pos.go.txt",
@@ -1026,6 +1027,7 @@
      "go-crypto-hkdf=HKDF",
      "go-crypto-hmac=HMAC",
      "go-crypto-md5=MD5",
+     "go-crypto-mldsa=ML-DSA",
      "go-crypto-mlkem=ML-KEM",
      "go-crypto-pbkdf2=PBKDF2",
      "go-crypto-rand=OS-CSPRNG",
@@ -1063,35 +1065,63 @@
    "id": "go-call-effects",
    "title": "OpenPGP call effects with exact imports",
    "lookup_library": "",
-   "kinds": ["call"],
+   "kinds": [
+    "call"
+   ],
    "bindings": [
     "go-protonmail-openpgp-encrypt-effect",
     "go-protonmail-openpgp-readmessage-effect",
     "go-xcrypto-openpgp-encrypt-effect",
     "go-xcrypto-openpgp-readmessage-effect"
    ],
-   "positive": {"file": "go-call-effects.pos.go.txt", "hits": [
-    "go-protonmail-openpgp-encrypt-effect=",
-    "go-protonmail-openpgp-readmessage-effect=",
-    "go-xcrypto-openpgp-encrypt-effect=",
-    "go-xcrypto-openpgp-readmessage-effect="
-   ]},
-   "negative": {"file": "go-call-effects.neg.go.txt", "hits": [], "forbid_entities": []}
+   "positive": {
+    "file": "go-call-effects.pos.go.txt",
+    "hits": [
+     "go-protonmail-openpgp-encrypt-effect=",
+     "go-protonmail-openpgp-readmessage-effect=",
+     "go-xcrypto-openpgp-encrypt-effect=",
+     "go-xcrypto-openpgp-readmessage-effect="
+    ]
+   },
+   "negative": {
+    "file": "go-call-effects.neg.go.txt",
+    "hits": [],
+    "forbid_entities": []
+   }
   },
   {
    "id": "go-x509-certificate-effect",
    "title": "Certificate creation signs with caller-selected key",
    "lookup_library": "",
-   "kinds": ["call"],
-   "bindings": ["go-x509-create-certificate-effect", "go-tls-x509-keypair-effect"],
-   "positive": {"file": "go-x509-certificate-effect.pos.go.txt", "hits": ["go-x509-create-certificate-effect=", "go-tls-x509-keypair-effect="]},
-   "negative": {"file": "go-x509-certificate-effect.neg.go.txt", "hits": [], "forbid_entities": []}
+   "kinds": [
+    "call"
+   ],
+   "bindings": [
+    "go-x509-create-certificate-effect",
+    "go-tls-x509-keypair-effect",
+    "go-x509-DecryptPEMBlock-effect"
+   ],
+   "positive": {
+    "file": "go-x509-certificate-effect.pos.go.txt",
+    "hits": [
+     "go-x509-create-certificate-effect=",
+     "go-tls-x509-keypair-effect=",
+     "go-x509-DecryptPEMBlock-effect="
+    ]
+   },
+   "negative": {
+    "file": "go-x509-certificate-effect.neg.go.txt",
+    "hits": [],
+    "forbid_entities": []
+   }
   },
   {
    "id": "go-receiver-methods",
    "title": "Receiver and interface methods on crypto keys and AEAD",
    "lookup_library": "",
-   "kinds": ["call"],
+   "kinds": [
+    "call"
+   ],
    "bindings": [
     "go-crypto-ecdsa-PrivateKey-Sign",
     "go-crypto-ed25519-PrivateKey-Sign",
@@ -1118,14 +1148,21 @@
    "negative": {
     "file": "go-receiver-methods.neg.go.txt",
     "hits": [],
-    "forbid_entities": ["ECDSA", "Ed25519", "RSA", "ECDH"]
+    "forbid_entities": [
+     "ECDSA",
+     "Ed25519",
+     "RSA",
+     "ECDH"
+    ]
    }
   },
   {
    "id": "go-oauth2",
    "title": "golang.org/x/oauth2 Config.Exchange",
    "lookup_library": "",
-   "kinds": ["call"],
+   "kinds": [
+    "call"
+   ],
    "bindings": [
     "go-golang-org-x-oauth2-Config-Exchange"
    ],
@@ -1139,6 +1176,45 @@
     "file": "go-oauth2.neg.go.txt",
     "hits": [],
     "forbid_entities": []
+   }
+  },
+  {
+   "id": "go-mldsa",
+   "title": "crypto/mldsa",
+   "lookup_library": "",
+   "kinds": [
+    "call",
+    "config-key"
+   ],
+   "bindings": [
+    "go-crypto-mldsa-MLDSA44",
+    "go-crypto-mldsa-MLDSA65",
+    "go-crypto-mldsa-MLDSA87",
+    "go-crypto-mldsa-GenerateKey",
+    "go-crypto-mldsa-NewPrivateKey",
+    "go-crypto-mldsa-NewPublicKey",
+    "go-crypto-mldsa-Verify"
+   ],
+   "positive": {
+    "file": "go-mldsa.pos.go.txt",
+    "hits": [
+     "go-crypto-mldsa-GenerateKey=ML-DSA",
+     "go-crypto-mldsa-MLDSA44=ML-DSA-44",
+     "go-crypto-mldsa-MLDSA65=ML-DSA-65",
+     "go-crypto-mldsa-MLDSA87=ML-DSA-87",
+     "go-crypto-mldsa-NewPrivateKey=ML-DSA",
+     "go-crypto-mldsa-NewPublicKey=ML-DSA",
+     "go-crypto-mldsa-Verify=ML-DSA"
+    ]
+   },
+   "negative": {
+    "file": "go-mldsa.neg.go.txt",
+    "hits": [],
+    "forbid_entities": [
+     "ML-DSA-44",
+     "ML-DSA-65",
+     "ML-DSA-87"
+    ]
    }
   }
  ]

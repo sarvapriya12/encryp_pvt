@@ -130,6 +130,20 @@ func openSSHKeyType(data []byte) string {
 	return string(next())
 }
 
+// legacyEncrypted reads a traditional encrypted PEM block (RFC 1421/1423):
+// "Proc-Type: 4,ENCRYPTED" and "DEK-Info: <cipher>,<iv>". The cipher name is
+// stated in the header, so it is a fact; it is passed on whole and resolved
+// against the knowledge base by the scanner. The key type is inside the
+// encryption and the label is not proof of it, so none is reported.
+func legacyEncrypted(label, dek string) []observe.Arg {
+	name, _, _ := strings.Cut(dek, ",")
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return nil
+	}
+	return []observe.Arg{fact("what", "legacy encrypted private key", observe.LitString), fact("cipher", observe.Sanitize(name), observe.LitString), fact("label", observe.Sanitize(label), observe.LitString)}
+}
+
 func ecdhFacts(c ecdh.Curve) []observe.Arg {
 	if c == ecdh.X25519() {
 		return []observe.Arg{fact("key_type", "X25519", observe.LitString)}
@@ -191,7 +205,9 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			idx = 0
 		}
 		var facts []observe.Arg
-		if block.Type == "OPENSSH PRIVATE KEY" {
+		if dek := block.Headers["DEK-Info"]; dek != "" {
+			facts = legacyEncrypted(block.Type, dek)
+		} else if block.Type == "OPENSSH PRIVATE KEY" {
 			if t := openSSHKeyType(block.Bytes); t != "" {
 				facts = []observe.Arg{fact("key_type", observe.Sanitize(t), observe.LitString)}
 			}

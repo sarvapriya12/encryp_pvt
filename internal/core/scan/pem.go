@@ -3,8 +3,10 @@ package scan
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"encrypinv/internal/core/finding"
+	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/observe"
 )
 
@@ -25,6 +27,10 @@ func (fc *fileCtx) pemFindings(ctx string) []finding.Finding {
 			if f, ok := fc.crlFinding(o, ctx, facts["signature_oid"]); ok {
 				out = append(out, f)
 			}
+			continue
+		}
+		if facts["cipher"] != "" {
+			out = append(out, fc.legacyPEMFinding(o, ctx, facts))
 			continue
 		}
 		typ, ok := fc.e.ix.kb.Resolve(facts["key_type"])
@@ -77,6 +83,45 @@ func (fc *fileCtx) pemFindings(ctx string) []finding.Finding {
 		out = append(out, f)
 	}
 	return out
+}
+
+// legacyPEMFinding reports the cipher named by the DEK-Info header of a
+// traditional encrypted PEM block. The key type is inside the encryption and
+// stays unknown; the cipher is a stated fact. The scheme derives its key with a
+// single MD5 pass (OpenSSL EVP_BytesToKey) and no authentication.
+func (fc *fileCtx) legacyPEMFinding(o observe.Observation, ctx string, facts map[string]string) finding.Finding {
+	const note = "the key type is inside the encryption; the legacy PEM scheme derives the key with one MD5 pass and does not authenticate the data"
+	// The header names "<cipher>-<mode>" (DES-EDE3-CBC). Try the whole name, then
+	// the name before its last dash with the part after it as the mode; each
+	// part resolves as a whole name against the knowledge base.
+	name := facts["cipher"]
+	ent, ok := fc.e.ix.kb.Resolve(name)
+	var modeEnt knowledge.Entity
+	haveMode := false
+	if !ok {
+		if i := strings.LastIndex(name, "-"); i > 0 {
+			if m, mok := fc.e.ix.kb.Resolve(name[i+1:]); mok && fc.e.ix.isMode(m) {
+				if e2, eok := fc.e.ix.kb.Resolve(name[:i]); eok {
+					ent, ok, modeEnt, haveMode = e2, true, m, true
+				}
+			}
+		}
+	}
+	if !ok {
+		return finding.Finding{Rule: "pem.legacy-encrypted", File: o.File, Line: o.Line, Col: o.Col,
+			Status: finding.StatusUnknown, Evidence: "called", Confidence: "low", Context: ctx, Role: "encrypt",
+			Detail: fmt.Sprintf("private key encrypted with %q, which is not in the knowledge base; %s", name, note)}
+	}
+	c := fc.e.ix.single(ent, "encrypt")
+	if haveMode && c.mode == "" {
+		c.mode = modeEnt.ID
+		c.extra = append(c.extra, modeEnt)
+	}
+	f := fc.e.ix.toFinding(c)
+	f.Rule, f.File, f.Line, f.Col = "pem.legacy-encrypted", o.File, o.Line, o.Col
+	f.Evidence, f.Confidence, f.Context = "called", "high", ctx
+	f.Detail = "private key encrypted with " + facts["cipher"] + " (DEK-Info header); " + note
+	return f
 }
 
 // crlFinding reports the signature algorithm of a revocation list, which holds

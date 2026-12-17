@@ -1,0 +1,33 @@
+package fixture
+
+import (
+	"crypto/mldsa"
+)
+
+func f1() {
+	p := mldsa.MLDSA44()
+}
+
+func f2() {
+	p := mldsa.MLDSA65()
+}
+
+func f3() {
+	p := mldsa.MLDSA87()
+}
+
+func f4() {
+	k, _ := mldsa.GenerateKey(p)
+}
+
+func f5() {
+	k, _ := mldsa.NewPrivateKey(p, seed)
+}
+
+func f6() {
+	k, _ := mldsa.NewPublicKey(p, enc)
+}
+
+func f7() {
+	err := mldsa.Verify(pk, msg, sig, nil)
+}

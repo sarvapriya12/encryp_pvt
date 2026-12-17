@@ -161,6 +161,36 @@
       },
       "sources": [{"title": "Vault one-time SSH passwords", "url": "https://developer.hashicorp.com/vault/docs/secrets/ssh/one-time-ssh-passwords", "accessed": "2026-12-14"}],
       "review_by": "2027-06-14"
+    },
+    {
+      "id": "go-x509-DecryptPEMBlock-effect",
+      "language": "go",
+      "library": "crypto/x509",
+      "symbol": "crypto/x509.DecryptPEMBlock",
+      "role": "decrypt",
+      "unknown_reason": "legacy PEM encryption (RFC 1423): the cipher is named by the block's DEK-Info header, the key comes from one MD5 pass and the ciphertext is not authenticated; the function is deprecated for these reasons",
+      "tests": {
+        "positive": [
+          {
+            "code": "package p\nimport \"crypto/x509\"\nfunc f() { _, _ = x509.DecryptPEMBlock(nil) }",
+            "expect": "unknown"
+          }
+        ],
+        "negative": [
+          {
+            "code": "package p\nfunc f() { lookalike.DecryptPEMBlock(nil) }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Go crypto/x509 package",
+          "url": "https://pkg.go.dev/crypto/x509#DecryptPEMBlock",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-12-17"
     }
   ]
 }

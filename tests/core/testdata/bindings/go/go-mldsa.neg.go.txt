@@ -1,0 +1,29 @@
+package fixture
+
+import (
+	"crypto/mldsa"
+	other "example.com/mldsa"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	p := mldsa.MLDSA99()
+}
+
+func f2() {
+	p := other.MLDSA44()
+}
+
+func f3() {
+	lookalike.GenerateKey(p)
+}
+
+func f4() {
+	lookalike.Verify(pk, msg, sig, nil)
+}
+
+func f5() {
+	// p := mldsa.MLDSA44()
+	MLDSA44 := 1
+	_ = "p := mldsa.MLDSA44()"
+}

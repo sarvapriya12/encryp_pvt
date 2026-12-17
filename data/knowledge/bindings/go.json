@@ -6858,6 +6858,254 @@
     }
    ],
    "review_by": "2027-12-15"
+  },
+  {
+   "id": "go-crypto-mldsa-MLDSA44",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.MLDSA44",
+   "role": "sign",
+   "notes": "Selects the parameter set; the key and signature calls follow.",
+   "entity": "ML-DSA-44",
+   "tests": {
+    "positive": [
+     {
+      "code": "p := mldsa.MLDSA44()",
+      "expect": "ML-DSA-44"
+     }
+    ],
+    "negative": [
+     {
+      "code": "p := lookalike.MLDSA44()",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa-MLDSA65",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.MLDSA65",
+   "role": "sign",
+   "notes": "Selects the parameter set; the key and signature calls follow.",
+   "entity": "ML-DSA-65",
+   "tests": {
+    "positive": [
+     {
+      "code": "p := mldsa.MLDSA65()",
+      "expect": "ML-DSA-65"
+     }
+    ],
+    "negative": [
+     {
+      "code": "p := lookalike.MLDSA65()",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa-MLDSA87",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.MLDSA87",
+   "role": "sign",
+   "notes": "Selects the parameter set; the key and signature calls follow.",
+   "entity": "ML-DSA-87",
+   "tests": {
+    "positive": [
+     {
+      "code": "p := mldsa.MLDSA87()",
+      "expect": "ML-DSA-87"
+     }
+    ],
+    "negative": [
+     {
+      "code": "p := lookalike.MLDSA87()",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa-GenerateKey",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.GenerateKey",
+   "role": "sign",
+   "notes": "The parameter set is a value (mldsa.MLDSA44()), reported by its own binding where it is written.",
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "k, _ := mldsa.GenerateKey(p)",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "k, _ := lookalike.GenerateKey(p)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa-NewPrivateKey",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.NewPrivateKey",
+   "role": "sign",
+   "notes": "The parameter set is a value (mldsa.MLDSA44()), reported by its own binding where it is written.",
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "k, _ := mldsa.NewPrivateKey(p, seed)",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "k, _ := lookalike.NewPrivateKey(p, seed)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa-NewPublicKey",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.NewPublicKey",
+   "role": "sign",
+   "notes": "The parameter set is a value (mldsa.MLDSA44()), reported by its own binding where it is written.",
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "k, _ := mldsa.NewPublicKey(p, enc)",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "k, _ := lookalike.NewPublicKey(p, enc)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa-Verify",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa.Verify",
+   "role": "sign",
+   "notes": "The parameter set is a value (mldsa.MLDSA44()), reported by its own binding where it is written.",
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "err := mldsa.Verify(pk, msg, sig, nil)",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "err := lookalike.Verify(pk, msg, sig, nil)",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
+  },
+  {
+   "id": "go-crypto-mldsa",
+   "language": "go",
+   "library": "crypto/mldsa",
+   "symbol": "crypto/mldsa",
+   "role": "sign",
+   "notes": "Import only (evidence mentioned).",
+   "entity": "ML-DSA",
+   "tests": {
+    "positive": [
+     {
+      "code": "import \"crypto/mldsa\"",
+      "expect": "ML-DSA"
+     }
+    ],
+    "negative": [
+     {
+      "code": "import \"example.com/crypto/mldsa\"",
+      "expect": "none"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Go package crypto/mldsa (FIPS 204)",
+     "url": "https://pkg.go.dev/crypto/mldsa",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-12-17"
   }
  ]
 }

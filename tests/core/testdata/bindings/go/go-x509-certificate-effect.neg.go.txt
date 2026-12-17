@@ -4,3 +4,7 @@ func issue(x lookalike) {
     x.CreateCertificate()
     x.X509KeyPair(nil, nil)
 }
+
+func parse(x lookalike) {
+	x.DecryptPEMBlock(nil, nil)
+}

@@ -9,3 +9,7 @@ func issue(template *x509.Certificate, signer any) {
     x509.CreateCertificate(nil, template, template, nil, signer)
     tls.X509KeyPair(nil, nil)
 }
+
+func parse(blk *pem.Block) {
+	x509.DecryptPEMBlock(blk, nil)
+}
