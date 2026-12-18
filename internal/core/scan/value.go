@@ -231,6 +231,9 @@ func (fc *fileCtx) nestedCalls(i int, text string) []int {
 // JOSE value none) resolve only there.
 func (fc *fileCtx) lookupName(parse, name string) (knowledge.Entity, bool) {
 	kb := fc.e.ix.kb
+	if spec, ok := compositeFormats[parse]; ok && spec.ecosystem != "" {
+		return kb.ResolveIn(spec.ecosystem, name)
+	}
 	switch parse {
 	case "oid":
 		return kb.ResolveOID(strings.TrimSpace(name))
@@ -238,10 +241,6 @@ func (fc *fileCtx) lookupName(parse, name string) (knowledge.Entity, bool) {
 		return kb.ResolveIn("jose", name)
 	case "cipher-suite", "protocol":
 		return kb.ResolveIn("tls", name)
-	case "ssh-name":
-		return kb.ResolveIn("ssh", name)
-	case "transformation":
-		return kb.ResolveIn("jca", name)
 	}
 	return kb.Resolve(name)
 }
@@ -290,8 +289,8 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 		}
 		return nil, "is not a literal or a resolved constant"
 	}
-	if parse == "transformation" {
-		return fc.transformation(v)
+	if _, ok := compositeFormats[parse]; ok {
+		return fc.parseCompositeArg(parse, v)
 	}
 	for _, n := range v.names {
 		if e, ok := fc.lookupName(parse, n); ok {
@@ -362,47 +361,147 @@ func parseLabel(parse string) string {
 	return "name"
 }
 
-// transformation reads a JCA style ALG/MODE/PADDING string. The whole string
-// is tried first as a name (the knowledge base lists the transformations it
-// knows as aliases); otherwise each part is resolved on its own. A bare ALG is
-// flagged: the provider default applies and the string does not say which.
-func (fc *fileCtx) transformation(v argVal) (*entRes, string) {
-	kb := fc.e.ix.kb
-	ix := fc.e.ix
+type slotKind int
+
+const (
+	slotAlg slotKind = iota
+	slotMode
+	slotPadding
+)
+
+// compositeFormat describes how a composite algorithm name splits into slots.
+// Even when the whole string matches an alias in the knowledge base, every
+// slot the string states is still parsed so sub-fields (mode, key_bits,
+// padding, hash) are never dropped.
+type compositeFormat struct {
+	ecosystem        string
+	sep              string
+	fromRight        bool
+	stripAtSuffix    bool
+	allowSplitAlg    bool
+	strictModeSlot   bool
+	bareDefaultCheck bool
+	maxParts         int
+	slots            []slotKind
+}
+
+var compositeFormats = map[string]compositeFormat{
+	"transformation": {
+		ecosystem:        "jca",
+		sep:              "/",
+		allowSplitAlg:    true,
+		strictModeSlot:   true,
+		bareDefaultCheck: true,
+		maxParts:         3,
+		slots:            []slotKind{slotAlg, slotMode, slotPadding},
+	},
+	"pem-dek": {
+		sep:           "-",
+		fromRight:     true,
+		allowSplitAlg: true,
+		slots:         []slotKind{slotAlg, slotMode},
+	},
+	"ssh-name": {
+		ecosystem:     "ssh",
+		sep:           "-",
+		fromRight:     true,
+		stripAtSuffix: true,
+		slots:         []slotKind{slotAlg, slotMode},
+	},
+}
+
+func (fc *fileCtx) parseCompositeArg(format string, v argVal) (*entRes, string) {
 	for _, n := range v.names {
-		if e, ok := kb.ResolveIn("jca", n); ok {
-			r := &entRes{ent: e, keyBits: kb.NameKeyBits(n)}
-			if !strings.Contains(n, "/") && (e.Type == "block-cipher" || e.Type == "public-key") {
-				r.notes = append(r.notes, fmt.Sprintf("%q names no mode or padding: the provider default applies", n))
-				r.derived = true
-				r.bare = true
-			}
-			if parts := strings.Split(n, "/"); len(parts) == 3 {
-				fc.jcaPadding(r, parts[2])
-			}
+		if r, ok := fc.parseComposite(format, n); ok {
 			return r, ""
 		}
-		parts := strings.Split(n, "/")
-		if len(parts) < 2 || len(parts) > 3 {
-			continue
-		}
-		alg, ok := kb.ResolveIn("jca", strings.TrimSpace(parts[0]))
-		if !ok {
-			continue
-		}
-		r := &entRes{ent: alg}
-		if m, ok := kb.Resolve(strings.TrimSpace(parts[1])); ok && ix.isMode(m) {
-			r.mode = &m
-		} else {
-			r.notes = append(r.notes, "mode is not recognised")
-			r.derived = true
-		}
-		if len(parts) == 3 {
-			fc.jcaPadding(r, parts[2])
-		}
-		return r, ""
 	}
-	return nil, "is not a known transformation"
+	return nil, "is not a known " + parseLabel(format)
+}
+
+func resolveCompositeEntity(kb *knowledge.KB, eco, name string) (knowledge.Entity, bool) {
+	if eco != "" {
+		return kb.ResolveIn(eco, name)
+	}
+	return kb.Resolve(name)
+}
+
+// parseComposite resolves a composite name according to compositeFormats. The
+// primary entity may come from a whole-name alias or from the algorithm slot
+// (when allowSplitAlg is set); every sub-field slot stated by the string is
+// still parsed and attached.
+func (fc *fileCtx) parseComposite(format, raw string) (*entRes, bool) {
+	spec, ok := compositeFormats[format]
+	if !ok {
+		return nil, false
+	}
+	kb := fc.e.ix.kb
+	ix := fc.e.ix
+	ent, wholeOK := resolveCompositeEntity(kb, spec.ecosystem, raw)
+	keyBits := kb.NameKeyBits(raw)
+
+	splitStr := raw
+	if spec.stripAtSuffix {
+		if at := strings.IndexByte(splitStr, '@'); at >= 0 {
+			splitStr = splitStr[:at]
+		}
+	}
+	var parts []string
+	if spec.fromRight {
+		if i := strings.LastIndex(splitStr, spec.sep); i > 0 {
+			parts = []string{splitStr[:i], splitStr[i+len(spec.sep):]}
+		} else {
+			parts = []string{splitStr}
+		}
+	} else {
+		parts = strings.Split(splitStr, spec.sep)
+		if !wholeOK && (len(parts) < 2 || (spec.maxParts > 0 && len(parts) > spec.maxParts)) {
+			return nil, false
+		}
+	}
+
+	if !wholeOK {
+		if !spec.allowSplitAlg || len(parts) < 2 {
+			return nil, false
+		}
+		alg, ok := resolveCompositeEntity(kb, spec.ecosystem, strings.TrimSpace(parts[0]))
+		if !ok {
+			return nil, false
+		}
+		ent = alg
+	}
+
+	r := &entRes{ent: ent, keyBits: keyBits}
+	if spec.bareDefaultCheck && !strings.Contains(raw, spec.sep) && (ent.Type == "block-cipher" || ent.Type == "public-key") {
+		r.notes = append(r.notes, fmt.Sprintf("%q names no mode or padding: the provider default applies", raw))
+		r.derived = true
+		r.bare = true
+	}
+
+	for idx, kind := range spec.slots {
+		if idx >= len(parts) {
+			break
+		}
+		tok := strings.TrimSpace(parts[idx])
+		switch kind {
+		case slotAlg:
+			if r.keyBits == 0 {
+				r.keyBits = kb.NameKeyBits(tok)
+			}
+		case slotMode:
+			if m, ok := kb.Resolve(tok); ok && ix.isMode(m) {
+				r.mode = &m
+			} else if spec.fromRight && !wholeOK {
+				return nil, false
+			} else if spec.strictModeSlot && !ix.hasMode(ent) {
+				r.notes = append(r.notes, "mode is not recognised")
+				r.derived = true
+			}
+		case slotPadding:
+			fc.jcaPadding(r, tok)
+		}
+	}
+	return r, true
 }
 
 // jcaPadding reads the third part of a transformation. NoPadding states none;

@@ -603,6 +603,21 @@
       "review_by": "2027-06-01"
     },
     {
+      "id": "KW",
+      "type": "mode",
+      "aliases": ["KW-mode", "KeyWrap"],
+      "quantum": "not-applicable",
+      "notes": "Key Wrap mode from NIST SP 800-38F (used in JCA transformations such as AES/KW/NoPadding).",
+      "sources": [
+        {
+          "title": "NIST SP 800-38F: Methods for Key Wrapping",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38F.pdf",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
       "id": "AES-KW",
       "type": "key-wrap",
       "aliases": ["AESWrap", "AES-key-wrap", "AESWrapPad", "AES-KWP"],
