@@ -10,6 +10,7 @@ import (
 
 	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/knowledge"
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readerdata"
 	"encrypinv/internal/core/readers/registry"
@@ -51,17 +52,10 @@ func DefaultReaders() observe.Readers { return registry.Default() }
 // and config files have many syntax names (JSON, TOML, nginx, requirements),
 // while the observation and binding vocabularies use one name for each kind.
 func readerLang(f walk.File) string {
-	switch f.Kind {
-	case walk.KindManifest:
-		return "manifest"
-	case walk.KindConfig:
-		return "config"
-	case walk.KindKey:
-		if f.Lang == "pem" || f.Lang == "der" {
-			return "pem"
-		}
+	if f.Kind == walk.KindManifest || f.Kind == walk.KindConfig {
+		return langpkg.Reader(f.Kind)
 	}
-	return f.Lang
+	return langpkg.Reader(f.Lang)
 }
 
 // fileResult is what one file contributed.

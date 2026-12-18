@@ -5,14 +5,21 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+
+	"encrypinv/internal/core/lang"
 )
 
-// Languages is the closed vocabulary of binding languages.
-var Languages = map[string]bool{
-	"python": true, "java": true, "kotlin": true, "scala": true, "go": true,
-	"c": true, "cpp": true, "javascript": true, "typescript": true, "rust": true,
-	"csharp": true, "ruby": true, "php": true, "swift": true, "objc": true,
-	"dart": true, "shell": true, "lua": true, "config": true,
+// Languages is the binding vocabulary derived from source language rows.
+var Languages = bindingLanguages()
+
+func bindingLanguages() map[string]bool {
+	out := make(map[string]bool)
+	for _, id := range lang.IDs() {
+		if lang.Kind(id) == lang.KindSource || lang.Get(id).Binding {
+			out[id] = true
+		}
+	}
+	return out
 }
 
 // ParseFormats says how to read an argument into an entity.

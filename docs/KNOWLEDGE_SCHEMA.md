@@ -101,7 +101,7 @@ A binding maps one library API symbol to an entity (or to an argument that names
   "sources": [...], "review_by": "2027-03-01"}]}
 ```
 
-- `language`: `python java kotlin scala go c cpp javascript typescript rust csharp ruby php swift objc dart shell lua config`. A binding with `match: "member-name"` may use `*` to cover every supported language.
+- `language`: any source language ID in `internal/core/lang/table.go`, plus `config`. A binding with `match: "member-name"` may use `*` to cover every supported language.
 - `match: "member-name"` is reserved for algorithm-unknown security controls whose exact terminal call name states the operation, such as `validate_otp`. It matches calls only, after exact library bindings have been tried. It requires `unknown_reason` and `operation_kind: "security-control"`; findings are low confidence and explain that the name is the evidence. The default remains import-qualified exact-symbol matching.
 - `unknown_reason` may replace entity selection for a known security operation whose algorithm cannot be established from the call. A named library binding keeps high confidence in the operation; a `member-name` binding does not.
 - Exactly one of `entity` (a fixed entity), `entity_from` (`arg` index and `parse`), `entity_candidates` or `params_only: true`.

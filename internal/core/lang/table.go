@@ -3,11 +3,29 @@ package lang
 // jsModuleExts are tried, in this order, when a relative module path names a file without an extension.
 var jsModuleExts = []string{".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"}
 
+const configString = `(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')`
+const configDefault = `(?:\s*,\s*` + configString + `)?`
+
+var pythonConfigReads = []ConfigReadForm{
+	{`^os\.environ\[\s*` + configString + `\s*\]$`, "environment"},
+	{`^os\.environ\.get\(\s*` + configString + configDefault + `\s*\)$`, "environment"},
+	{`^os\.getenv\(\s*` + configString + configDefault + `\s*\)$`, "environment"},
+}
+var javaConfigReads = []ConfigReadForm{
+	{`^System\.getenv\(\s*` + configString + `\s*\)$`, "environment"},
+	{`^System\.getProperty\(\s*` + configString + configDefault + `\s*\)$`, "property"},
+	{`^[A-Za-z_$][\w$.]*\.getProperty\(\s*` + configString + configDefault + `\s*\)$`, "property"},
+}
+var goConfigReads = []ConfigReadForm{
+	{`^os\.Getenv\(\s*` + configString + `\s*\)$`, "environment"},
+	{`^viper\.Get(?:String)?\(\s*` + configString + `\s*\)$`, "property"},
+}
+
 var table = []Lang{
 	// Source languages
-	{ID: "python", Kind: KindSource, Exts: []string{".py", ".pyw", ".pyi"}, Syntax: Syntax{IndentBlocks: true, HashTripleSingle: true}, Imports: Imports{Gated: true, RelativeDots: true}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathFileDotted, SelfReceivers: []string{"self", "cls"}, Bare: BareFunctionInFile, SelfParam: true, FlowSupported: true, ModuleLevelFlow: true, KeepUnreadableConsts: true, Reexports: true}},
-	{ID: "java", Kind: KindSource, Exts: []string{".java"}, Imports: Imports{Implicit: []string{"java.lang"}}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathDirDotted, SelfReceivers: []string{"this"}, Bare: BareClassMember, Overloads: true, FlowSupported: true, ClassFieldFlow: true, Scope: ScopeSameDirType}},
-	{ID: "go", Kind: KindSource, Exts: []string{".go"}, Syntax: Syntax{BacktickString: true}, Imports: Imports{MajorSuffix: true, Gated: true}, Resolve: Resolve{Def: DefPackageDir, FlowSupported: true, QualByDir: true, Scope: ScopeSameDirBare}},
+	{ID: "python", Kind: KindSource, ConfigReads: pythonConfigReads, Exts: []string{".py", ".pyw", ".pyi"}, Syntax: Syntax{IndentBlocks: true, HashTripleSingle: true}, Imports: Imports{Gated: true, RelativeDots: true}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathFileDotted, SelfReceivers: []string{"self", "cls"}, Bare: BareFunctionInFile, SelfParam: true, FlowSupported: true, ModuleLevelFlow: true, KeepUnreadableConsts: true, Reexports: true}},
+	{ID: "java", Kind: KindSource, ConfigReads: javaConfigReads, Exts: []string{".java"}, Imports: Imports{Implicit: []string{"java.lang"}}, Resolve: Resolve{Def: DefQualified, ModulePath: ModulePathDirDotted, SelfReceivers: []string{"this"}, Bare: BareClassMember, Overloads: true, FlowSupported: true, ClassFieldFlow: true, Scope: ScopeSameDirType}},
+	{ID: "go", Kind: KindSource, ConfigReads: goConfigReads, Exts: []string{".go"}, Syntax: Syntax{BacktickString: true}, Imports: Imports{MajorSuffix: true, Gated: true}, Resolve: Resolve{Def: DefPackageDir, FlowSupported: true, QualByDir: true, Scope: ScopeSameDirBare}},
 	{ID: "c", Kind: KindSource, Exts: []string{".c", ".h"}, Syntax: Syntax{CharRawPrefix: true, StaticDef: true, DigitSeparator: true, Preprocessor: true}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
 	{ID: "cpp", Kind: KindSource, Exts: []string{".cc", ".cpp", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".h++", ".ipp", ".inl"}, Syntax: Syntax{CharRawPrefix: true, StaticDef: true, DigitSeparator: true, Preprocessor: true}, Resolve: Resolve{Def: DefFileOrUnique, FlowSupported: true, ConstGroup: []string{"c", "cpp"}, Link: LinkQuotedInclude, WholeFile: true}},
 	{ID: "javascript", Kind: KindSource, Exts: []string{".js", ".mjs", ".cjs", ".jsx"}, Syntax: Syntax{BacktickString: true}, Imports: Imports{ModulePrefix: "node:"}, Resolve: Resolve{Def: DefRelativeModule, ModuleExts: jsModuleExts, FlowSupported: true, ConstGroup: []string{"javascript", "typescript"}, Link: LinkRelativeModule}},
@@ -31,6 +49,7 @@ var table = []Lang{
 	{ID: "php", Kind: KindSource, Exts: []string{".php"}, Syntax: Syntax{HashComment: true, PHPInterp: true, DollarVarInDouble: true, DotAssign: true, DollarParam: true}, Resolve: Resolve{Def: DefSameFile, FlowSupported: true, Link: LinkRequire, WholeFile: true}},
 	{ID: "perl", Kind: KindSource, Exts: []string{".pl", ".pm"}, Syntax: Syntax{NoSlashComments: true, LineComments: []string{"#"}}},
 	{ID: "lua", Kind: KindSource, Exts: []string{".lua"}, Syntax: Syntax{NoSlashComments: true, BracketBlockComments: true, LineComments: []string{"--"}}},
+	{ID: "objc", Kind: KindSource},
 	{ID: "dart", Kind: KindSource, Exts: []string{".dart"}},
 	{ID: "elixir", Kind: KindSource, Exts: []string{".ex", ".exs"}, Syntax: Syntax{NoSlashComments: true, LineComments: []string{"#"}}},
 	{ID: "erlang", Kind: KindSource, Exts: []string{".erl"}},
@@ -60,8 +79,9 @@ var table = []Lang{
 	{ID: "nginx", Kind: KindConfig},
 	{ID: "apache", Kind: KindConfig},
 	{ID: "ssh-config", Kind: KindConfig},
-	{ID: "dockerfile", Kind: KindConfig},
-	{ID: "config", Syntax: Syntax{HCLBlockExts: []string{".tf", ".hcl"}}},
+	{ID: "dockerfile", Kind: KindConfig, FileNames: []string{"dockerfile"}, NamePrefixes: []string{"dockerfile."}, NameSuffixes: []string{".dockerfile"}},
+	{ID: "manifest", Reader: "manifest"},
+	{ID: "config", Reader: "config", Binding: true, Syntax: Syntax{HCLBlockExts: []string{".tf", ".hcl"}}},
 
 	// Documents
 	{ID: "markdown", Kind: KindDoc, Exts: []string{".md", ".markdown"}},
@@ -70,12 +90,12 @@ var table = []Lang{
 	{ID: "text", Kind: KindDoc, Exts: []string{".txt"}},
 
 	// Keys, certificates, keystores
-	{ID: "pem", Kind: KindKey, Exts: []string{".pem", ".crt", ".cer", ".key", ".csr", ".p8"}},
-	{ID: "der", Kind: KindKey, Exts: []string{".der"}},
-	{ID: "pkcs12", Kind: KindKey, Exts: []string{".p12", ".pfx"}},
-	{ID: "jks", Kind: KindKey, Exts: []string{".jks", ".keystore", ".truststore"}},
-	{ID: "jceks", Kind: KindKey, Exts: []string{".jceks"}},
-	{ID: "bks", Kind: KindKey, Exts: []string{".bks"}},
+	{ID: "pem", Kind: KindKey, Reader: "pem", BinaryKey: "sequence", Exts: []string{".pem", ".crt", ".cer", ".key", ".csr", ".p8"}},
+	{ID: "der", Kind: KindKey, Reader: "pem", BinaryKey: "sequence", Exts: []string{".der"}},
+	{ID: "pkcs12", Kind: KindKey, BinaryKey: "always", KeyFormat: true, Exts: []string{".p12", ".pfx"}},
+	{ID: "jks", Kind: KindKey, BinaryKey: "always", KeyFormat: true, KeystoreMagic: 0xfeedfeed, Exts: []string{".jks", ".keystore", ".truststore"}},
+	{ID: "jceks", Kind: KindKey, BinaryKey: "always", KeyFormat: true, KeystoreMagic: 0xcececece, Exts: []string{".jceks"}},
+	{ID: "bks", Kind: KindKey, BinaryKey: "always", KeyFormat: true, RawKeystore: true, Exts: []string{".bks"}},
 	{ID: "pgp", Kind: KindKey, Exts: []string{".asc", ".gpg"}},
 	{ID: "ssh-key", Kind: KindKey},
 
