@@ -84,23 +84,9 @@ func joinVia(a, b string) string {
 }
 
 // importLocal is the name an import observation binds in its file; the rule
-// is in package imports, the language's facts in package lang.
+// and language lookup are in package imports.
 func importLocal(lang string, imp observe.Observation) string {
-	return imports.LocalName(imp, importRules(lang))
-}
-
-var wildcardSuffixes = []string{".*", "::*"}
-
-// importRules are the import rules of resolution: paths split at "/", "." and
-// ":", both wildcard spellings are dropped, and the language says whether a
-// major-version element or a module declaration binds no name.
-func importRules(id string) imports.Rules {
-	facts := langpkg.ImportFacts(id)
-	r := imports.Rules{Separators: "/.:", Stars: wildcardSuffixes, DeclValue: facts.DeclValue}
-	if facts.MajorSuffix {
-		r.Major = imports.MajorAtoi
-	}
-	return r
+	return imports.LocalName(imp, imports.RulesFor(lang))
 }
 
 // lookupConst finds the value of the identifier text among the constants of

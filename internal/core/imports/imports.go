@@ -1,15 +1,30 @@
 // Package imports holds the one rule for the name an import observation
-// binds in its file. Three consumers (cross-file resolution, binding matching
-// and signals) read imports slightly differently; each passes its own Rules,
-// so what each of them did before sharing this code is kept exactly.
+// binds in its file, driven by each language's facts in package lang.
 package imports
 
 import (
 	"strconv"
 	"strings"
 
+	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 )
+
+var wildcardSuffixes = []string{".*", "::*"}
+
+// RulesFor returns the import-name rules for lang from the language table.
+func RulesFor(lang string) Rules {
+	facts := langpkg.ImportFacts(lang)
+	r := Rules{
+		Separators: "/.:",
+		Stars:      wildcardSuffixes,
+		DeclValue:  facts.DeclValue,
+	}
+	if facts.MajorSuffix {
+		r.Major = MajorAtoi
+	}
+	return r
+}
 
 // Major says how a trailing major-version element such as "v2" is treated.
 type Major int
