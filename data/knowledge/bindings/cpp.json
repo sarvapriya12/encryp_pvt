@@ -2826,6 +2826,42 @@
         }
       ],
       "review_by": "2027-06-01"
+    },
+    {
+      "id": "cpp-evp-rsa-gen",
+      "language": "cpp",
+      "library": "openssl",
+      "symbol": "EVP_RSA_gen",
+      "role": "sign",
+      "entity": "RSA",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "void f() { EVP_RSA_gen(1024); }",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "void f() { my_EVP_RSA_gen(1024); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OpenSSL 3.0 manual: EVP_RSA_gen",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_RSA_gen/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
     }
   ]
 }

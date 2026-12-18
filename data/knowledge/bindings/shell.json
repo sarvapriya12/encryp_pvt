@@ -508,6 +508,130 @@
         }
       ],
       "review_by": "2027-06-01"
+    },
+    {
+      "id": "shell-curl-tlsv1",
+      "language": "shell",
+      "library": "curl",
+      "symbol": "curl.--tlsv1",
+      "role": "encrypt",
+      "entity": "TLS-1.0",
+      "tests": {
+        "positive": [{"code": "curl --tlsv1 https://example.com", "expect": "TLS-1.0"}],
+        "negative": [{"code": "curl --tlsv1.2 https://example.com", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "curl(1) manual page (--tlsv1)",
+          "url": "https://curl.se/docs/manpage.html#--tlsv1",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-curl-sslv3",
+      "language": "shell",
+      "library": "curl",
+      "symbol": "curl.--sslv3",
+      "role": "encrypt",
+      "entity": "SSL-3.0",
+      "tests": {
+        "positive": [{"code": "curl --sslv3 https://example.com", "expect": "SSL-3.0"}],
+        "negative": [{"code": "curl --tlsv1.3 https://example.com", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "curl(1) manual page (-3, --sslv3)",
+          "url": "https://curl.se/docs/manpage.html#-3",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-curl-tlsv1-arg",
+      "language": "shell",
+      "library": "curl-tlsv1",
+      "symbol": "curl",
+      "any_arg_equals": "--tlsv1",
+      "role": "encrypt",
+      "entity": "TLS-1.0",
+      "tests": {
+        "positive": [{"code": "curl https://example.com --tlsv1", "expect": "TLS-1.0"}],
+        "negative": [{"code": "curl https://example.com --tlsv1.2", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "curl(1) manual page (--tlsv1)",
+          "url": "https://curl.se/docs/manpage.html#--tlsv1",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-curl-tlsv1-0-arg",
+      "language": "shell",
+      "library": "curl-tlsv1.0",
+      "symbol": "curl",
+      "any_arg_equals": "--tlsv1.0",
+      "role": "encrypt",
+      "entity": "TLS-1.0",
+      "tests": {
+        "positive": [{"code": "curl --tlsv1.0 https://example.com", "expect": "TLS-1.0"}],
+        "negative": [{"code": "curl --tlsv1.2 https://example.com", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "curl(1) manual page (--tlsv1.0)",
+          "url": "https://curl.se/docs/manpage.html#--tlsv10",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-curl-tlsv1-1-arg",
+      "language": "shell",
+      "library": "curl-tlsv1.1",
+      "symbol": "curl",
+      "any_arg_equals": "--tlsv1.1",
+      "role": "encrypt",
+      "entity": "TLS-1.1",
+      "tests": {
+        "positive": [{"code": "curl --tlsv1.1 https://example.com", "expect": "TLS-1.1"}],
+        "negative": [{"code": "curl --tlsv1.2 https://example.com", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "curl(1) manual page (--tlsv1.1)",
+          "url": "https://curl.se/docs/manpage.html#--tlsv11",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-curl-sslv3-arg",
+      "language": "shell",
+      "library": "curl-sslv3",
+      "symbol": "curl",
+      "any_arg_equals": "--sslv3",
+      "role": "encrypt",
+      "entity": "SSL-3.0",
+      "tests": {
+        "positive": [{"code": "curl https://example.com --sslv3", "expect": "SSL-3.0"}],
+        "negative": [{"code": "curl https://example.com --tlsv1.3", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "curl(1) manual page (-3, --sslv3)",
+          "url": "https://curl.se/docs/manpage.html#-3",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
     }
   ]
 }

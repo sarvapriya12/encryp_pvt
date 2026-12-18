@@ -496,12 +496,13 @@
         "rustcrypto": ["aes-gcm"],
         "webcrypto": ["AES-GCM"],
         "jose": ["A128GCM", "A192GCM", "A256GCM"],
-        "node": ["aes-128-gcm", "aes-192-gcm", "aes-256-gcm"]
+        "node": ["aes-128-gcm", "aes-192-gcm", "aes-256-gcm"],
+        "openssl": ["id-aes256-GCM"]
       },
       "sized_names": {
         "128": ["aes-128-gcm", "aes128-gcm", "aes128-gcm@openssh.com", "A128GCM"],
         "192": ["aes-192-gcm", "aes192-gcm", "A192GCM"],
-        "256": ["aes-256-gcm", "aes256-gcm", "aes256-gcm@openssh.com", "A256GCM"]
+        "256": ["aes-256-gcm", "aes256-gcm", "aes256-gcm@openssh.com", "A256GCM", "id-aes256-GCM"]
       },
       "quantum": "grover-reduced",
       "sources": [
@@ -518,7 +519,8 @@
           "accessed": "2026-12-09"
         },
         {"title": "OpenSSL manual: EVP_CIPHER-AES algorithm names", "url": "https://docs.openssl.org/master/man7/EVP_CIPHER-AES/", "accessed": "2026-12-10"},
-        {"title": "OpenSSH sshd_config(5): AES-GCM cipher names", "url": "https://man.openbsd.org/sshd_config", "accessed": "2026-12-10"}
+        {"title": "OpenSSH sshd_config(5): AES-GCM cipher names", "url": "https://man.openbsd.org/sshd_config", "accessed": "2026-12-10"},
+        {"title": "RFC 5084: Using AES-CCM and AES-GCM Authenticated Encryption in CMS (id-aes256-GCM / OpenSSL SN_aes_256_gcm)", "url": "https://www.rfc-editor.org/rfc/rfc5084", "accessed": "2026-12-17"}
       ],
       "review_by": "2027-06-01"
     },

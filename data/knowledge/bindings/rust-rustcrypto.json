@@ -418,6 +418,204 @@
         }
       ],
       "review_by": "2027-06-01"
+    },
+    {
+      "id": "rust-ecb-encryptor-aes128-new",
+      "language": "rust",
+      "library": "ecb",
+      "symbol": "ecb::Encryptor::<Aes128>::new",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f(k: &[u8; 16]) { ecb::Encryptor::<Aes128>::new(k.into()); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f(k: &[u8; 16]) { my::Encryptor::<Aes128>::new(k.into()); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto ecb crate documentation",
+          "url": "https://docs.rs/ecb/latest/ecb/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "rust-ecb-encryptor-aes192-new",
+      "language": "rust",
+      "library": "ecb",
+      "symbol": "ecb::Encryptor::<Aes192>::new",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f(k: &[u8; 24]) { ecb::Encryptor::<Aes192>::new(k.into()); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f(k: &[u8; 24]) { my::Encryptor::<Aes192>::new(k.into()); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto ecb crate documentation",
+          "url": "https://docs.rs/ecb/latest/ecb/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "rust-ecb-encryptor-aes256-new",
+      "language": "rust",
+      "library": "ecb",
+      "symbol": "ecb::Encryptor::<Aes256>::new",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f(k: &[u8; 32]) { ecb::Encryptor::<Aes256>::new(k.into()); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f(k: &[u8; 32]) { my::Encryptor::<Aes256>::new(k.into()); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto ecb crate documentation",
+          "url": "https://docs.rs/ecb/latest/ecb/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "rust-ecb-encryptor-aes128-new-from-slice",
+      "language": "rust",
+      "library": "ecb",
+      "symbol": "ecb::Encryptor::<Aes128>::new_from_slice",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 128
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f(k: &[u8]) { ecb::Encryptor::<Aes128>::new_from_slice(k); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f(k: &[u8]) { my::Encryptor::<Aes128>::new_from_slice(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto ecb crate documentation",
+          "url": "https://docs.rs/ecb/latest/ecb/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "rust-ecb-encryptor-aes192-new-from-slice",
+      "language": "rust",
+      "library": "ecb",
+      "symbol": "ecb::Encryptor::<Aes192>::new_from_slice",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 192
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f(k: &[u8]) { ecb::Encryptor::<Aes192>::new_from_slice(k); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f(k: &[u8]) { my::Encryptor::<Aes192>::new_from_slice(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto ecb crate documentation",
+          "url": "https://docs.rs/ecb/latest/ecb/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "rust-ecb-encryptor-aes256-new-from-slice",
+      "language": "rust",
+      "library": "ecb",
+      "symbol": "ecb::Encryptor::<Aes256>::new_from_slice",
+      "role": "encrypt",
+      "entity": "AES-ECB",
+      "states": {
+        "key_bits": 256
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "fn f(k: &[u8]) { ecb::Encryptor::<Aes256>::new_from_slice(k); }",
+            "expect": "AES-ECB"
+          }
+        ],
+        "negative": [
+          {
+            "code": "fn f(k: &[u8]) { my::Encryptor::<Aes256>::new_from_slice(k); }",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustCrypto ecb crate documentation",
+          "url": "https://docs.rs/ecb/latest/ecb/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
     }
   ]
 }
