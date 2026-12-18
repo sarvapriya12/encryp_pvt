@@ -57,7 +57,7 @@ func usageErrorf(format string, a ...any) error {
 
 // table lists the commands. Order here is the order in help output.
 func table() []Command {
-	return []Command{versionCommand(), knowledgeCommand(), scanCommand(), filesCommand(), scoreCommand(), feedbackCommand(), dataCommand(), completionCommand()}
+	return []Command{versionCommand(), knowledgeCommand(), scanCommand(), unresolvedCommand(), filesCommand(), scoreCommand(), feedbackCommand(), dataCommand(), completionCommand()}
 }
 
 // Run executes the CLI and returns the process exit code. It never calls

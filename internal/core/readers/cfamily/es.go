@@ -82,6 +82,7 @@ func ReadES(ctx context.Context, f observe.File, opts ESOptions) ([]observe.Obse
 	}
 	s.Definitions(FirstIdent)
 	s.Assignments()
+	s.TrackObjectValues()
 	if err := s.Calls(ctx, skip); err != nil {
 		return nil, err
 	}
