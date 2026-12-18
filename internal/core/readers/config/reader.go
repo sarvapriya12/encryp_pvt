@@ -51,6 +51,9 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 	if strings.EqualFold(path.Ext(f.Path), ".json") && json.Valid(f.Content) {
 		return readJSON(ctx, f)
 	}
+	if ext := strings.ToLower(path.Ext(f.Path)); (ext == ".yaml" || ext == ".yml") && !strings.EqualFold(path.Base(f.Path), ".encryp"+ext) {
+		return r.readYAML(ctx, f)
+	}
 	syn := lang.SyntaxFacts(f.Lang)
 	li := lines.NewLineIndex(f.Content)
 	var out []observe.Observation
@@ -166,6 +169,62 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 			return nil, err
 		}
 		out = append(out, cmds...)
+	}
+	observe.Sort(out)
+	return out, nil
+}
+
+// readYAML shapes shared scalar and sequence records into observations. List
+// names are selected by reader data; YAML syntax itself has no such policy.
+func (r Reader) readYAML(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	parsed := lines.ReadYAML(observe.Sanitize(string(f.Content)))
+	var out []observe.Observation
+	for _, e := range parsed.Entries {
+		o := f.New(observe.KindConfigKey, e.Line, e.Col)
+		o.Symbol, o.Value, o.Raw = e.Key, e.Value, observe.ClipRaw(e.Raw)
+		out = append(out, o)
+		if !strings.Contains(e.Value, "://") {
+			items := strings.FieldsFunc(e.Value, func(r rune) bool { return unicode.IsSpace(r) || r == ',' || r == ':' })
+			if len(items) > 1 {
+				call := f.New(observe.KindCall, e.Line, e.Col)
+				call.Symbol, call.Raw = e.Key, o.Raw
+				for _, item := range items {
+					call.Args = append(call.Args, observe.Arg{Kind: observe.ArgLiteral, LitType: observe.LitString, Value: strings.TrimSpace(item)})
+				}
+				out = append(out, call)
+			}
+		}
+	}
+	// A value the parser cannot represent is still passed on as written, so a
+	// binding on that key reports it as unknown instead of dropping it.
+	for _, e := range parsed.Unresolved {
+		o := f.New(observe.KindConfigKey, e.Line, e.Col)
+		o.Symbol, o.Value, o.Raw = e.Key, e.Value, observe.ClipRaw(e.Raw)
+		out = append(out, o)
+	}
+	for _, item := range parsed.Items {
+		if kind := r.data.ListKind(item.Parent); kind != "" {
+			out = append(out, listItem(f, kind, item.Value, item.Line, item.Raw)...)
+		}
+	}
+	// A flat inline sequence is still a useful list observation, even though
+	// the scalar parser counts the flow construct as unsupported.
+	for n, raw := range strings.Split(strings.ReplaceAll(string(f.Content), "\r\n", "\n"), "\n") {
+		line := strings.TrimSpace(raw)
+		at := strings.Index(line, ": [")
+		if at <= 0 || !strings.HasSuffix(line, "]") {
+			continue
+		}
+		kind := r.data.ListKind(line[:at])
+		if kind == "" {
+			continue
+		}
+		for _, item := range strings.Split(line[at+3:len(line)-1], ",") {
+			out = append(out, listItem(f, kind, item, n+1, raw)...)
+		}
 	}
 	observe.Sort(out)
 	return out, nil
