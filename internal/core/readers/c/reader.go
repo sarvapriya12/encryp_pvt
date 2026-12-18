@@ -70,7 +70,11 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	}
 	s.Definitions(cfamily.LastIdent)
 	s.Assignments()
-	if err := s.Calls(ctx, nil); err != nil {
+	var skip map[int]bool
+	if cfamily.IsHeader(f.Path) {
+		skip = cfamily.CDeclarationCalls(ts)
+	}
+	if err := s.Calls(ctx, skip); err != nil {
 		return nil, err
 	}
 	return s.Finish(), nil

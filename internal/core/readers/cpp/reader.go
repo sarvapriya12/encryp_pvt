@@ -39,6 +39,10 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	ts := s.Tokens
 	li := lines.NewLineIndex(f.Content)
 	skip := map[int]bool{}
+	declarations := map[int]bool{}
+	if cfamily.IsHeader(f.Path) {
+		declarations = cfamily.CDeclarationCalls(ts)
+	}
 	for i, t := range ts {
 		if t.Text == "#" && i+1 < len(ts) && ts[i+1].Text == "include" && ts[i+1].Line == t.Line {
 			raw := string(li.Text(t.Line))
@@ -88,6 +92,9 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 			continue
 		}
 		variable := end
+		if declarations[variable] {
+			continue
+		}
 		after := end + 1
 		if after >= len(ts) {
 			continue
@@ -115,6 +122,9 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 	}
 	s.Definitions(cfamily.LastIdent)
 	s.Assignments()
+	for i := range declarations {
+		skip[i] = true
+	}
 	if err := s.Calls(ctx, skip); err != nil {
 		return nil, err
 	}

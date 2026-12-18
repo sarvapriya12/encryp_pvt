@@ -180,7 +180,7 @@ func ActiveKnowledge(env *Env) fs.FS {
 func StartUpdateNotice(ctx context.Context, env *Env, command string) (finish func()) {
 	noop := func() {}
 	switch command {
-	case "data", "version", "feedback":
+	case "data", "version", "feedback", "unresolved":
 		return noop
 	}
 	if !env.IsTTY || env.Stderr == nil {

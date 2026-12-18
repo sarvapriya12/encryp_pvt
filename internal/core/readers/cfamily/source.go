@@ -24,6 +24,7 @@ type Source struct {
 	definitions      map[int]bool
 	functions        map[int]string
 	seen             map[string]bool
+	objectValues     map[string][]objectVersion
 }
 
 func New(f observe.File, masked []byte) *Source {
@@ -768,6 +769,11 @@ func (s *Source) Calls(ctx context.Context, skip map[int]bool) error {
 			args := s.Arguments(ts[end+1 : close])
 			if s.ObjectProperties {
 				args = append(args, s.objectProperties(ts[end+1:close])...)
+				for _, arg := range args[:len(s.Arguments(ts[end+1:close]))] {
+					if arg.Kind == observe.ArgIdentifier && !strings.ContainsAny(arg.Value, ".:") {
+						args = append(args, s.objectVariableProperties(arg.Value, i)...)
+					}
+				}
 			}
 			s.Add(observe.KindCall, i, s.Qualified(name), "", args, s.Raw(i, close))
 			end = close + 1
