@@ -198,6 +198,12 @@ var (
 	quantumFlags   = map[string]string{"shor-vulnerable": "quantum-vulnerable", "grover-reduced": "grover-reduced", "pq-safe": "pq-safe"}
 )
 
+// modeApplies reports whether a mode of operation can describe an entity of
+// the given type.
+func modeApplies(entityType string) bool {
+	return entityType == "block-cipher" || entityType == "composite-cipher"
+}
+
 // flagsOf derives the flags of a component from its entity and the entities
 // that add facts to it.
 func (ix *Index) flagsOf(c comp) []string {
@@ -217,6 +223,13 @@ func (ix *Index) flagsOf(c comp) []string {
 		}
 	}
 	for _, e := range append([]knowledge.Entity{c.ent}, c.extra...) {
+		if e.Type == "mode" && !modeApplies(c.ent.Type) {
+			// A mode named next to an asymmetric or non-cipher primary (the
+			// "ECB" of the JCA string "RSA/ECB/PKCS1Padding") is a naming
+			// convention, not a mode of operation: it adds no weakness and
+			// no quantum flag.
+			continue
+		}
 		for _, t := range e.Status {
 			if weakTags[t] {
 				set["weak"] = true
