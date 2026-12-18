@@ -83,7 +83,8 @@ func (fc *fileCtx) keystorePBEFindings(o observe.Observation, ctx, rule string, 
 		return []finding.Finding{{
 			Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
 			Status: finding.StatusUnknown, Role: "encrypt", Evidence: "called", Confidence: "low", Context: ctx,
-			Detail: fmt.Sprintf("keystore %s protection OID %s is not in the knowledge base", container, oid),
+			Detail:       fmt.Sprintf("keystore %s protection OID %s is not in the knowledge base", container, oid),
+			UnknownNames: nonEmptySlice(oid),
 		}}
 	}
 	detail := fmt.Sprintf("keystore %s protection OID %s", container, oid)
@@ -126,7 +127,8 @@ func (fc *fileCtx) keystorePBES2Findings(o observe.Observation, ctx, rule string
 			out = append(out, finding.Finding{
 				Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
 				Status: finding.StatusUnknown, Role: "kdf", Evidence: "called", Confidence: "low", Context: ctx,
-				Detail: fmt.Sprintf("keystore %s KDF OID %s is not in the knowledge base", container, kdfOID),
+				Detail:       fmt.Sprintf("keystore %s KDF OID %s is not in the knowledge base", container, kdfOID),
+				UnknownNames: nonEmptySlice(kdfOID),
 			})
 		} else {
 			c := fc.e.ix.single(kdfEnt, "kdf")
@@ -156,7 +158,8 @@ func (fc *fileCtx) keystorePBES2Findings(o observe.Observation, ctx, rule string
 					prfFindings = append(prfFindings, finding.Finding{
 						Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
 						Status: finding.StatusUnknown, Role: "mac", Evidence: "called", Confidence: "low", Context: ctx,
-						Detail: fmt.Sprintf("keystore %s KDF PRF OID %s is not in the knowledge base", container, prfOID),
+						Detail:       fmt.Sprintf("keystore %s KDF PRF OID %s is not in the knowledge base", container, prfOID),
+						UnknownNames: nonEmptySlice(prfOID),
 					})
 				}
 			} else if facts["prf_default"] == "true" {
@@ -173,7 +176,8 @@ func (fc *fileCtx) keystorePBES2Findings(o observe.Observation, ctx, rule string
 			out = append(out, finding.Finding{
 				Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
 				Status: finding.StatusUnknown, Role: "encrypt", Evidence: "called", Confidence: "low", Context: ctx,
-				Detail: fmt.Sprintf("keystore %s encryption cipher OID %s is not in the knowledge base", container, cipherOID),
+				Detail:       fmt.Sprintf("keystore %s encryption cipher OID %s is not in the knowledge base", container, cipherOID),
+				UnknownNames: nonEmptySlice(cipherOID),
 			})
 		} else {
 			detail := fmt.Sprintf("keystore %s encryption cipher OID %s", container, cipherOID)
@@ -197,7 +201,8 @@ func (fc *fileCtx) keystoreMACFindings(o observe.Observation, ctx, rule string, 
 		return []finding.Finding{{
 			Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
 			Status: finding.StatusUnknown, Role: "mac", Evidence: "called", Confidence: "low", Context: ctx,
-			Detail: fmt.Sprintf("keystore MacData digest OID %s is not in the knowledge base", oid),
+			Detail:       fmt.Sprintf("keystore MacData digest OID %s is not in the knowledge base", oid),
+			UnknownNames: nonEmptySlice(oid),
 		}}
 	}
 	c := fc.e.ix.single(ent, "mac")
@@ -219,4 +224,11 @@ func (fc *fileCtx) emitKeystoreComp(o observe.Observation, ctx, rule string, c c
 		f.Detail = detail
 	}
 	return f
+}
+
+func nonEmptySlice(s string) []string {
+	if s == "" {
+		return nil
+	}
+	return []string{s}
 }

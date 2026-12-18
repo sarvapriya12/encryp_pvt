@@ -30,3 +30,4 @@ First version. Nothing has been published.
 - C and C++ header prototypes are no longer reported as calls (real calls in inline functions and macros are kept); JavaScript and TypeScript object-literal parameters held in a variable (`const alg = { name: 'HMAC', hash: 'SHA-256' }`) are resolved at the call.
 - Language, key-format, keystore and Dockerfile facts moved into the language table; the binding language list is derived from it, so adding a language row is enough.
 - `unresolved <scan.json>`: offline summary of unknown findings grouped by rule and reason with the first location.
+- `unresolved --scan <dir> [--names]`: rescan offline in memory and opt-in list sanitised unknown algorithm names (never written to `scan` JSON, SARIF or CBOM).

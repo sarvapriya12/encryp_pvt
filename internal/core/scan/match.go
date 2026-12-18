@@ -58,6 +58,8 @@ type outcome struct {
 	refine bool
 	// more holds the further answers of a list argument, one per element.
 	more []*outcome
+	// unknownNames holds raw algorithm-position names that failed lookup, in memory only.
+	unknownNames []string
 }
 
 // pickArg selects the argument a binding refers to: the keyword argument with

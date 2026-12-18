@@ -43,9 +43,13 @@ func (fc *fileCtx) pemFindings(ctx string) []finding.Finding {
 			typ, ok = fc.e.ix.kb.ResolveOID(facts["key_type"])
 		}
 		if !ok {
-			out = append(out, finding.Finding{Rule: "pem.key-type", File: o.File, Line: o.Line, Col: o.Col,
+			f := finding.Finding{Rule: "pem.key-type", File: o.File, Line: o.Line, Col: o.Col,
 				Status: finding.StatusUnknown, Evidence: "called", Confidence: "low", Context: ctx,
-				Detail: unknownKeyDetail(facts)})
+				Detail: unknownKeyDetail(facts)}
+			if facts["what"] != "encrypted private key" && facts["key_type"] != "" {
+				f.UnknownNames = []string{facts["key_type"]}
+			}
+			out = append(out, f)
 			continue
 		}
 		role := "encrypt"
@@ -101,7 +105,8 @@ func (fc *fileCtx) legacyPEMFinding(o observe.Observation, ctx string, facts map
 	if !ok {
 		return finding.Finding{Rule: "pem.legacy-encrypted", File: o.File, Line: o.Line, Col: o.Col,
 			Status: finding.StatusUnknown, Evidence: "called", Confidence: "low", Context: ctx, Role: "encrypt",
-			Detail: fmt.Sprintf("private key encrypted with %q, which is not in the knowledge base; %s", name, note)}
+			Detail:       fmt.Sprintf("private key encrypted with %q, which is not in the knowledge base; %s", name, note),
+			UnknownNames: []string{name}}
 	}
 	comps := fc.e.ix.expand(res.ent, "encrypt")
 	ti := primaryIndex(comps)
@@ -118,9 +123,13 @@ func (fc *fileCtx) legacyPEMFinding(o observe.Observation, ctx string, facts map
 func (fc *fileCtx) crlFinding(o observe.Observation, ctx, oid string) (finding.Finding, bool) {
 	sig, ok := fc.e.ix.kb.ResolveOID(oid)
 	if !ok {
-		return finding.Finding{Rule: "pem.crl-signature", File: o.File, Line: o.Line, Col: o.Col, Status: finding.StatusUnknown,
+		f := finding.Finding{Rule: "pem.crl-signature", File: o.File, Line: o.Line, Col: o.Col, Status: finding.StatusUnknown,
 			Evidence: "called", Confidence: "low", Context: ctx, Role: "sign",
-			Detail: fmt.Sprintf("certificate revocation list signed with an algorithm that is not known (OID %s)", oid)}, true
+			Detail: fmt.Sprintf("certificate revocation list signed with an algorithm that is not known (OID %s)", oid)}
+		if oid != "" {
+			f.UnknownNames = []string{oid}
+		}
+		return f, true
 	}
 	c := fc.e.ix.single(sig, "sign")
 	for _, part := range fc.e.ix.kb.Parts(sig.ID) {

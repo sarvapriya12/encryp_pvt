@@ -99,6 +99,13 @@ func mergeOne(fs []finding.Finding, members []groupMember) []finding.Finding {
 			}
 			out = append(out, f)
 		}
+		if len(out) == 1 && out[0].Status == finding.StatusUnknown {
+			for _, m := range members[1:] {
+				for i := m.lo; i < m.hi; i++ {
+					out[0].UnknownNames = append(out[0].UnknownNames, fs[i].UnknownNames...)
+				}
+			}
+		}
 		return out
 	}
 	var descs []string
@@ -149,5 +156,12 @@ func mergeOne(fs []finding.Finding, members []groupMember) []finding.Finding {
 	}
 	base.Status = finding.StatusUnknown
 	base.Detail = "the use has several possible values and they do not reduce to one known answer: " + strings.Join(descs, " ")
+	for _, m := range members {
+		for i := m.lo; i < m.hi; i++ {
+			if fs[i].Status == finding.StatusUnknown {
+				base.UnknownNames = append(base.UnknownNames, fs[i].UnknownNames...)
+			}
+		}
+	}
 	return []finding.Finding{base}
 }

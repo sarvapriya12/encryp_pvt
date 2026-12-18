@@ -70,6 +70,7 @@ func (fc *fileCtx) unknownBinding(o observe.Observation, b knowledge.Binding) *o
 						out.allowed = append(out.allowed, entity.ID)
 					} else {
 						out.detail += "; allowlist entry " + name + " is unresolved"
+						out.unknownNames = append(out.unknownNames, name)
 					}
 				}
 				sort.Strings(out.allowed)
@@ -140,13 +141,17 @@ func (fc *fileCtx) entityFromArgument(i int, o observe.Observation, b knowledge.
 				v.names[k] = ref.Prefix + v.names[k]
 			}
 		}
-		var why string
-		res, why = fc.entityFrom(i, ref.Parse, v)
+		var why, rawName string
+		res, why, rawName = fc.entityFrom(i, ref.Parse, v)
 		if res == nil {
 			why = fmt.Sprintf("%s of %s: %s", argLabel(ref.Name, ref.Arg), o.Symbol, why)
 			fam, known := ix.kb.Entity(ref.Fallback)
 			if !known {
-				return nil, nil, unknownOutcome(b, o, why)
+				uo := unknownOutcome(b, o, why)
+				if rawName != "" {
+					uo.unknownNames = []string{rawName}
+				}
+				return nil, nil, uo
 			}
 			res = &entRes{ent: fam, derived: true, notes: []string{why + "; reported as " + fam.ID}}
 		}
@@ -329,7 +334,7 @@ func (fc *fileCtx) applyParam(i int, c *comp, pr knowledge.ParamRule, v argVal) 
 		if parse == "" {
 			parse = "name"
 		}
-		r, why := fc.entityFrom(i, parse, v)
+		r, why, _ := fc.entityFrom(i, parse, v)
 		if r == nil {
 			note("%s: %s", pr.As, why)
 			return

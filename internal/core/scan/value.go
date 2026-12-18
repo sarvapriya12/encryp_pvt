@@ -261,8 +261,9 @@ type entRes struct {
 }
 
 // entityFrom reads an entity from an argument according to a parse format. It
-// returns a reason when the argument cannot be resolved.
-func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
+// returns a reason (and, when a literal or identifier name failed lookup, that
+// raw name for in-memory inspection) when the argument cannot be resolved.
+func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string, string) {
 	if parse == "" {
 		parse = "name"
 	}
@@ -270,9 +271,9 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 		out := fc.eval(v.nested[0])
 		if out.status == "resolved" && len(out.comps) > 0 {
 			fc.consumeAll(v.nested)
-			return &entRes{ent: primaryComp(out.comps).ent}, ""
+			return &entRes{ent: primaryComp(out.comps).ent}, "", ""
 		}
-		return nil, "nested call does not resolve"
+		return nil, "nested call does not resolve", ""
 	}
 	switch parse {
 	case "cng-id":
@@ -283,42 +284,46 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 	if len(v.names) == 0 {
 		switch v.kind {
 		case observe.ArgLiteral:
-			return nil, "is not a name"
+			return nil, "is not a name", ""
 		case observe.ArgUnknown:
-			return nil, "could not be read"
+			return nil, "could not be read", ""
 		}
-		return nil, "is not a literal or a resolved constant"
+		return nil, "is not a literal or a resolved constant", ""
 	}
 	if _, ok := compositeFormats[parse]; ok {
 		return fc.parseCompositeArg(parse, v)
 	}
 	for _, n := range v.names {
 		if e, ok := fc.lookupName(parse, n); ok {
-			return &entRes{ent: e, keyBits: fc.e.ix.kb.NameKeyBits(n)}, ""
+			return &entRes{ent: e, keyBits: fc.e.ix.kb.NameKeyBits(n)}, "", ""
 		}
 	}
-	return nil, fmt.Sprintf("is not a known %s", parseLabel(parse))
+	return nil, fmt.Sprintf("is not a known %s", parseLabel(parse)), v.names[0]
 }
 
 // scopedIdentifier reads a bare ecosystem constant (a CNG BCRYPT_ macro or a
 // PHP OPENSSL_KEYTYPE_ constant) or a string literal naming it. A bare
 // identifier resolves only through that ecosystem's scoped vocabulary, so a
 // variable called md5 still names nothing.
-func (fc *fileCtx) scopedIdentifier(ecosystem, label string, v argVal) (*entRes, string) {
+func (fc *fileCtx) scopedIdentifier(ecosystem, label string, v argVal) (*entRes, string, string) {
 	kb := fc.e.ix.kb
 	name, isString := v.text, v.kind == observe.ArgLiteral
 	if len(v.names) > 0 && (isString || v.prov != "") {
 		name, isString = v.names[0], true
 	}
 	if e, ok := kb.ResolveScoped(ecosystem, name); ok {
-		return &entRes{ent: e}, ""
+		return &entRes{ent: e}, "", ""
 	}
 	if isString {
 		if e, ok := kb.Resolve(name); ok {
-			return &entRes{ent: e}, ""
+			return &entRes{ent: e}, "", ""
 		}
 	}
-	return nil, "is not a known " + label
+	raw := ""
+	if v.kind == observe.ArgLiteral || v.kind == observe.ArgIdentifier || v.prov != "" {
+		raw = name
+	}
+	return nil, "is not a known " + label, raw
 }
 
 // roleOfType is the role an entity plays when the call that names it is used
@@ -410,13 +415,13 @@ var compositeFormats = map[string]compositeFormat{
 	},
 }
 
-func (fc *fileCtx) parseCompositeArg(format string, v argVal) (*entRes, string) {
+func (fc *fileCtx) parseCompositeArg(format string, v argVal) (*entRes, string, string) {
 	for _, n := range v.names {
 		if r, ok := fc.parseComposite(format, n); ok {
-			return r, ""
+			return r, "", ""
 		}
 	}
-	return nil, "is not a known " + parseLabel(format)
+	return nil, "is not a known " + parseLabel(format), v.names[0]
 }
 
 func resolveCompositeEntity(kb *knowledge.KB, eco, name string) (knowledge.Entity, bool) {

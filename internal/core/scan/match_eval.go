@@ -295,7 +295,7 @@ func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *
 		}
 	}
 	var outs []*outcome
-	var unread []string
+	var unread, unreadNames []string
 	enabled := 0
 	for _, a := range elems {
 		if hasAnyPrefix(a.Value, ref.DropPrefixes) {
@@ -314,12 +314,15 @@ func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *
 		out.evidence = evidenceOf(o)
 		if out.status == finding.StatusUnknown {
 			unread = append(unread, clip(a.Value, "?"))
+			unreadNames = append(unreadNames, out.unknownNames...)
 			continue
 		}
 		outs = append(outs, out)
 	}
 	if len(unread) > 0 {
-		outs = append(outs, unknownOutcome(b, o, fmt.Sprintf("%d list entries not recognised", len(unread))))
+		uo := unknownOutcome(b, o, fmt.Sprintf("%d list entries not recognised", len(unread)))
+		uo.unknownNames = unreadNames
+		outs = append(outs, uo)
 	}
 	if len(outs) == 0 {
 		if enabled == 0 && len(elems) > 0 {
