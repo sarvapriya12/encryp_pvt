@@ -1,0 +1,13 @@
+import 'package:crypto/crypto.dart';
+
+void f(List<int> bytes, List<int> key) {
+  md5.convert(bytes);
+  sha1.convert(bytes);
+  sha224.convert(bytes);
+  sha256.convert(bytes);
+  sha384.convert(bytes);
+  sha512.convert(bytes);
+  sha512224.convert(bytes);
+  sha512256.convert(bytes);
+  Hmac(sha256, key);
+}

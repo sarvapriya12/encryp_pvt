@@ -1,0 +1,15 @@
+use Digest::SHA qw(sha1 sha1_hex sha256 sha256_hex sha384_hex sha512_hex);
+
+my $ctx = Digest::SHA->new(256);
+my $a = Digest::SHA::sha1($x);
+my $b = Digest::SHA::sha1_hex($x);
+my $c = sha1($x);
+my $d = sha1_hex($x);
+my $e = Digest::SHA::sha256($x);
+my $f = Digest::SHA::sha256_hex($x);
+my $g = sha256($x);
+my $h = sha256_hex($x);
+my $i = Digest::SHA::sha384_hex($x);
+my $j = sha384_hex($x);
+my $k = Digest::SHA::sha512_hex($x);
+my $l = sha512_hex($x);

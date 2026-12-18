@@ -1,0 +1,12 @@
+/* import CommonCrypto */
+func CC_MD5() {}
+func CCCrypt() {}
+func f() {
+    CC_MD5()
+    CC_SHA1()
+    CC_SHA224()
+    CC_SHA256()
+    CC_SHA384()
+    CC_SHA512()
+    CCCrypt()
+}

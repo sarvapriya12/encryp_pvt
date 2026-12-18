@@ -27,16 +27,13 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 	if len(comments) == 0 {
 		comments = defaultLineComments
 	}
+	allowSlashBlock := !spec.NoSlashComments && !lang.SyntaxFacts(f.Lang).NoSlashComments
+	inBlock := false
 	for n, line := range lines {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
-		trimmed := strings.TrimSpace(string(line))
-		for _, comment := range comments {
-			if k := strings.Index(trimmed, comment); k >= 0 {
-				trimmed = strings.TrimSpace(trimmed[:k])
-			}
-		}
+		trimmed := stripCommentsForImport(string(line), comments, allowSlashBlock, &inBlock)
 		for _, prefix := range spec.ImportPrefixes {
 			if !strings.HasPrefix(strings.ToLower(trimmed), strings.ToLower(prefix)) {
 				continue
@@ -46,6 +43,7 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 			if k := strings.IndexAny(path, " \t#"); k >= 0 {
 				path = path[:k]
 			}
+			path = strings.Trim(path, `"'`)
 			if path != "" {
 				imports = append(imports, path)
 				o := f.New(observe.KindImport, n+1, 1)
@@ -158,22 +156,19 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 				i = at
 				continue
 			}
-			if !strings.ContainsAny(rawName, "./:") && !constructor {
+			bareOK := spec.RequireImport && !spec.QualifyImport && spec.BindingLang == ""
+			if !strings.ContainsAny(rawName, "./:") && !constructor && !bareOK {
 				i = at
 				continue
 			}
-			name := rawName
-			name = strings.TrimPrefix(name, "[")
-			name = strings.ReplaceAll(name, "]::", ".")
-			name = strings.ReplaceAll(name, "::", ".")
-			name = strings.ReplaceAll(name, "/", ".")
+			name := normalizeCallSep(rawName)
 			if strings.HasSuffix(strings.ToLower(name), ".new") {
 				name = name[:len(name)-4]
 				constructor = true
 			}
 			if spec.RequireImport {
 				var ok bool
-				name, ok = importedCall(name, imports, spec.QualifyImport, libraries)
+				name, ok = importedCall(name, imports, spec, libraries)
 				if !ok {
 					i = at
 					continue
@@ -189,9 +184,10 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 			for argAt < len(line) && (line[argAt] == ' ' || line[argAt] == '\t') {
 				argAt++
 			}
-			if argAt < len(line) && line[argAt] == '"' {
+			if argAt < len(line) && (line[argAt] == '"' || line[argAt] == '\'') {
+				q := line[argAt]
 				end := argAt + 1
-				for end < len(line) && line[end] != '"' {
+				for end < len(line) && line[end] != q {
 					if line[end] == '\\' && end+1 < len(line) {
 						end++
 					}
@@ -214,9 +210,64 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 	return out, nil
 }
 
-func importedCall(name string, imports []string, qualify bool, libraries map[string]bool) (string, bool) {
+func normalizeCallSep(raw string) string {
+	s := strings.TrimPrefix(raw, "[")
+	s = strings.ReplaceAll(s, "]::", ".")
+	s = strings.ReplaceAll(s, "::", ".")
+	s = strings.ReplaceAll(s, "->", ".")
+	return strings.ReplaceAll(s, "/", ".")
+}
+
+func stripCommentsForImport(line string, comments []string, slashBlock bool, inBlock *bool) string {
+	var b strings.Builder
+	for i := 0; i < len(line); {
+		if *inBlock {
+			if i+1 < len(line) && line[i] == '*' && line[i+1] == '/' {
+				*inBlock = false
+				i += 2
+			} else {
+				i++
+			}
+			continue
+		}
+		if slashBlock && i+1 < len(line) && line[i] == '/' && line[i+1] == '*' {
+			*inBlock = true
+			i += 2
+			continue
+		}
+		lineComment := false
+		for _, c := range comments {
+			if strings.HasPrefix(line[i:], c) {
+				lineComment = true
+				break
+			}
+		}
+		if lineComment {
+			break
+		}
+		b.WriteByte(line[i])
+		i++
+	}
+	return strings.TrimSpace(b.String())
+}
+
+func matchesImportLibrary(imp string, libraries map[string]bool) bool {
+	lowerRaw := strings.ToLower(imp)
+	lowerNorm := strings.ToLower(normalizeCallSep(imp))
+	if libraries[lowerRaw] || libraries[lowerNorm] {
+		return true
+	}
+	for lib := range libraries {
+		if strings.HasPrefix(lowerRaw, lib+"/") || strings.HasPrefix(lowerNorm, lib+".") {
+			return true
+		}
+	}
+	return false
+}
+
+func importedCall(name string, imports []string, spec lang.CallSyntax, libraries map[string]bool) (string, bool) {
 	for _, imp := range imports {
-		if qualify {
+		if spec.QualifyImport {
 			if strings.HasPrefix(name, imp+".") {
 				return name, true
 			}
@@ -226,13 +277,14 @@ func importedCall(name string, imports []string, qualify bool, libraries map[str
 			}
 			continue
 		}
-		if !libraries[strings.ToLower(imp)] {
+		if !matchesImportLibrary(imp, libraries) {
 			continue
 		}
-		if strings.HasPrefix(name, imp+".") {
-			return strings.TrimPrefix(name, imp+"."), true
+		normImp := normalizeCallSep(imp)
+		if strings.HasPrefix(name, normImp+".") && (spec.BindingLang != "" || !strings.Contains(normImp, ".")) {
+			return strings.TrimPrefix(name, normImp+"."), true
 		}
-		if strings.Count(name, ".") <= 1 {
+		if spec.BindingLang == "" || strings.Count(name, ".") <= 1 {
 			return name, true
 		}
 	}

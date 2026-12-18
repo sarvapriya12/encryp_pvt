@@ -1,0 +1,7 @@
+/* import 'package:pointycastle/export.dart'; */
+void f() {
+  AESEngine();
+  DESEngine();
+  ECBBlockCipher(null);
+  BlockCipher('AES/CBC');
+}

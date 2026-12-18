@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "language": "swift",
+  "groups": [
+    {
+      "id": "swift-cryptokit-hashes",
+      "title": "CryptoKit hashes",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "swift-cryptokit-insecure-md5-hash",
+        "swift-cryptokit-insecure-md5-init",
+        "swift-cryptokit-insecure-sha1-hash",
+        "swift-cryptokit-insecure-sha1-init",
+        "swift-cryptokit-sha256-hash",
+        "swift-cryptokit-sha256-init",
+        "swift-cryptokit-sha384-hash",
+        "swift-cryptokit-sha384-init",
+        "swift-cryptokit-sha512-hash",
+        "swift-cryptokit-sha512-init"
+      ],
+      "positive": {
+        "file": "swift-cryptokit-hashes.pos.swift.txt",
+        "hits": [
+          "swift-cryptokit-insecure-md5-hash=MD5",
+          "swift-cryptokit-insecure-md5-init=MD5",
+          "swift-cryptokit-insecure-sha1-hash=SHA-1",
+          "swift-cryptokit-insecure-sha1-init=SHA-1",
+          "swift-cryptokit-sha256-hash=SHA-256",
+          "swift-cryptokit-sha256-init=SHA-256",
+          "swift-cryptokit-sha384-hash=SHA-384",
+          "swift-cryptokit-sha384-init=SHA-384",
+          "swift-cryptokit-sha512-hash=SHA-512",
+          "swift-cryptokit-sha512-init=SHA-512"
+        ]
+      },
+      "negative": {
+        "file": "swift-cryptokit-hashes.neg.swift.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "SHA-1", "SHA-256", "SHA-384", "SHA-512"]
+      }
+    },
+    {
+      "id": "swift-cryptokit-aead-key",
+      "title": "CryptoKit AEAD and SymmetricKey",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "swift-cryptokit-aes-gcm-seal",
+        "swift-cryptokit-aes-gcm-open",
+        "swift-cryptokit-chachapoly-seal",
+        "swift-cryptokit-chachapoly-open",
+        "swift-cryptokit-symmetrickey"
+      ],
+      "positive": {
+        "file": "swift-cryptokit-aead-key.pos.swift.txt",
+        "hits": [
+          "swift-cryptokit-aes-gcm-open=AES-GCM",
+          "swift-cryptokit-aes-gcm-seal=AES-GCM",
+          "swift-cryptokit-chachapoly-open=ChaCha20-Poly1305",
+          "swift-cryptokit-chachapoly-seal=ChaCha20-Poly1305",
+          "swift-cryptokit-symmetrickey=unknown"
+        ]
+      },
+      "negative": {
+        "file": "swift-cryptokit-aead-key.neg.swift.txt",
+        "hits": [],
+        "forbid_entities": ["AES-GCM", "ChaCha20-Poly1305"]
+      }
+    },
+    {
+      "id": "swift-commoncrypto",
+      "title": "CommonCrypto hashes and CCCrypt",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "swift-commoncrypto-cc-md5",
+        "swift-commoncrypto-cc-sha1",
+        "swift-commoncrypto-cc-sha224",
+        "swift-commoncrypto-cc-sha256",
+        "swift-commoncrypto-cc-sha384",
+        "swift-commoncrypto-cc-sha512",
+        "swift-commoncrypto-cccrypt"
+      ],
+      "positive": {
+        "file": "swift-commoncrypto.pos.swift.txt",
+        "hits": [
+          "swift-commoncrypto-cc-md5=MD5",
+          "swift-commoncrypto-cc-sha1=SHA-1",
+          "swift-commoncrypto-cc-sha224=SHA-224",
+          "swift-commoncrypto-cc-sha256=SHA-256",
+          "swift-commoncrypto-cc-sha384=SHA-384",
+          "swift-commoncrypto-cc-sha512=SHA-512",
+          "swift-commoncrypto-cccrypt=unknown"
+        ]
+      },
+      "negative": {
+        "file": "swift-commoncrypto.neg.swift.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "SHA-1", "SHA-224", "SHA-256", "SHA-384", "SHA-512"]
+      }
+    }
+  ]
+}

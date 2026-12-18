@@ -1,0 +1,6 @@
+use Other::RSA;
+
+my $rsa = Crypt::OpenSSL::RSA->generate_key(2048);
+my $pub = Crypt::OpenSSL::RSA->new_public_key($pem);
+my $priv = Crypt::OpenSSL::RSA->new_private_key($pem);
+my $rnd = Crypt::OpenSSL::Random::random_bytes(32);

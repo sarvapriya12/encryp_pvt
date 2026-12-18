@@ -1,0 +1,10 @@
+use Other::Module qw(md5_hex);
+# use Digest::MD5;
+sub md5 { return $_[0]; }
+my $ctx = Digest::MD5->new();
+my $a = Digest::MD5::md5($x);
+my $b = Digest::MD5::md5_hex($x);
+my $c = Digest::MD5::md5_base64($x);
+my $d = md5($x);
+my $e = md5_hex($x);
+my $f = md5_base64($x);

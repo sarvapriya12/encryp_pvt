@@ -1,0 +1,14 @@
+import OtherLib
+
+// Insecure.MD5.hash(data: data)
+enum Insecure {
+    enum MD5 { static func hash(data: Any) {} }
+    enum SHA1 { static func hash(data: Any) {} }
+}
+func f() {
+    Insecure.MD5.hash(data: "x")
+    Insecure.SHA1.hash(data: "x")
+    _ = SHA256.hash(data: "x")
+    _ = SHA384.hash(data: "x")
+    _ = SHA512.hash(data: "x")
+}

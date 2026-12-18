@@ -1,0 +1,12 @@
+import CommonCrypto
+
+func f(ptr: UnsafeRawPointer, len: CC_LONG, out: UnsafeMutablePointer<UInt8>) {
+    CC_MD5(ptr, len, out)
+    CC_SHA1(ptr, len, out)
+    CC_SHA224(ptr, len, out)
+    CC_SHA256(ptr, len, out)
+    CC_SHA384(ptr, len, out)
+    CC_SHA512(ptr, len, out)
+    var moved = 0
+    CCCrypt(0, 0, 0, ptr, 16, nil, ptr, 16, out, 32, &moved)
+}
