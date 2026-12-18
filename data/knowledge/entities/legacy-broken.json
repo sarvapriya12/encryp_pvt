@@ -139,6 +139,23 @@
       "review_by": "2027-06-01"
     },
     {
+      "id": "CAST5",
+      "type": "block-cipher",
+      "aliases": ["CAST-128", "CAST128"],
+      "names": {
+        "openssl": ["cast5"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["legacy"],
+      "notes": "64-bit block cipher with 40 to 128-bit keys (RFC 2144). Legacy: BSI does not recommend block ciphers narrower than 128 bits; RFC 9580 deprecates 64-bit block ciphers in OpenPGP.",
+      "sources": [
+        {"title": "RFC 2144: The CAST-128 Encryption Algorithm", "url": "https://www.rfc-editor.org/rfc/rfc2144", "accessed": "2026-12-17"},
+        {"title": "RFC 9580: OpenPGP (deprecating 64-bit block ciphers including CAST5)", "url": "https://www.rfc-editor.org/rfc/rfc9580", "accessed": "2026-12-17"},
+        {"title": "BSI TR-02102-1 version 2026-01, section 1.1: block ciphers narrower than 128 bits are not recommended", "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=15", "accessed": "2026-12-17"}
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
       "id": "XOR-cipher",
       "type": "stream-cipher",
       "aliases": ["XOR-repeating-key", "repeating-key-XOR", "Vigenere-XOR", "XOR-obfuscation"],

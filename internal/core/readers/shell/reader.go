@@ -295,13 +295,62 @@ type emitter struct {
 }
 
 func (e *emitter) call(symbol string, at word, args ...word) {
+	obsArgs := make([]observe.Arg, 0, len(args))
+	for _, a := range args {
+		obsArgs = append(obsArgs, arg(a))
+	}
+	e.callArgs(symbol, at, obsArgs)
+}
+
+func (e *emitter) callArgs(symbol string, at word, args []observe.Arg) {
 	o := e.f.New(observe.KindCall, at.line, at.col)
 	o.Symbol = symbol
 	o.Raw = observe.ClipRaw(e.raw)
-	for _, a := range args {
-		o.Args = append(o.Args, arg(a))
-	}
+	o.Args = args
 	e.out = append(e.out, o)
+}
+
+func pairArgs(sym string, words []word, data readerdata.Data) []observe.Arg {
+	if len(words) == 0 {
+		return nil
+	}
+	args := make([]observe.Arg, 0, len(words))
+	endOpts := false
+	for i := 0; i < len(words); i++ {
+		w := words[i]
+		if !endOpts && w.text == "--" {
+			endOpts = true
+			a := arg(w)
+			a.Line = w.line
+			args = append(args, a)
+			continue
+		}
+		if !endOpts && strings.HasPrefix(w.text, "-") {
+			if flag, val, ok := strings.Cut(w.text, "="); ok && strings.TrimLeft(flag, "-") != "" {
+				a := arg(part(w, len(flag)+1, val))
+				a.Name = flag
+				a.Line = w.line
+				args = append(args, a)
+				continue
+			}
+			if data.HasOption(sym, w.text) {
+				if i+1 < len(words) {
+					a := arg(words[i+1])
+					a.Name = w.text
+					a.Line = words[i+1].line
+					args = append(args, a)
+					i++
+				} else {
+					args = append(args, observe.Arg{Kind: observe.ArgUnknown, Name: w.text, Line: w.line})
+				}
+				continue
+			}
+		}
+		a := arg(w)
+		a.Line = w.line
+		args = append(args, a)
+	}
+	return args
 }
 
 func read(f observe.File, cmd []word, aliases map[string]string, data readerdata.Data) []observe.Observation {
@@ -317,11 +366,13 @@ func read(f observe.File, cmd []word, aliases map[string]string, data readerdata
 		// binding may describe a particular program/subcommand and guard its
 		// argument shape; unbound commands remain silent.
 		e := &emitter{f: f, raw: observe.ClipRaw(name), data: data}
+		sym := name
+		argWords := rest
 		if len(rest) > 0 && shellCommandName(rest[0].text) {
-			e.call(name+"."+rest[0].text, at, rest[1:]...)
-		} else {
-			e.call(name, at, rest...)
+			sym = name + "." + rest[0].text
+			argWords = rest[1:]
 		}
+		e.callArgs(sym, at, pairArgs(sym, argWords, data))
 		return e.out
 	}
 	parts := []string{name}
@@ -347,7 +398,7 @@ func read(f observe.File, cmd []word, aliases map[string]string, data readerdata
 }
 
 func shellCommandName(s string) bool {
-	if s == "" {
+	if s == "" || strings.HasPrefix(s, "-") {
 		return false
 	}
 	for _, r := range s {

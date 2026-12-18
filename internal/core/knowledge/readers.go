@@ -11,9 +11,17 @@ import (
 )
 
 type readersFile struct {
-	SchemaVersion int              `json:"schema_version"`
-	OpenSSL       *opensslData     `json:"openssl"`
-	ConfigLists   *configListsData `json:"config_lists"`
+	SchemaVersion  int                 `json:"schema_version"`
+	OpenSSL        *opensslData        `json:"openssl"`
+	ConfigLists    *configListsData    `json:"config_lists"`
+	CommandOptions *commandOptionsData `json:"command_options"`
+}
+
+type commandOptionsData struct {
+	Commands map[string][]string `json:"commands"`
+	Sources  []Source            `json:"sources"`
+	ReviewBy string              `json:"review_by"`
+	Verify   bool                `json:"verify,omitempty"`
 }
 
 type opensslData struct {
@@ -124,6 +132,31 @@ func (kb *KB) addReaders(f readersFile) error {
 		}
 		kb.readerData.Lists = rules
 	}
+	if f.CommandOptions != nil {
+		who := "readers.command_options"
+		_, serrs := checkSources(who, f.CommandOptions.Sources)
+		errs = append(errs, serrs...)
+		if _, err := parseDate(f.CommandOptions.ReviewBy); err != nil {
+			errs = append(errs, fmt.Errorf("%s: review_by must be YYYY-MM-DD: %v", who, err))
+		}
+		if len(f.CommandOptions.Commands) == 0 {
+			errs = append(errs, fmt.Errorf("%s.commands: must be non-empty", who))
+		}
+		cmdOpts := make(map[string]map[string]bool, len(f.CommandOptions.Commands))
+		for cmd, opts := range f.CommandOptions.Commands {
+			if strings.TrimSpace(cmd) == "" {
+				errs = append(errs, fmt.Errorf("%s.commands: empty command name", who))
+				continue
+			}
+			errs = append(errs, checkStringList(who+".commands."+cmd, opts)...)
+			m := make(map[string]bool, len(opts))
+			for _, o := range opts {
+				m[o] = true
+			}
+			cmdOpts[cmd] = m
+		}
+		kb.readerData.Shell.CommandOptions = cmdOpts
+	}
 	return errors.Join(errs...)
 }
 
@@ -147,12 +180,20 @@ func (kb *KB) ReaderData() readerdata.Data {
 		}
 		refs[b.Language][b.Symbol] = b.Library
 	}
+	var cmdOpts map[string]map[string]bool
+	if len(kb.readerData.Shell.CommandOptions) > 0 {
+		cmdOpts = make(map[string]map[string]bool, len(kb.readerData.Shell.CommandOptions))
+		for cmd, opts := range kb.readerData.Shell.CommandOptions {
+			cmdOpts[cmd] = maps.Clone(opts)
+		}
+	}
 	return readerdata.Data{
 		Shell: readerdata.Shell{
 			Digests:        slices.Clone(kb.readerData.Shell.Digests),
 			Ciphers:        slices.Clone(kb.readerData.Shell.Ciphers),
 			CipherPrefixes: slices.Clone(kb.readerData.Shell.CipherPrefixes),
 			Protocols:      maps.Clone(kb.readerData.Shell.Protocols),
+			CommandOptions: cmdOpts,
 		},
 		Lists:      lists,
 		References: refs,

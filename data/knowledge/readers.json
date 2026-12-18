@@ -125,5 +125,88 @@
     ],
     "review_by": "2027-06-30",
     "verify": true
+  },
+  "command_options": {
+    "commands": {
+      "gpg": [
+        "--cipher-algo",
+        "--digest-algo",
+        "--s2k-cipher-algo",
+        "--s2k-digest-algo",
+        "--personal-cipher-preferences",
+        "--personal-digest-preferences",
+        "--personal-compress-preferences",
+        "--s2k-mode",
+        "--s2k-count",
+        "-o", "--output",
+        "-u", "--local-user",
+        "-r", "--recipient",
+        "--homedir",
+        "--keyring",
+        "--trust-model",
+        "--passphrase",
+        "--passphrase-fd",
+        "--passphrase-file",
+        "--pinentry-mode",
+        "--status-fd",
+        "--command-fd"
+      ],
+      "keytool": [
+        "-keyalg",
+        "-keysize",
+        "-sigalg",
+        "-alias",
+        "-keystore",
+        "-storetype",
+        "-storepass",
+        "-keypass",
+        "-dname",
+        "-validity",
+        "-ext",
+        "-file",
+        "-provider",
+        "-providername",
+        "-providerclass",
+        "-providerpath",
+        "-destkeystore",
+        "-deststoretype",
+        "-srckeystore",
+        "-srcstoretype"
+      ],
+      "curl": [
+        "-o", "--output",
+        "-H", "--header",
+        "-d", "--data", "--data-raw", "--data-binary", "--data-urlencode",
+        "-u", "--user",
+        "-X", "--request",
+        "-A", "--user-agent",
+        "-b", "--cookie",
+        "-c", "--cookie-jar",
+        "-e", "--referer",
+        "-F", "--form",
+        "-T", "--upload-file",
+        "-x", "--proxy",
+        "--cacert", "--capath", "--cert", "--key", "--ciphers", "--tls-max",
+        "--connect-timeout", "--max-time", "--retry", "-w", "--write-out"
+      ]
+    },
+    "sources": [
+      {
+        "title": "GnuPG gpg(1) manual page",
+        "url": "https://gnupg.org/documentation/manpage.html",
+        "accessed": "2026-12-17"
+      },
+      {
+        "title": "Oracle Java SE 21 keytool documentation",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html",
+        "accessed": "2026-12-17"
+      },
+      {
+        "title": "curl(1) manual page",
+        "url": "https://curl.se/docs/manpage.html",
+        "accessed": "2026-12-17"
+      }
+    ],
+    "review_by": "2027-06-17"
   }
 }
