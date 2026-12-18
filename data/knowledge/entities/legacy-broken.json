@@ -420,6 +420,63 @@
         {"title": "RFC 7518: JSON Web Algorithms (JWA)", "url": "https://www.rfc-editor.org/rfc/rfc7518", "accessed": "2026-12-09"}
       ],
       "review_by": "2027-06-01"
+    },
+    {
+      "id": "MDC2",
+      "type": "hash",
+      "aliases": ["MDC-2"],
+      "names": {
+        "openssl": ["MDC2", "mdc2"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["legacy", "broken"],
+      "output_bits": 128,
+      "notes": "ISO/IEC 10118-2 128-bit double-length hash built on DES (64-bit block, 56-bit key); moved to the OpenSSL 3.0 legacy provider.",
+      "sources": [
+        {
+          "title": "OpenSSL manual: EVP_MD-MDC2",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_MD-MDC2/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "title": "OpenSSL manual: EVP_mdc2",
+          "url": "https://docs.openssl.org/3.0/man3/EVP_mdc2/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "Whirlpool",
+      "type": "hash",
+      "names": {
+        "openssl": ["WHIRLPOOL", "whirlpool"],
+        "rustcrypto": ["whirlpool"],
+        "jca": ["Whirlpool"],
+        "node": ["whirlpool"]
+      },
+      "quantum": "grover-reduced",
+      "status": ["legacy"],
+      "output_bits": 512,
+      "notes": "ISO/IEC 10118-3 512-bit hash function (NESSIE portfolio); moved to the OpenSSL 3.0 legacy provider.",
+      "sources": [
+        {
+          "title": "OpenSSL manual: EVP_MD-WHIRLPOOL",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_MD-WHIRLPOOL/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "title": "RustCrypto whirlpool crate documentation",
+          "url": "https://docs.rs/whirlpool/latest/whirlpool/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "title": "Bouncy Castle provider registrations",
+          "url": "https://www.bouncycastle.org/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
     }
   ]
 }

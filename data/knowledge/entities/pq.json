@@ -933,6 +933,42 @@
       ],
       "verify": true,
       "review_by": "2027-03-01"
+    },
+    {
+      "id": "ssh-mldsa44-ed25519",
+      "type": "signature",
+      "names": {
+        "ssh": ["ssh-mldsa44-ed25519", "ssh-mldsa44-ed25519-cert"]
+      },
+      "quantum": "pq-safe",
+      "status": ["draft"],
+      "notes": "Post-quantum composite SSH signature scheme combining ML-DSA-44 with Ed25519 (draft-ietf-sshm-composite-sigs; implemented in OpenSSH ssh-mldsa-eddsa.c).",
+      "sources": [
+        {
+          "title": "IETF draft-ietf-sshm-composite-sigs: Post-Quantum Composite Signatures in SSH",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "ssh-mldsa87-p384",
+      "type": "signature",
+      "names": {
+        "ssh": ["ssh-mldsa87-p384", "ssh-mldsa87-p384-cert"]
+      },
+      "quantum": "pq-safe",
+      "status": ["draft"],
+      "notes": "Post-quantum composite SSH signature scheme combining ML-DSA-87 with ECDSA NIST P-384 (draft-ietf-sshm-composite-sigs; implemented in OpenSSH ssh-mldsa-ecdsa.c).",
+      "sources": [
+        {
+          "title": "IETF draft-ietf-sshm-composite-sigs: Post-Quantum Composite Signatures in SSH",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
     }
   ]
 }

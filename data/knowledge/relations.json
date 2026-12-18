@@ -1042,6 +1042,16 @@
       "to": ["SHA-256"]
     },
     {
+      "from": "MDC2",
+      "role": "hash",
+      "to": ["SHA-256"]
+    },
+    {
+      "from": "Whirlpool",
+      "role": "hash",
+      "to": ["SHA-256"]
+    },
+    {
       "from": "HMAC-MD5",
       "role": "mac",
       "to": ["HMAC-SHA-256"]
