@@ -9,12 +9,8 @@ import (
 	"encoding/binary"
 	"fmt"
 
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
-)
-
-const (
-	jksMagic   uint32 = 0xfeedfeed
-	jceksMagic uint32 = 0xcececece
 )
 
 var (
@@ -50,11 +46,8 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 
 	if len(data) >= 4 {
 		magic := binary.BigEndian.Uint32(data[:4])
-		if magic == jksMagic {
-			return []observe.Observation{readJKS(f, "jks", data)}, nil
-		}
-		if magic == jceksMagic {
-			return []observe.Observation{readJKS(f, "jceks", data)}, nil
+		if format := lang.KeyMagic(magic); format != "" {
+			return []observe.Observation{readJKS(f, format, data)}, nil
 		}
 	}
 
@@ -67,20 +60,18 @@ func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, 
 		return obs, nil
 	}
 
-	if f.Lang == "bks" {
+	if lang.Get(f.Lang).RawKeystore {
 		return []observe.Observation{readBKS(f, data)}, nil
 	}
 
 	return []observe.Observation{errorObs(f, fallbackFormat(f.Lang), "unrecognized or corrupt keystore format")}, nil
 }
 
-func fallbackFormat(lang string) string {
-	switch lang {
-	case "pkcs12", "jks", "jceks", "bks":
-		return lang
-	default:
-		return "unknown"
+func fallbackFormat(id string) string {
+	if lang.Get(id).KeyFormat {
+		return id
 	}
+	return "unknown"
 }
 
 func errorObs(f observe.File, format, msg string) observe.Observation {

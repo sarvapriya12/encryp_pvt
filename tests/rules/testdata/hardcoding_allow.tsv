@@ -2,7 +2,6 @@ internal/core/advise/advise.go	crypto-name	1	seed
 internal/core/constructs/source.go	magic-limit	2	seed
 internal/core/export/cbom.go	crypto-name	13	seed
 internal/core/export/sarif.go	crypto-name	2	seed
-internal/core/knowledge/bindings.go	lang-branch	18	seed
 internal/core/knowledge/knowledge.go	lang-branch	2	seed
 internal/core/lang/table.go	crypto-name	7	file-format ids (pem, der, pkcs12, jks, pgp, ssh-key) and the implicit import java.lang: language facts in the language table
 internal/core/readers/cfamily/lex.go	magic-limit	1	seed
@@ -16,7 +15,6 @@ internal/core/readers/python/walk.go	crypto-name	2	seed
 internal/core/readers/registry/registry.go	lang-branch	19	the table of readers by language id: this is the one place that names them
 internal/core/readers/shell/reader.go	crypto-name	21	seed
 internal/core/resolve/configfiles.go	crypto-name	2	seed
-internal/core/resolve/configread.go	lang-branch	3	seed
 internal/core/scan/entity.go	crypto-name	6	seed
 internal/core/scan/keystore.go	crypto-name	2	entity-type comparisons (Type == "hash") when a key-derivation function names its pseudo-random function by OID; the type name is a schema value, not an algorithm
 internal/core/scan/match.go	lang-branch	1	seed
@@ -24,7 +22,6 @@ internal/core/scan/match_binding.go	crypto-name	3	seed
 internal/core/scan/match_eval.go	lang-branch	4	seed
 internal/core/scan/pem.go	crypto-name	2	seed
 internal/core/scan/pipeline.go	lang-branch	1	seed
-internal/core/scan/run.go	lang-branch	1	seed
 internal/core/scan/triage.go	crypto-name	7	seed
 internal/core/scan/value.go	crypto-name	6	seed
 internal/core/score/resolver.go	crypto-name	1	seed
@@ -36,5 +33,4 @@ internal/core/verify/evidence.go	magic-limit	4	seed
 internal/core/verify/prove_command.go	magic-limit	4	seed
 internal/core/walk/detect.go	crypto-name	5	seed
 internal/core/walk/glob.go	magic-limit	8	seed
-internal/core/walk/walk.go	lang-branch	1	seed
 internal/feedback/pow.go	magic-limit	1	seed

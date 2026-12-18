@@ -2,7 +2,10 @@
 // vocabularies, and partial-coverage reasons).
 package lang
 
-import "sort"
+import (
+	"sort"
+	"strings"
+)
 
 // File kinds, matching walk.Kind*.
 const (
@@ -17,15 +20,32 @@ const (
 
 // Lang describes a known language id.
 type Lang struct {
-	ID       string
-	Kind     string
-	Exts     []string
-	ObsLang  string
-	Coverage string
-	Syntax   Syntax
-	Calls    CallSyntax
-	Imports  Imports
-	Resolve  Resolve
+	ID            string
+	Kind          string
+	Exts          []string
+	ObsLang       string
+	Coverage      string
+	Binding       bool   // non-source row allowed in binding data
+	Reader        string // shared reader vocabulary, if different from the ID
+	BinaryKey     string // "sequence" for DER-like content, "always" for keystores
+	KeyFormat     bool   // use the ID as the keystore fallback format
+	RawKeystore   bool   // parse a keystore without a magic header
+	KeystoreMagic uint32 // content signature of a JKS-family keystore
+	ConfigReads   []ConfigReadForm
+	FileNames     []string
+	NamePrefixes  []string
+	NameSuffixes  []string
+	Syntax        Syntax
+	Calls         CallSyntax
+	Imports       Imports
+	Resolve       Resolve
+}
+
+// ConfigReadForm describes a complete expression that reads a literal key.
+// Capture groups 1/2 hold the key and 3/4 hold an optional default.
+type ConfigReadForm struct {
+	Pattern string
+	Kind    string
 }
 
 // CallSyntax describes the small call and import grammar used by the lexical
@@ -330,10 +350,50 @@ func Kind(id string) string {
 	return byID[id].Kind
 }
 
+// Reader returns the shared reader vocabulary, or the language ID itself.
+func Reader(id string) string {
+	if r := byID[id].Reader; r != "" {
+		return r
+	}
+	return id
+}
+
+// KeyMagic returns the format named by a known keystore signature.
+func KeyMagic(magic uint32) string {
+	for _, l := range table {
+		if l.KeystoreMagic != 0 && l.KeystoreMagic == magic {
+			return l.ID
+		}
+	}
+	return ""
+}
+
 // ManifestKind returns the language id for a lower-case manifest base name.
 func ManifestKind(name string) (id string, ok bool) {
 	id, ok = manifestByName[name]
 	return id, ok
+}
+
+// ByFileName returns a language with a configured exact name, prefix, or suffix.
+func ByFileName(name string) (string, bool) {
+	for _, l := range table {
+		for _, n := range l.FileNames {
+			if name == n {
+				return l.ID, true
+			}
+		}
+		for _, p := range l.NamePrefixes {
+			if strings.HasPrefix(name, p) {
+				return l.ID, true
+			}
+		}
+		for _, p := range l.NameSuffixes {
+			if strings.HasSuffix(name, p) {
+				return l.ID, true
+			}
+		}
+	}
+	return "", false
 }
 
 // SourceLanguages returns all source-kind language ids in sorted order.

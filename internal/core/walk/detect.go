@@ -41,7 +41,7 @@ var manifestByExt = map[string]string{
 
 // configByName lists well-known configuration files without a telling extension.
 var configByName = map[string]string{
-	"dockerfile": "dockerfile", "sshd_config": "ssh-config", "ssh_config": "ssh-config",
+	"sshd_config": "ssh-config", "ssh_config": "ssh-config",
 	"nginx.conf": "nginx", "httpd.conf": "apache", ".htaccess": "apache",
 	".gitignore": "ignore", ".encrypinvignore": "ignore", ".dockerignore": "ignore",
 }
@@ -96,8 +96,8 @@ func detect(rel string, head []byte) (id, kind string) {
 	if l, ok := configByName[lower]; ok {
 		return l, kindOf(l, KindConfig)
 	}
-	if strings.HasPrefix(lower, "dockerfile.") || strings.HasSuffix(lower, ".dockerfile") {
-		return "dockerfile", KindConfig
+	if l, ok := lang.ByFileName(lower); ok {
+		return l, kindOf(l, KindOther)
 	}
 	if TemplateSource(rel) {
 		inner := lower[:strings.LastIndexByte(lower, '.')]

@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"strings"
 
+	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/trace"
 )
@@ -19,37 +20,22 @@ type configRead struct {
 	Kind string
 }
 
-// The read forms below are library conventions, not algorithm knowledge: the
-// expressions by which a program reads an environment variable or a
-// properties key. Each pattern accepts only a string-literal key (and string
-// literal default); an expression that builds the key is not a read this
-// package can follow. They are the whole of what the scanner understands as a
-// config read, in one place so that a new form is one line.
-const (
-	strLit    = `(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')`
-	optDefArg = `(?:\s*,\s*` + strLit + `)?`
-)
-
+// Compile table expressions once so parsing each observation stays cheap.
 type readForm struct {
 	re   *regexp.Regexp
 	kind string
 }
 
-var readForms = map[string][]readForm{
-	"python": {
-		{regexp.MustCompile(`^os\.environ\[\s*` + strLit + `\s*\]$`), "environment"},
-		{regexp.MustCompile(`^os\.environ\.get\(\s*` + strLit + optDefArg + `\s*\)$`), "environment"},
-		{regexp.MustCompile(`^os\.getenv\(\s*` + strLit + optDefArg + `\s*\)$`), "environment"},
-	},
-	"java": {
-		{regexp.MustCompile(`^System\.getenv\(\s*` + strLit + `\s*\)$`), "environment"},
-		{regexp.MustCompile(`^System\.getProperty\(\s*` + strLit + optDefArg + `\s*\)$`), "property"},
-		{regexp.MustCompile(`^[A-Za-z_$][\w$.]*\.getProperty\(\s*` + strLit + optDefArg + `\s*\)$`), "property"},
-	},
-	"go": {
-		{regexp.MustCompile(`^os\.Getenv\(\s*` + strLit + `\s*\)$`), "environment"},
-		{regexp.MustCompile(`^viper\.Get(?:String)?\(\s*` + strLit + `\s*\)$`), "property"},
-	},
+var readForms = configReadForms()
+
+func configReadForms() map[string][]readForm {
+	out := make(map[string][]readForm)
+	for _, id := range lang.IDs() {
+		for _, form := range lang.Get(id).ConfigReads {
+			out[id] = append(out[id], readForm{regexp.MustCompile(form.Pattern), form.Kind})
+		}
+	}
+	return out
 }
 
 // parseConfigRead recognises a config read in the text of an expression.
