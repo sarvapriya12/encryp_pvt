@@ -69,8 +69,10 @@ func TestDataGapsP7AliasesAndEntities(t *testing.T) {
 			"class Jca { void f() throws Exception { MessageDigest.getInstance(\"Whirlpool\"); } }\n",
 	})
 
-	if !hasDataGapFinding(fs, "enc.pem", 1, "AES-GCM", "", 0, "encrypt") {
-		t.Errorf("PEM id-aes256-GCM not resolved to AES-GCM: %+v", fs)
+	// A PEM header cipher is expanded into algorithm, mode and key size (the
+	// composite-name rule), the same shape as the C EVP fetch below.
+	if !hasDataGapFinding(fs, "enc.pem", 1, "AES", "GCM", 256, "encrypt") {
+		t.Errorf("PEM id-aes256-GCM not resolved to AES/GCM/256: %+v", fs)
 	}
 	for _, f := range fs {
 		if f.File == "neg.pem" && f.Status == finding.StatusResolved {
