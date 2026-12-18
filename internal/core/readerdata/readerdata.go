@@ -4,12 +4,14 @@ package readerdata
 
 import "strings"
 
-// Shell holds the OpenSSL flag, cipher, and protocol tables used by the shell reader.
+// Shell holds the OpenSSL flag, cipher, and protocol tables plus per-command
+// value-taking option lists used by the shell reader.
 type Shell struct {
 	Digests        []string
 	Ciphers        []string
 	CipherPrefixes []string
 	Protocols      map[string]string
+	CommandOptions map[string]map[string]bool
 }
 
 // ListRule classifies a configuration key as holding a list of algorithm names
@@ -64,6 +66,11 @@ func (d Data) IsCipher(s string) bool {
 func (d Data) Protocol(flag string) (string, bool) {
 	p, ok := d.Shell.Protocols[flag]
 	return p, ok && p != ""
+}
+
+// HasOption reports whether opt is a configured value-taking option for cmd.
+func (d Data) HasOption(cmd, opt string) bool {
+	return d.Shell.CommandOptions[cmd][opt]
 }
 
 // ListKind returns the list kind for a configuration key by evaluating Lists in order.

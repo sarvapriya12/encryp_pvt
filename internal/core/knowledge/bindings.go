@@ -68,8 +68,9 @@ type ArgRef struct {
 	// (DH for an unlisted group), never one of its variants.
 	Fallback string `json:"fallback,omitempty"`
 	// Rest says that every positional argument from Arg onwards is one element
-	// of a list (a config directive such as "ssl_ciphers A:B:C"). Each element
-	// is read on its own. Not with params.
+	// of a list (a config directive such as "ssl_ciphers A:B:C"), or when Name
+	// is set, that named option's string value is split at whitespace and
+	// commas into list elements. Each element is read on its own. Not with params.
 	Rest bool `json:"rest,omitempty"`
 	// DropPrefixes marks list elements that remove or reorder instead of
 	// enabling ("!MD5" in an OpenSSL cipher string); they are not uses.
@@ -130,7 +131,10 @@ type Binding struct {
 	// AnyArgEquals requires a complete written argument. Use this for exact
 	// command endpoints so similarly named paths do not satisfy the rule.
 	AnyArgEquals string `json:"any_arg_equals,omitempty"`
-	Role         string `json:"role"`
+	// AnyArgName requires an argument with this exact Name (e.g. a CLI option
+	// paired by the shell reader).
+	AnyArgName string `json:"any_arg_name,omitempty"`
+	Role       string `json:"role"`
 	// UnknownReason marks a security operation whose algorithm cannot be
 	// determined from this API alone (for example, a negotiated connection).
 	// It is exclusive with entity, entity_from and entity_candidates.
@@ -227,7 +231,16 @@ func (kb *KB) addBindings(f bindingFile) error {
 		if strings.ContainsAny(b.AnyArgEquals, "\r\n\x00") {
 			errs = append(errs, fmt.Errorf("%s: any_arg_equals contains a control character", who))
 		}
-		if b.AnyArgEquals != "" && b.AnyArgPrefix != "" {
+		if strings.ContainsAny(b.AnyArgName, "\r\n\x00") {
+			errs = append(errs, fmt.Errorf("%s: any_arg_name contains a control character", who))
+		}
+		guardCount := 0
+		for _, g := range []string{b.AnyArgEquals, b.AnyArgPrefix, b.AnyArgName} {
+			if g != "" {
+				guardCount++
+			}
+		}
+		if guardCount > 1 {
 			errs = append(errs, fmt.Errorf("%s: use only one argument guard", who))
 		}
 		if b.Library == "" || b.Symbol == "" {
@@ -256,7 +269,7 @@ func (kb *KB) addBindings(f bindingFile) error {
 			}
 			if b.Match != "" || b.UnknownReason != "" || b.EntityFrom != nil || len(b.EntityCandidates) > 0 ||
 				b.ParamsOnly || b.TypeArg != "" || b.AllowedFrom != nil || b.DefaultMode != "" ||
-				b.AnyArgPrefix != "" || b.AnyArgEquals != "" || len(b.Params) > 0 || b.States != nil {
+				b.AnyArgPrefix != "" || b.AnyArgEquals != "" || b.AnyArgName != "" || len(b.Params) > 0 || b.States != nil {
 				errs = append(errs, fmt.Errorf("%s: reference binding cannot set call-only fields", who))
 			}
 		}
@@ -303,8 +316,8 @@ func (kb *KB) addBindings(f bindingFile) error {
 			if !b.EntityFrom.Rest && len(b.EntityFrom.DropPrefixes)+len(b.EntityFrom.TrimPrefixes) > 0 {
 				errs = append(errs, fmt.Errorf("%s: drop_prefixes and trim_prefixes need rest", who))
 			}
-			if b.EntityFrom.Rest && (len(b.Params) > 0 || b.EntityFrom.Arg < 0) {
-				errs = append(errs, fmt.Errorf("%s: rest needs a position and takes no params", who))
+			if b.EntityFrom.Rest && (len(b.Params) > 0 || (b.EntityFrom.Arg < 0 && b.EntityFrom.Name == "")) {
+				errs = append(errs, fmt.Errorf("%s: rest needs a position or name and takes no params", who))
 			}
 			if b.EntityFrom.Prefix != "" && b.EntityFrom.Parse != "name" && b.EntityFrom.Parse != "protocol" {
 				errs = append(errs, fmt.Errorf("%s: entity_from.prefix needs parse name or protocol", who))

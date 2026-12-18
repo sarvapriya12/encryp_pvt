@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"path"
 	"strings"
+	"unicode"
 
 	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/knowledge"
@@ -85,7 +86,7 @@ func (fc *fileCtx) compute(i int) *outcome {
 	if o.Kind != observe.KindImport && o.Kind != observe.KindReference && o.Via == "" && langpkg.ImportFacts(o.Lang).Gated && fc.e.ix.exact(o.Lang, o.Symbol) && !covered(o.Symbol, fc.imports) {
 		return &outcome{}
 	}
-	outs := make([]*outcome, 0, len(bs))
+	var outs []guardedOutcome
 	for _, b := range bs {
 		if b.Reference != (o.Kind == observe.KindReference) {
 			continue
@@ -117,19 +118,91 @@ func (fc *fileCtx) compute(i int) *outcome {
 				continue
 			}
 		}
-		if b.EntityFrom != nil && b.EntityFrom.Rest {
-			outs = append(outs, fc.evalList(i, o, b))
-			continue
+		if b.AnyArgName != "" {
+			matched := false
+			for _, a := range o.Args {
+				if a.Name == b.AnyArgName {
+					matched = true
+					break
+				}
+			}
+			if !matched {
+				continue
+			}
 		}
-		outs = append(outs, fc.evalBinding(i, o, b))
+		var out *outcome
+		if b.EntityFrom != nil && b.EntityFrom.Rest {
+			out = fc.evalList(i, o, b)
+		} else {
+			out = fc.evalBinding(i, o, b)
+		}
+		outs = append(outs, guardedOutcome{key: guardKey(b), out: out})
 	}
 	if len(outs) == 0 {
 		return &outcome{}
 	}
-	if len(outs) == 1 {
-		return outs[0]
+	return combineGuardedOutcomes(outs)
+}
+
+type guardedOutcome struct {
+	key string
+	out *outcome
+}
+
+func guardKey(b knowledge.Binding) string {
+	switch {
+	case b.AnyArgName != "":
+		return "name:" + b.AnyArgName
+	case b.AnyArgEquals != "":
+		return "eq:" + b.AnyArgEquals
+	case b.AnyArgPrefix != "":
+		return "pre:" + b.AnyArgPrefix
 	}
-	return mergeOutcomes(outs)
+	return ""
+}
+
+// combineGuardedOutcomes emits separate findings when distinct argument guards
+// matched different options on the same command, while preserving ambiguity
+// merging for unguarded or competing bindings of the same call.
+func combineGuardedOutcomes(items []guardedOutcome) *outcome {
+	if len(items) == 1 {
+		return items[0].out
+	}
+	all := make([]*outcome, len(items))
+	allGuarded := true
+	var order []string
+	byKey := map[string][]*outcome{}
+	for idx, it := range items {
+		all[idx] = it.out
+		if it.key == "" {
+			allGuarded = false
+		}
+		if _, ok := byKey[it.key]; !ok {
+			order = append(order, it.key)
+		}
+		byKey[it.key] = append(byKey[it.key], it.out)
+	}
+	if !allGuarded || len(order) == 1 {
+		return mergeOutcomes(all)
+	}
+	var flat []*outcome
+	for _, k := range order {
+		g := byKey[k]
+		merged := g[0]
+		if len(g) > 1 {
+			merged = mergeOutcomes(g)
+		}
+		more := merged.more
+		merged.more = nil
+		flat = append(flat, merged)
+		for _, m := range more {
+			m.more = nil
+			flat = append(flat, m)
+		}
+	}
+	head := flat[0]
+	head.more = flat[1:]
+	return head
 }
 
 // sig identifies the answer of a component, for telling alternatives apart.
@@ -203,12 +276,26 @@ func unknownOutcome(b knowledge.Binding, o observe.Observation, detail string) *
 func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *outcome {
 	ref := *b.EntityFrom
 	args := argsOf(o)
+	var elems []observe.Arg
+	if ref.Name != "" {
+		a, ok := pickArg(args, ref.Name, ref.Arg)
+		if !ok {
+			return unknownOutcome(b, o, fmt.Sprintf("%s is not present in the call to %s", argLabel(ref.Name, ref.Arg), o.Symbol))
+		}
+		elems = splitOptionListArg(a)
+	} else {
+		for k := ref.Arg; k >= 0 && k < len(args); k++ {
+			if args[k].Name != "" {
+				continue
+			}
+			elems = append(elems, args[k])
+		}
+	}
 	var outs []*outcome
 	var unread []string
 	enabled := 0
-	for k := ref.Arg; k >= 0 && k < len(args); k++ {
-		a := args[k]
-		if a.Name != "" || hasAnyPrefix(a.Value, ref.DropPrefixes) {
+	for _, a := range elems {
+		if hasAnyPrefix(a.Value, ref.DropPrefixes) {
 			continue
 		}
 		for _, p := range ref.TrimPrefixes {
@@ -218,7 +305,7 @@ func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *
 		one := o
 		one.Kind, one.Args = observe.KindCall, []observe.Arg{a}
 		bb, r := b, ref
-		r.Arg, r.Rest = 0, false
+		r.Arg, r.Name, r.Rest = 0, "", false
 		bb.EntityFrom = &r
 		out := fc.evalBinding(i, one, bb)
 		out.evidence = evidenceOf(o)
@@ -232,7 +319,7 @@ func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *
 		outs = append(outs, unknownOutcome(b, o, fmt.Sprintf("%d list entries not recognised", len(unread))))
 	}
 	if len(outs) == 0 {
-		if enabled == 0 && len(args) > ref.Arg {
+		if enabled == 0 && len(elems) > 0 {
 			return &outcome{} // every entry disables something
 		}
 		return unknownOutcome(b, o, "the list could not be read")
@@ -240,6 +327,30 @@ func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *
 	head := outs[0]
 	head.more = outs[1:]
 	return head
+}
+
+func splitOptionListArg(a observe.Arg) []observe.Arg {
+	var raw string
+	switch {
+	case a.Kind == observe.ArgLiteral && a.LitType == observe.LitString:
+		raw = a.Value
+	case a.Resolved != "":
+		raw = a.Resolved
+	default:
+		return []observe.Arg{a}
+	}
+	parts := strings.FieldsFunc(raw, func(r rune) bool { return unicode.IsSpace(r) || r == ',' })
+	out := make([]observe.Arg, 0, len(parts))
+	for _, p := range parts {
+		out = append(out, observe.Arg{
+			Kind:       observe.ArgLiteral,
+			LitType:    observe.LitString,
+			Value:      p,
+			Provenance: a.Provenance,
+			Line:       a.Line,
+		})
+	}
+	return out
 }
 
 func hasAnyPrefix(s string, prefixes []string) bool {

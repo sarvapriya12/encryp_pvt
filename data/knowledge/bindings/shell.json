@@ -510,46 +510,6 @@
       "review_by": "2027-06-01"
     },
     {
-      "id": "shell-curl-tlsv1",
-      "language": "shell",
-      "library": "curl",
-      "symbol": "curl.--tlsv1",
-      "role": "encrypt",
-      "entity": "TLS-1.0",
-      "tests": {
-        "positive": [{"code": "curl --tlsv1 https://example.com", "expect": "TLS-1.0"}],
-        "negative": [{"code": "curl --tlsv1.2 https://example.com", "expect": "none"}]
-      },
-      "sources": [
-        {
-          "title": "curl(1) manual page (--tlsv1)",
-          "url": "https://curl.se/docs/manpage.html#--tlsv1",
-          "accessed": "2026-12-17"
-        }
-      ],
-      "review_by": "2027-06-17"
-    },
-    {
-      "id": "shell-curl-sslv3",
-      "language": "shell",
-      "library": "curl",
-      "symbol": "curl.--sslv3",
-      "role": "encrypt",
-      "entity": "SSL-3.0",
-      "tests": {
-        "positive": [{"code": "curl --sslv3 https://example.com", "expect": "SSL-3.0"}],
-        "negative": [{"code": "curl --tlsv1.3 https://example.com", "expect": "none"}]
-      },
-      "sources": [
-        {
-          "title": "curl(1) manual page (-3, --sslv3)",
-          "url": "https://curl.se/docs/manpage.html#-3",
-          "accessed": "2026-12-17"
-        }
-      ],
-      "review_by": "2027-06-17"
-    },
-    {
       "id": "shell-curl-tlsv1-arg",
       "language": "shell",
       "library": "curl-tlsv1",
@@ -628,6 +588,196 @@
         {
           "title": "curl(1) manual page (-3, --sslv3)",
           "url": "https://curl.se/docs/manpage.html#-3",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-gpg-cipher-algo",
+      "language": "shell",
+      "library": "gpg-cipher-algo",
+      "symbol": "gpg",
+      "any_arg_name": "--cipher-algo",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": -1,
+        "name": "--cipher-algo",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [{"code": "gpg --cipher-algo cast5 -c secret.txt", "expect": "CAST5"}],
+        "negative": [{"code": "gpg --decrypt secret.txt.gpg", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "GnuPG gpg(1) manual page (--cipher-algo)",
+          "url": "https://gnupg.org/documentation/manpage.html",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-gpg-digest-algo",
+      "language": "shell",
+      "library": "gpg-digest-algo",
+      "symbol": "gpg",
+      "any_arg_name": "--digest-algo",
+      "role": "hash",
+      "entity_from": {
+        "arg": -1,
+        "name": "--digest-algo",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [{"code": "gpg --digest-algo sha1 -s secret.txt", "expect": "SHA-1"}],
+        "negative": [{"code": "gpg --verify secret.txt.sig", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "GnuPG gpg(1) manual page (--digest-algo)",
+          "url": "https://gnupg.org/documentation/manpage.html",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-gpg-s2k-cipher-algo",
+      "language": "shell",
+      "library": "gpg-s2k-cipher-algo",
+      "symbol": "gpg",
+      "any_arg_name": "--s2k-cipher-algo",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": -1,
+        "name": "--s2k-cipher-algo",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [{"code": "gpg --s2k-cipher-algo 3des -c secret.txt", "expect": "3DES"}],
+        "negative": [{"code": "gpg --list-keys", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "GnuPG gpg(1) manual page (--s2k-cipher-algo)",
+          "url": "https://gnupg.org/documentation/manpage.html",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-gpg-s2k-digest-algo",
+      "language": "shell",
+      "library": "gpg-s2k-digest-algo",
+      "symbol": "gpg",
+      "any_arg_name": "--s2k-digest-algo",
+      "role": "hash",
+      "entity_from": {
+        "arg": -1,
+        "name": "--s2k-digest-algo",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [{"code": "gpg --s2k-digest-algo md5 -c secret.txt", "expect": "MD5"}],
+        "negative": [{"code": "gpg --list-keys", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "GnuPG gpg(1) manual page (--s2k-digest-algo)",
+          "url": "https://gnupg.org/documentation/manpage.html",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-gpg-personal-cipher-preferences",
+      "language": "shell",
+      "library": "gpg-personal-cipher-preferences",
+      "symbol": "gpg",
+      "any_arg_name": "--personal-cipher-preferences",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": -1,
+        "name": "--personal-cipher-preferences",
+        "parse": "name",
+        "rest": true
+      },
+      "tests": {
+        "positive": [{"code": "gpg --personal-cipher-preferences \"cast5 idea\" -c secret.txt", "expect": "CAST5"}],
+        "negative": [{"code": "gpg --list-keys", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "GnuPG gpg(1) manual page (--personal-cipher-preferences)",
+          "url": "https://gnupg.org/documentation/manpage.html",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-keytool-genkeypair",
+      "language": "shell",
+      "library": "keytool-genkeypair",
+      "symbol": "keytool",
+      "any_arg_equals": "-genkeypair",
+      "role": "sign",
+      "entity_from": {
+        "arg": -1,
+        "name": "-keyalg",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "-keysize",
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [{"code": "keytool -genkeypair -keyalg RSA -keysize 1024", "expect": "RSA"}],
+        "negative": [{"code": "keytool -list -keystore ks.jks", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "Oracle Java SE 21 keytool documentation (-genkeypair)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "shell-keytool-genkey",
+      "language": "shell",
+      "library": "keytool-genkey",
+      "symbol": "keytool",
+      "any_arg_equals": "-genkey",
+      "role": "sign",
+      "entity_from": {
+        "arg": -1,
+        "name": "-keyalg",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "-keysize",
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [{"code": "keytool -genkey -keyalg RSA -keysize 1024", "expect": "RSA"}],
+        "negative": [{"code": "keytool -list -keystore ks.jks", "expect": "none"}]
+      },
+      "sources": [
+        {
+          "title": "Oracle Java SE 21 keytool documentation (-genkey)",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html",
           "accessed": "2026-12-17"
         }
       ],

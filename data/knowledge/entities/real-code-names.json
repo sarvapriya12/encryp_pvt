@@ -1309,6 +1309,29 @@
     }
    ],
    "review_by": "2027-06-14"
+  },
+  {
+   "id": "DES-EDE3-CBC",
+   "type": "composite-cipher",
+   "names": {
+    "openssl": [
+     "des-ede3-cbc"
+    ]
+   },
+   "quantum": "grover-reduced",
+   "sources": [
+    {
+     "title": "OpenSSL manual: EVP_des_ede3_cbc (EVP_des_cbc)",
+     "url": "https://docs.openssl.org/3.0/man3/EVP_des_cbc/",
+     "accessed": "2026-12-17"
+    },
+    {
+     "title": "OpenSSL manual: EVP_CIPHER-DES",
+     "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER-DES/",
+     "accessed": "2026-12-17"
+    }
+   ],
+   "review_by": "2027-06-17"
   }
  ]
 }

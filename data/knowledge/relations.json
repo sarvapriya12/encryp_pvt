@@ -893,6 +893,13 @@
       ]
     },
     {
+      "id": "DES-EDE3-CBC",
+      "parts": [
+        {"entity": "3DES", "role": "encrypt"},
+        {"entity": "CBC", "role": "encrypt"}
+      ]
+    },
+    {
       "id": "pbeWithSHAAnd128BitRC4",
       "parts": [
         {"entity": "RC4", "role": "encrypt"},
@@ -1078,6 +1085,11 @@
     },
     {
       "from": "Blowfish",
+      "role": "encrypt",
+      "to": ["AES-256"]
+    },
+    {
+      "from": "CAST5",
       "role": "encrypt",
       "to": ["AES-256"]
     },
