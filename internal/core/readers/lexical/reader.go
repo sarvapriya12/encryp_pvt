@@ -6,6 +6,7 @@ package lexical
 import (
 	"bytes"
 	"context"
+	"strings"
 
 	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
@@ -13,15 +14,66 @@ import (
 
 var defaultLineComments = []string{"//"}
 
-type Reader struct{}
+type Reader struct{ libraries map[string]map[string]bool }
 
 func New() observe.Reader { return Reader{} }
+
+// WithImportLibraries supplies the namespaces of the active binding data.
+// The reader uses them only to decide whether a short type call is covered by
+// an import; it does not know which names are cryptographic.
+func (r Reader) WithImportLibraries(libraries map[string][]string) observe.Reader {
+	r.libraries = make(map[string]map[string]bool, len(libraries))
+	for language, paths := range libraries {
+		r.libraries[language] = make(map[string]bool, len(paths))
+		for _, path := range paths {
+			r.libraries[language][strings.ToLower(path)] = true
+		}
+	}
+	return r
+}
 
 // LexicalOnly marks the reader as one that sees calls and strings but has no
 // syntax tree of its language, so the scan can report the coverage as partial.
 func (Reader) LexicalOnly() {}
 
-func (Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation, error) {
+	if len(lang.Get(f.Lang).Calls.Separators) > 0 && r.libraries != nil {
+		facts := lang.Get(f.Lang)
+		vocab := facts.Calls.BindingLang
+		if vocab == "" {
+			vocab = facts.ObsLang
+		}
+		if vocab == "" {
+			vocab = f.Lang
+		}
+		legacy, err := (Reader{}).Read(ctx, f)
+		if err != nil {
+			return nil, err
+		}
+		extra, err := readSyntax(ctx, f, facts.Calls, r.libraries[vocab])
+		if err != nil {
+			return nil, err
+		}
+		for i := range extra {
+			extra[i].BindingLang = vocab
+		}
+		out := legacy[:0:0]
+		for _, old := range legacy {
+			replaced := false
+			for _, next := range extra {
+				if old.Kind == observe.KindCall && next.Kind == observe.KindCall && old.Line == next.Line && old.Col == next.Col {
+					replaced = true
+					break
+				}
+			}
+			if !replaced {
+				out = append(out, old)
+			}
+		}
+		out = append(out, extra...)
+		observe.Sort(out)
+		return out, nil
+	}
 	syn := lang.SyntaxFacts(f.Lang)
 	lineComments := syn.LineComments
 	if len(lineComments) == 0 {

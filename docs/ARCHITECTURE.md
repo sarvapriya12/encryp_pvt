@@ -72,3 +72,11 @@ import which, so a stage cannot reach into a later one. A change that adds a nam
 - A call has type arguments (`Hkdf::<Sha256>::new`): write the binding without them and set `type_arg`.
 - A new misuse pattern: add a signal in `signals.json`.
 - A language is read wrongly: fix its reader under `readers/<language>`.
+
+The lexical reader takes optional call syntax from `lang/table.go`: callee
+separators, constructor words, bracketed static calls, prefix calls, and import
+statement forms. Rows that reuse another language's binding vocabulary can
+require a matching import before assigning the reused binding vocabulary. The
+reader keeps its earlier dotted-call observations, normalises supported new
+callees to dotted spelling, and retains low confidence. It does not infer
+receiver types or arguments it cannot read.
