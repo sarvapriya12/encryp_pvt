@@ -81,6 +81,19 @@ func (ix *Index) isMode(e knowledge.Entity) bool {
 	return e.Type == "mode" || ix.modeLike[e.ID]
 }
 
+// hasMode reports whether expanding e already supplies a mode of operation.
+func (ix *Index) hasMode(e knowledge.Entity) bool {
+	if ix.isMode(e) {
+		return true
+	}
+	for _, c := range ix.expand(e, "") {
+		if c.mode != "" {
+			return true
+		}
+	}
+	return false
+}
+
 // single builds the component of one entity.
 func (ix *Index) single(e knowledge.Entity, role string) comp {
 	c := comp{ent: e, role: role}

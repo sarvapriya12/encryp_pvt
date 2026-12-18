@@ -3,10 +3,8 @@ package scan
 import (
 	"fmt"
 	"strconv"
-	"strings"
 
 	"encrypinv/internal/core/finding"
-	"encrypinv/internal/core/knowledge"
 	"encrypinv/internal/core/observe"
 )
 
@@ -99,29 +97,16 @@ func (fc *fileCtx) legacyPEMFinding(o observe.Observation, ctx string, facts map
 	// the name before its last dash with the part after it as the mode; each
 	// part resolves as a whole name against the knowledge base.
 	name := facts["cipher"]
-	ent, ok := fc.e.ix.kb.Resolve(name)
-	var modeEnt knowledge.Entity
-	haveMode := false
-	if !ok {
-		if i := strings.LastIndex(name, "-"); i > 0 {
-			if m, mok := fc.e.ix.kb.Resolve(name[i+1:]); mok && fc.e.ix.isMode(m) {
-				if e2, eok := fc.e.ix.kb.Resolve(name[:i]); eok {
-					ent, ok, modeEnt, haveMode = e2, true, m, true
-				}
-			}
-		}
-	}
+	res, ok := fc.parseComposite("pem-dek", name)
 	if !ok {
 		return finding.Finding{Rule: "pem.legacy-encrypted", File: o.File, Line: o.Line, Col: o.Col,
 			Status: finding.StatusUnknown, Evidence: "called", Confidence: "low", Context: ctx, Role: "encrypt",
 			Detail: fmt.Sprintf("private key encrypted with %q, which is not in the knowledge base; %s", name, note)}
 	}
-	c := fc.e.ix.single(ent, "encrypt")
-	if haveMode && c.mode == "" {
-		c.mode = modeEnt.ID
-		c.extra = append(c.extra, modeEnt)
-	}
-	f := fc.e.ix.toFinding(c)
+	comps := fc.e.ix.expand(res.ent, "encrypt")
+	ti := primaryIndex(comps)
+	applyEntityFacts(comps, ti, res)
+	f := fc.e.ix.toFinding(comps[ti])
 	f.Rule, f.File, f.Line, f.Col = "pem.legacy-encrypted", o.File, o.Line, o.Col
 	f.Evidence, f.Confidence, f.Context = "called", "high", ctx
 	f.Detail = "private key encrypted with " + facts["cipher"] + " (DEK-Info header); " + note
