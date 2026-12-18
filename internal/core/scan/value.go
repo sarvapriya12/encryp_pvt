@@ -190,12 +190,10 @@ func (fc *fileCtx) indexImports() {
 	}
 }
 
-// scanImportRules: paths split at "/" and ".", ".*" is dropped, and a
-// trailing "v<number>" element binds no name, in every language.
-var scanImportRules = imports.Rules{Separators: "/.", Stars: []string{".*"}, Major: imports.MajorAtoi}
-
 // importLocalName is the name an import observation binds in its file.
-func importLocalName(imp observe.Observation) string { return imports.LocalName(imp, scanImportRules) }
+func importLocalName(imp observe.Observation) string {
+	return imports.LocalName(imp, imports.RulesFor(imp.Lang))
+}
 
 // nestedCalls finds the call observations that an expression argument of the
 // observation at index i stands for: calls in the same function, after the

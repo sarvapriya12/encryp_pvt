@@ -103,12 +103,10 @@ func (fi *fileInfo) unixSocketReceiver(call observe.Observation) bool {
 	return client && unix
 }
 
-// importRules: paths split at "/" and ".", ".*" is dropped, and a trailing
-// "v<digits>" element binds no name, in every language.
-var importRules = imports.Rules{Separators: "/.", Stars: []string{".*"}, Major: imports.MajorDigits}
-
 // importLocal is the name an import binds in its file.
-func importLocal(imp observe.Observation) string { return imports.LocalName(imp, importRules) }
+func importLocal(imp observe.Observation) string {
+	return imports.LocalName(imp, imports.RulesFor(imp.Lang))
+}
 
 // forms returns the spellings of a dotted name: as written, written out
 // through the imports of the file, and under each wildcard import.
