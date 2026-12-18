@@ -1,0 +1,8 @@
+import 'package:other/export.dart';
+
+void f() {
+  MD5Digest();
+  SHA1Digest();
+  SHA256Digest();
+  Digest('SHA-256');
+}

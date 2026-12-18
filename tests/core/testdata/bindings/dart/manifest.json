@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "language": "dart",
+  "groups": [
+    {
+      "id": "dart-crypto",
+      "title": "package:crypto hashes and Hmac",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "dart-crypto-md5-convert",
+        "dart-crypto-sha1-convert",
+        "dart-crypto-sha224-convert",
+        "dart-crypto-sha256-convert",
+        "dart-crypto-sha384-convert",
+        "dart-crypto-sha512-convert",
+        "dart-crypto-sha512224-convert",
+        "dart-crypto-sha512256-convert",
+        "dart-crypto-hmac"
+      ],
+      "positive": {
+        "file": "dart-crypto.pos.dart.txt",
+        "hits": [
+          "dart-crypto-hmac=HMAC",
+          "dart-crypto-md5-convert=MD5",
+          "dart-crypto-sha1-convert=SHA-1",
+          "dart-crypto-sha224-convert=SHA-224",
+          "dart-crypto-sha256-convert=SHA-256",
+          "dart-crypto-sha384-convert=SHA-384",
+          "dart-crypto-sha512-convert=SHA-512",
+          "dart-crypto-sha512224-convert=SHA-512/224",
+          "dart-crypto-sha512256-convert=SHA-512/256"
+        ]
+      },
+      "negative": {
+        "file": "dart-crypto.neg.dart.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "SHA-1", "SHA-256", "HMAC"]
+      }
+    },
+    {
+      "id": "dart-pointycastle-digests",
+      "title": "pointycastle digests",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "dart-pointycastle-md5-digest",
+        "dart-pointycastle-sha1-digest",
+        "dart-pointycastle-sha224-digest",
+        "dart-pointycastle-sha256-digest",
+        "dart-pointycastle-sha384-digest",
+        "dart-pointycastle-sha512-digest",
+        "dart-pointycastle-ripemd160-digest",
+        "dart-pointycastle-digest"
+      ],
+      "positive": {
+        "file": "dart-pointycastle-digests.pos.dart.txt",
+        "hits": [
+          "dart-pointycastle-digest=SHA-256",
+          "dart-pointycastle-md5-digest=MD5",
+          "dart-pointycastle-ripemd160-digest=RIPEMD-160",
+          "dart-pointycastle-sha1-digest=SHA-1",
+          "dart-pointycastle-sha224-digest=SHA-224",
+          "dart-pointycastle-sha256-digest=SHA-256",
+          "dart-pointycastle-sha384-digest=SHA-384",
+          "dart-pointycastle-sha512-digest=SHA-512"
+        ]
+      },
+      "negative": {
+        "file": "dart-pointycastle-digests.neg.dart.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "SHA-1", "SHA-256"]
+      }
+    },
+    {
+      "id": "dart-pointycastle-ciphers",
+      "title": "pointycastle ciphers and modes",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "dart-pointycastle-aes-engine",
+        "dart-pointycastle-aes-fast-engine",
+        "dart-pointycastle-des-engine",
+        "dart-pointycastle-desede-engine",
+        "dart-pointycastle-rc4-engine",
+        "dart-pointycastle-chacha20-engine",
+        "dart-pointycastle-chacha7539-engine",
+        "dart-pointycastle-ecb-block-cipher",
+        "dart-pointycastle-cbc-block-cipher",
+        "dart-pointycastle-ctr-stream-cipher",
+        "dart-pointycastle-gcm-block-cipher",
+        "dart-pointycastle-block-cipher",
+        "dart-pointycastle-padded-block-cipher"
+      ],
+      "positive": {
+        "file": "dart-pointycastle-ciphers.pos.dart.txt",
+        "hits": [
+          "dart-pointycastle-aes-engine=AES",
+          "dart-pointycastle-aes-fast-engine=AES",
+          "dart-pointycastle-block-cipher=AES",
+          "dart-pointycastle-cbc-block-cipher=CBC",
+          "dart-pointycastle-chacha20-engine=ChaCha20",
+          "dart-pointycastle-chacha7539-engine=ChaCha20",
+          "dart-pointycastle-ctr-stream-cipher=CTR",
+          "dart-pointycastle-des-engine=DES",
+          "dart-pointycastle-desede-engine=3DES",
+          "dart-pointycastle-ecb-block-cipher=ECB",
+          "dart-pointycastle-gcm-block-cipher=GCM",
+          "dart-pointycastle-padded-block-cipher=AES",
+          "dart-pointycastle-rc4-engine=RC4"
+        ]
+      },
+      "negative": {
+        "file": "dart-pointycastle-ciphers.neg.dart.txt",
+        "hits": [],
+        "forbid_entities": ["AES", "DES", "ECB", "AES-CBC"]
+      }
+    },
+    {
+      "id": "dart-pointycastle-asymmetric-kdf",
+      "title": "pointycastle asymmetric and KDFs",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "dart-pointycastle-rsa-engine",
+        "dart-pointycastle-rsa-key-generator",
+        "dart-pointycastle-rsa-key-generator-params",
+        "dart-pointycastle-ecdsa-signer",
+        "dart-pointycastle-pbkdf2-key-derivator",
+        "dart-pointycastle-scrypt"
+      ],
+      "positive": {
+        "file": "dart-pointycastle-asymmetric-kdf.pos.dart.txt",
+        "hits": [
+          "dart-pointycastle-ecdsa-signer=ECDSA",
+          "dart-pointycastle-pbkdf2-key-derivator=PBKDF2",
+          "dart-pointycastle-rsa-engine=RSA",
+          "dart-pointycastle-rsa-key-generator-params=RSA",
+          "dart-pointycastle-rsa-key-generator=RSA",
+          "dart-pointycastle-scrypt=scrypt"
+        ]
+      },
+      "negative": {
+        "file": "dart-pointycastle-asymmetric-kdf.neg.dart.txt",
+        "hits": [],
+        "forbid_entities": ["RSA", "ECDSA", "PBKDF2", "scrypt"]
+      }
+    }
+  ]
+}

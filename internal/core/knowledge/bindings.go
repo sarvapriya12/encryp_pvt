@@ -12,7 +12,7 @@ var Languages = map[string]bool{
 	"python": true, "java": true, "kotlin": true, "scala": true, "go": true,
 	"c": true, "cpp": true, "javascript": true, "typescript": true, "rust": true,
 	"csharp": true, "ruby": true, "php": true, "swift": true, "objc": true,
-	"dart": true, "shell": true, "lua": true, "config": true,
+	"perl": true, "dart": true, "shell": true, "batch": true, "lua": true, "config": true,
 }
 
 // ParseFormats says how to read an argument into an entity.

@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "perl-digest-md5-new",
+      "language": "perl",
+      "library": "Digest::MD5",
+      "symbol": "Digest.MD5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "use Digest::MD5;\nmy $ctx = Digest::MD5->new();", "expect": "MD5"}],
+        "negative": [{"code": "use Other;\nmy $ctx = Digest::MD5->new();", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::MD5", "url": "https://metacpan.org/pod/Digest::MD5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-md5-md5",
+      "language": "perl",
+      "library": "Digest::MD5",
+      "symbol": "Digest.MD5.md5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "use Digest::MD5;\nmy $d = Digest::MD5::md5($x);", "expect": "MD5"}],
+        "negative": [{"code": "my $d = Digest::MD5::md5($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::MD5", "url": "https://metacpan.org/pod/Digest::MD5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-md5-md5-hex",
+      "language": "perl",
+      "library": "Digest::MD5",
+      "symbol": "Digest.MD5.md5_hex",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "use Digest::MD5;\nmy $d = Digest::MD5::md5_hex($x);", "expect": "MD5"}],
+        "negative": [{"code": "my $d = Digest::MD5::md5_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::MD5", "url": "https://metacpan.org/pod/Digest::MD5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-md5-md5-base64",
+      "language": "perl",
+      "library": "Digest::MD5",
+      "symbol": "Digest.MD5.md5_base64",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "use Digest::MD5;\nmy $d = Digest::MD5::md5_base64($x);", "expect": "MD5"}],
+        "negative": [{"code": "my $d = Digest::MD5::md5_base64($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::MD5", "url": "https://metacpan.org/pod/Digest::MD5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-md5-fn-md5",
+      "language": "perl",
+      "library": "Digest::MD5",
+      "symbol": "md5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "use Digest::MD5 qw(md5);\nmy $d = md5($x);", "expect": "MD5"}],
+        "negative": [{"code": "use Other;\nmy $d = md5($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::MD5", "url": "https://metacpan.org/pod/Digest::MD5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-md5-fn-md5-hex",
+      "language": "perl",
+      "library": "Digest::MD5",
+      "symbol": "md5_hex",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "use Digest::MD5 qw(md5_hex);\nmy $d = md5_hex($x);", "expect": "MD5"}],
+        "negative": [{"code": "my $d = md5_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::MD5", "url": "https://metacpan.org/pod/Digest::MD5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-md5-fn-md5-base64",
+      "language": "perl",
+      "library": "Digest::MD5",
+      "symbol": "md5_base64",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "use Digest::MD5 qw(md5_base64);\nmy $d = md5_base64($x);", "expect": "MD5"}],
+        "negative": [{"code": "my $d = md5_base64($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::MD5", "url": "https://metacpan.org/pod/Digest::MD5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-new",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "Digest.SHA",
+      "role": "unknown",
+      "unknown_reason": "Digest::SHA constructor; hash variant (SHA-1, SHA-224, SHA-256, SHA-384, SHA-512) depends on constructor argument not parsed by the lexical reader",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA;\nmy $ctx = Digest::SHA->new(256);", "expect": "unknown"}],
+        "negative": [{"code": "my $ctx = Digest::SHA->new(256);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-sha1",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "Digest.SHA.sha1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA;\nmy $d = Digest::SHA::sha1($x);", "expect": "SHA-1"}],
+        "negative": [{"code": "my $d = Digest::SHA::sha1($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-sha1-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "Digest.SHA.sha1_hex",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA;\nmy $d = Digest::SHA::sha1_hex($x);", "expect": "SHA-1"}],
+        "negative": [{"code": "my $d = Digest::SHA::sha1_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-fn-sha1",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "sha1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA qw(sha1);\nmy $d = sha1($x);", "expect": "SHA-1"}],
+        "negative": [{"code": "my $d = sha1($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-fn-sha1-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "sha1_hex",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA qw(sha1_hex);\nmy $d = sha1_hex($x);", "expect": "SHA-1"}],
+        "negative": [{"code": "my $d = sha1_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-sha256",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "Digest.SHA.sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA;\nmy $d = Digest::SHA::sha256($x);", "expect": "SHA-256"}],
+        "negative": [{"code": "my $d = Digest::SHA::sha256($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-sha256-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "Digest.SHA.sha256_hex",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA;\nmy $d = Digest::SHA::sha256_hex($x);", "expect": "SHA-256"}],
+        "negative": [{"code": "my $d = Digest::SHA::sha256_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-fn-sha256",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA qw(sha256);\nmy $d = sha256($x);", "expect": "SHA-256"}],
+        "negative": [{"code": "my $d = sha256($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-fn-sha256-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "sha256_hex",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA qw(sha256_hex);\nmy $d = sha256_hex($x);", "expect": "SHA-256"}],
+        "negative": [{"code": "my $d = sha256_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-sha384-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "Digest.SHA.sha384_hex",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA;\nmy $d = Digest::SHA::sha384_hex($x);", "expect": "SHA-384"}],
+        "negative": [{"code": "my $d = Digest::SHA::sha384_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-fn-sha384-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "sha384_hex",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA qw(sha384_hex);\nmy $d = sha384_hex($x);", "expect": "SHA-384"}],
+        "negative": [{"code": "my $d = sha384_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-sha512-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "Digest.SHA.sha512_hex",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA;\nmy $d = Digest::SHA::sha512_hex($x);", "expect": "SHA-512"}],
+        "negative": [{"code": "my $d = Digest::SHA::sha512_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-digest-sha-fn-sha512-hex",
+      "language": "perl",
+      "library": "Digest::SHA",
+      "symbol": "sha512_hex",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "use Digest::SHA qw(sha512_hex);\nmy $d = sha512_hex($x);", "expect": "SHA-512"}],
+        "negative": [{"code": "my $d = sha512_hex($x);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Digest::SHA", "url": "https://metacpan.org/pod/Digest::SHA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-cbc-new",
+      "language": "perl",
+      "library": "Crypt::CBC",
+      "symbol": "Crypt.CBC",
+      "role": "encrypt",
+      "unknown_reason": "Crypt::CBC cipher construction; the underlying block cipher is specified via -cipher or library defaults not parsed by the lexical reader",
+      "tests": {
+        "positive": [{"code": "use Crypt::CBC;\nmy $c = Crypt::CBC->new(-key => $k, -cipher => 'AES');", "expect": "unknown"}],
+        "negative": [{"code": "my $c = Crypt::CBC->new(-key => $k, -cipher => 'AES');", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::CBC", "url": "https://metacpan.org/pod/Crypt::CBC", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-mode-ecb-new",
+      "language": "perl",
+      "library": "Crypt::Mode::ECB",
+      "symbol": "Crypt.Mode.ECB",
+      "role": "encrypt",
+      "entity_from": {"arg": 0, "parse": "name"},
+      "states": {"mode": "ECB"},
+      "tests": {
+        "positive": [{"code": "use Crypt::Mode::ECB;\nmy $m = Crypt::Mode::ECB->new(\"AES\");", "expect": "AES"}],
+        "negative": [{"code": "my $m = Crypt::Mode::ECB->new(\"AES\");", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::Mode::ECB", "url": "https://metacpan.org/pod/Crypt::Mode::ECB", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-mode-cbc-new",
+      "language": "perl",
+      "library": "Crypt::Mode::CBC",
+      "symbol": "Crypt.Mode.CBC",
+      "role": "encrypt",
+      "entity_from": {"arg": 0, "parse": "name"},
+      "states": {"mode": "CBC"},
+      "tests": {
+        "positive": [{"code": "use Crypt::Mode::CBC;\nmy $m = Crypt::Mode::CBC->new('AES');", "expect": "AES"}],
+        "negative": [{"code": "my $m = Crypt::Mode::CBC->new('AES');", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::Mode::CBC", "url": "https://metacpan.org/pod/Crypt::Mode::CBC", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-openssl-aes-new",
+      "language": "perl",
+      "library": "Crypt::OpenSSL::AES",
+      "symbol": "Crypt.OpenSSL.AES",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [{"code": "use Crypt::OpenSSL::AES;\nmy $c = Crypt::OpenSSL::AES->new($k);", "expect": "AES"}],
+        "negative": [{"code": "my $c = Crypt::OpenSSL::AES->new($k);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::OpenSSL::AES", "url": "https://metacpan.org/pod/Crypt::OpenSSL::AES", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-openssl-rsa-generate-key",
+      "language": "perl",
+      "library": "Crypt::OpenSSL::RSA",
+      "symbol": "Crypt.OpenSSL.RSA.generate_key",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [{"code": "use Crypt::OpenSSL::RSA;\nmy $rsa = Crypt::OpenSSL::RSA->generate_key(2048);", "expect": "RSA"}],
+        "negative": [{"code": "my $rsa = Crypt::OpenSSL::RSA->generate_key(2048);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::OpenSSL::RSA", "url": "https://metacpan.org/pod/Crypt::OpenSSL::RSA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-openssl-rsa-new-public-key",
+      "language": "perl",
+      "library": "Crypt::OpenSSL::RSA",
+      "symbol": "Crypt.OpenSSL.RSA.new_public_key",
+      "role": "verify",
+      "entity": "RSA",
+      "tests": {
+        "positive": [{"code": "use Crypt::OpenSSL::RSA;\nmy $rsa = Crypt::OpenSSL::RSA->new_public_key($pem);", "expect": "RSA"}],
+        "negative": [{"code": "my $rsa = Crypt::OpenSSL::RSA->new_public_key($pem);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::OpenSSL::RSA", "url": "https://metacpan.org/pod/Crypt::OpenSSL::RSA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-openssl-rsa-new-private-key",
+      "language": "perl",
+      "library": "Crypt::OpenSSL::RSA",
+      "symbol": "Crypt.OpenSSL.RSA.new_private_key",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [{"code": "use Crypt::OpenSSL::RSA;\nmy $rsa = Crypt::OpenSSL::RSA->new_private_key($pem);", "expect": "RSA"}],
+        "negative": [{"code": "my $rsa = Crypt::OpenSSL::RSA->new_private_key($pem);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::OpenSSL::RSA", "url": "https://metacpan.org/pod/Crypt::OpenSSL::RSA", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "perl-crypt-openssl-random-bytes",
+      "language": "perl",
+      "library": "Crypt::OpenSSL::Random",
+      "symbol": "Crypt.OpenSSL.Random.random_bytes",
+      "role": "rng",
+      "entity": "OpenSSL-RAND",
+      "tests": {
+        "positive": [{"code": "use Crypt::OpenSSL::Random;\nmy $b = Crypt::OpenSSL::Random::random_bytes(32);", "expect": "OpenSSL-RAND"}],
+        "negative": [{"code": "my $b = Crypt::OpenSSL::Random::random_bytes(32);", "expect": "none"}]
+      },
+      "sources": [{"title": "MetaCPAN: Crypt::OpenSSL::Random", "url": "https://metacpan.org/pod/Crypt::OpenSSL::Random", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    }
+  ]
+}

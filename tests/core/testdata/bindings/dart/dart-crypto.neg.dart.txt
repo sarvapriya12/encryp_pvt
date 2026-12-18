@@ -1,0 +1,11 @@
+import 'package:other/other.dart';
+// import 'package:crypto/crypto.dart';
+
+class FakeDigest { void convert(List<int> b) {} }
+final md5 = FakeDigest();
+void f(List<int> bytes) {
+  md5.convert(bytes);
+  sha1.convert(bytes);
+  sha256.convert(bytes);
+  Hmac(sha256, bytes);
+}

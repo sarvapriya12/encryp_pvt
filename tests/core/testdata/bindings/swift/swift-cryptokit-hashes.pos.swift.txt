@@ -1,0 +1,14 @@
+import CryptoKit
+
+func f(data: Data, key: SymmetricKey) throws {
+    _ = Insecure.MD5.hash(data: data)
+    var md5 = Insecure.MD5()
+    _ = Insecure.SHA1.hash(data: data)
+    var sha1 = Insecure.SHA1()
+    _ = SHA256.hash(data: data)
+    var sha256 = SHA256()
+    _ = SHA384.hash(data: data)
+    var sha384 = SHA384()
+    _ = SHA512.hash(data: data)
+    var sha512 = SHA512()
+}

@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "language": "perl",
+  "groups": [
+    {
+      "id": "perl-digest-md5",
+      "title": "Digest::MD5",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "perl-digest-md5-new",
+        "perl-digest-md5-md5",
+        "perl-digest-md5-md5-hex",
+        "perl-digest-md5-md5-base64",
+        "perl-digest-md5-fn-md5",
+        "perl-digest-md5-fn-md5-hex",
+        "perl-digest-md5-fn-md5-base64"
+      ],
+      "positive": {
+        "file": "perl-digest-md5.pos.pl.txt",
+        "hits": [
+          "perl-digest-md5-fn-md5-base64=MD5",
+          "perl-digest-md5-fn-md5-hex=MD5",
+          "perl-digest-md5-fn-md5=MD5",
+          "perl-digest-md5-md5-base64=MD5",
+          "perl-digest-md5-md5-hex=MD5",
+          "perl-digest-md5-md5=MD5",
+          "perl-digest-md5-new=MD5"
+        ]
+      },
+      "negative": {
+        "file": "perl-digest-md5.neg.pl.txt",
+        "hits": [],
+        "forbid_entities": ["MD5"]
+      }
+    },
+    {
+      "id": "perl-digest-sha",
+      "title": "Digest::SHA",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "perl-digest-sha-new",
+        "perl-digest-sha-sha1",
+        "perl-digest-sha-sha1-hex",
+        "perl-digest-sha-fn-sha1",
+        "perl-digest-sha-fn-sha1-hex",
+        "perl-digest-sha-sha256",
+        "perl-digest-sha-sha256-hex",
+        "perl-digest-sha-fn-sha256",
+        "perl-digest-sha-fn-sha256-hex",
+        "perl-digest-sha-sha384-hex",
+        "perl-digest-sha-fn-sha384-hex",
+        "perl-digest-sha-sha512-hex",
+        "perl-digest-sha-fn-sha512-hex"
+      ],
+      "positive": {
+        "file": "perl-digest-sha.pos.pl.txt",
+        "hits": [
+          "perl-digest-sha-fn-sha1-hex=SHA-1",
+          "perl-digest-sha-fn-sha1=SHA-1",
+          "perl-digest-sha-fn-sha256-hex=SHA-256",
+          "perl-digest-sha-fn-sha256=SHA-256",
+          "perl-digest-sha-fn-sha384-hex=SHA-384",
+          "perl-digest-sha-fn-sha512-hex=SHA-512",
+          "perl-digest-sha-new=unknown",
+          "perl-digest-sha-sha1-hex=SHA-1",
+          "perl-digest-sha-sha1=SHA-1",
+          "perl-digest-sha-sha256-hex=SHA-256",
+          "perl-digest-sha-sha256=SHA-256",
+          "perl-digest-sha-sha384-hex=SHA-384",
+          "perl-digest-sha-sha512-hex=SHA-512"
+        ]
+      },
+      "negative": {
+        "file": "perl-digest-sha.neg.pl.txt",
+        "hits": [],
+        "forbid_entities": ["SHA-1", "SHA-256", "SHA-384", "SHA-512"]
+      }
+    },
+    {
+      "id": "perl-crypt-ciphers",
+      "title": "Crypt::CBC, Crypt::Mode::*, Crypt::OpenSSL::AES",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "perl-crypt-cbc-new",
+        "perl-crypt-mode-ecb-new",
+        "perl-crypt-mode-cbc-new",
+        "perl-crypt-openssl-aes-new"
+      ],
+      "positive": {
+        "file": "perl-crypt-ciphers.pos.pl.txt",
+        "hits": [
+          "perl-crypt-cbc-new=unknown",
+          "perl-crypt-mode-cbc-new=AES",
+          "perl-crypt-mode-ecb-new=AES",
+          "perl-crypt-openssl-aes-new=AES"
+        ]
+      },
+      "negative": {
+        "file": "perl-crypt-ciphers.neg.pl.txt",
+        "hits": [],
+        "forbid_entities": ["AES", "ECB", "CBC"]
+      }
+    },
+    {
+      "id": "perl-crypt-openssl-asymmetric",
+      "title": "Crypt::OpenSSL::RSA and Crypt::OpenSSL::Random",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "perl-crypt-openssl-rsa-generate-key",
+        "perl-crypt-openssl-rsa-new-public-key",
+        "perl-crypt-openssl-rsa-new-private-key",
+        "perl-crypt-openssl-random-bytes"
+      ],
+      "positive": {
+        "file": "perl-crypt-openssl-asymmetric.pos.pl.txt",
+        "hits": [
+          "perl-crypt-openssl-random-bytes=OpenSSL-RAND",
+          "perl-crypt-openssl-rsa-generate-key=RSA",
+          "perl-crypt-openssl-rsa-new-private-key=RSA",
+          "perl-crypt-openssl-rsa-new-public-key=RSA"
+        ]
+      },
+      "negative": {
+        "file": "perl-crypt-openssl-asymmetric.neg.pl.txt",
+        "hits": [],
+        "forbid_entities": ["RSA", "OpenSSL-RAND"]
+      }
+    }
+  ]
+}

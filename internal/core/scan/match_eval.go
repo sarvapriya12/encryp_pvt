@@ -93,6 +93,9 @@ func (fc *fileCtx) compute(i int) *outcome {
 		if b.Match == "member-name" && o.Kind != observe.KindCall {
 			continue
 		}
+		if calls := langpkg.Get(o.Lang).Calls; calls.RequireImport && calls.BindingLang == "" && b.Match != "member-name" && b.Library != "" && !hasLibraryImport(b.Library, fc.imports) {
+			continue
+		}
 		if b.AnyArgPrefix != "" {
 			matched := false
 			for _, a := range o.Args {
@@ -245,6 +248,23 @@ func (fc *fileCtx) evalList(i int, o observe.Observation, b knowledge.Binding) *
 func hasAnyPrefix(s string, prefixes []string) bool {
 	for _, p := range prefixes {
 		if p != "" && strings.HasPrefix(s, p) {
+			return true
+		}
+	}
+	return false
+}
+
+// hasLibraryImport checks whether any import observation in the file covers the
+// binding's library name (exact, separator-normalised, or package-subpath prefix).
+func hasLibraryImport(lib string, imports []observe.Observation) bool {
+	norm := func(s string) string { return strings.ToLower(strings.ReplaceAll(s, "::", ".")) }
+	wantRaw := strings.ToLower(lib)
+	wantNorm := norm(lib)
+	for _, imp := range imports {
+		gotRaw := strings.ToLower(imp.Symbol)
+		gotNorm := norm(imp.Symbol)
+		if gotRaw == wantRaw || gotNorm == wantNorm ||
+			strings.HasPrefix(gotRaw, wantRaw+"/") || strings.HasPrefix(gotNorm, wantNorm+".") {
 			return true
 		}
 	}

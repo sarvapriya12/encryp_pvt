@@ -1,0 +1,8 @@
+class RSAEngine {}
+void f() {
+  RSAEngine();
+  RSAKeyGenerator();
+  ECDSASigner();
+  PBKDF2KeyDerivator(null);
+  Scrypt();
+}
