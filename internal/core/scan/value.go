@@ -263,6 +263,10 @@ type entRes struct {
 // entityFrom reads an entity from an argument according to a parse format. It
 // returns a reason when the argument cannot be resolved.
 func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
+	return fc.entityFromScoped(i, parse, "", v)
+}
+
+func (fc *fileCtx) entityFromScoped(i int, parse, scope string, v argVal) (*entRes, string) {
 	if parse == "" {
 		parse = "name"
 	}
@@ -279,6 +283,12 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 		return fc.scopedIdentifier("cng", "CNG algorithm identifier", v)
 	case "openssl-id":
 		return fc.scopedIdentifier("openssl", "OpenSSL algorithm identifier", v)
+	}
+	if scope != "" {
+		if _, ok := compositeFormats[parse]; ok {
+			return fc.parseCompositeArgScoped(parse, scope, v)
+		}
+		return fc.scopedIdentifier(scope, scope+" identifier", v)
 	}
 	if len(v.names) == 0 {
 		switch v.kind {
@@ -311,11 +321,11 @@ func (fc *fileCtx) scopedIdentifier(ecosystem, label string, v argVal) (*entRes,
 		name, isString = v.names[0], true
 	}
 	if e, ok := kb.ResolveScoped(ecosystem, name); ok {
-		return &entRes{ent: e}, ""
+		return &entRes{ent: e, keyBits: kb.NameKeyBits(name)}, ""
 	}
 	if isString {
 		if e, ok := kb.Resolve(name); ok {
-			return &entRes{ent: e}, ""
+			return &entRes{ent: e, keyBits: kb.NameKeyBits(name)}, ""
 		}
 	}
 	return nil, "is not a known " + label
@@ -411,8 +421,12 @@ var compositeFormats = map[string]compositeFormat{
 }
 
 func (fc *fileCtx) parseCompositeArg(format string, v argVal) (*entRes, string) {
+	return fc.parseCompositeArgScoped(format, "", v)
+}
+
+func (fc *fileCtx) parseCompositeArgScoped(format, scope string, v argVal) (*entRes, string) {
 	for _, n := range v.names {
-		if r, ok := fc.parseComposite(format, n); ok {
+		if r, ok := fc.parseCompositeScoped(format, scope, n); ok {
 			return r, ""
 		}
 	}
@@ -431,13 +445,21 @@ func resolveCompositeEntity(kb *knowledge.KB, eco, name string) (knowledge.Entit
 // (when allowSplitAlg is set); every sub-field slot stated by the string is
 // still parsed and attached.
 func (fc *fileCtx) parseComposite(format, raw string) (*entRes, bool) {
+	return fc.parseCompositeScoped(format, "", raw)
+}
+
+func (fc *fileCtx) parseCompositeScoped(format, scope, raw string) (*entRes, bool) {
 	spec, ok := compositeFormats[format]
 	if !ok {
 		return nil, false
 	}
+	eco := spec.ecosystem
+	if scope != "" {
+		eco = scope
+	}
 	kb := fc.e.ix.kb
 	ix := fc.e.ix
-	ent, wholeOK := resolveCompositeEntity(kb, spec.ecosystem, raw)
+	ent, wholeOK := resolveCompositeEntity(kb, eco, raw)
 	keyBits := kb.NameKeyBits(raw)
 
 	splitStr := raw
@@ -464,7 +486,7 @@ func (fc *fileCtx) parseComposite(format, raw string) (*entRes, bool) {
 		if !spec.allowSplitAlg || len(parts) < 2 {
 			return nil, false
 		}
-		alg, ok := resolveCompositeEntity(kb, spec.ecosystem, strings.TrimSpace(parts[0]))
+		alg, ok := resolveCompositeEntity(kb, eco, strings.TrimSpace(parts[0]))
 		if !ok {
 			return nil, false
 		}

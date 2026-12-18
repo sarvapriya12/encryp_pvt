@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "language": "sql",
+  "groups": [
+    {
+      "id": "sql-pgcrypto",
+      "title": "PostgreSQL pgcrypto",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "sql-pgcrypto-digest",
+        "sql-pgcrypto-hmac",
+        "sql-pgcrypto-gen-salt",
+        "sql-pgcrypto-crypt",
+        "sql-pgcrypto-encrypt",
+        "sql-pgcrypto-decrypt",
+        "sql-pgcrypto-encrypt-iv",
+        "sql-pgcrypto-decrypt-iv",
+        "sql-pgcrypto-pgp-sym-encrypt",
+        "sql-pgcrypto-pgp-sym-decrypt",
+        "sql-pgcrypto-pgp-pub-encrypt",
+        "sql-pgcrypto-pgp-pub-decrypt"
+      ],
+      "positive": {
+        "file": "sql-pgcrypto.pos.sql.txt",
+        "hits": [
+          "sql-pgcrypto-crypt=bcrypt",
+          "sql-pgcrypto-decrypt-iv=AES-CBC",
+          "sql-pgcrypto-decrypt=AES-CBC",
+          "sql-pgcrypto-digest=MD5",
+          "sql-pgcrypto-encrypt-iv=AES-CBC",
+          "sql-pgcrypto-encrypt=AES-CBC",
+          "sql-pgcrypto-gen-salt=bcrypt",
+          "sql-pgcrypto-hmac=HMAC",
+          "sql-pgcrypto-pgp-pub-decrypt=unknown",
+          "sql-pgcrypto-pgp-pub-encrypt=unknown",
+          "sql-pgcrypto-pgp-sym-decrypt=unknown",
+          "sql-pgcrypto-pgp-sym-encrypt=unknown"
+        ]
+      },
+      "negative": {
+        "file": "sql-pgcrypto.neg.sql.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "HMAC", "bcrypt", "AES", "AES-CBC", "Blowfish"]
+      }
+    },
+    {
+      "id": "sql-mysql",
+      "title": "MySQL and MariaDB",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "sql-mysql-md5",
+        "sql-mysql-sha1",
+        "sql-mysql-sha",
+        "sql-mysql-sha2",
+        "sql-mysql-aes-encrypt",
+        "sql-mysql-aes-decrypt",
+        "sql-mysql-des-encrypt",
+        "sql-mysql-des-decrypt"
+      ],
+      "positive": {
+        "file": "sql-mysql.pos.sql.txt",
+        "hits": [
+          "sql-mysql-aes-decrypt=AES",
+          "sql-mysql-aes-encrypt=AES",
+          "sql-mysql-des-decrypt=3DES",
+          "sql-mysql-des-encrypt=3DES",
+          "sql-mysql-md5=MD5",
+          "sql-mysql-sha1=SHA-1",
+          "sql-mysql-sha2=SHA-256",
+          "sql-mysql-sha=SHA-1"
+        ]
+      },
+      "negative": {
+        "file": "sql-mysql.neg.sql.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "SHA-1", "SHA-256", "AES", "3DES"]
+      }
+    },
+    {
+      "id": "sql-tsql",
+      "title": "SQL Server T-SQL",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "sql-tsql-hashbytes",
+        "sql-tsql-encryptbypassphrase",
+        "sql-tsql-decryptbypassphrase",
+        "sql-tsql-create-symmetric-key"
+      ],
+      "positive": {
+        "file": "sql-tsql.pos.sql.txt",
+        "hits": [
+          "sql-tsql-create-symmetric-key=AES-256",
+          "sql-tsql-decryptbypassphrase=unknown",
+          "sql-tsql-encryptbypassphrase=unknown",
+          "sql-tsql-hashbytes=MD5"
+        ]
+      },
+      "negative": {
+        "file": "sql-tsql.neg.sql.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "AES", "AES-256"]
+      }
+    },
+    {
+      "id": "sql-oracle",
+      "title": "Oracle DBMS_CRYPTO and STANDARD_HASH",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "sql-oracle-dbms-crypto-hash",
+        "sql-oracle-dbms-crypto-mac",
+        "sql-oracle-dbms-crypto-encrypt",
+        "sql-oracle-dbms-crypto-decrypt",
+        "sql-oracle-standard-hash"
+      ],
+      "positive": {
+        "file": "sql-oracle.pos.sql.txt",
+        "hits": [
+          "sql-oracle-dbms-crypto-decrypt=AES-CBC",
+          "sql-oracle-dbms-crypto-encrypt=AES-CBC",
+          "sql-oracle-dbms-crypto-hash=MD5",
+          "sql-oracle-dbms-crypto-mac=HMAC-SHA-256",
+          "sql-oracle-standard-hash=MD5"
+        ]
+      },
+      "negative": {
+        "file": "sql-oracle.neg.sql.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "HMAC-SHA-256", "AES", "AES-CBC"]
+      }
+    }
+  ]
+}

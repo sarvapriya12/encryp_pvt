@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "haskell-cryptohash-md2",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.MD2",
+      "role": "hash",
+      "reference": true,
+      "entity": "MD2",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hash, MD2, Digest)\nf bs = hash bs :: Digest MD2", "expect": "MD2"}],
+        "negative": [{"code": "f bs = hash bs :: Digest MD2", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-md4",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.MD4",
+      "role": "hash",
+      "reference": true,
+      "entity": "MD4",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hash, MD4, Digest)\nf bs = hash bs :: Digest MD4", "expect": "MD4"}],
+        "negative": [{"code": "f bs = hash bs :: Digest MD4", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-md5",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.MD5",
+      "role": "hash",
+      "reference": true,
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hash, MD5, Digest)\nf bs = hash bs :: Digest MD5", "expect": "MD5"}],
+        "negative": [{"code": "f bs = hash bs :: Digest MD5", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha1",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA1",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA1(..))\nf bs = hashWith SHA1 bs", "expect": "SHA-1"}],
+        "negative": [{"code": "f bs = hashWith SHA1 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha224",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA224",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA224(..))\nf bs = hashWith SHA224 bs", "expect": "SHA-224"}],
+        "negative": [{"code": "f bs = hashWith SHA224 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha256",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA256",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA256(..))\nf bs = hashWith SHA256 bs", "expect": "SHA-256"}],
+        "negative": [{"code": "f bs = hashWith SHA256 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha384",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA384",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA384(..))\nf bs = hashWith SHA384 bs", "expect": "SHA-384"}],
+        "negative": [{"code": "f bs = hashWith SHA384 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha512",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA512",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA512(..))\nf bs = hashWith SHA512 bs", "expect": "SHA-512"}],
+        "negative": [{"code": "f bs = hashWith SHA512 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha3-224",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA3_224",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA3-224",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA3_224(..))\nf bs = hashWith SHA3_224 bs", "expect": "SHA3-224"}],
+        "negative": [{"code": "f bs = hashWith SHA3_224 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha3-256",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA3_256",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA3-256",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA3_256(..))\nf bs = hashWith SHA3_256 bs", "expect": "SHA3-256"}],
+        "negative": [{"code": "f bs = hashWith SHA3_256 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha3-384",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA3_384",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA3-384",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA3_384(..))\nf bs = hashWith SHA3_384 bs", "expect": "SHA3-384"}],
+        "negative": [{"code": "f bs = hashWith SHA3_384 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-sha3-512",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.SHA3_512",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA3-512",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, SHA3_512(..))\nf bs = hashWith SHA3_512 bs", "expect": "SHA3-512"}],
+        "negative": [{"code": "f bs = hashWith SHA3_512 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-keccak-256",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.Keccak_256",
+      "role": "hash",
+      "reference": true,
+      "entity": "Keccak-256",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, Keccak_256(..))\nf bs = hashWith Keccak_256 bs", "expect": "Keccak-256"}],
+        "negative": [{"code": "f bs = hashWith Keccak_256 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-keccak-512",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.Keccak_512",
+      "role": "hash",
+      "reference": true,
+      "entity": "Keccak-512",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, Keccak_512(..))\nf bs = hashWith Keccak_512 bs", "expect": "Keccak-512"}],
+        "negative": [{"code": "f bs = hashWith Keccak_512 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-blake2s-256",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.Blake2s_256",
+      "role": "hash",
+      "reference": true,
+      "entity": "BLAKE2s",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, Blake2s_256(..))\nf bs = hashWith Blake2s_256 bs", "expect": "BLAKE2s"}],
+        "negative": [{"code": "f bs = hashWith Blake2s_256 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-blake2b-512",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.Blake2b_512",
+      "role": "hash",
+      "reference": true,
+      "entity": "BLAKE2b",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, Blake2b_512(..))\nf bs = hashWith Blake2b_512 bs", "expect": "BLAKE2b"}],
+        "negative": [{"code": "f bs = hashWith Blake2b_512 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-ripemd160",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.RIPEMD160",
+      "role": "hash",
+      "reference": true,
+      "entity": "RIPEMD-160",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, RIPEMD160(..))\nf bs = hashWith RIPEMD160 bs", "expect": "RIPEMD-160"}],
+        "negative": [{"code": "f bs = hashWith RIPEMD160 bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-whirlpool",
+      "language": "haskell",
+      "library": "Crypto.Hash",
+      "symbol": "Crypto.Hash.Whirlpool",
+      "role": "hash",
+      "reference": true,
+      "entity": "Whirlpool",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash (hashWith, Whirlpool(..))\nf bs = hashWith Whirlpool bs", "expect": "Whirlpool"}],
+        "negative": [{"code": "f bs = hashWith Whirlpool bs", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-alg-md5",
+      "language": "haskell",
+      "library": "Crypto.Hash.Algorithms",
+      "symbol": "Crypto.Hash.Algorithms.MD5",
+      "role": "hash",
+      "reference": true,
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash.Algorithms (MD5)\nf :: MD5 -> MD5\nf = id", "expect": "MD5"}],
+        "negative": [{"code": "f :: MD5 -> MD5\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash.Algorithms", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash-Algorithms.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-alg-sha1",
+      "language": "haskell",
+      "library": "Crypto.Hash.Algorithms",
+      "symbol": "Crypto.Hash.Algorithms.SHA1",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash.Algorithms (SHA1)\nf :: SHA1 -> SHA1\nf = id", "expect": "SHA-1"}],
+        "negative": [{"code": "f :: SHA1 -> SHA1\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash.Algorithms", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash-Algorithms.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-alg-sha256",
+      "language": "haskell",
+      "library": "Crypto.Hash.Algorithms",
+      "symbol": "Crypto.Hash.Algorithms.SHA256",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash.Algorithms (SHA256)\nf :: SHA256 -> SHA256\nf = id", "expect": "SHA-256"}],
+        "negative": [{"code": "f :: SHA256 -> SHA256\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash.Algorithms", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash-Algorithms.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-alg-sha384",
+      "language": "haskell",
+      "library": "Crypto.Hash.Algorithms",
+      "symbol": "Crypto.Hash.Algorithms.SHA384",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash.Algorithms (SHA384)\nf :: SHA384 -> SHA384\nf = id", "expect": "SHA-384"}],
+        "negative": [{"code": "f :: SHA384 -> SHA384\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash.Algorithms", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash-Algorithms.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cryptohash-alg-sha512",
+      "language": "haskell",
+      "library": "Crypto.Hash.Algorithms",
+      "symbol": "Crypto.Hash.Algorithms.SHA512",
+      "role": "hash",
+      "reference": true,
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "import Crypto.Hash.Algorithms (SHA512)\nf :: SHA512 -> SHA512\nf = id", "expect": "SHA-512"}],
+        "negative": [{"code": "f :: SHA512 -> SHA512\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Hash.Algorithms", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Hash-Algorithms.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cipher-aes128",
+      "language": "haskell",
+      "library": "Crypto.Cipher.AES",
+      "symbol": "Crypto.Cipher.AES.AES128",
+      "role": "encrypt",
+      "reference": true,
+      "entity": "AES-128",
+      "tests": {
+        "positive": [{"code": "import Crypto.Cipher.AES (AES128)\nf :: AES128 -> AES128\nf = id", "expect": "AES-128"}],
+        "negative": [{"code": "f :: AES128 -> AES128\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Cipher.AES", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Cipher-AES.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cipher-aes192",
+      "language": "haskell",
+      "library": "Crypto.Cipher.AES",
+      "symbol": "Crypto.Cipher.AES.AES192",
+      "role": "encrypt",
+      "reference": true,
+      "entity": "AES-192",
+      "tests": {
+        "positive": [{"code": "import Crypto.Cipher.AES (AES192)\nf :: AES192 -> AES192\nf = id", "expect": "AES-192"}],
+        "negative": [{"code": "f :: AES192 -> AES192\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Cipher.AES", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Cipher-AES.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cipher-aes256",
+      "language": "haskell",
+      "library": "Crypto.Cipher.AES",
+      "symbol": "Crypto.Cipher.AES.AES256",
+      "role": "encrypt",
+      "reference": true,
+      "entity": "AES-256",
+      "tests": {
+        "positive": [{"code": "import Crypto.Cipher.AES (AES256)\nf :: AES256 -> AES256\nf = id", "expect": "AES-256"}],
+        "negative": [{"code": "f :: AES256 -> AES256\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Cipher.AES", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Cipher-AES.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cipher-blowfish",
+      "language": "haskell",
+      "library": "Crypto.Cipher.Blowfish",
+      "symbol": "Crypto.Cipher.Blowfish.Blowfish",
+      "role": "encrypt",
+      "reference": true,
+      "entity": "Blowfish",
+      "tests": {
+        "positive": [{"code": "import Crypto.Cipher.Blowfish (Blowfish)\nf :: Blowfish -> Blowfish\nf = id", "expect": "Blowfish"}],
+        "negative": [{"code": "f :: Blowfish -> Blowfish\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Cipher.Blowfish", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Cipher-Blowfish.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cipher-des",
+      "language": "haskell",
+      "library": "Crypto.Cipher.DES",
+      "symbol": "Crypto.Cipher.DES.DES",
+      "role": "encrypt",
+      "reference": true,
+      "entity": "DES",
+      "tests": {
+        "positive": [{"code": "import Crypto.Cipher.DES (DES)\nf :: DES -> DES\nf = id", "expect": "DES"}],
+        "negative": [{"code": "f :: DES -> DES\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Cipher.DES", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Cipher-DES.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "haskell-cipher-rc4",
+      "language": "haskell",
+      "library": "Crypto.Cipher.RC4",
+      "symbol": "Crypto.Cipher.RC4.RC4",
+      "role": "encrypt",
+      "reference": true,
+      "entity": "RC4",
+      "tests": {
+        "positive": [{"code": "import Crypto.Cipher.RC4 (RC4)\nf :: RC4 -> RC4\nf = id", "expect": "RC4"}],
+        "negative": [{"code": "f :: RC4 -> RC4\nf = id", "expect": "none"}]
+      },
+      "sources": [{"title": "Hackage crypton/cryptonite: Crypto.Cipher.RC4", "url": "https://hackage.haskell.org/package/crypton/docs/Crypto-Cipher-RC4.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    }
+  ]
+}

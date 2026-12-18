@@ -48,20 +48,36 @@ type ConfigReadForm struct {
 	Kind    string
 }
 
+// StatementCall matches a non-parenthesized keyword statement on comment/string-stripped
+// code and emits a call observation. Capture group 1 (if present) becomes arg 0.
+type StatementCall struct {
+	Symbol  string
+	Pattern string
+}
+
 // CallSyntax describes the small call and import grammar used by the lexical
 // reader. Empty keeps its original dotted-call-only behaviour.
 type CallSyntax struct {
-	BindingLang     string   // binding vocabulary after the lexical reader returns
-	Separators      []string // separators between callee parts, normalised to dots
-	Constructors    []string // keywords before a type constructor
-	BracketType     bool     // [Type]::method() static calls
-	PrefixCall      bool     // (Type/method arg) calls
-	ImportPrefixes  []string // leading statement text, followed by a path
-	GroupedImports  []string // s-expression import heads with [package Class] groups
-	RequireImport   bool     // emit calls only when their type is imported
-	QualifyImport   bool     // prepend an imported class path to short calls
-	LineComments    []string // line comments for this lexical grammar
-	NoSlashComments bool     // slash comments are not recognised
+	BindingLang         string          // binding vocabulary after the lexical reader returns
+	Separators          []string        // separators between callee parts, normalised to dots
+	Constructors        []string        // keywords before a type constructor
+	BracketType         bool            // [Type]::method() static calls
+	PrefixCall          bool            // (Type/method arg) calls
+	ImportPrefixes      []string        // leading statement text, followed by a path
+	GroupedImports      []string        // s-expression import heads with [package Class] groups
+	RequireImport       bool            // emit calls only when their type is imported
+	QualifyImport       bool            // prepend an imported class path to short calls
+	LineComments        []string        // line comments for this lexical grammar
+	NoSlashComments     bool            // slash comments are not recognised
+	BlockCommentStart   string          // block comment opener when not C-style /* (e.g. "/*" or "{-")
+	BlockCommentEnd     string          // block comment closer (e.g. "*/" or "-}")
+	NestedBlockComments bool            // block comments may nest (e.g. Haskell {- -})
+	CaseInsensitive     bool            // call symbols and shadow names match case-insensitively
+	BareCalls           bool            // emit bare (unqualified) calls even without RequireImport
+	ShadowPatterns      []string        // RE2 patterns whose capture group(s) name locally shadowed symbols
+	StatementCalls      []StatementCall // non-parenthesized keyword statements mapped to call observations
+	ImportListSyntax    bool            // qualified/as/hiding/(...) import list syntax
+	IdentApostrophe     bool            // apostrophe ' is valid inside identifiers after start
 }
 
 // Syntax are the lexical and syntactic facts of a language used by the readers.

@@ -141,7 +141,7 @@ func (fc *fileCtx) entityFromArgument(i int, o observe.Observation, b knowledge.
 			}
 		}
 		var why string
-		res, why = fc.entityFrom(i, ref.Parse, v)
+		res, why = fc.entityFromScoped(i, ref.Parse, ref.Scope, v)
 		if res == nil {
 			why = fmt.Sprintf("%s of %s: %s", argLabel(ref.Name, ref.Arg), o.Symbol, why)
 			fam, known := ix.kb.Entity(ref.Fallback)

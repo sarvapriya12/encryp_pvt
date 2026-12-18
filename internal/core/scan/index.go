@@ -64,7 +64,7 @@ func NewIndexWith(kb *knowledge.KB, extra []knowledge.Binding) *Index {
 			ix.count++
 			continue
 		}
-		k := bindingKey(b.Language, b.Symbol)
+		k := bindingKey(b.Language, indexSymbol(b.Language, b.Symbol))
 		ix.bindings[k] = append(ix.bindings[k], b)
 		if b.ConstructorType != "" {
 			ix.constructors[k] = b.ConstructorType
@@ -131,6 +131,13 @@ func (ix *Index) Bindings() int { return ix.count }
 
 func bindingKey(lang, full string) string { return lang + "\x00" + full }
 
+func indexSymbol(lang, symbol string) string {
+	if langpkg.Get(lang).Calls.CaseInsensitive {
+		return strings.ToLower(symbol)
+	}
+	return symbol
+}
+
 // candidates returns the bindings an observed symbol may refer to. A symbol
 // the reader qualified (or the code wrote in full) matches exactly. A symbol
 // the reader could not qualify (a wildcard-imported or implicit name) is tried
@@ -144,12 +151,13 @@ func (ix *Index) candidates(lang, symbol string, wildcards []string) []knowledge
 	if symbol == "" {
 		return nil
 	}
-	if bs := ix.bindings[bindingKey(lang, symbol)]; len(bs) > 0 {
+	normSym := indexSymbol(lang, symbol)
+	if bs := ix.bindings[bindingKey(lang, normSym)]; len(bs) > 0 {
 		return bs
 	}
 	// A call with type arguments (Hkdf::<Sha256>::new) falls back to the
 	// binding written without them; the written symbol always wins.
-	if bare := knowledge.StripTypeArgs(symbol); bare != symbol {
+	if bare := knowledge.StripTypeArgs(normSym); bare != normSym {
 		if bs := ix.bindings[bindingKey(lang, bare)]; len(bs) > 0 {
 			return bs
 		}
@@ -184,7 +192,7 @@ func (ix *Index) candidates(lang, symbol string, wildcards []string) []knowledge
 
 // exact reports whether some binding has exactly this symbol.
 func (ix *Index) exact(lang, symbol string) bool {
-	return len(ix.bindings[bindingKey(lang, symbol)]) > 0
+	return len(ix.bindings[bindingKey(lang, indexSymbol(lang, symbol))]) > 0
 }
 
 // covered reports whether one of the imports makes the symbol legitimate: the

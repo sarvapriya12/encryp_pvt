@@ -1292,6 +1292,11 @@
      "des-cbc"
     ]
    },
+   "scoped_names": {
+    "sql-oracle": [
+     "DBMS_CRYPTO.DES_CBC_PKCS5"
+    ]
+   },
    "oids": [
     "1.3.14.3.2.7"
    ],
@@ -1316,6 +1321,11 @@
    "names": {
     "openssl": [
      "des-ede3-cbc"
+    ]
+   },
+   "scoped_names": {
+    "sql-oracle": [
+     "DBMS_CRYPTO.DES3_CBC_PKCS5"
     ]
    },
    "quantum": "grover-reduced",

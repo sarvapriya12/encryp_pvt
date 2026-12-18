@@ -1,0 +1,19 @@
+{-
+  Nested {- comment with MD5 and SHA256 -} still inside comment:
+  import Crypto.Hash
+  f bs = hash bs :: Digest MD5
+-}
+-- import Crypto.Hash
+-- f bs = hashWith SHA1 bs
+import Other.Hash (MD5, SHA256)
+import qualified Crypto.Hash as H
+import Crypto.Hash hiding (MD2, MD4, SHA1, SHA224, SHA384, SHA512, SHA3_224, SHA3_256, SHA3_384, SHA3_512, Keccak_256, Keccak_512, Blake2s_256, Blake2b_512, RIPEMD160, Whirlpool)
+
+data MD5 = MD5
+newtype SHA256 = SHA256 String
+
+s = "MD5 SHA1 SHA256"
+f1 bs = hash bs :: Digest MD5
+f2 bs = hashWith SHA256 bs
+f3 bs = hashWith SHA1 bs
+f4 bs = hashWith MD5Hash bs

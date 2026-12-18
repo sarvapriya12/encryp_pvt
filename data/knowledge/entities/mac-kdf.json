@@ -28,6 +28,9 @@
         "jca": ["HmacSHA1"],
         "ssh": ["hmac-sha1", "hmac-sha1-etm@openssh.com"]
       },
+      "scoped_names": {
+        "sql-oracle": ["DBMS_CRYPTO.HMAC_SH1"]
+      },
       "oids": ["1.2.840.113549.2.7"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-1.",
@@ -71,6 +74,9 @@
         "ssh": ["hmac-sha2-256", "hmac-sha2-256-etm@openssh.com"],
         "jose": ["HS256"]
       },
+      "scoped_names": {
+        "sql-oracle": ["DBMS_CRYPTO.HMAC_SHA256"]
+      },
       "oids": ["1.2.840.113549.2.9"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-256.",
@@ -93,6 +99,9 @@
         "jca": ["HmacSHA384"],
         "jose": ["HS384"]
       },
+      "scoped_names": {
+        "sql-oracle": ["DBMS_CRYPTO.HMAC_SHA384"]
+      },
       "oids": ["1.2.840.113549.2.10"],
       "quantum": "grover-reduced",
       "notes": "HMAC keyed with SHA-384.",
@@ -114,6 +123,9 @@
         "jca": ["HmacSHA512"],
         "ssh": ["hmac-sha2-512", "hmac-sha2-512-etm@openssh.com"],
         "jose": ["HS512"]
+      },
+      "scoped_names": {
+        "sql-oracle": ["DBMS_CRYPTO.HMAC_SHA512"]
       },
       "oids": ["1.2.840.113549.2.11"],
       "quantum": "grover-reduced",
@@ -411,6 +423,9 @@
       "aliases": ["bcrypt-password-hash"],
       "names": {
         "go": ["golang.org/x/crypto/bcrypt"]
+      },
+      "scoped_names": {
+        "pgcrypto-gensalt": ["bf"]
       },
       "quantum": "grover-reduced",
       "notes": "Adaptive password hash based on Blowfish (Provos and Mazieres, 1999); cost is a parameter.",

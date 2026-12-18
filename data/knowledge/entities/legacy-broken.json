@@ -9,7 +9,10 @@
         "dotnet": ["System.Security.Cryptography.DES"]
       },
       "scoped_names": {
-        "cng": ["BCRYPT_DES_ALGORITHM"]
+        "cng": ["BCRYPT_DES_ALGORITHM"],
+        "pgcrypto-gensalt": ["xdes"],
+        "sql-tsql": ["DES"],
+        "sql-oracle": ["DBMS_CRYPTO.ENCRYPT_DES"]
       },
       "quantum": "grover-reduced",
       "status": ["broken", "withdrawn"],
@@ -44,7 +47,9 @@
       },
       "oids": ["1.2.840.113549.3.7"],
       "scoped_names": {
-        "cng": ["BCRYPT_3DES_ALGORITHM", "BCRYPT_3DES_112_ALGORITHM", "3DES_112"]
+        "cng": ["BCRYPT_3DES_ALGORITHM", "BCRYPT_3DES_112_ALGORITHM", "3DES_112"],
+        "sql-tsql": ["TRIPLE_DES", "TRIPLE_DES_3KEY"],
+        "sql-oracle": ["DBMS_CRYPTO.ENCRYPT_3DES", "DBMS_CRYPTO.ENCRYPT_3DES_2KEY"]
       },
       "quantum": "grover-reduced",
       "status": ["deprecated", "withdrawn"],
@@ -80,7 +85,8 @@
         "rustcrypto": ["rc2"]
       },
       "scoped_names": {
-        "cng": ["BCRYPT_RC2_ALGORITHM"]
+        "cng": ["BCRYPT_RC2_ALGORITHM"],
+        "sql-tsql": ["RC2"]
       },
       "quantum": "grover-reduced",
       "status": ["legacy"],
@@ -103,7 +109,9 @@
         "go": ["crypto/rc4"]
       },
       "scoped_names": {
-        "cng": ["BCRYPT_RC4_ALGORITHM"]
+        "cng": ["BCRYPT_RC4_ALGORITHM"],
+        "sql-tsql": ["RC4", "RC4_128"],
+        "sql-oracle": ["DBMS_CRYPTO.ENCRYPT_RC4"]
       },
       "quantum": "grover-reduced",
       "status": ["broken", "prohibited-in-tls"],
@@ -123,6 +131,9 @@
         "ssh": ["blowfish-cbc"],
         "jca": ["Blowfish"],
         "rustcrypto": ["blowfish"]
+      },
+      "scoped_names": {
+        "pgcrypto-cipher": ["bf"]
       },
       "quantum": "grover-reduced",
       "status": ["legacy"],
@@ -196,7 +207,8 @@
       },
       "oids": ["1.2.840.113549.2.4"],
       "scoped_names": {
-        "cng": ["BCRYPT_MD4_ALGORITHM"]
+        "cng": ["BCRYPT_MD4_ALGORITHM"],
+        "sql-oracle": ["DBMS_CRYPTO.HASH_MD4"]
       },
       "quantum": "grover-reduced",
       "status": ["broken-collision", "broken"],
@@ -224,7 +236,8 @@
       },
       "oids": ["1.2.840.113549.2.5"],
       "scoped_names": {
-        "cng": ["BCRYPT_MD5_ALGORITHM"]
+        "cng": ["BCRYPT_MD5_ALGORITHM"],
+        "sql-oracle": ["DBMS_CRYPTO.HASH_MD5"]
       },
       "quantum": "grover-reduced",
       "status": ["broken-collision"],
@@ -250,6 +263,9 @@
       "names": {
         "jca": ["HmacMD5"],
         "ssh": ["hmac-md5", "hmac-md5-etm@openssh.com"]
+      },
+      "scoped_names": {
+        "sql-oracle": ["DBMS_CRYPTO.HMAC_MD5"]
       },
       "quantum": "grover-reduced",
       "status": ["legacy"],

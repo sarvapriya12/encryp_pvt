@@ -1,0 +1,8 @@
+SELECT md5('abc');
+SELECT SHA1('abc');
+SELECT sha('abc');
+SELECT Sha2('abc', 256);
+SELECT AES_ENCRYPT('abc', 'secret');
+SELECT aes_decrypt(ct, 'secret');
+SELECT DES_ENCRYPT('abc', 'secret');
+SELECT des_decrypt(ct, 'secret');
