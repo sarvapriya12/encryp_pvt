@@ -7,7 +7,7 @@ import (
 	"encrypinv/internal/core/observe"
 )
 
-func TestImportRulesForP1(t *testing.T) {
+func TestImportRulesFor(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
 		id   int

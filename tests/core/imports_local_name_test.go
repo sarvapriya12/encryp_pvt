@@ -24,9 +24,9 @@ type p1Case struct {
 	Rejected []string // old wrong local names that must NOT bind
 }
 
-// p1Table holds all 73 cases from _workspace/research/probes/P1/cases.json with
+// importCases holds all 73 cases from the import-rule probe with
 // expected values equal to the language-aware answers.
-var p1Table = []p1Case{
+var importCases = []p1Case{
 	// Go (14)
 	{1, "go", "crypto/sha256", "", "sha256", nil},
 	{2, "go", "github.com/pkg/errors", "", "errors", nil},
@@ -143,7 +143,7 @@ func p1KB(t *testing.T) *knowledge.KB {
 	var aliases []string
 	var sigSyms []string
 	var langs []string
-	for _, c := range p1Table {
+	for _, c := range importCases {
 		aliases = append(aliases, c.Symbol+".TARGET")
 		sigSyms = append(sigSyms, fmt.Sprintf("%s.check%d", c.Symbol, c.ID))
 		langs = append(langs, c.Lang)
@@ -193,10 +193,10 @@ func p1KB(t *testing.T) *knowledge.KB {
 	return kb
 }
 
-func TestImportLocalP1Callers(t *testing.T) {
+func TestImportLocalNameCallers(t *testing.T) {
 	t.Parallel()
-	if len(p1Table) != 73 {
-		t.Fatalf("p1Table has %d cases, want 73", len(p1Table))
+	if len(importCases) != 73 {
+		t.Fatalf("importCases has %d cases, want 73", len(importCases))
 	}
 	kb := p1KB(t)
 	scanEng := scan.NewEngine(scan.NewIndex(kb), scan.MatchOptions{})
@@ -206,7 +206,7 @@ func TestImportLocalP1Callers(t *testing.T) {
 	}
 
 	t.Run("scan", func(t *testing.T) {
-		for _, c := range p1Table {
+		for _, c := range importCases {
 			obsBase := []observe.Observation{
 				{Kind: observe.KindImport, Lang: c.Lang, File: "f", Line: 1, Col: 1, Symbol: c.Symbol, Value: c.Value},
 				{Kind: observe.KindImport, Lang: c.Lang, File: "f", Line: 2, Col: 1, Symbol: "probe"},
@@ -244,7 +244,7 @@ func TestImportLocalP1Callers(t *testing.T) {
 	})
 
 	t.Run("signals", func(t *testing.T) {
-		for _, c := range p1Table {
+		for _, c := range importCases {
 			suffix := fmt.Sprintf(".check%d", c.ID)
 			imp := observe.Observation{Kind: observe.KindImport, Lang: c.Lang, File: "f", Line: 1, Col: 1, Symbol: c.Symbol, Value: c.Value}
 			if c.Want != "" {
@@ -277,7 +277,7 @@ func TestImportLocalP1Callers(t *testing.T) {
 	})
 
 	t.Run("resolve", func(t *testing.T) {
-		for _, c := range p1Table {
+		for _, c := range importCases {
 			if strings.HasSuffix(c.Symbol, ".*") || strings.HasSuffix(c.Symbol, "::*") {
 				continue // resolve handles wildcard imports via x.stars before calling importLocal
 			}
