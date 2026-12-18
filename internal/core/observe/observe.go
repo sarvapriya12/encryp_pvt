@@ -204,6 +204,9 @@ type EnvSetting struct {
 // Observation is one thing a reader saw in a file.
 type Observation struct {
 	Kind Kind `json:"kind"`
+	// BindingLang is a reader hint for the scan pipeline when only selected
+	// observations in a lexical file can safely reuse another vocabulary.
+	BindingLang string `json:"-"`
 	// Lang is the language of the file, using the names of the walker and the
 	// corpus: go, python, java, c, cpp, javascript, typescript, rust, csharp,
 	// config, manifest, pem.

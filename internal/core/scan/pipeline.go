@@ -129,24 +129,36 @@ func workerCount(requested int) int {
 // WithReaderData gives every reader that takes its name lists from the
 // knowledge base the data of kb.
 func WithReaderData(rd observe.Reader, kb *knowledge.KB) observe.Reader {
+	rdata := kb.ReaderData()
+	libraries := map[string][]string{}
+	for _, binding := range kb.Bindings() {
+		if binding.Library != "" {
+			libraries[binding.Language] = append(libraries[binding.Language], binding.Library)
+		}
+	}
+	configure := func(r observe.Reader) observe.Reader {
+		if c, ok := r.(configurable); ok {
+			r = c.WithData(rdata)
+		}
+		if c, ok := r.(interface {
+			WithImportLibraries(map[string][]string) observe.Reader
+		}); ok {
+			r = c.WithImportLibraries(libraries)
+		}
+		return r
+	}
 	switch v := rd.(type) {
 	case observe.Readers:
 		if v == nil {
 			return rd
 		}
-		rdata := kb.ReaderData()
 		configured := make(observe.Readers, len(v))
 		for lang, r := range v {
-			if c, ok := r.(configurable); ok {
-				r = c.WithData(rdata)
-			}
-			configured[lang] = r
+			configured[lang] = configure(r)
 		}
 		return configured
-	case configurable:
-		return v.WithData(kb.ReaderData())
 	}
-	return rd
+	return configure(rd)
 }
 
 // ignoreFiles marks the files that match an ignore pattern of .encryp.yml.
@@ -216,12 +228,16 @@ func (p *pipeline) load(f walk.File) loaded {
 		return l
 	}
 	l.read = true
-	// Embedded script observations use the TypeScript binding vocabulary.
-	// The component reader itself retains its input language for strict
-	// reader validation; the conversion happens only after it returns.
-	if vocab := langpkg.Get(lang).ObsLang; vocab != "" {
-		for i := range obs {
+	// Readers retain source language for strict validation. Only observations
+	// proven safe by the lexical import grammar take its reused vocabulary.
+	vocab := langpkg.Get(lang).ObsLang
+	for i := range obs {
+		if vocab != "" {
 			obs[i].Lang = vocab
+		}
+		if obs[i].BindingLang != "" {
+			obs[i].Lang = obs[i].BindingLang
+			obs[i].BindingLang = ""
 		}
 	}
 	if constructs.Reads(lang) {
@@ -254,7 +270,11 @@ func (p *pipeline) summaries(files []walk.File) []*resolve.FileSummary {
 		}
 		if l := p.load(f); l.read {
 			lang := readerLang(f)
-			if vocab := langpkg.Get(lang).ObsLang; vocab != "" {
+			vocab := langpkg.Get(lang).ObsLang
+			if vocab == "" {
+				vocab = langpkg.Get(lang).Calls.BindingLang
+			}
+			if vocab != "" {
 				lang = vocab
 			}
 			sums[i] = resolve.Summarize(f.RelPath, lang, l.obs, p.index)
