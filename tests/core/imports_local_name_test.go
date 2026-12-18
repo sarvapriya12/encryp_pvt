@@ -15,7 +15,7 @@ import (
 	"encrypinv/internal/core/signals"
 )
 
-type p1Case struct {
+type impCase struct {
 	ID       int
 	Lang     string
 	Symbol   string
@@ -26,7 +26,7 @@ type p1Case struct {
 
 // importCases holds all 73 cases from the import-rule probe with
 // expected values equal to the language-aware answers.
-var importCases = []p1Case{
+var importCases = []impCase{
 	// Go (14)
 	{1, "go", "crypto/sha256", "", "sha256", nil},
 	{2, "go", "github.com/pkg/errors", "", "errors", nil},
@@ -117,7 +117,7 @@ var importCases = []p1Case{
 	{73, "ruby", "net/http", "", "http", nil},
 }
 
-func p1UniqueStrings(in []string) []string {
+func impUniqueStrings(in []string) []string {
 	seen := map[string]bool{}
 	var out []string
 	for _, s := range in {
@@ -129,7 +129,7 @@ func p1UniqueStrings(in []string) []string {
 	return out
 }
 
-func p1MustJSON(t *testing.T, v any) []byte {
+func impMustJSON(t *testing.T, v any) []byte {
 	t.Helper()
 	b, err := json.Marshal(v)
 	if err != nil {
@@ -138,7 +138,7 @@ func p1MustJSON(t *testing.T, v any) []byte {
 	return b
 }
 
-func p1KB(t *testing.T) *knowledge.KB {
+func impKB(t *testing.T) *knowledge.KB {
 	t.Helper()
 	var aliases []string
 	var sigSyms []string
@@ -148,9 +148,9 @@ func p1KB(t *testing.T) *knowledge.KB {
 		sigSyms = append(sigSyms, fmt.Sprintf("%s.check%d", c.Symbol, c.ID))
 		langs = append(langs, c.Lang)
 	}
-	aliases = p1UniqueStrings(aliases)
-	sigSyms = p1UniqueStrings(sigSyms)
-	langs = p1UniqueStrings(langs)
+	aliases = impUniqueStrings(aliases)
+	sigSyms = impUniqueStrings(sigSyms)
+	langs = impUniqueStrings(langs)
 
 	var bindings []string
 	for _, l := range langs {
@@ -180,15 +180,15 @@ func p1KB(t *testing.T) *knowledge.KB {
 		}},
 	}
 
-	aliasJSON := p1MustJSON(t, aliases)
+	aliasJSON := impMustJSON(t, aliases)
 	fsys := fstest.MapFS{
 		"entities/test.json": {Data: []byte(`{"schema_version":1,"entities":[` + scanengEnt("AES", "block-cipher", "", `"quantum":"grover-reduced","aliases":`+string(aliasJSON)) + `]}`)},
 		"bindings/test.json": {Data: []byte(`{"schema_version":1,"bindings":[` + strings.Join(bindings, ",") + `]}`)},
-		"signals.json":       {Data: p1MustJSON(t, sigDoc)},
+		"signals.json":       {Data: impMustJSON(t, sigDoc)},
 	}
 	kb, err := knowledge.Load(fsys)
 	if err != nil {
-		t.Fatalf("p1KB: %v", err)
+		t.Fatalf("impKB: %v", err)
 	}
 	return kb
 }
@@ -198,7 +198,7 @@ func TestImportLocalNameCallers(t *testing.T) {
 	if len(importCases) != 73 {
 		t.Fatalf("importCases has %d cases, want 73", len(importCases))
 	}
-	kb := p1KB(t)
+	kb := impKB(t)
 	scanEng := scan.NewEngine(scan.NewIndex(kb), scan.MatchOptions{})
 	sigEng, err := signals.New(kb)
 	if err != nil {
@@ -281,7 +281,7 @@ func TestImportLocalNameCallers(t *testing.T) {
 			if strings.HasSuffix(c.Symbol, ".*") || strings.HasSuffix(c.Symbol, "::*") {
 				continue // resolve handles wildcard imports via x.stars before calling importLocal
 			}
-			constObs, mainFile, sep, runnable := p1ResolveFixture(c)
+			constObs, mainFile, sep, runnable := impResolveFixture(c)
 			if !runnable {
 				continue
 			}
@@ -316,7 +316,7 @@ func TestImportLocalNameCallers(t *testing.T) {
 	})
 }
 
-func p1ResolveFixture(c p1Case) (constObs observe.Observation, mainFile, sep string, ok bool) {
+func impResolveFixture(c impCase) (constObs observe.Observation, mainFile, sep string, ok bool) {
 	switch c.Lang {
 	case "go":
 		dir := c.Symbol
