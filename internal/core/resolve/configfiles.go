@@ -7,6 +7,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"encrypinv/internal/core/lines"
 )
 
 // ConfigValue is one value a config key has in one file.
@@ -67,7 +69,7 @@ func configFormat(p string) string {
 	return ""
 }
 
-// ConfigIndex is the built-in config source: a strict, line-based reader of
+// ConfigIndex is the built-in config source: a tolerant, line-based reader of
 // .properties, .env and YAML files. It reads plain scalar values only. What it
 // cannot read it skips (and counts); it never guesses a value: anchors, tags,
 // block and flow collections, multi-line scalars and interpolation
@@ -324,95 +326,23 @@ func scalarValue(s string) (string, bool) {
 // separators; everything else (flow collections, block scalars, anchors, tags,
 // complex keys) is skipped and counted.
 func readYAML(file, text string) (out []ConfigValue, skipped int) {
-	type level struct {
-		indent int
-		name   string
+	parsed := lines.ReadYAML(text)
+	for _, e := range parsed.Entries {
+		out = append(out, ConfigValue{Key: e.Key, Value: e.Value, File: file, Line: e.Line})
 	}
-	var stack []level
-	path := func(extra string) string {
-		var parts []string
-		for _, l := range stack {
-			parts = append(parts, l.name)
-		}
-		parts = append(parts, extra)
-		return strings.Join(parts, ".")
-	}
-	for i, raw := range splitLines(text) {
-		if strings.ContainsRune(raw, '\t') && strings.TrimLeft(raw, " ") != strings.TrimLeft(raw, " \t") {
-			skipped++
-			continue // tabs may not indent YAML
-		}
-		trimmed := strings.TrimSpace(raw)
-		if trimmed == "" || trimmed[0] == '#' {
-			continue
-		}
-		if trimmed == "---" || trimmed == "..." || strings.HasPrefix(trimmed, "--- ") {
-			stack = nil
-			continue
-		}
-		indent := len(raw) - len(strings.TrimLeft(raw, " "))
-		for len(stack) > 0 && stack[len(stack)-1].indent >= indent {
-			stack = stack[:len(stack)-1]
-		}
-		if strings.HasPrefix(trimmed, "- ") {
-			item := strings.TrimSpace(trimmed[2:])
-			if eq := strings.IndexByte(item, '='); eq > 0 && validEnvKey(item[:eq]) {
-				if v, ok := scalarValue(strings.TrimSpace(item[eq+1:])); ok {
-					out = append(out, ConfigValue{Key: path(item[:eq]), Value: v, File: file, Line: i + 1})
-					continue
+	for _, item := range parsed.Items {
+		if eq := strings.IndexByte(item.Value, '='); eq > 0 && validEnvKey(item.Value[:eq]) {
+			if value, ok := scalarValue(strings.TrimSpace(item.Value[eq+1:])); ok {
+				key := item.Value[:eq]
+				if item.Parent != "" {
+					key = item.Parent + "." + key
 				}
+				out = append(out, ConfigValue{Key: key, Value: value, File: file, Line: item.Line})
+				continue
 			}
-			skipped++
-			continue
 		}
-		colon := yamlKeyEnd(trimmed)
-		if colon < 0 {
-			skipped++
-			continue
-		}
-		key := strings.Trim(strings.TrimSpace(trimmed[:colon]), `"'`)
-		rest := strings.TrimSpace(trimmed[colon+1:])
-		if key == "" {
-			skipped++
-			continue
-		}
-		if rest == "" || rest[0] == '#' {
-			stack = append(stack, level{indent: indent, name: key})
-			continue
-		}
-		switch rest[0] {
-		case '|', '>', '[', '{', '&', '*', '!', '%', '@', '`':
-			skipped++
-			continue
-		}
-		v, ok := scalarValue(rest)
-		if !ok {
-			skipped++
-			continue
-		}
-		out = append(out, ConfigValue{Key: path(key), Value: v, File: file, Line: i + 1})
+		parsed.Skipped++
 	}
-	return out, skipped
-}
-
-// yamlKeyEnd returns the index of the ':' that ends a mapping key (followed by
-// a space or the end of the line), or -1.
-func yamlKeyEnd(s string) int {
-	inQuote := byte(0)
-	for i := 0; i < len(s); i++ {
-		c := s[i]
-		switch {
-		case inQuote != 0:
-			if c == inQuote {
-				inQuote = 0
-			}
-		case c == '"' || c == '\'':
-			if i == 0 {
-				inQuote = c
-			}
-		case c == ':' && (i+1 == len(s) || s[i+1] == ' '):
-			return i
-		}
-	}
-	return -1
+	sort.SliceStable(out, func(i, j int) bool { return out[i].Line < out[j].Line })
+	return out, parsed.Skipped
 }
