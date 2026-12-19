@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "language": "erlang",
+  "groups": [{
+    "id": "erlang-crypto",
+    "title": "qualified Erlang crypto calls",
+    "lookup_library": "",
+    "kinds": ["call"],
+    "bindings": ["erlang-crypto-hash", "erlang-crypto-mac", "erlang-crypto-hmac", "erlang-crypto-one-time", "erlang-crypto-generate-key"],
+    "positive": {"file": "crypto.pos.erl.txt", "hits": ["erlang-crypto-hash=MD5", "erlang-crypto-mac=HMAC", "erlang-crypto-hmac=HMAC", "erlang-crypto-one-time=AES-ECB", "erlang-crypto-generate-key=RSA"]},
+    "negative": {"file": "crypto.neg.erl.txt", "hits": [], "forbid_entities": ["MD5", "AES", "RSA"]}
+  }]
+}

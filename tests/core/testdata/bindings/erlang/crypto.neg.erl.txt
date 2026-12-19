@@ -1,0 +1,4 @@
+-module(crypto).
+hash() -> crypto:hash(md5, <<"x">>).
+bare() -> hash(md5, <<"x">>).
+% crypto:crypto_one_time(aes_128_ecb, K, X, true).

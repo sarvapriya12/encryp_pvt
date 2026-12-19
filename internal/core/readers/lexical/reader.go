@@ -59,6 +59,21 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 		}
 		out := legacy[:0:0]
 		for _, old := range legacy {
+			// A dotted spelling of a library that requires an atom prefix
+			// could be a local variable. Other dotted calls remain observable.
+			if facts.Calls.ModuleAtomPrefix != "" {
+				root, _, _ := strings.Cut(strings.ToLower(old.Symbol), ".")
+				ambiguous := false
+				for lib := range r.libraries[vocab] {
+					if strings.TrimPrefix(lib, facts.Calls.ModuleAtomPrefix) == root {
+						ambiguous = true
+						break
+					}
+				}
+				if ambiguous {
+					continue
+				}
+			}
 			replaced := false
 			for _, next := range extra {
 				if old.Kind == observe.KindCall && next.Kind == observe.KindCall && old.Line == next.Line && old.Col == next.Col {

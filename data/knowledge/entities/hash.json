@@ -16,7 +16,8 @@
       },
       "oids": ["1.3.14.3.2.26"],
       "scoped_names": {
-        "cng": ["BCRYPT_SHA1_ALGORITHM"]
+        "cng": ["BCRYPT_SHA1_ALGORITHM"],
+        "erlang": ["sha"]
       },
       "quantum": "grover-reduced",
       "status": ["broken-collision", "deprecated"],
@@ -36,6 +37,7 @@
           "accessed": "2026-12-09"
         },
         {"title": "Go 1.26.7 standard library source, func New in crypto/sha1", "url": "https://pkg.go.dev/crypto/sha1", "accessed": "2026-12-10"},
+        {"title": "Erlang crypto hash algorithm types", "url": "https://www.erlang.org/doc/apps/crypto/crypto.html#hash/2", "accessed": "2026-12-17"},
         {"title": "CNG Algorithm Identifiers (Bcrypt.h)", "url": "https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers", "accessed": "2026-12-10"}
       ],
       "review_by": "2027-06-01"

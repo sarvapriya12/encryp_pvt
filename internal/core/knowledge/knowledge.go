@@ -73,7 +73,7 @@ var Ecosystems = map[string]bool{
 	"jca": true, "jose": true, "tls": true, "ssh": true, "openssl": true,
 	"hashlib": true, "go": true, "node": true, "dotnet": true,
 	"rustcrypto": true, "x509": true, "pkcs": true, "python": true, "ietf": true,
-	"webcrypto": true, "cng": true, "other": true,
+	"webcrypto": true, "cng": true, "other": true, "erlang": true,
 }
 
 type Source struct {

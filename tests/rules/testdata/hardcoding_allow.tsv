@@ -2,7 +2,7 @@ internal/core/advise/advise.go	crypto-name	1	seed
 internal/core/constructs/source.go	magic-limit	2	seed
 internal/core/export/cbom.go	crypto-name	13	seed
 internal/core/export/sarif.go	crypto-name	2	seed
-internal/core/knowledge/knowledge.go	lang-branch	2	seed
+internal/core/knowledge/knowledge.go	lang-branch	3	Erlang scoped-name ecosystem added for atom arguments
 internal/core/lang/table.go	crypto-name	7	file-format ids (pem, der, pkcs12, jks, pgp, ssh-key) and the implicit import java.lang: language facts in the language table
 internal/core/readers/cfamily/lex.go	magic-limit	1	seed
 internal/core/readers/golang/reader.go	magic-limit	1	seed

@@ -51,17 +51,21 @@ type ConfigReadForm struct {
 // CallSyntax describes the small call and import grammar used by the lexical
 // reader. Empty keeps its original dotted-call-only behaviour.
 type CallSyntax struct {
-	BindingLang     string   // binding vocabulary after the lexical reader returns
-	Separators      []string // separators between callee parts, normalised to dots
-	Constructors    []string // keywords before a type constructor
-	BracketType     bool     // [Type]::method() static calls
-	PrefixCall      bool     // (Type/method arg) calls
-	ImportPrefixes  []string // leading statement text, followed by a path
-	GroupedImports  []string // s-expression import heads with [package Class] groups
-	RequireImport   bool     // emit calls only when their type is imported
-	QualifyImport   bool     // prepend an imported class path to short calls
-	LineComments    []string // line comments for this lexical grammar
-	NoSlashComments bool     // slash comments are not recognised
+	BindingLang      string   // binding vocabulary after the lexical reader returns
+	Separators       []string // separators between callee parts, normalised to dots
+	Constructors     []string // keywords before a type constructor
+	BracketType      bool     // [Type]::method() static calls
+	PrefixCall       bool     // (Type/method arg) calls
+	ImportPrefixes   []string // leading statement text, followed by a path
+	GroupedImports   []string // s-expression import heads with [package Class] groups
+	RequireImport    bool     // emit calls only when their type is imported
+	QualifyImport    bool     // prepend an imported class path to short calls
+	LineComments     []string // line comments for this lexical grammar
+	NoSlashComments  bool     // slash comments are not recognised
+	ModuleAtomPrefix string   // required punctuation before a qualified module atom (":" in Elixir)
+	ModuleDecl       []string // same-file module declarations that shadow the qualifier
+	AtomArgs         string   // "lower" or "colon": atom literal spelling in arguments
+	TupleHeadNumber  bool     // a numeric first member of a tuple is a numeric argument
 }
 
 // Syntax are the lexical and syntactic facts of a language used by the readers.

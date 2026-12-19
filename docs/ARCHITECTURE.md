@@ -80,3 +80,8 @@ require a matching import before assigning the reused binding vocabulary. The
 reader keeps its earlier dotted-call observations, normalises supported new
 callees to dotted spelling, and retains low confidence. It does not infer
 receiver types or arguments it cannot read.
+
+For languages with module-atom calls, the lexical call syntax declares the
+qualifier punctuation, atom argument form, and same-file module declaration.
+Those rows read only atom-qualified calls. A numeric first element of a tuple
+can supply a parameter such as a key size; other expressions stay unknown.
