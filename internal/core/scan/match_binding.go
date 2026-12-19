@@ -303,6 +303,9 @@ func clip(raw, fallback string) string {
 
 // applyParam reads one parameter of the call into a component.
 func (fc *fileCtx) applyParam(i int, c *comp, pr knowledge.ParamRule, v argVal) {
+	if pr.Entity != "" && c.ent.ID != pr.Entity {
+		return
+	}
 	ix := fc.e.ix
 	note := func(format string, a ...any) {
 		c.notes = append(c.notes, fmt.Sprintf(format, a...))

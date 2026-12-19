@@ -1,0 +1,7 @@
+defmodule :crypto do
+  def hash(x), do: :crypto.hash(:md5, x)
+end
+defmodule Other do
+  def hash(x), do: crypto.hash(:md5, x)
+  # :crypto.crypto_one_time(:aes_128_ecb, k, x, true)
+end

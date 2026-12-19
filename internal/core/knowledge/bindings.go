@@ -36,7 +36,7 @@ func bindingLanguages() map[string]bool {
 var ParseFormats = map[string]bool{
 	"name": true, "transformation": true, "oid": true, "jose-alg": true,
 	"cipher-suite": true, "ssh-name": true, "protocol": true, "curve": true,
-	"cng-id": true, "openssl-id": true,
+	"cng-id": true, "openssl-id": true, "erlang-atom": true,
 }
 
 // ParamKinds says what a parameter argument means.
@@ -89,6 +89,9 @@ type ParamRule struct {
 	Name  string `json:"name,omitempty"`
 	As    string `json:"as"`
 	Parse string `json:"parse,omitempty"`
+	// Entity limits this parameter to one resolved primary entity. A shared
+	// API may use the same argument position differently for other algorithms.
+	Entity string `json:"entity,omitempty"`
 }
 
 // Snippet is a code sample that a binding must (positive) or must not
@@ -365,6 +368,11 @@ func (kb *KB) addBindings(f bindingFile) error {
 			}
 			if p.Parse != "" && !ParseFormats[p.Parse] {
 				errs = append(errs, fmt.Errorf("%s: params[%d]: unknown parse %q", who, i, p.Parse))
+			}
+			if p.Entity != "" {
+				if _, ok := kb.entities[p.Entity]; !ok {
+					errs = append(errs, fmt.Errorf("%s: params[%d]: unknown entity %q", who, i, p.Entity))
+				}
 			}
 		}
 		if len(b.Tests.Positive) == 0 || len(b.Tests.Negative) == 0 {

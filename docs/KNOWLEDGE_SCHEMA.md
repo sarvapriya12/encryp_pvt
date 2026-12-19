@@ -46,7 +46,7 @@ A file outside these places is an error. Several files may sit in `entities/`, `
 | `verify` | bool | no | Fact not confirmed against a primary document. Derived: it is true if any source has `verify`. |
 | `review_by` | date | yes | When a human must re-check the entry. |
 
-`ecosystem` is one of `jca jose tls ssh openssl hashlib go node dotnet rustcrypto x509 pkcs python ietf webcrypto cng other`.
+`ecosystem` is one of `jca jose tls ssh openssl hashlib go node dotnet rustcrypto x509 pkcs python ietf webcrypto cng erlang other`.
 
 ### Source
 
@@ -113,9 +113,10 @@ A binding maps one library API symbol to an entity (or to an argument that names
 - `reference`: optional boolean (`reference: true`); marks a non-call value or type symbol (such as `crypto.SHA256` or `ml_kem::MlKem768`). Requires a fixed `entity`, forbids call-only rules (`match`, `unknown_reason`, `entity_from`, `entity_candidates`, `params_only`, `type_arg`, `allowed_from`, `default_mode`, `any_arg_prefix`, `any_arg_equals`, `any_arg_name`, `params`), and matches `reference` observations emitted only for knowledge-listed symbols.
 - `any_arg_prefix`, `any_arg_equals`, `any_arg_name`: optional guards (at most one per binding). `any_arg_name` requires the call to carry an argument with that exact `Name` (such as a shell option paired by `command_options` in `readers.json`). Bindings on the same symbol that match via distinct non-empty guards report independent findings rather than merging into ambiguity.
 - `entity_from.rest`: when `true`, reads positional elements from `arg` onwards, or when `name` is set, splits that named string option's value at whitespace and commas into list elements; each element is read on its own (not with `params`, `prefix`, `default`, or `fallback`).
-- `parse`: `name transformation oid jose-alg cipher-suite ssh-name protocol curve cng-id`. `cng-id` reads a Windows CNG algorithm identifier (`BCRYPT_MD5_ALGORITHM`).
+- `parse`: `name transformation oid jose-alg cipher-suite ssh-name protocol curve cng-id openssl-id erlang-atom`. `cng-id` reads a Windows CNG algorithm identifier (`BCRYPT_MD5_ALGORITHM`). `erlang-atom` reads a literal Erlang atom through the scoped `erlang` names and whole-name knowledge lookup; variables remain unknown.
 - `entity_from.prefix` is written in front of the value before lookup (only with `parse: name`). `entity_from.default` is the entity when the argument is not passed (the library's documented default). `entity_from.fallback` is the entity when the argument is passed but cannot be read; it must be true whatever the value is, so it names a family and never one variant. None of the three goes with `rest`.
 - `params[].as`: `key-bits key-bytes iterations mode padding curve hash salt-bytes nonce-bytes tag-bits protocol-version cost memory-kib parallelism output-bytes`; optional `parse` for name-valued parameters.
+  Optional `entity` limits a parameter rule to that resolved primary entity when an API uses the same argument differently for other algorithms.
 - Each binding ships at least one positive snippet (`expect` is an entity `id`, or `"unknown"` with `unknown_reason`) and one negative snippet (`expect` is `"none"`).
 - `(language, library, symbol)` is unique. Symbol lookup is exact (`BindingsFor`), never a substring.
 

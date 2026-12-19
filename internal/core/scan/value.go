@@ -275,6 +275,14 @@ func (fc *fileCtx) entityFrom(i int, parse string, v argVal) (*entRes, string) {
 		return nil, "nested call does not resolve"
 	}
 	switch parse {
+	case "erlang-atom":
+		if v.kind != observe.ArgLiteral || v.text == "" {
+			return nil, "is not an atom literal"
+		}
+		if e, ok := fc.e.ix.kb.ResolveIn("erlang", v.text); ok {
+			return &entRes{ent: e, keyBits: fc.e.ix.kb.NameKeyBits(v.text)}, ""
+		}
+		return nil, "is not a known Erlang atom"
 	case "cng-id":
 		return fc.scopedIdentifier("cng", "CNG algorithm identifier", v)
 	case "openssl-id":

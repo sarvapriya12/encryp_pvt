@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "language": "elixir",
+  "groups": [{
+    "id": "elixir-crypto",
+    "title": "qualified Erlang crypto calls in Elixir",
+    "lookup_library": "",
+    "kinds": ["call"],
+    "bindings": ["elixir-crypto-hash", "elixir-crypto-mac", "elixir-crypto-hmac", "elixir-crypto-one-time", "elixir-crypto-generate-key"],
+    "positive": {"file": "crypto.pos.ex.txt", "hits": ["elixir-crypto-hash=MD5", "elixir-crypto-mac=HMAC", "elixir-crypto-hmac=HMAC", "elixir-crypto-one-time=AES-ECB", "elixir-crypto-generate-key=RSA"]},
+    "negative": {"file": "crypto.neg.ex.txt", "hits": [], "forbid_entities": ["MD5", "AES", "RSA"]}
+  }]
+}

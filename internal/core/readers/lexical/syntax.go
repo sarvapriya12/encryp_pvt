@@ -20,6 +20,7 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 	lines := bytes.Split(f.Content, []byte{'\n'})
 	var out []observe.Observation
 	var imports []string
+	shadows := map[string]bool{}
 	comments := spec.LineComments
 	if len(comments) == 0 {
 		comments = lang.SyntaxFacts(f.Lang).LineComments
@@ -34,6 +35,16 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 			return nil, err
 		}
 		trimmed := stripCommentsForImport(string(line), comments, allowSlashBlock, &inBlock)
+		for _, prefix := range spec.ModuleDecl {
+			if strings.HasPrefix(trimmed, prefix) {
+				name := strings.TrimSpace(strings.TrimPrefix(trimmed, prefix))
+				name = strings.TrimLeft(name, ":")
+				if end := strings.IndexAny(name, "). \t"); end >= 0 {
+					name = name[:end]
+				}
+				shadows[strings.ToLower(name)] = true
+			}
+		}
 		for _, prefix := range spec.ImportPrefixes {
 			if !strings.HasPrefix(strings.ToLower(trimmed), strings.ToLower(prefix)) {
 				continue
@@ -103,6 +114,9 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 				continue
 			}
 			start, at := i, i
+			if spec.ModuleAtomPrefix != "" && has(line, at, spec.ModuleAtomPrefix) {
+				at += len(spec.ModuleAtomPrefix)
+			}
 			bracket := false
 			if spec.BracketType && line[i] == '[' {
 				bracket = true
@@ -112,7 +126,12 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 				i++
 				continue
 			}
+			if spec.AtomArgs != "" && (line[at] < 'a' || line[at] > 'z' || spec.ModuleAtomPrefix != "" && at == start) {
+				i++
+				continue
+			}
 			at = identEnd(line, at)
+			moduleEnd := at
 			for {
 				matched := false
 				for _, sep := range spec.Separators {
@@ -131,6 +150,12 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 				continue
 			}
 			rawName := string(line[start:at])
+			if spec.AtomArgs != "" {
+				if shadows[strings.ToLower(string(line[start+len(spec.ModuleAtomPrefix):moduleEnd]))] || !strings.Contains(rawName, spec.Separators[0]) {
+					i = at
+					continue
+				}
+			}
 			callAt := at
 			for callAt < len(line) && (line[callAt] == ' ' || line[callAt] == '\t') {
 				callAt++
@@ -184,7 +209,9 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 			for argAt < len(line) && (line[argAt] == ' ' || line[argAt] == '\t') {
 				argAt++
 			}
-			if argAt < len(line) && (line[argAt] == '"' || line[argAt] == '\'') {
+			if spec.AtomArgs != "" {
+				o.Args = readAtomArgs(line[argAt:], n+1, spec)
+			} else if argAt < len(line) && (line[argAt] == '"' || line[argAt] == '\'') {
 				q := line[argAt]
 				end := argAt + 1
 				for end < len(line) && line[end] != q {
@@ -212,10 +239,88 @@ func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libra
 
 func normalizeCallSep(raw string) string {
 	s := strings.TrimPrefix(raw, "[")
+	s = strings.TrimPrefix(s, ":")
 	s = strings.ReplaceAll(s, "]::", ".")
 	s = strings.ReplaceAll(s, "::", ".")
 	s = strings.ReplaceAll(s, "->", ".")
+	s = strings.ReplaceAll(s, ":", ".")
 	return strings.ReplaceAll(s, "/", ".")
+}
+
+// readAtomArgs reads only syntactically certain atoms and numeric tuple heads.
+// Other expressions remain unknown; no algorithm vocabulary lives here.
+func readAtomArgs(src []byte, line int, spec lang.CallSyntax) []observe.Arg {
+	var out []observe.Arg
+	for len(out) < 2 && len(src) > 0 {
+		src = bytes.TrimLeft(src, " \t")
+		if len(src) == 0 || src[0] == ')' {
+			break
+		}
+		a := observe.Arg{Kind: observe.ArgUnknown, Line: line}
+		start := 0
+		if spec.AtomArgs == "colon" && src[0] == ':' {
+			start = 1
+		}
+		if start < len(src) && src[start] >= 'a' && src[start] <= 'z' && (spec.AtomArgs == "lower" || start == 1) {
+			end := identEnd(src, start)
+			if end < len(src) && (src[end] == ',' || src[end] == ')' || src[end] == ' ' || src[end] == '\t') {
+				a = observe.Arg{Kind: observe.ArgLiteral, LitType: observe.LitString, Value: string(src[start:end]), Line: line}
+			}
+		}
+		if spec.TupleHeadNumber && src[0] == '{' {
+			j := 1
+			for j < len(src) && (src[j] == ' ' || src[j] == '\t') {
+				j++
+			}
+			startNum := j
+			for j < len(src) && src[j] >= '0' && src[j] <= '9' {
+				j++
+			}
+			if j > startNum {
+				k := j
+				for k < len(src) && (src[k] == ' ' || src[k] == '\t') {
+					k++
+				}
+				if k < len(src) && src[k] == ',' {
+					a = observe.Arg{Kind: observe.ArgLiteral, LitType: observe.LitNumber, Value: string(src[startNum:j]), Line: line}
+				}
+			}
+		}
+		out = append(out, a)
+		depth := 0
+		var quote byte
+		cut := len(src)
+		for j, c := range src {
+			if quote != 0 {
+				if c == quote {
+					quote = 0
+				}
+				continue
+			}
+			if c == '\'' || c == '"' {
+				quote = c
+				continue
+			}
+			if c == '{' || c == '[' || c == '(' {
+				depth++
+			}
+			if c == '}' || c == ']' || c == ')' {
+				depth--
+			}
+			if c == ',' && depth == 0 {
+				cut = j + 1
+				break
+			}
+			if depth < 0 {
+				break
+			}
+		}
+		if cut == len(src) {
+			break
+		}
+		src = src[cut:]
+	}
+	return out
 }
 
 func stripCommentsForImport(line string, comments []string, slashBlock bool, inBlock *bool) string {
