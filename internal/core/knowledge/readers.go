@@ -1,12 +1,15 @@
 package knowledge
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"maps"
 	"slices"
 	"strings"
 
+	"encrypinv/data"
 	"encrypinv/internal/core/readerdata"
 )
 
@@ -15,7 +18,32 @@ type readersFile struct {
 	OpenSSL        *opensslData        `json:"openssl"`
 	ConfigLists    *configListsData    `json:"config_lists"`
 	CommandOptions *commandOptionsData `json:"command_options"`
+	AssetClaims    *assetClaimData     `json:"asset_claims"`
 }
+
+type assetClaimData struct {
+	Rules    map[string]string `json:"rules"`
+	Details  map[string]string `json:"details"`
+	Sources  []Source          `json:"sources"`
+	ReviewBy string            `json:"review_by"`
+}
+
+// The embedded table remains the default for small custom knowledge sets
+// that do not ship readers.json. A supplied asset_claims table may replace it.
+var defaultAssetClaims = func() assetClaimData {
+	b, err := fs.ReadFile(data.Knowledge(), "readers.json")
+	if err != nil {
+		panic(err)
+	}
+	var f readersFile
+	if err := json.Unmarshal(b, &f); err != nil {
+		panic(err)
+	}
+	if f.AssetClaims == nil {
+		panic("embedded readers.json has no asset_claims")
+	}
+	return *f.AssetClaims
+}()
 
 type commandOptionsData struct {
 	Commands map[string][]string `json:"commands"`
@@ -67,6 +95,38 @@ func checkStringList(who string, items []string) []error {
 
 func (kb *KB) addReaders(f readersFile) error {
 	var errs []error
+	if f.AssetClaims != nil {
+		who := "readers.asset_claims"
+		_, serrs := checkSources(who, f.AssetClaims.Sources)
+		errs = append(errs, serrs...)
+		if _, err := parseDate(f.AssetClaims.ReviewBy); err != nil {
+			errs = append(errs, fmt.Errorf("%s: review_by must be YYYY-MM-DD: %v", who, err))
+		}
+		if len(f.AssetClaims.Rules) == 0 || len(f.AssetClaims.Details) == 0 {
+			errs = append(errs, fmt.Errorf("%s: rules and details must be non-empty", who))
+		}
+		for key := range defaultAssetClaims.Rules {
+			if f.AssetClaims.Rules[key] == "" {
+				errs = append(errs, fmt.Errorf("%s.rules: missing %q", who, key))
+			}
+		}
+		for key := range defaultAssetClaims.Details {
+			if f.AssetClaims.Details[key] == "" {
+				errs = append(errs, fmt.Errorf("%s.details: missing %q", who, key))
+			}
+		}
+		for key, value := range f.AssetClaims.Rules {
+			if key == "" || value == "" {
+				errs = append(errs, fmt.Errorf("%s.rules: empty key or value", who))
+			}
+		}
+		for key, value := range f.AssetClaims.Details {
+			if key == "" || value == "" {
+				errs = append(errs, fmt.Errorf("%s.details: empty key or value", who))
+			}
+		}
+		kb.assetClaims = *f.AssetClaims
+	}
 	if f.OpenSSL != nil {
 		who := "readers.openssl"
 		_, serrs := checkSources(who, f.OpenSSL.Sources)
@@ -158,6 +218,21 @@ func (kb *KB) addReaders(f readersFile) error {
 		kb.readerData.Shell.CommandOptions = cmdOpts
 	}
 	return errors.Join(errs...)
+}
+
+// AssetRule and AssetDetail give the scanner the reviewed vocabulary of
+// decoded keys, keystores, and construction claims.
+func (kb *KB) AssetRule(key string) string {
+	if kb.assetClaims.Rules != nil {
+		return kb.assetClaims.Rules[key]
+	}
+	return defaultAssetClaims.Rules[key]
+}
+func (kb *KB) AssetDetail(key string) string {
+	if kb.assetClaims.Details != nil {
+		return kb.assetClaims.Details[key]
+	}
+	return defaultAssetClaims.Details[key]
 }
 
 // ReaderData returns a copy of the knowledge-sourced reader tables and rules.
