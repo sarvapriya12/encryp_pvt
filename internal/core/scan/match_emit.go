@@ -95,6 +95,9 @@ func (fc *fileCtx) emit(ctxTag string) []finding.Finding {
 			case finding.StatusUnknown:
 				base.Role = out.role
 				base.Detail = joinNonEmpty(out.detail, o.Via)
+				if len(out.unknownNames) > 0 {
+					base.UnknownNames = append([]string(nil), out.unknownNames...)
+				}
 				if len(out.allowed) > 0 {
 					base.Flags = ix.possibleFlags(out.allowed)
 				}

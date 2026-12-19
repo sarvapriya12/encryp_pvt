@@ -65,12 +65,15 @@ func anchorUnreadSinks(all []finding.Finding) []finding.Finding {
 				keep = i // same file as the call: its context is the right one
 			}
 		}
+		var collectedNames []string
 		for _, i := range idx {
+			collectedNames = append(collectedNames, all[i].UnknownNames...)
 			if i != keep {
 				drop[i] = true
 			}
 		}
 		f := &all[keep]
+		f.UnknownNames = collectedNames
 		f.File, f.Line, f.Col, f.Function = s.file, s.line, 0, ""
 		shown := sites
 		more := ""

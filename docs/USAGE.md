@@ -102,6 +102,16 @@ encryp-inv knowledge resolve sha512_256
 encryp-inv knowledge show RSA
 ```
 
+## Inspect unknown findings
+
+```
+encryp-inv unresolved findings.json                  # rule and reason summary from a saved scan
+encryp-inv unresolved --scan .                       # rescan offline in memory, rule and reason summary
+encryp-inv unresolved --scan . --names               # also list sanitised unknown algorithm names
+```
+
+`--names` requires `--scan` and prints only values from algorithm-name positions (truncating long names to 64 characters, replacing control characters, and redacting credentialed URLs and base64/hex blobs). Output goes to stdout with a notice on stderr that it contains text from the scanned source and should not be shared; `scan` JSON, SARIF and CBOM exports never include raw names.
+
 ## Update the knowledge data
 
 The data is built into the binary. `encryp-inv data` can replace it with a newer signed bundle; nothing is downloaded unless you ask. Release keys and URLs are not set up yet, so `data update` is off. See `docs/DISTRIBUTION.md`.

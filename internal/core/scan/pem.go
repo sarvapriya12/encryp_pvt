@@ -48,6 +48,7 @@ func (fc *fileCtx) pemFindings(ctx string) []finding.Finding {
 				cl.detail += fmt.Sprintf(detail("pem_der_signature"), cl.signatureOID)
 			}
 			cl.unknown = unknownKeyDetail(facts, detail)
+			cl.omitName = facts["what"] == "encrypted private key"
 		}
 		out = append(out, fc.assembleAssetClaim(cl)...)
 	}

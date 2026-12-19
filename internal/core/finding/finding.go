@@ -211,6 +211,9 @@ type Finding struct {
 	Policy            []PolicyVerdict `json:"policy,omitempty"`
 	// Suppressed is set when the user suppressed the finding (see Suppression).
 	Suppressed *Suppression `json:"suppressed,omitempty"`
+	// UnknownNames carries raw unresolved algorithm names from an in-memory scan
+	// only. It is excluded from JSON and every other serialized export.
+	UnknownNames []string `json:"-"`
 }
 
 // Document is a findings file.

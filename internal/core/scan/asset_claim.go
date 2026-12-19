@@ -34,6 +34,7 @@ type assetClaim struct {
 	entityBits   bool
 	partDetail   bool
 	roleFromType bool
+	omitName     bool // the identifier is not an algorithm-position name
 }
 
 // assembleAssetClaim is the one path that turns an asset claim into findings.
@@ -158,6 +159,9 @@ func (fc *fileCtx) assembleAssetClaim(cl assetClaim) []finding.Finding {
 		base.Status = finding.StatusUnknown
 		base.Confidence = "low"
 		base.Detail = cl.unknown
+		if !cl.omitName && cl.identifier != "" {
+			base.UnknownNames = []string{cl.identifier}
+		}
 		if cl.unknownRule != "" {
 			base.Rule = cl.unknownRule
 		}
