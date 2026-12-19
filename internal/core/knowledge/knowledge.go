@@ -150,6 +150,8 @@ type Replacement struct {
 }
 
 // KB is the loaded, validated, indexed knowledge base.
+const TypeHash = "hash"
+
 type KB struct {
 	entities      map[string]Entity
 	order         []string          // entity IDs in load order (files sorted, then file order)
@@ -169,6 +171,7 @@ type KB struct {
 	constructions []Construction
 	namespaces    []Namespace
 	readerData    readerdata.Data
+	assetClaims   assetClaimData
 	paramSpecs    []ParamSpec
 	files         []string // data files that were loaded, sorted
 }

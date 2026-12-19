@@ -208,5 +208,55 @@
       }
     ],
     "review_by": "2027-06-17"
+  },
+  "asset_claims": {
+    "rules": {
+      "pem_der_key": "pem.der-key",
+      "pem_key_type": "pem.key-type",
+      "pem_crl": "pem.crl-signature",
+      "pem_legacy": "pem.legacy-encrypted",
+      "keystore_prefix": "keystore."
+    },
+    "details": {
+      "pem_crl": "signature algorithm of a certificate revocation list; OID %s",
+      "pem_crl_unknown": "certificate revocation list signed with an algorithm that is not known (OID %s)",
+      "pem_legacy_note": "the key type is inside the encryption; the legacy PEM scheme derives the key with one MD5 pass and does not authenticate the data",
+      "pem_legacy": "private key encrypted with %s (DEK-Info header); %s",
+      "pem_legacy_unknown": "private key encrypted with %q, which is not in the knowledge base; %s",
+      "pem_der": "key type and parameters parsed from DER",
+      "pem_der_signature": "; certificate signature OID %s",
+      "pem_unknown_encrypted": "encrypted private key (protection OID %s): the key type is inside the encryption",
+      "pem_unknown_unreadable": "the key in this DER structure uses an algorithm that could not be read",
+      "pem_unknown_type": "DER key type %q is not in the knowledge base",
+      "keystore_error": "corrupt or unreadable keystore",
+      "keystore_store": "%s keystore",
+      "keystore_store_version": " (v%s",
+      "keystore_store_entries": ", %s entries",
+      "keystore_store_suffix": "; no algorithm OIDs stated in outer keystore structure",
+      "keystore_protection": "keystore %s protection OID %s",
+      "keystore_unknown_oid": " is not in the knowledge base",
+      "keystore_iterations": " (%d iterations)",
+      "keystore_pbes2_unreadable": "keystore %s protection OID %s parameters could not be read",
+      "keystore_kdf": "keystore %s KDF OID %s",
+      "keystore_prf_default": "; PRF omitted (format default applies)",
+      "keystore_prf": "keystore %s KDF PRF OID %s",
+      "keystore_cipher": "keystore %s encryption cipher OID %s",
+      "keystore_mac": "keystore MacData integrity digest OID %s",
+      "keystore_mac_unknown": "keystore MacData digest OID %s is not in the knowledge base",
+      "construction_prefix": "possible hand-written implementation: "
+    },
+    "sources": [
+      {
+        "title": "RFC 7468: Textual Encodings of PKIX, PKCS, and CMS Structures",
+        "url": "https://www.rfc-editor.org/rfc/rfc7468",
+        "accessed": "2026-12-17"
+      },
+      {
+        "title": "RFC 7292: PKCS #12: Personal Information Exchange Syntax",
+        "url": "https://www.rfc-editor.org/rfc/rfc7292",
+        "accessed": "2026-12-17"
+      }
+    ],
+    "review_by": "2027-06-17"
   }
 }

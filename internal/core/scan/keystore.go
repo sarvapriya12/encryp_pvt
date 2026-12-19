@@ -8,62 +8,115 @@ import (
 	"encrypinv/internal/core/observe"
 )
 
-// keystoreFindings turns keystore observations from the keystore reader into
-// findings, resolving every stated OID through the knowledge base and reporting
-// unknown when no algorithm is stated or an OID is unrecognized.
+// keystoreFindings maps decoded outer keystore facts to claims. OIDs are
+// resolved, components expanded, and findings built by assembleAssetClaim.
 func (fc *fileCtx) keystoreFindings(o observe.Observation, ctx string, facts map[string]string) []finding.Finding {
+	detail := fc.e.ix.kb.AssetDetail
 	kind := facts["keystore"]
 	if kind == "" {
 		kind = "unknown"
 	}
-	rule := "keystore." + kind
-
+	base := assetClaim{
+		at: o, rule: fc.e.ix.kb.AssetRule("keystore_prefix") + kind, evidence: "called",
+		confidence: "high", context: ctx,
+	}
+	emit := func(c assetClaim) []finding.Finding { return fc.assembleAssetClaim(c) }
+	container := facts["container"]
 	switch o.Value {
 	case "error":
-		msg := facts["error"]
-		if msg == "" {
-			msg = "corrupt or unreadable keystore"
+		base.confidence = "low"
+		base.detail = facts["error"]
+		if base.detail == "" {
+			base.detail = detail("keystore_error")
 		}
-		return []finding.Finding{{
-			Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-			Status: finding.StatusUnknown, Evidence: "called", Confidence: "low", Context: ctx,
-			Detail: msg,
-		}}
-
+		return emit(base)
 	case "store":
-		return []finding.Finding{{
-			Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-			Status: finding.StatusUnknown, Evidence: "called", Confidence: "low", Context: ctx,
-			Detail: keystoreStoreDetail(kind, facts),
-		}}
-
+		base.confidence = "low"
+		base.detail = keystoreStoreDetail(kind, facts, detail)
+		return emit(base)
 	case "legacy-pbe":
-		return fc.keystorePBEFindings(o, ctx, rule, facts)
-
+		oid := facts["oid"]
+		base.lookup, base.identifier, base.role = "oid", oid, "encrypt"
+		base.allParts, base.entityBits, base.partDetail = true, true, true
+		base.iterations = parsePositiveInt(facts["iterations"])
+		base.detail = fmt.Sprintf(detail("keystore_protection"), container, oid)
+		if base.iterations > 0 {
+			base.detail += fmt.Sprintf(detail("keystore_iterations"), base.iterations)
+		}
+		base.unknown = fmt.Sprintf(detail("keystore_protection"), container, oid) + detail("keystore_unknown_oid")
+		return emit(base)
 	case "pbes2":
-		return fc.keystorePBES2Findings(o, ctx, rule, facts)
-
+		return fc.keystorePBES2Claims(base, facts)
 	case "mac":
-		return fc.keystoreMACFindings(o, ctx, rule, facts)
+		oid := facts["mac_oid"]
+		base.lookup, base.identifier, base.role = "oid", oid, "mac"
+		base.iterations = parsePositiveInt(facts["iterations"])
+		base.detail = fmt.Sprintf(detail("keystore_mac"), oid)
+		if base.iterations > 0 {
+			base.detail += fmt.Sprintf(detail("keystore_iterations"), base.iterations)
+		}
+		base.unknown = fmt.Sprintf(detail("keystore_mac_unknown"), oid)
+		return emit(base)
 	}
-
-	return []finding.Finding{{
-		Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-		Status: finding.StatusUnknown, Evidence: "called", Confidence: "low", Context: ctx,
-		Detail: keystoreStoreDetail(kind, facts),
-	}}
+	base.confidence = "low"
+	base.detail = keystoreStoreDetail(kind, facts, detail)
+	return emit(base)
 }
 
-func keystoreStoreDetail(kind string, facts map[string]string) string {
-	detail := kind + " keystore"
+func (fc *fileCtx) keystorePBES2Claims(base assetClaim, facts map[string]string) []finding.Finding {
+	detail := fc.e.ix.kb.AssetDetail
+	container := facts["container"]
+	if oid := facts["oid"]; oid != "" && facts["kdf_oid"] == "" && facts["cipher_oid"] == "" {
+		base.confidence, base.role = "low", "encrypt"
+		base.detail = fmt.Sprintf(detail("keystore_pbes2_unreadable"), container, oid)
+		return fc.assembleAssetClaim(base)
+	}
+	var out []finding.Finding
+	if oid := facts["kdf_oid"]; oid != "" {
+		kdf := base
+		kdf.lookup, kdf.identifier, kdf.role = "oid", oid, "kdf"
+		kdf.iterations = parsePositiveInt(facts["kdf_iterations"])
+		kdf.hashOID = facts["prf_oid"]
+		kdf.detail = fmt.Sprintf(detail("keystore_kdf"), container, oid)
+		if kdf.iterations > 0 {
+			kdf.detail += fmt.Sprintf(detail("keystore_iterations"), kdf.iterations)
+		}
+		if kdf.hashOID == "" && facts["prf_default"] == "true" {
+			kdf.detail += detail("keystore_prf_default")
+		}
+		kdf.unknown = fmt.Sprintf(detail("keystore_kdf"), container, oid) + detail("keystore_unknown_oid")
+		found := fc.assembleAssetClaim(kdf)
+		out = append(out, found...)
+		// The PRF is a part of a KDF only when its KDF is recognized.
+		if len(found) > 0 && found[0].Status == finding.StatusResolved && kdf.hashOID != "" {
+			prf := base
+			prf.lookup, prf.identifier, prf.role, prf.allParts, prf.partDetail = "oid", kdf.hashOID, "mac", true, true
+			prf.detail = fmt.Sprintf(detail("keystore_prf"), container, kdf.hashOID)
+			prf.unknown = prf.detail + detail("keystore_unknown_oid")
+			out = append(out, fc.assembleAssetClaim(prf)...)
+		}
+	}
+	if oid := facts["cipher_oid"]; oid != "" {
+		cipher := base
+		cipher.lookup, cipher.identifier, cipher.role, cipher.allParts = "oid", oid, "encrypt", true
+		cipher.entityBits, cipher.partDetail = true, true
+		cipher.detail = fmt.Sprintf(detail("keystore_cipher"), container, oid)
+		cipher.unknown = cipher.detail + detail("keystore_unknown_oid")
+		out = append(out, fc.assembleAssetClaim(cipher)...)
+	}
+	return out
+}
+
+func keystoreStoreDetail(kind string, facts map[string]string, text func(string) string) string {
+	detail := fmt.Sprintf(text("keystore_store"), kind)
 	if ver := facts["version"]; ver != "" {
-		detail += " (v" + ver
+		detail += fmt.Sprintf(text("keystore_store_version"), ver)
 		if entries := facts["entries"]; entries != "" {
-			detail += ", " + entries + " entries"
+			detail += fmt.Sprintf(text("keystore_store_entries"), entries)
 		}
 		detail += ")"
 	}
-	return detail + "; no algorithm OIDs stated in outer keystore structure"
+	return detail + text("keystore_store_suffix")
 }
 
 func parsePositiveInt(s string) int {
@@ -72,151 +125,4 @@ func parsePositiveInt(s string) int {
 		return 0
 	}
 	return n
-}
-
-func (fc *fileCtx) keystorePBEFindings(o observe.Observation, ctx, rule string, facts map[string]string) []finding.Finding {
-	oid := facts["oid"]
-	container := facts["container"]
-	iters := parsePositiveInt(facts["iterations"])
-	ent, ok := fc.e.ix.kb.ResolveOID(oid)
-	if !ok {
-		return []finding.Finding{{
-			Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-			Status: finding.StatusUnknown, Role: "encrypt", Evidence: "called", Confidence: "low", Context: ctx,
-			Detail: fmt.Sprintf("keystore %s protection OID %s is not in the knowledge base", container, oid),
-		}}
-	}
-	detail := fmt.Sprintf("keystore %s protection OID %s", container, oid)
-	if iters > 0 {
-		detail += fmt.Sprintf(" (%d iterations)", iters)
-	}
-	comps := fc.e.ix.expand(ent, "encrypt")
-	var out []finding.Finding
-	for _, c := range comps {
-		if c.primary || len(comps) == 1 {
-			if len(ent.KeyBits) == 1 && c.keyBits == 0 {
-				c.keyBits = ent.KeyBits[0]
-			}
-			if iters > 0 {
-				c.iterations = iters
-			}
-		}
-		out = append(out, fc.emitKeystoreComp(o, ctx, rule, c, detail))
-	}
-	return out
-}
-
-func (fc *fileCtx) keystorePBES2Findings(o observe.Observation, ctx, rule string, facts map[string]string) []finding.Finding {
-	container := facts["container"]
-	var out []finding.Finding
-
-	if oid := facts["oid"]; oid != "" && facts["kdf_oid"] == "" && facts["cipher_oid"] == "" {
-		return []finding.Finding{{
-			Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-			Status: finding.StatusUnknown, Role: "encrypt", Evidence: "called", Confidence: "low", Context: ctx,
-			Detail: fmt.Sprintf("keystore %s protection OID %s parameters could not be read", container, oid),
-		}}
-	}
-
-	if kdfOID := facts["kdf_oid"]; kdfOID != "" {
-		iters := parsePositiveInt(facts["kdf_iterations"])
-		prfOID := facts["prf_oid"]
-		kdfEnt, ok := fc.e.ix.kb.ResolveOID(kdfOID)
-		if !ok {
-			out = append(out, finding.Finding{
-				Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-				Status: finding.StatusUnknown, Role: "kdf", Evidence: "called", Confidence: "low", Context: ctx,
-				Detail: fmt.Sprintf("keystore %s KDF OID %s is not in the knowledge base", container, kdfOID),
-			})
-		} else {
-			c := fc.e.ix.single(kdfEnt, "kdf")
-			c.iterations = iters
-			detail := fmt.Sprintf("keystore %s KDF OID %s", container, kdfOID)
-			if iters > 0 {
-				detail += fmt.Sprintf(" (%d iterations)", iters)
-			}
-			var prfFindings []finding.Finding
-			if prfOID != "" {
-				if prfEnt, pok := fc.e.ix.kb.ResolveOID(prfOID); pok {
-					if prfEnt.Type == "hash" {
-						c.hash = prfEnt.ID
-					} else {
-						for _, part := range fc.e.ix.kb.Parts(prfEnt.ID) {
-							if he, hok := fc.e.ix.kb.Entity(part.Entity); hok && he.Type == "hash" {
-								c.hash = he.ID
-								break
-							}
-						}
-					}
-					prfDetail := fmt.Sprintf("keystore %s KDF PRF OID %s", container, prfOID)
-					for _, pc := range fc.e.ix.expand(prfEnt, "mac") {
-						prfFindings = append(prfFindings, fc.emitKeystoreComp(o, ctx, rule, pc, prfDetail))
-					}
-				} else {
-					prfFindings = append(prfFindings, finding.Finding{
-						Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-						Status: finding.StatusUnknown, Role: "mac", Evidence: "called", Confidence: "low", Context: ctx,
-						Detail: fmt.Sprintf("keystore %s KDF PRF OID %s is not in the knowledge base", container, prfOID),
-					})
-				}
-			} else if facts["prf_default"] == "true" {
-				detail += "; PRF omitted (format default applies)"
-			}
-			out = append(out, fc.emitKeystoreComp(o, ctx, rule, c, detail))
-			out = append(out, prfFindings...)
-		}
-	}
-
-	if cipherOID := facts["cipher_oid"]; cipherOID != "" {
-		cEnt, ok := fc.e.ix.kb.ResolveOID(cipherOID)
-		if !ok {
-			out = append(out, finding.Finding{
-				Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-				Status: finding.StatusUnknown, Role: "encrypt", Evidence: "called", Confidence: "low", Context: ctx,
-				Detail: fmt.Sprintf("keystore %s encryption cipher OID %s is not in the knowledge base", container, cipherOID),
-			})
-		} else {
-			detail := fmt.Sprintf("keystore %s encryption cipher OID %s", container, cipherOID)
-			comps := fc.e.ix.expand(cEnt, "encrypt")
-			for _, c := range comps {
-				if (c.primary || len(comps) == 1) && len(cEnt.KeyBits) == 1 && c.keyBits == 0 {
-					c.keyBits = cEnt.KeyBits[0]
-				}
-				out = append(out, fc.emitKeystoreComp(o, ctx, rule, c, detail))
-			}
-		}
-	}
-	return out
-}
-
-func (fc *fileCtx) keystoreMACFindings(o observe.Observation, ctx, rule string, facts map[string]string) []finding.Finding {
-	oid := facts["mac_oid"]
-	iters := parsePositiveInt(facts["iterations"])
-	ent, ok := fc.e.ix.kb.ResolveOID(oid)
-	if !ok {
-		return []finding.Finding{{
-			Rule: rule, File: o.File, Line: o.Line, Col: o.Col,
-			Status: finding.StatusUnknown, Role: "mac", Evidence: "called", Confidence: "low", Context: ctx,
-			Detail: fmt.Sprintf("keystore MacData digest OID %s is not in the knowledge base", oid),
-		}}
-	}
-	c := fc.e.ix.single(ent, "mac")
-	c.iterations = iters
-	detail := fmt.Sprintf("keystore MacData integrity digest OID %s", oid)
-	if iters > 0 {
-		detail += fmt.Sprintf(" (%d iterations)", iters)
-	}
-	return []finding.Finding{fc.emitKeystoreComp(o, ctx, rule, c, detail)}
-}
-
-func (fc *fileCtx) emitKeystoreComp(o observe.Observation, ctx, rule string, c comp, detail string) finding.Finding {
-	f := fc.e.ix.toFinding(c)
-	f.Rule, f.File, f.Line, f.Col = rule, o.File, o.Line, o.Col
-	f.Evidence, f.Context, f.Confidence = "called", ctx, "high"
-	if c.from != "" {
-		f.Detail = joinNonEmpty("part of "+c.from, detail)
-	} else {
-		f.Detail = detail
-	}
-	return f
 }

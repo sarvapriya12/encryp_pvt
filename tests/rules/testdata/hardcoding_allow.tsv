@@ -16,11 +16,9 @@ internal/core/readers/registry/registry.go	lang-branch	19	the table of readers b
 internal/core/readers/shell/reader.go	crypto-name	21	seed
 internal/core/resolve/configfiles.go	crypto-name	2	seed
 internal/core/scan/entity.go	crypto-name	6	seed
-internal/core/scan/keystore.go	crypto-name	2	entity-type comparisons (Type == "hash") when a key-derivation function names its pseudo-random function by OID; the type name is a schema value, not an algorithm
 internal/core/scan/match.go	lang-branch	1	seed
 internal/core/scan/match_binding.go	crypto-name	3	seed
 internal/core/scan/match_eval.go	lang-branch	4	seed
-internal/core/scan/pem.go	crypto-name	2	seed
 internal/core/scan/pipeline.go	lang-branch	1	seed
 internal/core/scan/triage.go	crypto-name	7	seed
 internal/core/scan/value.go	crypto-name	6	seed

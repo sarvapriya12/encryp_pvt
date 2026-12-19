@@ -163,6 +163,17 @@ Missing-crypto and insecure-configuration patterns. `{"schema_version": 1, "sign
 
 Validation at load: wording of `message`, flags, severity, confidence, languages, observation kinds, regexes compile, url schemes, host class ids, a pattern must select or test something, `args` only on calls, a literal or constant pattern needs a `value` or `raw_regex`, host class sources and `review_by`. Unknown fields are rejected as everywhere else.
 
+## Decoded asset claims (`readers.json`)
+
+`asset_claims` supplies rule IDs and detail templates for PEM/DER, keystore,
+and construction observations. It contains `rules` and `details` string maps,
+`sources`, and `review_by`. The scanner fills template slots only from decoded
+identifiers and counts. The key bytes, passwords, and source text never enter
+claim assembly. Whole names and OIDs still resolve through entities; these
+templates do not assert an algorithm from a PEM label.
+Custom knowledge sets that omit `readers.json` use the embedded claim wording;
+a supplied `asset_claims` table must include every built-in key.
+
 ## Lock file (`LOCK.json`)
 
 ```json
