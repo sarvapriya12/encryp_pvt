@@ -25,6 +25,7 @@ type layer struct {
 var layerRules = []layer{
 	{dir: "internal/core/lang", forbidden: []string{"internal/"}},
 	{dir: "internal/core/lines", forbidden: []string{"internal/"}},
+	{dir: "internal/core/lexmask", forbidden: []string{"internal/core/readers/", "internal/core/scan", "internal/core/walk"}},
 	{dir: "internal/core/imports", forbidden: []string{"internal/core/resolve", "internal/core/scan", "internal/core/signals", "internal/core/readers/"}},
 	{dir: "internal/core/observe", forbidden: []string{"internal/"}},
 	{dir: "internal/core/trace", forbidden: []string{"internal/core/readers/", "internal/core/walk", "internal/core/scan"}},
@@ -43,7 +44,7 @@ var layerRules = []layer{
 // the shared C-family code and, where one reader is built on another, that
 // reader (component on ts, config on shell).
 var readerAllowed = []string{
-	"internal/core/observe", "internal/core/lang", "internal/core/lines", "internal/core/readerdata",
+	"internal/core/observe", "internal/core/lang", "internal/core/lines", "internal/core/lexmask", "internal/core/readerdata",
 	"internal/core/imports", "internal/core/readers/cfamily", "internal/core/trace", "internal/utils",
 }
 

@@ -28,18 +28,19 @@ import (
 // readers, the match engines and the worker count. It is built once per Run
 // and never changes afterwards, so its methods may run on several goroutines.
 type pipeline struct {
-	ctx      context.Context
-	opts     Options
-	abs      string
-	maxSize  int64
-	rd       observe.Reader
-	known    observe.Readers
-	hasTable bool
-	index    *Index
-	engine   *Engine
-	sig      *signals.Engine
-	detector *constructs.Detector
-	workers  int
+	ctx       context.Context
+	opts      Options
+	abs       string
+	maxSize   int64
+	rd        observe.Reader
+	known     observe.Readers
+	hasTable  bool
+	index     *Index
+	engine    *Engine
+	nameLayer *nameMatcher
+	sig       *signals.Engine
+	detector  *constructs.Detector
+	workers   int
 }
 
 // loaded is what reading one file produced: its valid observations sorted, or
@@ -95,6 +96,10 @@ func newPipeline(ctx context.Context, root string, kb *knowledge.KB, rd observe.
 	}
 	index := NewIndexWith(kb, extra)
 	engine := NewEngine(index, MatchOptions{Composite: opts.Composite, Mentions: opts.Mentions, Libraries: opts.Libraries})
+	var names *nameMatcher
+	if opts.Mentions {
+		names = newNameMatcher(kb)
+	}
 	var sigEngine *signals.Engine
 	if !opts.NoSignals {
 		sigEngine, err = signals.New(kb)
@@ -109,7 +114,7 @@ func newPipeline(ctx context.Context, root string, kb *knowledge.KB, rd observe.
 	known, hasTable := rd.(observe.Readers)
 	return &pipeline{
 		ctx: ctx, opts: opts, abs: abs, maxSize: maxSize, rd: rd,
-		known: known, hasTable: hasTable, index: index, engine: engine,
+		known: known, hasTable: hasTable, index: index, engine: engine, nameLayer: names,
 		sig: sigEngine, detector: detector, workers: workerCount(opts.Workers),
 	}, wres, nil
 }
@@ -240,7 +245,7 @@ func (p *pipeline) load(f walk.File) loaded {
 			obs[i].BindingLang = ""
 		}
 	}
-	if constructs.Reads(lang) {
+	if constructs.Reads(lang) || p.nameLayer != nil {
 		l.content, l.lang = content, lang
 	}
 	valid := obs[:0:0]
@@ -381,6 +386,11 @@ func (p *pipeline) matchFile(f walk.File, repo *resolve.Repo, r *fileResult) {
 	if !p.sig.Empty() {
 		r.findings = append(r.findings, p.signalFindings(valid, f, repo, r.findings)...)
 	}
+	if p.nameLayer != nil && f.Kind == walk.KindSource && len(l.content) > 0 {
+		more, capped := p.nameLayer.find(p.nameLayer.mask(l.content, l.lang), f.RelPath, f.Context, r.findings, p.index)
+		r.findings = append(r.findings, more...)
+		r.nameCapped = capped
+	}
 	destinations := securityDestinations(valid)
 	securityCallers := securityCallChain(valid)
 	for j := range r.findings {
@@ -474,6 +484,7 @@ func (p *pipeline) collect(wres *walk.Result, results []fileResult) collected {
 		}
 		st.Observations += r.obs
 		st.InvalidObservations += r.invalid
+		st.NameMentionsCapped += r.nameCapped
 		if f.Kind == walk.KindAsset {
 			if !r.read {
 				c.coverage[len(c.coverage)-1].Reason = SkipAsset

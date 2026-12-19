@@ -23,11 +23,24 @@ type ListRule struct {
 
 // Data bundles the knowledge-sourced data consumed by readers.
 type Data struct {
-	Shell Shell
-	Lists []ListRule
+	Shell     Shell
+	Lists     []ListRule
+	NameLayer NameLayer
 	// References maps a language to its reference symbols, each with the
 	// library its binding belongs to.
 	References map[string]map[string]string
+}
+
+// NameLayer holds data controlled safety limits for component name matching.
+type NameLayer struct {
+	StopWords                   []string            `json:"stop_words"`
+	MinLengthWithoutDigit       int                 `json:"min_length_without_digit"`
+	SkipEntityTypes             []string            `json:"skip_entity_types"`
+	ChecksumSuffixes            []string            `json:"checksum_suffixes"`
+	IgnorableWords              []string            `json:"ignorable_words"`
+	LineComments                map[string][]string `json:"line_comments"`
+	MaxWords                    int                 `json:"max_words"`
+	MaxMentionsPerEntityPerFile int                 `json:"max_mentions_per_entity_per_file"`
 }
 
 // IsReference reports whether symbol is a knowledge-listed reference binding

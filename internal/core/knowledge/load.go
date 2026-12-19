@@ -73,6 +73,7 @@ func Load(fsys fs.FS) (*KB, error) {
 	var nss []namespaceFile
 	var rds []readersFile
 	var pss []paramSpecFile
+	var nls []nameLayerFile
 	var errs []error
 	for _, name := range files {
 		switch {
@@ -166,6 +167,16 @@ func Load(fsys fs.FS) (*KB, error) {
 				errs = append(errs, err)
 			}
 			pss = append(pss, f)
+		case name == "namelayer.json":
+			var f nameLayerFile
+			if err := decodeFile(fsys, name, &f); err != nil {
+				errs = append(errs, err)
+				continue
+			}
+			if err := checkVersion(name, f.SchemaVersion); err != nil {
+				errs = append(errs, err)
+			}
+			nls = append(nls, f)
 		default:
 			errs = append(errs, fmt.Errorf("%s: unexpected data file (known places: entities/, relations.json, policies/, bindings/, signals.json, constructions.json, namespaces.json, readers.json, paramspecs.json)", name))
 		}
@@ -220,6 +231,11 @@ func Load(fsys fs.FS) (*KB, error) {
 	}
 	for _, ps := range pss {
 		if err := kb.addParamSpecs(ps); err != nil {
+			return nil, err
+		}
+	}
+	for _, nl := range nls {
+		if err := kb.addNameLayer(nl); err != nil {
 			return nil, err
 		}
 	}

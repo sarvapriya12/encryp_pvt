@@ -8,6 +8,7 @@ import (
 	"sync"
 
 	"encrypinv/internal/core/lang"
+	"encrypinv/internal/core/lexmask"
 	"encrypinv/internal/core/observe"
 )
 
@@ -38,164 +39,13 @@ type importEntry struct {
 	items     map[string]bool
 }
 
-type commentSpec struct {
-	lineComments  []string
-	blockStart    string
-	blockEnd      string
-	nested        bool
-	bracketBlocks bool
-}
-
-func commentRules(fLang string, spec lang.CallSyntax) commentSpec {
-	syn := lang.SyntaxFacts(fLang)
-	comments := spec.LineComments
-	if len(comments) == 0 {
-		comments = syn.LineComments
-	}
-	if len(comments) == 0 {
-		comments = defaultLineComments
-	}
-	blockStart, blockEnd := spec.BlockCommentStart, spec.BlockCommentEnd
-	if blockStart == "" && !spec.NoSlashComments && !syn.NoSlashComments {
-		blockStart, blockEnd = "/*", "*/"
-	}
-	return commentSpec{
-		lineComments:  comments,
-		blockStart:    blockStart,
-		blockEnd:      blockEnd,
-		nested:        spec.NestedBlockComments,
-		bracketBlocks: syn.BracketBlockComments,
-	}
-}
-
-// maskContent replaces comments (and optionally string/char literals) with spaces,
-// preserving byte offsets and newline positions.
 func maskContent(content []byte, fLang string, spec lang.CallSyntax, maskStrings bool) []byte {
-	cs := commentRules(fLang, spec)
-	out := make([]byte, len(content))
-	copy(out, content)
-	blockDepth := 0
-	curStart, curEnd := cs.blockStart, cs.blockEnd
-	nested := cs.nested
-	for i := 0; i < len(content); {
-		if blockDepth > 0 {
-			if nested && curStart != "" && has(content, i, curStart) {
-				blockDepth++
-				blankRange(out, i, i+len(curStart))
-				i += len(curStart)
-				continue
-			}
-			if curEnd != "" && has(content, i, curEnd) {
-				blockDepth--
-				blankRange(out, i, i+len(curEnd))
-				i += len(curEnd)
-				if blockDepth == 0 {
-					curStart, curEnd, nested = cs.blockStart, cs.blockEnd, cs.nested
-				}
-				continue
-			}
-			if content[i] != '\n' {
-				out[i] = ' '
-			}
-			i++
-			continue
-		}
-		if cs.bracketBlocks && has(content, i, "--[[") {
-			curStart, curEnd, nested = "", "]]", false
-			blockDepth = 1
-			blankRange(out, i, i+4)
-			i += 4
-			continue
-		}
-		if cs.bracketBlocks && has(content, i, "[[") {
-			curStart, curEnd, nested = "", "]]", false
-			blockDepth = 1
-			blankRange(out, i, i+2)
-			i += 2
-			continue
-		}
-		if cs.blockStart != "" && cs.blockEnd != "" && has(content, i, cs.blockStart) {
-			curStart, curEnd, nested = cs.blockStart, cs.blockEnd, cs.nested
-			blockDepth = 1
-			blankRange(out, i, i+len(cs.blockStart))
-			i += len(cs.blockStart)
-			continue
-		}
-		if matchLineComment(cs.lineComments, content, i) {
-			for i < len(content) && content[i] != '\n' {
-				out[i] = ' '
-				i++
-			}
-			continue
-		}
-		if content[i] == '\'' || content[i] == '"' || content[i] == '`' {
-			q := content[i]
-			if q == '\'' && spec.IdentApostrophe && i > 0 && isIdentPart(content[i-1], true) {
-				i++
-				continue
-			}
-			if q == '\'' && !hasClosingQuoteOnLine(content, i+1, '\'', spec.CaseInsensitive) {
-				i++
-				continue
-			}
-			end := scanQuotedEnd(content, i, q, spec.CaseInsensitive)
-			if maskStrings {
-				blankRange(out, i, end)
-			}
-			i = end
-			continue
-		}
-		i++
-	}
-	return out
-}
-
-func blankRange(b []byte, from, to int) {
-	for k := from; k < to && k < len(b); k++ {
-		if b[k] != '\n' {
-			b[k] = ' '
-		}
-	}
-}
-
-func hasClosingQuoteOnLine(b []byte, start int, q byte, sqlDoubled bool) bool {
-	for i := start; i < len(b) && b[i] != '\n'; i++ {
-		if b[i] == '\\' && i+1 < len(b) && b[i+1] != '\n' {
-			i++
-			continue
-		}
-		if b[i] == q {
-			if sqlDoubled && q == '\'' && i+1 < len(b) && b[i+1] == '\'' {
-				i++
-				continue
-			}
-			return true
-		}
-	}
-	return false
-}
-
-func scanQuotedEnd(b []byte, start int, q byte, sqlDoubled bool) int {
-	i := start + 1
-	for i < len(b) && b[i] != '\n' {
-		if b[i] == '\\' && i+1 < len(b) && b[i+1] != '\n' {
-			i += 2
-			continue
-		}
-		if b[i] == q {
-			if sqlDoubled && q == '\'' && i+1 < len(b) && b[i+1] == '\'' {
-				i += 2
-				continue
-			}
-			return i + 1
-		}
-		i++
-	}
-	return i
+	return lexmask.Mask(content, fLang, spec, maskStrings)
 }
 
 // readSyntax uses the language's table row to read imports, shadows, statement
 // calls, calls, and knowledge-listed references.
+
 func readSyntax(ctx context.Context, f observe.File, spec lang.CallSyntax, libraries map[string]bool, references map[string]string) ([]observe.Observation, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -724,14 +574,14 @@ func extractPrefixArg0(line []byte, argAt, lineNo int) []observe.Arg {
 }
 
 func extractCallArgs(lines [][]byte, startLine, startCol int, fLang string, spec lang.CallSyntax) ([]observe.Arg, int, bool) {
-	cs := commentRules(fLang, spec)
+	cs := lexmask.Rules(fLang, spec)
 	var args []observe.Arg
 	var cur strings.Builder
 	argLine := startLine + 1
 	hasToken := false
 	parenDepth, bracketDepth, braceDepth := 1, 0, 0
 	blockDepth := 0
-	curStart, curEnd, nested := cs.blockStart, cs.blockEnd, cs.nested
+	curStart, curEnd, nested := cs.BlockStart, cs.BlockEnd, cs.Nested
 
 	flush := func() {
 		tok := strings.TrimSpace(cur.String())
@@ -757,29 +607,29 @@ func extractCallArgs(lines [][]byte, startLine, startCol int, fLang string, spec
 					blockDepth--
 					i += len(curEnd)
 					if blockDepth == 0 {
-						curStart, curEnd, nested = cs.blockStart, cs.blockEnd, cs.nested
+						curStart, curEnd, nested = cs.BlockStart, cs.BlockEnd, cs.Nested
 					}
 					continue
 				}
 				i++
 				continue
 			}
-			if cs.bracketBlocks && has(line, i, "--[[") {
+			if cs.BracketBlocks && has(line, i, "--[[") {
 				curStart, curEnd, nested, blockDepth = "", "]]", false, 1
 				i += 4
 				continue
 			}
-			if cs.bracketBlocks && has(line, i, "[[") {
+			if cs.BracketBlocks && has(line, i, "[[") {
 				curStart, curEnd, nested, blockDepth = "", "]]", false, 1
 				i += 2
 				continue
 			}
-			if cs.blockStart != "" && cs.blockEnd != "" && has(line, i, cs.blockStart) {
-				curStart, curEnd, nested, blockDepth = cs.blockStart, cs.blockEnd, cs.nested, 1
-				i += len(cs.blockStart)
+			if cs.BlockStart != "" && cs.BlockEnd != "" && has(line, i, cs.BlockStart) {
+				curStart, curEnd, nested, blockDepth = cs.BlockStart, cs.BlockEnd, cs.Nested, 1
+				i += len(cs.BlockStart)
 				continue
 			}
-			if matchLineComment(cs.lineComments, line, i) {
+			if matchLineComment(cs.LineComments, line, i) {
 				break
 			}
 			ch := line[i]
@@ -788,7 +638,7 @@ func extractCallArgs(lines [][]byte, startLine, startCol int, fLang string, spec
 					argLine = ln + 1
 					hasToken = true
 				}
-				end := scanQuotedEnd(line, i, ch, spec.CaseInsensitive)
+				end := lexmask.ScanQuotedEnd(line, i, ch, spec.CaseInsensitive)
 				cur.Write(line[i:end])
 				i = end
 				continue
@@ -855,7 +705,7 @@ func unquoteSingleLiteral(tok string, sqlDoubled bool) (string, bool) {
 		return "", false
 	}
 	q := tok[0]
-	end := scanQuotedEnd([]byte(tok), 0, q, sqlDoubled)
+	end := lexmask.ScanQuotedEnd([]byte(tok), 0, q, sqlDoubled)
 	if end != len(tok) || tok[len(tok)-1] != q {
 		return "", false
 	}

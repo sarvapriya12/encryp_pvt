@@ -172,6 +172,7 @@ type KB struct {
 	constructions []Construction
 	namespaces    []Namespace
 	readerData    readerdata.Data
+	nameLayer     readerdata.NameLayer
 	assetClaims   assetClaimData
 	paramSpecs    []ParamSpec
 	files         []string // data files that were loaded, sorted

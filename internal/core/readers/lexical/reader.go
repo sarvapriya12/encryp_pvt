@@ -9,11 +9,12 @@ import (
 	"strings"
 
 	"encrypinv/internal/core/lang"
+	"encrypinv/internal/core/lexmask"
 	"encrypinv/internal/core/observe"
 	"encrypinv/internal/core/readerdata"
 )
 
-var defaultLineComments = []string{"//"}
+var defaultLineComments = lexmask.DefaultLineComments
 
 type Reader struct {
 	data      readerdata.Data

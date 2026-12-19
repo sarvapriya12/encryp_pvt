@@ -119,6 +119,8 @@ type Stats struct {
 	// InvalidObservations counts observations dropped because they failed
 	// observe.Observation.Validate.
 	InvalidObservations int `json:"invalid_observations,omitempty"`
+	// NameMentionsCapped counts name matches omitted by the per-entity file limit.
+	NameMentionsCapped int `json:"name_mentions_capped,omitempty"`
 	// Findings counts findings by status (resolved, ambiguous, unknown).
 	Findings map[string]int `json:"findings"`
 	// Signals counts the findings that are signals (flag missing-crypto or

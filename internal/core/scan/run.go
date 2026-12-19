@@ -60,14 +60,15 @@ func readerLang(f walk.File) string {
 
 // fileResult is what one file contributed.
 type fileResult struct {
-	findings []finding.Finding
-	leads    []finding.Lead
-	obs      int
-	invalid  int
-	read     bool
-	skip     string
-	noReader string
-	warning  string
+	findings   []finding.Finding
+	leads      []finding.Lead
+	obs        int
+	invalid    int
+	nameCapped int
+	read       bool
+	skip       string
+	noReader   string
+	warning    string
 }
 
 // forEach runs fn for every index below n on a pool of workers and returns
