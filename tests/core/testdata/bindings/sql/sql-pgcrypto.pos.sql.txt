@@ -1,0 +1,12 @@
+SELECT Digest(payload, 'md5');
+SELECT hmac(payload, key_col, 'sha256');
+SELECT gen_salt('bf');
+SELECT crypt(pw, gen_salt('bf'));
+SELECT encrypt(data_col, key_col, 'aes-cbc/pad:pkcs');
+SELECT decrypt(ct_col, key_col, 'aes-cbc/pad:pkcs');
+SELECT encrypt_iv(data_col, key_col, iv_col, 'aes-cbc/pad:pkcs');
+SELECT decrypt_iv(ct_col, key_col, iv_col, 'aes-cbc/pad:pkcs');
+SELECT PGP_SYM_ENCRYPT('abc', 'secret');
+SELECT pgp_sym_decrypt(msg_col, 'secret');
+SELECT pgp_pub_encrypt('abc', pubkey_col);
+SELECT pgp_pub_decrypt(msg_col, privkey_col);

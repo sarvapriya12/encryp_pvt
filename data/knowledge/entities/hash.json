@@ -17,7 +17,9 @@
       "oids": ["1.3.14.3.2.26"],
       "scoped_names": {
         "cng": ["BCRYPT_SHA1_ALGORITHM"],
-        "erlang": ["sha"]
+        "erlang": ["sha"],
+        "sql-tsql": ["SHA"],
+        "sql-oracle": ["DBMS_CRYPTO.HASH_SH1"]
       },
       "quantum": "grover-reduced",
       "status": ["broken-collision", "deprecated"],
@@ -100,7 +102,8 @@
       },
       "oids": ["2.16.840.1.101.3.4.2.1"],
       "scoped_names": {
-        "cng": ["BCRYPT_SHA256_ALGORITHM"]
+        "cng": ["BCRYPT_SHA256_ALGORITHM"],
+        "sql-oracle": ["DBMS_CRYPTO.HASH_SH256"]
       },
       "quantum": "grover-reduced",
       "security_bits": 128,
@@ -128,7 +131,8 @@
       },
       "oids": ["2.16.840.1.101.3.4.2.2"],
       "scoped_names": {
-        "cng": ["BCRYPT_SHA384_ALGORITHM"]
+        "cng": ["BCRYPT_SHA384_ALGORITHM"],
+        "sql-oracle": ["DBMS_CRYPTO.HASH_SH384"]
       },
       "quantum": "grover-reduced",
       "security_bits": 192,
@@ -156,7 +160,8 @@
       },
       "oids": ["2.16.840.1.101.3.4.2.3"],
       "scoped_names": {
-        "cng": ["BCRYPT_SHA512_ALGORITHM"]
+        "cng": ["BCRYPT_SHA512_ALGORITHM"],
+        "sql-oracle": ["DBMS_CRYPTO.HASH_SH512"]
       },
       "quantum": "grover-reduced",
       "security_bits": 256,

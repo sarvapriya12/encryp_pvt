@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "sql-pgcrypto-digest",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "digest",
+      "role": "hash",
+      "entity_from": {"arg": 1, "parse": "name"},
+      "tests": {
+        "positive": [{"code": "SELECT digest('abc', 'md5');", "expect": "MD5"}],
+        "negative": [{"code": "CREATE FUNCTION digest(x bytea, a text) RETURNS bytea AS $$ SELECT x; $$ LANGUAGE sql;\nSELECT digest('abc', 'md5');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: General hashing functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-hmac",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "hmac",
+      "role": "mac",
+      "entity": "HMAC",
+      "params": [{"arg": 2, "as": "hash"}],
+      "tests": {
+        "positive": [{"code": "SELECT hmac('data', 'key', 'sha256');", "expect": "HMAC"}],
+        "negative": [{"code": "CREATE FUNCTION hmac(d bytea, k bytea, a text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;\nSELECT hmac('data', 'key', 'sha256');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: General hashing functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-gen-salt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "gen_salt",
+      "role": "kdf",
+      "entity_from": {"arg": 0, "parse": "name", "scope": "pgcrypto-gensalt"},
+      "tests": {
+        "positive": [{"code": "SELECT gen_salt('bf');", "expect": "bcrypt"}],
+        "negative": [{"code": "CREATE FUNCTION gen_salt(a text) RETURNS text AS $$ SELECT a; $$ LANGUAGE sql;\nSELECT gen_salt('bf');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: Password hashing functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-crypt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "crypt",
+      "role": "kdf",
+      "entity_from": {"arg": 1, "parse": "name"},
+      "tests": {
+        "positive": [{"code": "SELECT crypt('pw', gen_salt('bf'));", "expect": "bcrypt"}],
+        "negative": [{"code": "CREATE FUNCTION crypt(p text, s text) RETURNS text AS $$ SELECT p; $$ LANGUAGE sql;\nSELECT crypt('pw', stored_salt);", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: Password hashing functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-encrypt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "encrypt",
+      "role": "encrypt",
+      "entity_from": {"arg": 2, "parse": "transformation", "scope": "pgcrypto-cipher"},
+      "default_mode": "CBC",
+      "tests": {
+        "positive": [{"code": "SELECT encrypt('data', 'key', 'aes-cbc/pad:pkcs');", "expect": "AES-CBC"}],
+        "negative": [{"code": "CREATE FUNCTION encrypt(d bytea, k bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;\nSELECT encrypt('data', 'key', 'aes-cbc/pad:pkcs');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: Raw encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-decrypt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "decrypt",
+      "role": "decrypt",
+      "entity_from": {"arg": 2, "parse": "transformation", "scope": "pgcrypto-cipher"},
+      "default_mode": "CBC",
+      "tests": {
+        "positive": [{"code": "SELECT decrypt(ct, 'key', 'aes-cbc/pad:pkcs');", "expect": "AES-CBC"}],
+        "negative": [{"code": "CREATE FUNCTION decrypt(d bytea, k bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;\nSELECT decrypt(ct, 'key', 'aes-cbc/pad:pkcs');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: Raw encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-encrypt-iv",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "encrypt_iv",
+      "role": "encrypt",
+      "entity_from": {"arg": 3, "parse": "transformation", "scope": "pgcrypto-cipher"},
+      "default_mode": "CBC",
+      "tests": {
+        "positive": [{"code": "SELECT encrypt_iv('data', 'key', iv, 'aes-cbc/pad:pkcs');", "expect": "AES-CBC"}],
+        "negative": [{"code": "CREATE FUNCTION encrypt_iv(d bytea, k bytea, i bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;\nSELECT encrypt_iv('data', 'key', iv, 'aes-cbc/pad:pkcs');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: Raw encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-decrypt-iv",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "decrypt_iv",
+      "role": "decrypt",
+      "entity_from": {"arg": 3, "parse": "transformation", "scope": "pgcrypto-cipher"},
+      "default_mode": "CBC",
+      "tests": {
+        "positive": [{"code": "SELECT decrypt_iv(ct, 'key', iv, 'aes-cbc/pad:pkcs');", "expect": "AES-CBC"}],
+        "negative": [{"code": "CREATE FUNCTION decrypt_iv(d bytea, k bytea, i bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;\nSELECT decrypt_iv(ct, 'key', iv, 'aes-cbc/pad:pkcs');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: Raw encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-pgp-sym-encrypt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "pgp_sym_encrypt",
+      "role": "encrypt",
+      "unknown_reason": "pgcrypto OpenPGP symmetric encryption; options string or pgcrypto AES-128 default and S2K hash determine the algorithms",
+      "tests": {
+        "positive": [{"code": "SELECT pgp_sym_encrypt('abc', 'secret');", "expect": "unknown"}],
+        "negative": [{"code": "CREATE FUNCTION pgp_sym_encrypt(d text, p text) RETURNS bytea AS $$ SELECT d::bytea; $$ LANGUAGE sql;\nSELECT pgp_sym_encrypt('abc', 'secret');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: PGP encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-pgp-sym-decrypt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "pgp_sym_decrypt",
+      "role": "decrypt",
+      "unknown_reason": "pgcrypto OpenPGP symmetric decryption; packet header and S2K parameters determine the algorithms",
+      "tests": {
+        "positive": [{"code": "SELECT pgp_sym_decrypt(msg, 'secret');", "expect": "unknown"}],
+        "negative": [{"code": "CREATE FUNCTION pgp_sym_decrypt(m bytea, p text) RETURNS text AS $$ SELECT ''; $$ LANGUAGE sql;\nSELECT pgp_sym_decrypt(msg, 'secret');", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: PGP encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-pgp-pub-encrypt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "pgp_pub_encrypt",
+      "role": "encrypt",
+      "unknown_reason": "pgcrypto OpenPGP public-key encryption; the recipient OpenPGP key and options determine the algorithms",
+      "tests": {
+        "positive": [{"code": "SELECT pgp_pub_encrypt('abc', dearmor(pubkey));", "expect": "unknown"}],
+        "negative": [{"code": "CREATE FUNCTION pgp_pub_encrypt(d text, k bytea) RETURNS bytea AS $$ SELECT k; $$ LANGUAGE sql;\nSELECT pgp_pub_encrypt('abc', pubkey);", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: PGP encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-pgcrypto-pgp-pub-decrypt",
+      "language": "sql",
+      "library": "pgcrypto",
+      "symbol": "pgp_pub_decrypt",
+      "role": "decrypt",
+      "unknown_reason": "pgcrypto OpenPGP public-key decryption; the OpenPGP key and packet parameters determine the algorithms",
+      "tests": {
+        "positive": [{"code": "SELECT pgp_pub_decrypt(msg, dearmor(privkey));", "expect": "unknown"}],
+        "negative": [{"code": "CREATE FUNCTION pgp_pub_decrypt(m bytea, k bytea) RETURNS text AS $$ SELECT ''; $$ LANGUAGE sql;\nSELECT pgp_pub_decrypt(msg, privkey);", "expect": "none"}]
+      },
+      "sources": [{"title": "PostgreSQL pgcrypto documentation: PGP encryption functions", "url": "https://www.postgresql.org/docs/current/pgcrypto.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-md5",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "md5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "SELECT MD5('abc');", "expect": "MD5"}],
+        "negative": [{"code": "CREATE FUNCTION md5(x text) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;\nSELECT MD5('abc');", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL Reference Manual: MD5()", "url": "https://dev.mysql.com/doc/refman/8.4/en/encryption-functions.html#function_md5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-sha1",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "sha1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "SELECT SHA1('abc');", "expect": "SHA-1"}],
+        "negative": [{"code": "CREATE FUNCTION sha1(x text) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;\nSELECT SHA1('abc');", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL Reference Manual: SHA1()", "url": "https://dev.mysql.com/doc/refman/8.4/en/encryption-functions.html#function_sha1", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-sha",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "sha",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "SELECT SHA('abc');", "expect": "SHA-1"}],
+        "negative": [{"code": "CREATE FUNCTION sha(x text) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;\nSELECT SHA('abc');", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL Reference Manual: SHA()", "url": "https://dev.mysql.com/doc/refman/8.4/en/encryption-functions.html#function_sha1", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-sha2",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "sha2",
+      "role": "hash",
+      "entity_from": {"arg": 1, "parse": "name", "prefix": "SHA2-"},
+      "tests": {
+        "positive": [{"code": "SELECT SHA2('abc', 256);", "expect": "SHA-256"}],
+        "negative": [{"code": "CREATE FUNCTION sha2(x text, n int) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;\nSELECT SHA2('abc', 256);", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL Reference Manual: SHA2()", "url": "https://dev.mysql.com/doc/refman/8.4/en/encryption-functions.html#function_sha2", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-aes-encrypt",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "aes_encrypt",
+      "role": "encrypt",
+      "entity": "AES",
+      "notes": "MySQL AES_ENCRYPT mode and key size depend on the server block_encryption_mode setting; mode is left unknown.",
+      "tests": {
+        "positive": [{"code": "SELECT AES_ENCRYPT('abc', 'secretkey');", "expect": "AES"}],
+        "negative": [{"code": "CREATE FUNCTION aes_encrypt(d text, k text) RETURNS bytea AS $$ SELECT d::bytea; $$ LANGUAGE sql;\nSELECT AES_ENCRYPT('abc', 'secretkey');", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL Reference Manual: AES_ENCRYPT()", "url": "https://dev.mysql.com/doc/refman/8.4/en/encryption-functions.html#function_aes-encrypt", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-aes-decrypt",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "aes_decrypt",
+      "role": "decrypt",
+      "entity": "AES",
+      "notes": "MySQL AES_DECRYPT mode and key size depend on the server block_encryption_mode setting; mode is left unknown.",
+      "tests": {
+        "positive": [{"code": "SELECT AES_DECRYPT(ct, 'secretkey');", "expect": "AES"}],
+        "negative": [{"code": "CREATE FUNCTION aes_decrypt(d bytea, k text) RETURNS text AS $$ SELECT ''; $$ LANGUAGE sql;\nSELECT AES_DECRYPT(ct, 'secretkey');", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL Reference Manual: AES_DECRYPT()", "url": "https://dev.mysql.com/doc/refman/8.4/en/encryption-functions.html#function_aes-decrypt", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-des-encrypt",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "des_encrypt",
+      "role": "encrypt",
+      "entity": "3DES",
+      "notes": "MySQL 5.7 DES_ENCRYPT() encrypts with Triple-DES.",
+      "tests": {
+        "positive": [{"code": "SELECT DES_ENCRYPT('abc', 'key');", "expect": "3DES"}],
+        "negative": [{"code": "CREATE FUNCTION des_encrypt(d text, k text) RETURNS text AS $$ SELECT d; $$ LANGUAGE sql;\nSELECT DES_ENCRYPT('abc', 'key');", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL 5.7 Reference Manual: DES_ENCRYPT()", "url": "https://dev.mysql.com/doc/refman/5.7/en/encryption-functions.html#function_des-encrypt", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-mysql-des-decrypt",
+      "language": "sql",
+      "library": "mysql",
+      "symbol": "des_decrypt",
+      "role": "decrypt",
+      "entity": "3DES",
+      "notes": "MySQL 5.7 DES_DECRYPT() decrypts Triple-DES.",
+      "tests": {
+        "positive": [{"code": "SELECT DES_DECRYPT(ct, 'key');", "expect": "3DES"}],
+        "negative": [{"code": "CREATE FUNCTION des_decrypt(d text, k text) RETURNS text AS $$ SELECT d; $$ LANGUAGE sql;\nSELECT DES_DECRYPT(ct, 'key');", "expect": "none"}]
+      },
+      "sources": [{"title": "MySQL 5.7 Reference Manual: DES_DECRYPT()", "url": "https://dev.mysql.com/doc/refman/5.7/en/encryption-functions.html#function_des-decrypt", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-tsql-hashbytes",
+      "language": "sql",
+      "library": "tsql",
+      "symbol": "hashbytes",
+      "role": "hash",
+      "entity_from": {"arg": 0, "parse": "name", "scope": "sql-tsql"},
+      "tests": {
+        "positive": [{"code": "SELECT HASHBYTES('MD5', col);", "expect": "MD5"}],
+        "negative": [{"code": "CREATE FUNCTION hashbytes(a text, v text) RETURNS text AS $$ SELECT v; $$ LANGUAGE sql;\nSELECT HASHBYTES('MD5', col);", "expect": "none"}]
+      },
+      "sources": [{"title": "Microsoft Learn: HASHBYTES (Transact-SQL)", "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/hashbytes-transact-sql", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-tsql-encryptbypassphrase",
+      "language": "sql",
+      "library": "tsql",
+      "symbol": "encryptbypassphrase",
+      "role": "encrypt",
+      "unknown_reason": "SQL Server ENCRYPTBYPASSPHRASE uses 3DES or AES depending on SQL Server version",
+      "tests": {
+        "positive": [{"code": "SELECT ENCRYPTBYPASSPHRASE('pass', 'secret');", "expect": "unknown"}],
+        "negative": [{"code": "CREATE FUNCTION encryptbypassphrase(p text, v text) RETURNS text AS $$ SELECT v; $$ LANGUAGE sql;\nSELECT ENCRYPTBYPASSPHRASE('pass', 'secret');", "expect": "none"}]
+      },
+      "sources": [{"title": "Microsoft Learn: ENCRYPTBYPASSPHRASE (Transact-SQL)", "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/encryptbypassphrase-transact-sql", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-tsql-decryptbypassphrase",
+      "language": "sql",
+      "library": "tsql",
+      "symbol": "decryptbypassphrase",
+      "role": "decrypt",
+      "unknown_reason": "SQL Server DECRYPTBYPASSPHRASE uses 3DES or AES depending on SQL Server version",
+      "tests": {
+        "positive": [{"code": "SELECT DECRYPTBYPASSPHRASE('pass', ct);", "expect": "unknown"}],
+        "negative": [{"code": "CREATE FUNCTION decryptbypassphrase(p text, v text) RETURNS text AS $$ SELECT v; $$ LANGUAGE sql;\nSELECT DECRYPTBYPASSPHRASE('pass', ct);", "expect": "none"}]
+      },
+      "sources": [{"title": "Microsoft Learn: DECRYPTBYPASSPHRASE (Transact-SQL)", "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/decryptbypassphrase-transact-sql", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-tsql-create-symmetric-key",
+      "language": "sql",
+      "library": "tsql",
+      "symbol": "create.symmetric.key",
+      "role": "encrypt",
+      "entity_from": {"arg": 0, "parse": "name", "scope": "sql-tsql"},
+      "tests": {
+        "positive": [{"code": "CREATE SYMMETRIC KEY MyKey WITH ALGORITHM = AES_256 ENCRYPTION BY PASSWORD = 'pw';", "expect": "AES-256"}],
+        "negative": [{"code": "SELECT MyFunc('AES_256');", "expect": "none"}]
+      },
+      "sources": [{"title": "Microsoft Learn: CREATE SYMMETRIC KEY (Transact-SQL)", "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-oracle-dbms-crypto-hash",
+      "language": "sql",
+      "library": "oracle",
+      "symbol": "dbms_crypto.hash",
+      "role": "hash",
+      "entity_from": {"arg": 1, "parse": "name", "scope": "sql-oracle"},
+      "tests": {
+        "positive": [{"code": "SELECT DBMS_CRYPTO.HASH(x, DBMS_CRYPTO.HASH_MD5) FROM dual;", "expect": "MD5"}],
+        "negative": [{"code": "CREATE FUNCTION dbms_crypto.hash(x raw, t number) RETURN raw AS BEGIN RETURN x; END;\nSELECT DBMS_CRYPTO.HASH(x, DBMS_CRYPTO.HASH_MD5) FROM dual;", "expect": "none"}]
+      },
+      "sources": [{"title": "Oracle Database PL/SQL Packages and Types Reference: DBMS_CRYPTO.HASH", "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_CRYPTO.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-oracle-dbms-crypto-mac",
+      "language": "sql",
+      "library": "oracle",
+      "symbol": "dbms_crypto.mac",
+      "role": "mac",
+      "entity_from": {"arg": 1, "parse": "name", "scope": "sql-oracle"},
+      "tests": {
+        "positive": [{"code": "SELECT DBMS_CRYPTO.MAC(x, DBMS_CRYPTO.HMAC_SHA256, k) FROM dual;", "expect": "HMAC-SHA-256"}],
+        "negative": [{"code": "CREATE FUNCTION dbms_crypto.mac(x raw, t number, k raw) RETURN raw AS BEGIN RETURN x; END;\nSELECT DBMS_CRYPTO.MAC(x, DBMS_CRYPTO.HMAC_SHA256, k) FROM dual;", "expect": "none"}]
+      },
+      "sources": [{"title": "Oracle Database PL/SQL Packages and Types Reference: DBMS_CRYPTO.MAC", "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_CRYPTO.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-oracle-dbms-crypto-encrypt",
+      "language": "sql",
+      "library": "oracle",
+      "symbol": "dbms_crypto.encrypt",
+      "role": "encrypt",
+      "entity_from": {"arg": 2, "parse": "name", "scope": "sql-oracle"},
+      "tests": {
+        "positive": [{"code": "SELECT DBMS_CRYPTO.ENCRYPT(dst, src, DBMS_CRYPTO.AES_CBC_PKCS5, k) FROM dual;", "expect": "AES-CBC"}],
+        "negative": [{"code": "CREATE FUNCTION dbms_crypto.encrypt(d raw, s raw, t number, k raw) RETURN raw AS BEGIN RETURN d; END;\nSELECT DBMS_CRYPTO.ENCRYPT(dst, src, DBMS_CRYPTO.AES_CBC_PKCS5, k) FROM dual;", "expect": "none"}]
+      },
+      "sources": [{"title": "Oracle Database PL/SQL Packages and Types Reference: DBMS_CRYPTO.ENCRYPT", "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_CRYPTO.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-oracle-dbms-crypto-decrypt",
+      "language": "sql",
+      "library": "oracle",
+      "symbol": "dbms_crypto.decrypt",
+      "role": "decrypt",
+      "entity_from": {"arg": 2, "parse": "name", "scope": "sql-oracle"},
+      "tests": {
+        "positive": [{"code": "SELECT DBMS_CRYPTO.DECRYPT(dst, src, DBMS_CRYPTO.AES_CBC_PKCS5, k) FROM dual;", "expect": "AES-CBC"}],
+        "negative": [{"code": "CREATE FUNCTION dbms_crypto.decrypt(d raw, s raw, t number, k raw) RETURN raw AS BEGIN RETURN d; END;\nSELECT DBMS_CRYPTO.DECRYPT(dst, src, DBMS_CRYPTO.AES_CBC_PKCS5, k) FROM dual;", "expect": "none"}]
+      },
+      "sources": [{"title": "Oracle Database PL/SQL Packages and Types Reference: DBMS_CRYPTO.DECRYPT", "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_CRYPTO.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "sql-oracle-standard-hash",
+      "language": "sql",
+      "library": "oracle",
+      "symbol": "standard_hash",
+      "role": "hash",
+      "entity_from": {"arg": 1, "parse": "name", "default": "SHA-1"},
+      "tests": {
+        "positive": [{"code": "SELECT STANDARD_HASH(col, 'MD5') FROM dual;", "expect": "MD5"}],
+        "negative": [{"code": "CREATE FUNCTION standard_hash(x text, m text) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;\nSELECT STANDARD_HASH(col, 'MD5');", "expect": "none"}]
+      },
+      "sources": [{"title": "Oracle Database SQL Language Reference: STANDARD_HASH", "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/STANDARD_HASH.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    }
+  ]
+}

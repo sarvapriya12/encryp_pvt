@@ -10,13 +10,23 @@ import (
 
 	"encrypinv/internal/core/lang"
 	"encrypinv/internal/core/observe"
+	"encrypinv/internal/core/readerdata"
 )
 
 var defaultLineComments = []string{"//"}
 
-type Reader struct{ libraries map[string]map[string]bool }
+type Reader struct {
+	data      readerdata.Data
+	libraries map[string]map[string]bool
+}
 
 func New() observe.Reader { return Reader{} }
+
+// WithData configures the reader with knowledge-sourced reference symbols.
+func (r Reader) WithData(d readerdata.Data) observe.Reader {
+	r.data = d
+	return r
+}
 
 // WithImportLibraries supplies the namespaces of the active binding data.
 // The reader uses them only to decide whether a short type call is covered by
@@ -46,16 +56,19 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 		if vocab == "" {
 			vocab = f.Lang
 		}
-		legacy, err := (Reader{}).Read(ctx, f)
-		if err != nil {
-			return nil, err
-		}
-		extra, err := readSyntax(ctx, f, facts.Calls, r.libraries[vocab])
+		extra, err := readSyntax(ctx, f, facts.Calls, r.libraries[vocab], r.data.References[vocab])
 		if err != nil {
 			return nil, err
 		}
 		for i := range extra {
 			extra[i].BindingLang = vocab
+		}
+		if facts.Calls.SoleReader {
+			return extra, nil
+		}
+		legacy, err := (Reader{}).Read(ctx, f)
+		if err != nil {
+			return nil, err
 		}
 		out := legacy[:0:0]
 		for _, old := range legacy {
@@ -90,13 +103,18 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 		return out, nil
 	}
 	syn := lang.SyntaxFacts(f.Lang)
+	calls := lang.Get(f.Lang).Calls
 	lineComments := syn.LineComments
+	if len(lineComments) == 0 {
+		lineComments = calls.LineComments
+	}
 	if len(lineComments) == 0 {
 		lineComments = defaultLineComments
 	}
 	var out []observe.Observation
 	var quote byte
 	var blockEnd string
+	blockDepth := 0
 	for lineNo, offset := 1, 0; offset <= len(f.Content); lineNo++ {
 		next := bytes.IndexByte(f.Content[offset:], '\n')
 		end := len(f.Content)
@@ -113,10 +131,16 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 					return nil, err
 				}
 			}
-			if blockEnd != "" {
-				if has(line, i, blockEnd) {
+			if blockDepth > 0 {
+				if calls.NestedBlockComments && calls.BlockCommentStart != "" && has(line, i, calls.BlockCommentStart) {
+					blockDepth++
+					i += len(calls.BlockCommentStart)
+				} else if has(line, i, blockEnd) {
+					blockDepth--
 					i += len(blockEnd)
-					blockEnd = ""
+					if blockDepth == 0 {
+						blockEnd = ""
+					}
 				} else {
 					i++
 				}
@@ -135,16 +159,25 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 			}
 			if syn.BracketBlockComments && has(line, i, "--[[") {
 				blockEnd = "]]"
+				blockDepth = 1
 				i += 4
 				continue
 			}
 			if syn.BracketBlockComments && has(line, i, "[[") {
 				blockEnd = "]]"
+				blockDepth = 1
 				i += 2
 				continue
 			}
-			if !syn.NoSlashComments && has(line, i, "/*") {
+			if calls.BlockCommentStart != "" && calls.BlockCommentEnd != "" && has(line, i, calls.BlockCommentStart) {
+				blockEnd = calls.BlockCommentEnd
+				blockDepth = 1
+				i += len(calls.BlockCommentStart)
+				continue
+			}
+			if !syn.NoSlashComments && !calls.NoSlashComments && has(line, i, "/*") {
 				blockEnd = "*/"
+				blockDepth = 1
 				i += 2
 				continue
 			}
@@ -152,7 +185,7 @@ func (r Reader) Read(ctx context.Context, f observe.File) ([]observe.Observation
 				break
 			}
 			if line[i] == '\'' || line[i] == '"' || line[i] == '`' {
-				if line[i] == '\'' && !hasClosingQuote(line, i+1, '\'') {
+				if line[i] == '\'' && ((calls.IdentApostrophe && i > 0 && identPart(line[i-1])) || !hasClosingQuote(line, i+1, '\'')) {
 					i++
 					continue
 				}

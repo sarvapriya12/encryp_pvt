@@ -12,7 +12,8 @@
         "rustcrypto": ["aes"]
       },
       "scoped_names": {
-        "cng": ["BCRYPT_AES_ALGORITHM"]
+        "cng": ["BCRYPT_AES_ALGORITHM"],
+        "sql-oracle": ["DBMS_CRYPTO.ENCRYPT_AES"]
       },
       "quantum": "grover-reduced",
       "security_bits": 128,
@@ -33,6 +34,10 @@
       "type": "block-cipher",
       "parent": "AES",
       "aliases": ["AES128"],
+      "scoped_names": {
+        "sql-tsql": ["AES_128"],
+        "sql-oracle": ["DBMS_CRYPTO.ENCRYPT_AES128"]
+      },
       "quantum": "grover-reduced",
       "security_bits": 128,
       "key_bits": [128],
@@ -50,6 +55,10 @@
       "type": "block-cipher",
       "parent": "AES",
       "aliases": ["AES192"],
+      "scoped_names": {
+        "sql-tsql": ["AES_192"],
+        "sql-oracle": ["DBMS_CRYPTO.ENCRYPT_AES192"]
+      },
       "quantum": "grover-reduced",
       "security_bits": 192,
       "key_bits": [192],
@@ -67,6 +76,10 @@
       "type": "block-cipher",
       "parent": "AES",
       "aliases": ["AES256"],
+      "scoped_names": {
+        "sql-tsql": ["AES_256"],
+        "sql-oracle": ["DBMS_CRYPTO.ENCRYPT_AES256"]
+      },
       "quantum": "grover-reduced",
       "security_bits": 256,
       "key_bits": [256],
@@ -383,6 +396,9 @@
         "128": ["aes-128-cbc", "aes128-cbc"],
         "192": ["aes-192-cbc", "aes192-cbc"],
         "256": ["aes-256-cbc", "aes256-cbc"]
+      },
+      "scoped_names": {
+        "sql-oracle": ["DBMS_CRYPTO.AES_CBC_PKCS5"]
       },
       "quantum": "grover-reduced",
       "status": ["unauthenticated"],

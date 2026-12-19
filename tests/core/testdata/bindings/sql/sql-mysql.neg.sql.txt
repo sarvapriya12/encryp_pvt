@@ -1,0 +1,13 @@
+-- SELECT MD5('abc');
+/* SELECT SHA2('abc', 256); */
+SELECT my_md5('abc');
+CREATE FUNCTION md5(x text) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;
+CREATE FUNCTION sha1(x text) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;
+CREATE FUNCTION sha(x text) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;
+CREATE FUNCTION sha2(x text, n int) RETURNS text AS $$ SELECT x; $$ LANGUAGE sql;
+CREATE FUNCTION aes_encrypt(d text, k text) RETURNS bytea AS $$ SELECT d::bytea; $$ LANGUAGE sql;
+CREATE FUNCTION aes_decrypt(d bytea, k text) RETURNS text AS $$ SELECT ''; $$ LANGUAGE sql;
+CREATE FUNCTION des_encrypt(d text, k text) RETURNS text AS $$ SELECT d; $$ LANGUAGE sql;
+CREATE FUNCTION des_decrypt(d text, k text) RETURNS text AS $$ SELECT d; $$ LANGUAGE sql;
+SELECT MD5('a'), SHA1('a'), SHA('a'), SHA2('a', 256);
+SELECT AES_ENCRYPT('a', 'k'), AES_DECRYPT('a', 'k'), DES_ENCRYPT('a', 'k'), DES_DECRYPT('a', 'k');

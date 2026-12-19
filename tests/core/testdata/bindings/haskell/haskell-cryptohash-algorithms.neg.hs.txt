@@ -1,0 +1,13 @@
+import Crypto.Hash.Algorithms (Digest)
+import qualified Crypto.Hash.Algorithms as Alg
+
+data MD5 = CustomMD5
+type SHA1 = String
+
+f1 :: MD5 -> MD5
+f1 = id
+f2 :: SHA1 -> SHA1
+f2 = id
+f3 :: SHA256 -> SHA256
+f3 = id
+f4 = "Alg.SHA512"

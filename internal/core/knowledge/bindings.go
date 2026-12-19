@@ -56,6 +56,9 @@ type ArgRef struct {
 	Arg   int    `json:"arg"`
 	Name  string `json:"name,omitempty"`
 	Parse string `json:"parse"`
+	// Scope restricts or prioritizes resolution within one ecosystem's
+	// scoped_names (for example pgcrypto-gensalt where "bf" means bcrypt).
+	Scope string `json:"scope,omitempty"`
 	// Prefix is written in front of the value before it is looked up, for a
 	// call that passes only the variant (keccak.new(digest_bits=256) reads
 	// "Keccak-" + "256"). Only with parse "name".
@@ -332,6 +335,9 @@ func (kb *KB) addBindings(f bindingFile) error {
 			}
 			if b.EntityFrom.Rest && b.EntityFrom.Default+b.EntityFrom.Fallback+b.EntityFrom.Prefix != "" {
 				errs = append(errs, fmt.Errorf("%s: rest takes no prefix, default or fallback", who))
+			}
+			if b.EntityFrom.Scope != "" && !Ecosystems[b.EntityFrom.Scope] {
+				errs = append(errs, fmt.Errorf("%s: entity_from.scope %q is not a known ecosystem", who, b.EntityFrom.Scope))
 			}
 			if !ParseFormats[b.EntityFrom.Parse] {
 				errs = append(errs, fmt.Errorf("%s: unknown entity_from.parse %q", who, b.EntityFrom.Parse))

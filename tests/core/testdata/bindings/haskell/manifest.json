@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "language": "haskell",
+  "groups": [
+    {
+      "id": "haskell-cryptohash",
+      "title": "crypton/cryptonite Crypto.Hash references",
+      "lookup_library": "",
+      "kinds": ["reference"],
+      "bindings": [
+        "haskell-cryptohash-md2",
+        "haskell-cryptohash-md4",
+        "haskell-cryptohash-md5",
+        "haskell-cryptohash-sha1",
+        "haskell-cryptohash-sha224",
+        "haskell-cryptohash-sha256",
+        "haskell-cryptohash-sha384",
+        "haskell-cryptohash-sha512",
+        "haskell-cryptohash-sha3-224",
+        "haskell-cryptohash-sha3-256",
+        "haskell-cryptohash-sha3-384",
+        "haskell-cryptohash-sha3-512",
+        "haskell-cryptohash-keccak-256",
+        "haskell-cryptohash-keccak-512",
+        "haskell-cryptohash-blake2s-256",
+        "haskell-cryptohash-blake2b-512",
+        "haskell-cryptohash-ripemd160",
+        "haskell-cryptohash-whirlpool"
+      ],
+      "positive": {
+        "file": "haskell-cryptohash.pos.hs.txt",
+        "hits": [
+          "haskell-cryptohash-blake2b-512=BLAKE2b",
+          "haskell-cryptohash-blake2s-256=BLAKE2s",
+          "haskell-cryptohash-keccak-256=Keccak-256",
+          "haskell-cryptohash-keccak-512=Keccak-512",
+          "haskell-cryptohash-md2=MD2",
+          "haskell-cryptohash-md4=MD4",
+          "haskell-cryptohash-md5=MD5",
+          "haskell-cryptohash-ripemd160=RIPEMD-160",
+          "haskell-cryptohash-sha1=SHA-1",
+          "haskell-cryptohash-sha224=SHA-224",
+          "haskell-cryptohash-sha256=SHA-256",
+          "haskell-cryptohash-sha3-224=SHA3-224",
+          "haskell-cryptohash-sha3-256=SHA3-256",
+          "haskell-cryptohash-sha3-384=SHA3-384",
+          "haskell-cryptohash-sha3-512=SHA3-512",
+          "haskell-cryptohash-sha384=SHA-384",
+          "haskell-cryptohash-sha512=SHA-512",
+          "haskell-cryptohash-whirlpool=Whirlpool"
+        ]
+      },
+      "negative": {
+        "file": "haskell-cryptohash.neg.hs.txt",
+        "hits": [],
+        "forbid_entities": ["MD2", "MD4", "MD5", "SHA-1", "SHA-256", "SHA-512", "BLAKE2b", "Whirlpool"]
+      }
+    },
+    {
+      "id": "haskell-cryptohash-algorithms",
+      "title": "crypton/cryptonite Crypto.Hash.Algorithms references",
+      "lookup_library": "",
+      "kinds": ["reference"],
+      "bindings": [
+        "haskell-cryptohash-alg-md5",
+        "haskell-cryptohash-alg-sha1",
+        "haskell-cryptohash-alg-sha256",
+        "haskell-cryptohash-alg-sha384",
+        "haskell-cryptohash-alg-sha512"
+      ],
+      "positive": {
+        "file": "haskell-cryptohash-algorithms.pos.hs.txt",
+        "hits": [
+          "haskell-cryptohash-alg-md5=MD5",
+          "haskell-cryptohash-alg-sha1=SHA-1",
+          "haskell-cryptohash-alg-sha256=SHA-256",
+          "haskell-cryptohash-alg-sha384=SHA-384",
+          "haskell-cryptohash-alg-sha512=SHA-512"
+        ]
+      },
+      "negative": {
+        "file": "haskell-cryptohash-algorithms.neg.hs.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "SHA-1", "SHA-256", "SHA-384", "SHA-512"]
+      }
+    },
+    {
+      "id": "haskell-cryptocipher",
+      "title": "crypton/cryptonite Crypto.Cipher references",
+      "lookup_library": "",
+      "kinds": ["reference"],
+      "bindings": [
+        "haskell-cipher-aes128",
+        "haskell-cipher-aes192",
+        "haskell-cipher-aes256",
+        "haskell-cipher-blowfish",
+        "haskell-cipher-des",
+        "haskell-cipher-rc4"
+      ],
+      "positive": {
+        "file": "haskell-cryptocipher.pos.hs.txt",
+        "hits": [
+          "haskell-cipher-aes128=AES-128",
+          "haskell-cipher-aes192=AES-192",
+          "haskell-cipher-aes256=AES-256",
+          "haskell-cipher-blowfish=Blowfish",
+          "haskell-cipher-des=DES",
+          "haskell-cipher-rc4=RC4"
+        ]
+      },
+      "negative": {
+        "file": "haskell-cryptocipher.neg.hs.txt",
+        "hits": [],
+        "forbid_entities": ["AES", "AES-128", "AES-192", "AES-256", "Blowfish", "DES", "RC4"]
+      }
+    }
+  ]
+}
