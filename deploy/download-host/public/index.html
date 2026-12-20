@@ -71,7 +71,9 @@ h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08;letter-spacing:-.025em}
 
 /* hero: the dark panel grows as you scroll */
 .dive{position:relative;height:240svh}
-.stick{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;--cl:50%}
+.stick{position:sticky;top:0;z-index:2;height:100svh;min-height:640px;overflow:hidden;background:var(--bg);--cl:50%;--ir:0px}
+.stick.holed{-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--ir),#000 calc(var(--ir) + 1.5px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--ir),#000 calc(var(--ir) + 1.5px))}
+#numbers{z-index:1}
 .left{position:absolute;top:0;bottom:0;left:0;right:50%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:calc(var(--nav) + 24px) 40px 40px var(--edge);will-change:transform,opacity}
 .uses{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--muted)}
 .uses li{display:flex;gap:12px;align-items:baseline}
@@ -83,7 +85,6 @@ h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08;letter-spacing:-.025em}
 .panel{position:absolute;inset:0;background:var(--band);clip-path:inset(0 0 0 var(--cl));will-change:clip-path}
 .panel canvas{position:absolute;inset:0;width:100%;height:100%}
 .cur{position:absolute;left:0;top:0;z-index:2;pointer-events:none;background:#fff;color:#222522;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 6px;opacity:0;white-space:nowrap;will-change:transform}
-.iris{position:absolute;inset:0;z-index:3;background:var(--bg);clip-path:circle(0px at 50% 50%);pointer-events:none;will-change:clip-path}
 @media (pointer:coarse){.cur{display:none}}
 section{position:relative}
 .pad{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}
@@ -263,7 +264,6 @@ footer p{margin:0;max-width:72em}
       <canvas id="spiral" aria-hidden="true"></canvas>
       <div class="cur" id="cur" aria-hidden="true">Click &amp; hold</div>
     </div>
-    <div class="iris" id="iris" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -431,11 +431,11 @@ footer p{margin:0;max-width:72em}
 
   /* one loop follows the scroll position; values are eased so wheel steps never jerk */
   var nav = $('#nav'), links = $$('.links a'), secs = links.map(function(a){ return $(a.getAttribute('href')); });
-  var dive = $('.dive'), stick = $('#stick'), left = $('#left'), iris = $('#iris');
+  var dive = $('.dive'), stick = $('#stick'), left = $('#left'), numbers = $('#numbers');
   var how = $('#how'), hl = $('#hl'), doc = $('#doc'), dots = $('#dots');
   var steps = $$('.step'), ticks = $$('#ticks i'), tbl = $('#tbl'), rows = $$('tbody tr', tbl), ths = $$('th', tbl);
   var diveOn = !reduce && wide, howOn = !reduce && wide, zoom = 0, spFast = false;
-  var tgt = { d: 0, h: 0 }, cur = { d: 0, h: 0 }, raf = 0, curStep = -1;
+  var tgt = { d: 0, h: 0 }, cur = { d: 0, h: 0 }, raf = 0, curStep = -1, lastT = 0;
   var COL = [3, 4, 1, 2, 0]; /* step -> highlighted column */
   function measure(){
     var b = dive.getBoundingClientRect(); tgt.d = clamp(-b.top / (b.height - innerHeight), 0, 1);
@@ -458,7 +458,8 @@ footer p{margin:0;max-width:72em}
   }
   function tick(){
     raf = 0;
-    cur.d += (tgt.d - cur.d) * .16; cur.h += (tgt.h - cur.h) * .16;
+    var now = performance.now(), dt = Math.min(64, now - (lastT || now - 16.7)), kk = 1 - Math.pow(.84, dt / 16.7); lastT = now;
+    cur.d += (tgt.d - cur.d) * kk; cur.h += (tgt.h - cur.h) * kk;
     var moving = Math.abs(tgt.d - cur.d) > .0008 || Math.abs(tgt.h - cur.h) > .0008;
     if (!moving) { cur.d = tgt.d; cur.h = tgt.h; }
     if (diveOn) {
@@ -468,8 +469,12 @@ footer p{margin:0;max-width:72em}
       left.style.transform = 'translate3d(' + (-70 * e) + 'px,0,0)';
       left.style.pointerEvents = e > .5 ? 'none' : '';
       zoom = e;
-      var ir = ease(clamp((cur.d - .8) / .2, 0, 1));
-      iris.style.clipPath = 'circle(' + (ir * Math.hypot(stick.clientWidth, stick.clientHeight) * .52).toFixed(1) + 'px at 50% 50%)';
+      var ir = ease(clamp((cur.d - .78) / .22, 0, 1));
+      stick.classList.toggle('holed', ir > 0);
+      stick.style.setProperty('--ir', (ir * Math.hypot(stick.clientWidth, stick.clientHeight) * .6).toFixed(1) + 'px');
+      stick.style.pointerEvents = ir > .35 ? 'none' : '';
+      stick.style.visibility = ir > .995 ? 'hidden' : '';
+      if (ir > .08) startCount();
       spFast = moving;
     }
     if (howOn) {
@@ -479,8 +484,11 @@ footer p{margin:0;max-width:72em}
       doc.style.transform = 'translate3d(0,' + (24 - p * 70) + 'px,0)';
       dots.style.transform = 'translate3d(0,' + (-p * 160) + 'px,0)';
     }
-    if (moving) raf = requestAnimationFrame(tick);
+    if (moving) raf = requestAnimationFrame(tick); else lastT = 0;
   }
+  /* the numbers section sits under the last screen of the hero, so the circle opens onto the real thing */
+  function overlap(){ numbers.style.marginTop = diveOn ? -stick.offsetHeight + 'px' : ''; numbers.style.scrollMarginTop = diveOn ? 'calc(-1 * (var(--nav) + 8px))' : ''; }
+  overlap(); addEventListener('resize', overlap);
   if (howOn) setStep(0);
   addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure();
 
@@ -536,14 +544,14 @@ footer p{margin:0;max-width:72em}
   }
 
   /* the big number counts up once; the receipt bar steps down its rows */
-  var num = $('#num');
+  var num = $('#num'), counted = false;
+  function startCount(){
+    if (counted || reduce) return; counted = true;
+    var t0 = performance.now();
+    (function step(now){ var k = clamp((now - t0) / 1500, 0, 1); num.textContent = Math.round(1253 * (1 - Math.pow(1 - k, 4))).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
   if (!reduce) {
-    var counted = false;
-    watch(num, function(v){
-      if (!v || counted) return; counted = true;
-      var t0 = performance.now();
-      (function step(now){ var k = clamp((now - t0) / 1500, 0, 1); num.textContent = Math.round(1253 * (1 - Math.pow(1 - k, 4))).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(t0);
-    });
+    if (!diveOn) watch(num, function(v){ if (v) startCount(); });
     var rrows = $$('#receipt li:not(.top)'), ri = 0, rt = 0;
     watch($('#receipt'), function(v){
       clearInterval(rt); rrows.forEach(function(r){ r.classList.remove('on'); });
