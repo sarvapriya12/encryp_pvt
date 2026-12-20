@@ -64,6 +64,9 @@ func (kb *KB) addNameLayer(f nameLayerFile) error {
 			}
 		}
 	}
+	if f.MaxTokenWords < 1 || f.ShortNameMaxLength < 0 {
+		return fmt.Errorf("namelayer.json: max_token_words must be positive and short_name_max_length not negative")
+	}
 	kb.nameLayer = f.NameLayer
 	return nil
 }

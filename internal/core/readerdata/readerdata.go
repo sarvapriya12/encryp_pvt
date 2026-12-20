@@ -38,6 +38,8 @@ type NameLayer struct {
 	SkipEntityTypes             []string            `json:"skip_entity_types"`
 	ChecksumSuffixes            []string            `json:"checksum_suffixes"`
 	IgnorableWords              []string            `json:"ignorable_words"`
+	MaxTokenWords               int                 `json:"max_token_words"`
+	ShortNameMaxLength          int                 `json:"short_name_max_length"`
 	LineComments                map[string][]string `json:"line_comments"`
 	MaxWords                    int                 `json:"max_words"`
 	MaxMentionsPerEntityPerFile int                 `json:"max_mentions_per_entity_per_file"`

@@ -74,12 +74,15 @@ func digit(c byte) bool         { return c >= '0' && c <= '9' }
 func nameSeparator(c byte) bool { return c == '_' || c == '.' || c == ':' || c == '/' || c == '-' }
 
 // splitNameToken follows the prototype's separator, camel and letter/digit boundaries.
-func splitNameToken(token string) []string {
-	var words []string
+// seps[k] is true when a separator character stood before word k.
+func splitNameToken(token string) (words []string, seps []bool) {
 	start := -1
+	sep := false
 	flush := func(end int) {
 		if start >= 0 && end > start {
 			words = append(words, strings.ToLower(token[start:end]))
+			seps = append(seps, sep)
+			sep = false
 		}
 		start = -1
 	}
@@ -87,6 +90,7 @@ func splitNameToken(token string) []string {
 		c := token[i]
 		if !nameChar(c) {
 			flush(i)
+			sep = true
 			continue
 		}
 		if start < 0 {
@@ -101,7 +105,7 @@ func splitNameToken(token string) []string {
 		}
 	}
 	flush(len(token))
-	return words
+	return words, seps
 }
 
 type nameHit struct {
@@ -110,7 +114,10 @@ type nameHit struct {
 }
 
 func (m *nameMatcher) hits(token string) []nameHit {
-	parts := splitNameToken(token)
+	parts, seps := splitNameToken(token)
+	if len(parts) > m.rules.MaxTokenWords {
+		return nil // a blob (base64, hex, minified code), not a name
+	}
 	var out []nameHit
 	for i := range parts {
 		key := ""
@@ -123,6 +130,9 @@ func (m *nameMatcher) hits(token string) []nameHit {
 				continue
 			}
 			key += parts[j]
+			if len(key) <= m.rules.ShortNameMaxLength && j > i && seps[j] {
+				continue // short names must be written in one piece: md5, not col-md-5
+			}
 			if ids := m.names[key]; len(ids) > 0 {
 				best = nameHit{words: strings.Join(parts[i:j+1], " "), ids: ids}
 			}
