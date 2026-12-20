@@ -13,8 +13,10 @@ This is a **single, self-contained module** (`encrypinv`). It imports no other l
 ## Layout (base structure; Go flavour)
 
 ```
-bin/                  entry-point wrappers (encryp-inv, encryp-inv.cmd); build on first use
-main.go               tiny: wires the process into commands.Run, exits with its result
+main.go               tiny: wires the process into commands.Run, exits with its result (the encryp-inv CLI)
+cmd/encryp/           the interactive app (command "Encryp"); a thin main over internal/tui
+internal/tui/         the app screens; calls commands.Run, holds no scan logic
+scripts/              install.sh, install.ps1: the one-command installers (download, check SHA-256, install)
 internal/commands/    CLI: command table, flag parsing, output, exit-code mapping. No business logic.
 internal/core/        business logic, one package per pipeline stage (see docs/ARCHITECTURE.md).
                       Knows nothing about flags, stdout, or os.Args.
@@ -23,7 +25,7 @@ internal/datasync/    signed data updates (one of the two packages allowed to us
 internal/feedback/    user-triggered review (the other)
 data/                 embedded knowledge data (JSON) + data.go
 tests/                commands/, core/, datasync/, e2e/, feedback/, rules/, utils/ (external test packages)
-tools/                real-repository fetch and report scripts, data bundle tool
+tools/                real-repository fetch and report scripts, data bundle tool, release builder (tools/release)
 deploy/               the feedback worker (Cloudflare)
 docs/                 start at docs/README.md: guides, reference, project state, history
 _workspace/           git-ignored: test corpora, cloned repositories, benchmark and research scripts

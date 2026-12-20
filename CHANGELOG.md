@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New interactive app, `Encryp` (`cmd/encryp`, `internal/tui`, Bubble Tea): Scan (folder picker, run or cancel, count and time taken, full report), History, About, Settings (resync data, report folder). It runs the same `scan` and `data` commands in-process. New flag `scan --text-report <file>` writes the readable report next to a JSON one. One-command installers `scripts/install.sh` and `scripts/install.ps1` (download the archive for the computer, check SHA-256, install `encryp` and `encryp-inv`); `go run ./tools/release` builds the six platform archives, `SHA256SUMS` and the installers for the download host. Tests in `tests/tui`.
+- Removed the `bin/` launcher shims, a stale built binary and Python caches.
+
 First version. Nothing has been published.
 
 - `scan`: cryptographic inventory of Go, Java, Python, C, C++, JavaScript, TypeScript, Rust and C# source, config files, dependency manifests and PEM/DER keys and certificates. Findings are resolved, ambiguous or unknown, with an evidence level.

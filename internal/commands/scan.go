@@ -54,6 +54,7 @@ Flags:
                         program, whose Go front end runs the Go tool chain on
                         the scanned code. Off unless given; never taken from PATH
   --output <file>       write the report to a file instead of standard output
+  --text-report <file>  also write the readable text report to <file> (used when --format is not text)
   --fail-on <level>     exit 1 when findings reach a level: none (default), weak
                         (resolved findings flagged weak or deprecated), quantum
                         (those plus quantum-vulnerable). Flags come from the
@@ -138,6 +139,7 @@ type scanFlags struct {
 	cfgPath                               string
 	noConfig                              bool
 	suppPath, baselinePath, writeBaseline string
+	textReport                            string
 	noSuppress, showSuppressed            bool
 	showTrace, showCoverage               bool
 	workers                               int
@@ -191,6 +193,13 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	if err := f.writeReport(env, kb, res); err != nil {
 		return err
 	}
+	if f.textReport != "" {
+		t := *f
+		t.format, t.output, t.stats = "text", f.textReport, false
+		if err := t.writeReport(env, kb, res); err != nil {
+			return err
+		}
+	}
 	if f.writeBaseline != "" {
 		return f.writeBaselineFile(env, res)
 	}
@@ -213,6 +222,7 @@ func parseScanFlags(env *Env, args []string) (*scanFlags, error) {
 	fset.StringVar(&f.evidenceDir, "evidence-dir", "", "directory of proof evidence files")
 	fset.StringVar(&f.verifyWith, "verify-with", "", "proof engine binary to run")
 	fset.StringVar(&f.output, "output", "", "write the report to a file")
+	fset.StringVar(&f.textReport, "text-report", "", "also write the readable text report to a file")
 	fset.StringVar(&f.failOn, "fail-on", scan.FailNone, "none, weak or quantum")
 	fset.StringVar(&f.prefix, "path-prefix", "", "prefix for finding paths")
 	fset.StringVar(&f.relTo, "rel-to", "", "make finding paths relative to this directory")

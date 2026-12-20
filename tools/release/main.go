@@ -1,0 +1,179 @@
+// Command release builds the downloadable files the install scripts fetch:
+// one archive per platform holding both commands (encryp, encryp-inv), plus
+// SHA256SUMS and VERSION. Upload the whole output folder to the download host.
+//
+//	go run ./tools/release -version 0.1.0 -base-url https://get.example.com -out dist
+package main
+
+import (
+	"archive/tar"
+	"archive/zip"
+	"bytes"
+	"compress/gzip"
+	"crypto/sha256"
+	"flag"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"sort"
+	"strings"
+)
+
+type target struct{ goos, goarch string }
+
+var targets = []target{
+	{"windows", "amd64"}, {"windows", "arm64"},
+	{"linux", "amd64"}, {"linux", "arm64"},
+	{"darwin", "amd64"}, {"darwin", "arm64"},
+}
+
+// commands are the two programs in every archive: the app and the scanner CLI.
+var commands = []struct{ name, pkg string }{{"encryp", "./cmd/encryp"}, {"encryp-inv", "."}}
+
+func main() {
+	version := flag.String("version", "dev", "version stamped into the binaries")
+	out := flag.String("out", "dist", "output folder")
+	only := flag.String("only", "", "build one platform, for example windows/amd64")
+	base := flag.String("base-url", "", "download host written into the install scripts")
+	flag.Parse()
+	if err := run(*version, *out, *only, *base); err != nil {
+		fmt.Fprintln(os.Stderr, "release:", err)
+		os.Exit(1)
+	}
+}
+
+func run(version, out, only, base string) error {
+	if err := os.MkdirAll(out, 0o755); err != nil {
+		return err
+	}
+	sums := map[string]string{}
+	if only != "" { // a partial build keeps the other platforms' entries
+		old, _ := os.ReadFile(filepath.Join(out, "SHA256SUMS"))
+		for _, l := range strings.Split(string(old), "\n") {
+			if f := strings.Fields(l); len(f) == 2 {
+				sums[f[1]] = f[0]
+			}
+		}
+	}
+	for _, t := range targets {
+		if only != "" && only != t.goos+"/"+t.goarch {
+			continue
+		}
+		files := map[string][]byte{}
+		for _, c := range commands {
+			name := c.name
+			if t.goos == "windows" {
+				name += ".exe"
+			}
+			b, err := build(c.pkg, t, version)
+			if err != nil {
+				return fmt.Errorf("%s for %s/%s: %w", c.name, t.goos, t.goarch, err)
+			}
+			files[name] = b
+		}
+		archive, data, err := pack(t, files)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(out, archive), data, 0o644); err != nil {
+			return err
+		}
+		sums[archive] = fmt.Sprintf("%x", sha256.Sum256(data))
+		fmt.Println("built", archive)
+	}
+	names := make([]string, 0, len(sums))
+	for n := range sums {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	var b strings.Builder
+	for _, n := range names {
+		fmt.Fprintf(&b, "%s  %s\n", sums[n], n)
+	}
+	if err := os.WriteFile(filepath.Join(out, "SHA256SUMS"), []byte(b.String()), 0o644); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(out, "VERSION"), []byte(version+"\n"), 0o644); err != nil {
+		return err
+	}
+	return writeInstallers(out, base)
+}
+
+// writeInstallers copies the install scripts next to the archives with the
+// download host filled in, so one folder is everything the host serves.
+func writeInstallers(out, base string) error {
+	for _, n := range []string{"install.sh", "install.ps1"} {
+		b, err := os.ReadFile(filepath.Join("scripts", n))
+		if err != nil {
+			return err
+		}
+		if base != "" {
+			b = bytes.ReplaceAll(b, []byte("__BASE_URL__"), []byte(strings.TrimRight(base, "/")))
+		}
+		if err := os.WriteFile(filepath.Join(out, n), b, 0o755); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// build compiles one command for one platform into memory.
+func build(pkg string, t target, version string) ([]byte, error) {
+	tmp, err := os.MkdirTemp("", "encryp-release")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(tmp)
+	exe := filepath.Join(tmp, "bin")
+	cmd := exec.Command("go", "build", "-trimpath", "-tags", "gotreesitter_no_copyleft",
+		"-ldflags", "-s -w -X main.version="+version, "-o", exe, pkg)
+	cmd.Env = append(os.Environ(), "CGO_ENABLED=0", "GOOS="+t.goos, "GOARCH="+t.goarch)
+	if o, err := cmd.CombinedOutput(); err != nil {
+		return nil, fmt.Errorf("%v\n%s", err, o)
+	}
+	return os.ReadFile(exe)
+}
+
+// pack makes encryp_<os>_<arch>.zip for Windows and .tar.gz elsewhere.
+func pack(t target, files map[string][]byte) (string, []byte, error) {
+	names := make([]string, 0, len(files))
+	for n := range files {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	var buf bytes.Buffer
+	if t.goos == "windows" {
+		zw := zip.NewWriter(&buf)
+		for _, n := range names {
+			w, err := zw.Create(n)
+			if err != nil {
+				return "", nil, err
+			}
+			if _, err := w.Write(files[n]); err != nil {
+				return "", nil, err
+			}
+		}
+		if err := zw.Close(); err != nil {
+			return "", nil, err
+		}
+		return fmt.Sprintf("encryp_%s_%s.zip", t.goos, t.goarch), buf.Bytes(), nil
+	}
+	gz, tw := gzip.NewWriter(&buf), (*tar.Writer)(nil)
+	tw = tar.NewWriter(gz)
+	for _, n := range names {
+		if err := tw.WriteHeader(&tar.Header{Name: n, Mode: 0o755, Size: int64(len(files[n]))}); err != nil {
+			return "", nil, err
+		}
+		if _, err := tw.Write(files[n]); err != nil {
+			return "", nil, err
+		}
+	}
+	if err := tw.Close(); err != nil {
+		return "", nil, err
+	}
+	if err := gz.Close(); err != nil {
+		return "", nil, err
+	}
+	return fmt.Sprintf("encryp_%s_%s.tar.gz", t.goos, t.goarch), buf.Bytes(), nil
+}

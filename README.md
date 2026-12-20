@@ -6,6 +6,21 @@ A local, open-source command-line tool that scans a source repository, without e
 
 The held-out release benchmark and its current unmet status are documented in [docs/HELDOUT_BENCHMARK.md](docs/HELDOUT_BENCHMARK.md).
 
+## The app
+
+`Encryp` (any capitalisation) opens a small full-screen menu in any terminal: **Scan** (pick a folder, run or cancel, see the count and time taken, open the full report), **History** (every run with its numbers), **About** and **Settings** (resync the knowledge data, choose where reports are saved).
+
+Install with one command (the download host is not live yet; see `docs/brain.md`):
+
+```
+curl -fsSL https://<download-host>/install.sh | sh                                                  # Linux, macOS
+curl.exe -fsSL https://<download-host>/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -   # Windows
+```
+
+Then open a new terminal and type `Encryp`. The installer checks the download against a published SHA-256 list, installs the app and the `encryp-inv` scanner, and on Windows adds the folder to your PATH. From a clone, `go build ./cmd/encryp` builds the app.
+
+The app is a front end over the same engine. Scripts and CI keep using `encryp-inv` below.
+
 ## Try it
 
 ```
