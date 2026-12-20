@@ -14,6 +14,7 @@
   "prose_min_words": 4,
   "min_coverage_percent": 30,
   "short_name_max_length": 3,
+  "min_letter_word_in_run": 2,
   "line_comments": {"python": ["#"], "shell": ["#"]},
   "max_words": 12,
   "max_mentions_per_entity_per_file": 25

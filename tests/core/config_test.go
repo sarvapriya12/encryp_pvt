@@ -10,6 +10,7 @@ import (
 
 	"encrypinv/internal/commands"
 	"encrypinv/internal/core/config"
+	"encrypinv/internal/core/finding"
 	"encrypinv/internal/core/scan"
 )
 
@@ -228,8 +229,11 @@ func TestEncconfigDeclaredWrapperEndToEnd(t *testing.T) {
 	}
 	// without the file nothing is nominated
 	dir2 := resolveTree(t, map[string]string{"app.py": "import acme\n\n\ndef f():\n    return acme.digest(\"md5\")\n"})
-	if fs, _ := suppressFindings(t, dir2); len(fs) != 0 {
-		t.Errorf("an undeclared wrapper produced findings: %+v", fs)
+	// The name layer may still mention the literal; nothing is nominated as a call.
+	for _, f := range func() []finding.Finding { fs, _ := suppressFindings(t, dir2); return fs }() {
+		if f.Evidence != "mentioned" {
+			t.Errorf("an undeclared wrapper produced a non-mention finding: %+v", f)
+		}
 	}
 }
 

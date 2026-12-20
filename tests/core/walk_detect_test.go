@@ -108,6 +108,8 @@ func TestWalkClassifyTable(t *testing.T) {
 		{rel: "src/attestation.go", lang: "go", kind: "source", wantCtx: "normal"},
 		{rel: "contests/a.py", lang: "python", kind: "source", wantCtx: "normal"},
 		{rel: "testing/a.go", lang: "go", kind: "source", wantCtx: "normal"},
+		// a picture stays an asset even when it embeds a script (graphviz SVG)
+		{rel: "docs/prof.svg", head: "<svg><script>zoom()</script></svg>", lang: "unknown", kind: "asset", wantCtx: "normal"},
 	}
 	for _, c := range cases {
 		name := c.rel

@@ -1322,6 +1322,386 @@
           }
         ]
       }
+    },
+    {
+      "id": "python-ssl",
+      "language": "python",
+      "prefix": "ssl",
+      "sources": [
+        {
+          "title": "Python docs: ssl",
+          "url": "https://docs.python.org/3/library/ssl.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import ssl\nssl.foo()\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "ssl.foo()\n",
+            "expect": "none"
+          },
+          {
+            "code": "import ssl\nctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)\n",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "ssl.SSLError",
+        "ssl.SSLCertVerificationError",
+        "ssl.CertificateError",
+        "ssl.SSLZeroReturnError",
+        "ssl.SSLWantReadError",
+        "ssl.SSLWantWriteError",
+        "ssl.SSLSyscallError",
+        "ssl.SSLEOFError"
+      ]
+    },
+    {
+      "id": "python-secrets",
+      "language": "python",
+      "prefix": "secrets",
+      "sources": [
+        {
+          "title": "Python docs: secrets",
+          "url": "https://docs.python.org/3/library/secrets.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import secrets\nsecrets.foo()\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "secrets.foo()\n",
+            "expect": "none"
+          },
+          {
+            "code": "import secrets\nsecrets.token_bytes(16)\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-pyopenssl",
+      "language": "python",
+      "prefix": "OpenSSL",
+      "sources": [
+        {
+          "title": "pyOpenSSL documentation",
+          "url": "https://www.pyopenssl.org/en/stable/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import OpenSSL\nOpenSSL.foo()\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "OpenSSL.foo()\n",
+            "expect": "none"
+          }
+        ]
+      },
+      "inert": [
+        "OpenSSL._util.exception_from_error_queue",
+        "OpenSSL._util.ffi.new",
+        "OpenSSL._util.ffi.cast",
+        "OpenSSL._util.ffi.string",
+        "OpenSSL._util.ffi.buffer",
+        "OpenSSL._util.ffi.from_buffer",
+        "OpenSSL._util.ffi.new_handle",
+        "OpenSSL._util.ffi.from_handle",
+        "OpenSSL._util.ffi.callback",
+        "OpenSSL._util.ffi.getwinerror",
+        "OpenSSL._util.ffi.gc",
+        "OpenSSL._util.ffi.sizeof",
+        "OpenSSL._util.ffi.typeof",
+        "OpenSSL._util.ffi.addressof",
+        "OpenSSL._util.ffi.unpack",
+        "OpenSSL._util.ffi.memmove"
+      ]
+    },
+    {
+      "id": "python-paramiko",
+      "language": "python",
+      "prefix": "paramiko",
+      "sources": [
+        {
+          "title": "Paramiko documentation",
+          "url": "https://docs.paramiko.org/en/stable/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import paramiko\nparamiko.foo()\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "paramiko.foo()\n",
+            "expect": "none"
+          },
+          {
+            "code": "import paramiko\nparamiko.RSAKey.generate(2048)\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "python-cryptography-x509",
+      "language": "python",
+      "prefix": "cryptography.x509",
+      "sources": [
+        {
+          "title": "pyca/cryptography: X.509",
+          "url": "https://cryptography.io/en/latest/x509/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import cryptography.x509\ncryptography.x509.foo()\n",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "cryptography.x509.foo()\n",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-javax-net-ssl",
+      "language": "java",
+      "prefix": "javax.net.ssl",
+      "sources": [
+        {
+          "title": "Java SE 21 javax.net.ssl",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/net/ssl/package-summary.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import javax.net.ssl.SSLSocketFactory;\nclass C { Object f() throws Exception { return SSLSocketFactory.getDefault(); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { Object f() { return other.ssl.SSLSocketFactory.getDefault(); } }",
+            "expect": "none"
+          },
+          {
+            "code": "import javax.net.ssl.SSLContext;\nclass C { Object f() throws Exception { return SSLContext.getInstance(\"TLS\"); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-security-cert",
+      "language": "java",
+      "prefix": "java.security.cert",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.cert",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/package-summary.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.cert.CertificateFactory;\nclass C { Object f() throws Exception { return CertificateFactory.getInstance(\"X.509\"); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { Object f() { return other.cert.CertificateFactory.getInstance(\"X.509\"); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-security-algorithmparameters",
+      "language": "java",
+      "prefix": "java.security.AlgorithmParameters",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.AlgorithmParameters",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/AlgorithmParameters.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.AlgorithmParameters;\nclass C { Object f() throws Exception { return AlgorithmParameters.getInstance(\"AES\"); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { Object f() { return other.AlgorithmParameters.getInstance(\"AES\"); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-security-security",
+      "language": "java",
+      "prefix": "java.security.Security",
+      "sources": [
+        {
+          "title": "Java SE 21 java.security.Security",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/Security.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import java.security.Security;\nclass C { Object f() throws Exception { return Security.getProperty(\"crypto.policy\"); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { Object f() { return other.Security.getProperty(\"x\"); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-bouncycastle-openssl",
+      "language": "java",
+      "prefix": "org.bouncycastle.openssl",
+      "sources": [
+        {
+          "title": "Bouncy Castle Java API: org.bouncycastle.openssl",
+          "url": "https://www.bouncycastle.org/documentation/specification_interfaces/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.bouncycastle.openssl.PEMParser;\nclass C { Object f() throws Exception { return new PEMParser(reader); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { Object f() { return new other.PEMParser(r); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-nimbus-jose",
+      "language": "java",
+      "prefix": "com.nimbusds.jose",
+      "sources": [
+        {
+          "title": "Nimbus JOSE + JWT",
+          "url": "https://connect2id.com/products/nimbus-jose-jwt/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import com.nimbusds.jose.JWSObject;\nclass C { Object f() throws Exception { return JWSObject.parse(token); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { Object f() { return other.JWSObject.parse(t); } }",
+            "expect": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-jjwt",
+      "language": "java",
+      "prefix": "io.jsonwebtoken",
+      "sources": [
+        {
+          "title": "jjwt: Java JWT",
+          "url": "https://github.com/jwtk/jjwt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tests": {
+        "positive": [
+          {
+            "code": "import io.jsonwebtoken.Jwts;\nclass C { Object f() throws Exception { return Jwts.builder(); } }",
+            "expect": "unmodeled"
+          }
+        ],
+        "negative": [
+          {
+            "code": "class C { Object f() { return other.Jwts.builder(); } }",
+            "expect": "none"
+          }
+        ]
+      }
     }
   ]
 }

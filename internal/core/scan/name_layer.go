@@ -199,11 +199,17 @@ func (m *nameMatcher) hits(token string) ([]nameHit, tokenInfo) {
 		if ids := m.acronyms[parts[i]]; len(ids) > 0 && caps[i] && !covered[i] && !hexLike(token) {
 			best, bestEnd = nameHit{words: parts[i], ids: ids}, i
 		}
+		lone, digit := false, false // a lone letter (s.rand) joins words only beside a digit (p-256)
 		for j := i; j < len(parts) && j < i+m.rules.MaxWords; j++ {
 			if m.skipw[parts[j]] {
 				continue
 			}
 			key += parts[j]
+			lone = lone || (len(parts[j]) < m.rules.MinLetterWordInRun && !hasDigit(parts[j]))
+			digit = digit || hasDigit(parts[j])
+			if j > i && lone && !digit {
+				continue
+			}
 			if len(key) <= m.rules.ShortNameMaxLength && j > i && seps[j] {
 				continue // short names must be written in one piece: md5, not col-md-5
 			}
