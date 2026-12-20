@@ -4,7 +4,7 @@
 
 - New interactive app, `Encryp` (`cmd/encryp`, `internal/tui`, Bubble Tea): Scan (folder picker, run or cancel, count and time taken, full report), History, About, Settings (resync data, report folder). It runs the same `scan` and `data` commands in-process. New flag `scan --text-report <file>` writes the readable report next to a JSON one. One-command installers `scripts/install.sh` and `scripts/install.ps1` (download the archive for the computer, check SHA-256, install `encryp` and `encryp-inv`); `go run ./tools/release` builds the six platform archives, `SHA256SUMS` and the installers for the download host. Tests in `tests/tui`.
 - Live download host on Cloudflare (`deploy/download-host`): installers, archives, checksums and signed knowledge data. Two Ed25519 signing keys are embedded; Resync (`data update`) works against it.
-- Download page redesigned: dark and light themes, a full cinematic demo video (install to report), bento layout, self-hosted fonts; the Verify section is gone. The video is built by `tools/demo-video`.
+- Download page redesigned: dark and light themes, a full cinematic demo video (install to report), a scroll-driven hero, an in-page viewer of a real report, self-hosted fonts; the Verify section is gone. The video is built by `tools/demo-video`.
 - Removed the `bin/` launcher shims, a stale built binary and Python caches.
 
 First version. Nothing has been published.
