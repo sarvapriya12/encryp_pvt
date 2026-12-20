@@ -6,7 +6,7 @@
 <title>Encrypp: find where cryptography is used in your code</title>
 <meta name="description" content="Encrypp scans a code folder, without running it, and lists where cryptography is used and what quantum computers could break. A small app for Windows, macOS and Linux. Open source, Apache-2.0.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f0efe3">
+<meta name="theme-color" content="#f7f8f6">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <script>
 (function(){
@@ -22,18 +22,16 @@
 @font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 
 :root{
-  --bg:#f0efe3; --raised:#fefdf5; --band:#232323; --band-text:#f0efe3; --text:#232323; --muted:#666; --faint:#c3c2b2;
-  --accent:#0b4fff; --accent-hover:#0942d9; --on-accent:#f0efe3; --accent-text:#0b4fff; --accent-soft:#d8dade; --accent-tint:#0b4fff12;
-  --warn:#fa6838; --warn-text:#a13512; --line:#c3c2b2; --line-soft:#e2e1d3; --nav-bg:#fefdf5db;
-  --band-accent:#6e93ff;
+  --bg:#f7f8f6; --raised:#ffffff; --band:#222522; --band-text:#f7f8f6; --text:#222522; --muted:#636763; --faint:#b6cbb9;
+  --accent:#538cbe; --accent-text:#2f6a9e; --accent-soft:#e8eee9; --accent-tint:#538cbe14; --on-accent:#ffffff; --btn:#222522; --on-btn:#f7f8f6;
+  --warn:#fa6838; --warn-text:#a13512; --line:#d8dcd6; --line-soft:#e9ece7; --nav-bg:#f7f8f6e8; --band-accent:#8fb6dc;
   --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r1:12px; --r2:16px; --r3:24px; --nav:72px; --edge:max(24px,calc((100vw - 1232px) / 2));
-  --shadow:0 49px 49px #0000000f,0 12px 27px #00000012,0 2px 6px #0000000d;
-  --out:cubic-bezier(.16,1,.3,1);
+  --r1:6px; --r2:10px; --r3:12px; --nav:64px; --edge:max(24px,calc((100vw - 1232px) / 2));
+  --shadow:none; --out:cubic-bezier(.16,1,.3,1);
 }
 :root[data-theme=dark]{
-  --bg:#161616; --raised:#1d1d1c; --text:#f0efe3; --muted:#a3a39a; --faint:#5c5c56; --accent-text:#6e93ff; --accent-soft:#1e2947; --accent-tint:#6e93ff1f;
-  --warn-text:#fa6838; --line:#3a3a36; --line-soft:#2a2a28; --nav-bg:#1d1d1cdb; --shadow:none;
+  --bg:#151715; --raised:#1c1e1b; --text:#f1f2ef; --muted:#a1a59f; --faint:#4a5249; --accent:#7aa6cf; --accent-text:#8fb6dc; --accent-soft:#222622; --accent-tint:#7aa6cf1f;
+  --btn:#f1f2ef; --on-btn:#151715; --on-accent:#151715; --warn-text:#fa6838; --line:#32352f; --line-soft:#242723; --nav-bg:#151715e8;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 8px);background:var(--bg)}
@@ -41,14 +39,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.5 var(--san
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{padding-left:var(--edge);padding-right:var(--edge)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:var(--r1);z-index:80}
+.skip{position:absolute;left:-999px;top:8px;background:var(--btn);color:var(--on-btn);padding:8px 14px;border-radius:var(--r1);z-index:80}
 .skip:focus{left:8px}
 h1,h2,h3{font-weight:500;margin:0}
-h1{font-size:clamp(44px,5.4vw,80px);line-height:.98;letter-spacing:-.035em}
-h2{font-size:clamp(40px,4.45vw,64px);line-height:1.02;letter-spacing:-.03em}
-.lead{font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:34em;margin:0}
-.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font:500 14px/1.2 var(--mono)}
-.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+h1{font-size:clamp(34px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em}
+h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08;letter-spacing:-.025em}
+.lead{font-size:clamp(16px,1.3vw,18px);color:var(--muted);max-width:34em;margin:0}
+.tag{font:500 12.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
 /* nav: logo, links, theme, install */
 .nav{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s}
@@ -56,30 +53,33 @@ h2{font-size:clamp(40px,4.45vw,64px);line-height:1.02;letter-spacing:-.03em}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;letter-spacing:-.03em;line-height:1}
 .logo svg{width:22px;height:22px;flex:none}
 .links{display:flex;gap:4px;margin:0;padding:0;list-style:none}
-.links a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:16px;font-weight:500}
+.links a{display:block;padding:8px 12px;border-radius:var(--r1);text-decoration:none;font-size:15px;font-weight:500}
 .links a:hover{background:var(--accent-tint)}
 .links a[aria-current=true]{background:var(--accent-tint);color:var(--accent-text)}
 .acts{display:flex;align-items:center;gap:8px}
-.theme{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-soft);border-radius:var(--r1);background:transparent;color:var(--text);cursor:pointer;padding:0}
+.theme{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line-soft);border-radius:var(--r1);background:transparent;color:var(--text);cursor:pointer;padding:0}
 .theme:hover{background:var(--accent-tint)}
 .theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .theme .sun{display:none}
 :root[data-theme=dark] .theme .sun{display:block}
 :root[data-theme=dark] .theme .moon{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 20px;border:0;border-radius:var(--r1);background:var(--accent);color:var(--on-accent);font:500 16px var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s}
-.btn:hover{background:var(--accent-hover)}
-.btn.lg{min-height:52px;padding:0 26px;font-size:17px}
-.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.ghost:hover{background:var(--accent-tint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border:0;border-radius:var(--r1);background:var(--btn);color:var(--on-btn);font:500 13px var(--mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.82}
+.btn.lg{min-height:48px;padding:0 22px}
+.btn.ghost{background:var(--line-soft);color:var(--text)}
+.btn.ghost:hover{opacity:1;background:var(--line)}
 
 /* hero: the dark panel grows as you scroll */
 .dive{position:relative;height:240svh}
 .stick{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;--cl:50%}
-.left{position:absolute;top:0;bottom:0;left:0;right:50%;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:calc(var(--nav) + 24px) 40px 40px var(--edge);will-change:transform,opacity}
-.uses{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:17px}
+.left{position:absolute;top:0;bottom:0;left:0;right:50%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:calc(var(--nav) + 24px) 40px 40px var(--edge);will-change:transform,opacity}
+.uses{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--muted)}
 .uses li{display:flex;gap:12px;align-items:baseline}
 .uses li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.hint{position:absolute;left:var(--edge);bottom:36px;display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hint i{width:18px;height:18px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center}
+.hint i::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
 .panel{position:absolute;inset:0;background:var(--band);clip-path:inset(0 0 0 var(--cl));will-change:clip-path}
 .panel canvas{position:absolute;inset:0;width:100%;height:100%}
 .facts{position:absolute;left:var(--edge);top:50%;max-width:min(520px,60vw);padding:26px 30px;border-radius:var(--r2);background:#232323f0;color:var(--band-text);box-shadow:0 0 0 1px #f0efe31f;opacity:0;pointer-events:none}
@@ -98,21 +98,21 @@ section{position:relative}
 
 /* numbers */
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
-.num{font:500 clamp(96px,16vw,230px)/.85 var(--sans);letter-spacing:-.05em;margin:0 0 20px;font-variant-numeric:tabular-nums}
+.num{font:500 clamp(88px,14vw,200px)/.85 var(--sans);letter-spacing:-.05em;margin:0 0 40px;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font:500 14px var(--mono)}
-.receipt{margin:0;padding:8px;list-style:none;background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);font:500 14.5px/1 var(--mono)}
+.chips span{padding:6px 10px;border-radius:var(--r1);background:var(--accent-soft);color:var(--text);font:500 13px var(--mono)}
+.receipt{margin:0;padding:6px;list-style:none;background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);font:500 14.5px/1 var(--mono)}
 .receipt li{display:flex;align-items:baseline;gap:10px;padding:15px 18px;border-radius:var(--r1);transition:background-color .3s,color .3s}
 .receipt li i{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-3px)}
 .receipt .sub2{padding-left:40px;color:var(--muted)}
-.receipt li.on{background:var(--accent);color:var(--on-accent)}
-.receipt li.on i{border-color:var(--on-accent)}
+.receipt li.on{background:var(--btn);color:var(--on-btn)}
+.receipt li.on i{border-color:var(--on-btn)}
 .receipt .top{color:var(--muted);border-radius:0;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
 
 /* how to read: a sticky screen, the pointers arrive as you scroll */
 .how{height:460svh;padding:0}
 .hstick{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:calc(var(--nav) + 8px) var(--edge) 32px}
-.dots{position:absolute;inset:-20% 0;background:radial-gradient(circle,var(--line) 1.2px,transparent 1.5px) 0 0/28px 28px;opacity:.55;pointer-events:none;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 70%,transparent)}
+.dots{display:none;position:absolute;inset:-20% 0;background:radial-gradient(circle,var(--line) 1.2px,transparent 1.5px) 0 0/28px 28px;opacity:.55;pointer-events:none;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 70%,transparent)}
 .hl{position:relative;display:grid;gap:22px;justify-items:start;will-change:transform}
 .steps{position:relative;min-height:190px;width:100%}
 .step{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(24px);transition:opacity .6s var(--out),transform .6s var(--out);pointer-events:none}
@@ -123,7 +123,7 @@ section{position:relative}
 .ticks{display:flex;gap:6px}
 .ticks i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background-color .4s,width .4s var(--out)}
 .ticks i.on{background:var(--accent);width:44px}
-.doc{position:relative;overflow:hidden;background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);padding:14px;will-change:transform;min-width:0}
+.doc{position:relative;overflow:hidden;background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);padding:14px;will-change:transform;min-width:0}
 .doc .cap{font:500 12px var(--mono);color:var(--muted);padding:6px 10px 12px}
 .tbl{width:100%;border-collapse:separate;border-spacing:0 4px;font:500 12.5px/1.3 var(--mono)}
 .tbl th{text-align:left;font-weight:500;color:var(--muted);padding:6px 8px;white-space:nowrap}
@@ -133,16 +133,16 @@ section{position:relative}
 .tbl tr.dim td{color:var(--muted)}
 .tbl tr.hi td{background:var(--accent-tint);color:var(--text)}
 .tbl th.col-on{color:var(--accent-text)}
-.tbl td.cell-on{background:var(--accent);color:var(--on-accent)}
+.tbl td.cell-on{background:var(--btn);color:var(--on-btn)}
 .tbl .w{color:var(--warn-text)}
-.tbl tr.hi td.cell-on.w{color:var(--on-accent)}
+.tbl tr.hi td.cell-on.w{color:var(--on-btn)}
 
 /* report viewer */
 .formats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.formats button{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:500 14px var(--mono);cursor:pointer}
+.formats button{padding:8px 14px;border:1px solid var(--line);border-radius:var(--r1);background:transparent;color:var(--text);font:500 14px var(--mono);cursor:pointer}
 .formats button:hover{background:var(--accent-tint)}
-.formats button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.ide{border-radius:var(--r2);overflow:hidden;background:var(--band);color:var(--band-text);display:grid;grid-template-columns:260px minmax(0,1fr);height:min(70svh,620px);min-height:440px;box-shadow:var(--shadow)}
+.formats button[aria-selected=true]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.ide{border-radius:var(--r2);overflow:hidden;background:var(--band);color:var(--band-text);display:grid;grid-template-columns:260px minmax(0,1fr);height:min(70svh,620px);min-height:440px}
 :root[data-theme=dark] .ide{border:1px solid var(--line)}
 .tree{margin:0;padding:10px 0;list-style:none;border-right:1px solid #3a3a36;overflow:auto;font:400 13px/1.4 var(--mono)}
 .tree ul{margin:0;padding:0;list-style:none}
@@ -165,22 +165,21 @@ section{position:relative}
 .how-to code{font:500 13px var(--mono);background:var(--accent-soft);color:var(--accent-text);padding:2px 8px;border-radius:6px}
 
 /* demo and install */
-.stage{position:relative;border-radius:var(--r2);overflow:hidden;background:#05070f;box-shadow:var(--shadow)}
+.stage{position:relative;border-radius:var(--r2);overflow:hidden;background:#05070f}
 .stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05070f}
 .stage .busy{position:absolute;inset:0;display:none;place-items:center;background:#232323cc;color:#f0efe3;font:500 14px var(--mono)}
 .stage.loading .busy{display:grid}
 .vnote{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:62em}
-.install{background:var(--band);color:var(--band-text);border-radius:var(--r3);padding:clamp(28px,5vw,64px);display:grid;gap:26px;justify-items:start}
-.install h2{max-width:10em}
-.otabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r1);background:#ffffff14}
-.otabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:9px;color:#c9c8bb;font:500 14px var(--mono)}
-.otabs button[aria-selected=true]{background:var(--band-text);color:#232323}
-.otabs button:focus-visible{outline:2px solid var(--band-accent);outline-offset:2px}
-.cmd{display:flex;align-items:stretch;gap:8px;width:100%;max-width:820px}
-.cmd code{flex:1;min-width:0;font:500 15px/1.6 var(--mono);white-space:pre-wrap;word-break:break-all;padding:18px 20px;border-radius:var(--r1);background:#ffffff12}
-.cmd .btn{flex:none;min-height:0;padding:0 24px}
-.after{margin:0;color:#c9c8bb}
-.after b{color:var(--band-text);font-weight:500}
+.install{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px);display:grid;gap:22px;justify-items:start}
+.otabs{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r1);background:var(--line-soft)}
+.otabs button{all:unset;cursor:pointer;padding:7px 14px;border-radius:5px;color:var(--muted);font:500 13px var(--mono)}
+.otabs button[aria-selected=true]{background:var(--btn);color:var(--on-btn)}
+.otabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmd{display:flex;align-items:stretch;gap:8px;width:100%}
+.cmd code{flex:1;min-width:0;font:500 14.5px/1.4 var(--mono);white-space:nowrap;overflow-x:auto;padding:16px 18px;border-radius:var(--r1);background:var(--band);color:var(--band-text);scrollbar-width:thin}
+.cmd .btn{flex:none;min-height:0}
+.after{margin:0;color:var(--muted);font-size:15px}
+.after b{color:var(--text);font-weight:500}
 
 footer{padding:56px var(--edge) 40px;display:grid;gap:18px;color:var(--muted);font-size:14px}
 .fl{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
@@ -208,7 +207,7 @@ footer p{margin:0;max-width:72em}
   .tree{border-right:0;border-bottom:1px solid #3a3a36}
   .code{max-height:380px}
 }
-@media (max-width:520px){.cmd{flex-direction:column}.btn.lg{width:100%}.nav .btn{display:none}}
+@media (max-width:520px){.nav .btn{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .rv{transition:none;opacity:1;transform:none}
@@ -251,7 +250,7 @@ footer p{margin:0;max-width:72em}
 <div class="dive" id="top">
   <div class="stick" id="stick">
     <div class="left" id="left">
-      <span class="tag">Open-source code scanner</span>
+      <span class="tag">Open-source scanner for source code</span>
       <h1>Find every place your code uses cryptography.</h1>
       <p class="lead">Encrypp reads a folder of source code, never runs it, and lists each use of encryption, hashing, keys and certificates. It marks what is weak and what quantum computers could break.</p>
       <ul class="uses">
@@ -260,11 +259,12 @@ footer p{margin:0;max-width:72em}
         <li>Check a vendor's or an acquired company's source code.</li>
         <li>Stop weak cryptography coming back, in CI.</li>
       </ul>
-      <div class="row"><a class="btn lg" href="#install">Install Encrypp</a><a class="btn lg ghost" href="#demo">Watch the 30-second demo</a></div>
+      <div class="row"><a class="btn lg" href="#install">Install</a><a class="btn lg ghost" href="#demo">Watch demo</a></div>
+      <span class="hint"><i></i>Scroll to dive in</span>
     </div>
     <div class="panel" id="panel">
       <canvas id="spiral" aria-hidden="true"></canvas>
-      <div class="facts" id="facts"><b>1,253</b><p>places found in a real project, in 1.0 second.</p><p>Orange: at risk from quantum computers</p></div>
+      <div class="facts" id="facts"><b>1,253</b><p>places found in a real project, in 1.0 second.</p></div>
     </div>
   </div>
 </div>
@@ -364,7 +364,7 @@ footer p{margin:0;max-width:72em}
 
 <section id="install" class="pad wrap">
   <div class="install rv">
-    <span class="tag" style="background:#ffffff14;color:#9db5ff">Install</span>
+    <span class="tag">Install</span>
     <h2>One command.</h2>
     <div class="otabs" role="tablist" aria-label="Operating system">
       <button role="tab" aria-selected="false" aria-controls="cmdbox" data-os="win">Windows</button>
@@ -399,7 +399,7 @@ footer p{margin:0;max-width:72em}
 
   /* theme */
   var meta = $('meta[name=theme-color]');
-  function applyMeta(){ meta.setAttribute('content', root.dataset.theme === 'dark' ? '#161616' : '#f0efe3'); }
+  function applyMeta(){ meta.setAttribute('content', root.dataset.theme === 'dark' ? '#151715' : '#f7f8f6'); }
   applyMeta();
   $('#theme').addEventListener('click', function(){
     var n = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -487,23 +487,26 @@ footer p{margin:0;max-width:72em}
 
   /* hero: rings of names, turning slowly. Orange names are the ones a quantum computer could break. */
   var sp = $('#spiral'), sx = sp.getContext('2d'), SW = 0, SH = 0, spLive = false, spRaf = 0, spLast = 0, mx = 0, my = 0;
-  var rings = [['ENCRYPP', 0], ['RSA-2048', 1], ['AES-256-GCM', 0], ['ECDSA P-256', 1], ['SHA-256', 0], ['ML-KEM', 0], ['ED25519', 1], ['HMAC', 0], ['X25519', 1], ['CHACHA20', 0], ['ML-DSA', 0], ['ECDH P-384', 1], ['TLS 1.3', 0], ['PBKDF2', 0]];
+  var PHRASE = 'THE CRYPTOGRAPHY INVENTORY  ';
   function spSize(){ var d = Math.min(devicePixelRatio || 1, 1.5); SW = sp.clientWidth; SH = sp.clientHeight; sp.width = SW * d; sp.height = SH * d; sp._d = d; }
   function spDraw(t){
     var d = sp._d || 1; sx.setTransform(d, 0, 0, d, 0, 0); sx.clearRect(0, 0, SW, SH);
     var narrow = SW < 700, cx = SW * (narrow ? .5 : .75) + mx * 14, cy = SH * .5 + my * 10;
     var far = Math.hypot(Math.max(cx, SW - cx), Math.max(cy, SH - cy)) + 40;
     sx.textAlign = 'center'; sx.textBaseline = 'middle';
-    for (var k = 0, r = 64; r < far; k++, r = 64 * Math.pow(1.1, k)) {
-      var f = 7 + r * .03, adv = f * .6 * 1.75, n = Math.max(10, Math.floor(6.2832 * r / adv));
-      var dir = k % 2 ? 1 : -1, off = dir * t * .00006 * (1.7 - Math.min(k / 40, 1.2)) + k * .7;
-      var ring = rings[k % rings.length], str = ring[0] + '  ', a0 = clamp(.95 - k / 48, .3, .95);
+    for (var k = 0, r = 56; r < far; k++, r = 56 * Math.pow(1.2, k)) {
+      var f = 8 + r * .05, adv = f * .6 * 1.9, n = Math.max(10, Math.floor(6.2832 * r / adv));
+      var dir = k % 2 ? 1 : -1, off = dir * t * .00006 * (1.7 - Math.min(k / 20, 1.2)) + k * .7;
+      var str = PHRASE, a0 = clamp(1 - k / 30, .35, .95);
       sx.font = '500 ' + f.toFixed(1) + 'px "IBM Plex Mono",monospace';
-      sx.fillStyle = ring[1] ? 'rgba(250,104,56,' + a0.toFixed(2) + ')' : 'rgba(240,239,227,' + a0.toFixed(2) + ')';
+      sx.fillStyle = 'rgba(247,248,246,.4)';
+      var gr = r * .9, gm = Math.min(420, Math.floor(6.2832 * gr / 13));
+      for (var j = 0; j < gm; j++) { var ga = j * 6.2832 / gm, gx = cx + Math.cos(ga) * gr, gy = cy + Math.sin(ga) * gr; if (gx > 0 && gx < SW && gy > 0 && gy < SH) sx.fillRect(gx, gy, 2, 2); }
+      sx.fillStyle = 'rgba(247,248,246,' + a0.toFixed(2) + ')';
       for (var i = 0; i < n; i++) {
         var a = off + i * 6.2832 / n, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
         if (x < -f || x > SW + f || y < -f || y > SH + f) continue;
-        var ch = str[(i + k * 3) % str.length]; if (ch === ' ') continue;
+        var ch = str[(i + k * 3) % str.length]; if (ch === ' ' || (i * 7 + k * 13) % 17 === 0) continue;
         var c = Math.cos(a + 1.5708), s = Math.sin(a + 1.5708);
         sx.setTransform(d * c, d * s, -d * s, d * c, x * d, y * d); sx.fillText(ch, 0, 0);
       }
