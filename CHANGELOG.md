@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Download page hero is now a GPU-drawn text tunnel (click and hold to scatter, release to fly through) and the numbers section stays pinned until the hero animation ends.
 - Renamed to Encrypp: the app is `Encrypp` (`cmd/encrypp`), the scanner command is `encrypp-inv`. The module path, `ENCRYP_*` variables, config file names and schema ids are unchanged.
 - `scan --format csv` and `--format md`, plus `--csv-report` and `--md-report` to write them next to the main report; the app now saves .txt, .json, .csv and .md for every scan.
 - Download page rebuilt on the encrypp.com look (Inter Tight, IBM Plex Mono, light and dark themes); install section is the curl command only.
