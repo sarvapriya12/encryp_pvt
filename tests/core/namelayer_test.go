@@ -57,6 +57,13 @@ func TestNameLayer(t *testing.T) {
 		{"blob-silent", "a.js", "const i = 'iVBORw0KGgoAAAANSUhEUgAAAWQAAAFhCAYAAABH1tCTAAAgAElEQVR4Xu2de68ty3Xo';\n", nil},
 		{"get-random-word-silent", "a.ts", "const id = getRandomId();\n", nil},
 		{"long-enum-name-still-matches", "a.go", "package x\nvar w = s2av2pb.SignatureAlgorithm_S2A_SSL_SIGN_ECDSA_SECP256R1_SHA256\n", []string{"2:ECDSA", "2:P-256", "2:SHA-256"}},
+		{"acronym-in-camel-case", "a.py", "n = RSAPublicNumbers(e, n)\n", []string{"1:RSA"}},
+		{"acronym-in-string", "a.py", "L = b\"RSA PRIVATE KEY\"\n", []string{"1:RSA"}},
+		{"acronym-lowercase-silent", "a.py", "rsa = des = aes = 1\n", nil},
+		{"git-sha-silent", "a.py", "commit SHA = x\n", nil},
+		{"hex-constant-silent", "a.go", "package x\nvar a = 0x8CBC\nvar b = 0x1EC\n", nil},
+		{"hex-dump-silent", "a.py", "8C D9 45 A3 97 DD EC 54 1F 1C E4 1A\n", nil},
+		{"hex-looking-name-still-matches", "a.go", "package x\nvar k = ed25519.GenerateKey\n", []string{"2:Ed25519"}},
 		{"ordinary-code-silent", "a.go", "package x\nfunc add(a, b int) int { return a + b }\n", nil},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

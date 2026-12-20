@@ -20,6 +20,9 @@ type nameMatcher struct {
 	skipw map[string]bool
 	weakw map[string]bool
 	neutw map[string]bool
+	// acronyms holds the short names (no digit, shorter than the minimum): they
+	// match only when written in capitals, as RSA or AES, never as rsa or aes.
+	acronyms map[string][]string
 }
 
 func newNameMatcher(kb *knowledge.KB) *nameMatcher {
@@ -27,7 +30,7 @@ func newNameMatcher(kb *knowledge.KB) *nameMatcher {
 		return nil
 	}
 	r := kb.NameLayer()
-	m := &nameMatcher{rules: r, names: kb.NameLayerNames(), stop: map[string]bool{}, skip: map[string]bool{}, skipw: map[string]bool{}, weakw: map[string]bool{}, neutw: map[string]bool{}}
+	m := &nameMatcher{rules: r, names: kb.NameLayerNames(), stop: map[string]bool{}, skip: map[string]bool{}, skipw: map[string]bool{}, weakw: map[string]bool{}, neutw: map[string]bool{}, acronyms: map[string][]string{}}
 	for _, s := range r.StopWords {
 		m.stop[s] = true
 	}
@@ -44,10 +47,11 @@ func newNameMatcher(kb *knowledge.KB) *nameMatcher {
 		m.skip[s] = true
 	}
 	for key, ids := range m.names {
-		if m.stop[key] || len(key) < r.MinLengthWithoutDigit && !hasDigit(key) {
+		if m.stop[key] {
 			delete(m.names, key)
 			continue
 		}
+		short := len(key) < r.MinLengthWithoutDigit && !hasDigit(key)
 		keep := ids[:0]
 		for _, id := range ids {
 			e, _ := kb.Entity(id)
@@ -55,15 +59,58 @@ func newNameMatcher(kb *knowledge.KB) *nameMatcher {
 				keep = append(keep, id)
 			}
 		}
-		if len(keep) == 0 {
+		switch {
+		case len(keep) == 0:
 			delete(m.names, key)
-		} else {
+		case short:
+			sort.Strings(keep)
+			m.acronyms[key] = keep
+			delete(m.names, key)
+		default:
 			sort.Strings(keep)
 			m.names[key] = keep
 		}
 	}
 	return m
 }
+
+// hexLike reports whether s is a hexadecimal literal or a run of hex digits
+// that holds a digit (0x1EC, E485B576, 8CBC): its letters are data, not names.
+func hexLike(s string) bool {
+	s = strings.TrimPrefix(strings.TrimPrefix(s, "0x"), "0X")
+	if len(s) < 2 || !hasDigit(s) {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if !(digit(c) || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F') {
+			return false
+		}
+	}
+	return true
+}
+
+// hexDump reports whether a line is mostly short hex words (a byte dump).
+func hexDump(line []byte) bool {
+	words := strings.Fields(string(line))
+	if len(words) < hexRunWords {
+		return false
+	}
+	n := 0
+	for _, w := range words {
+		w = strings.Trim(w, ",;:{}[]()\"'")
+		lw := strings.ToLower(w)
+		body := strings.TrimPrefix(lw, "0x")
+		onlyHex := strings.Trim(body, "0123456789abcdef") == ""
+		// Plain decimals do not count: only 0x words and words with a hex letter.
+		if len(w) >= 2 && len(w) <= 8 && onlyHex && (body != lw || strings.Trim(body, "0123456789") != "") {
+			n++
+		}
+	}
+	return n*2 >= len(words)
+}
+
+const hexRunWords = 6
 
 func hasDigit(s string) bool {
 	for i := 0; i < len(s); i++ {
@@ -83,13 +130,14 @@ func nameSeparator(c byte) bool { return c == '_' || c == '.' || c == ':' || c =
 
 // splitNameToken follows the prototype's separator, camel and letter/digit boundaries.
 // seps[k] is true when a separator character stood before word k.
-func splitNameToken(token string) (words []string, seps []bool) {
+func splitNameToken(token string) (words []string, seps []bool, caps []bool) {
 	start := -1
 	sep := false
 	flush := func(end int) {
 		if start >= 0 && end > start {
 			words = append(words, strings.ToLower(token[start:end]))
 			seps = append(seps, sep)
+			caps = append(caps, end-start >= 2 && token[start:end] == strings.ToUpper(token[start:end]) && !digit(token[start]))
 			sep = false
 		}
 		start = -1
@@ -113,7 +161,7 @@ func splitNameToken(token string) (words []string, seps []bool) {
 		}
 	}
 	flush(len(token))
-	return words, seps
+	return words, seps, caps
 }
 
 type nameHit struct {
@@ -129,7 +177,7 @@ type tokenInfo struct {
 }
 
 func (m *nameMatcher) hits(token string) ([]nameHit, tokenInfo) {
-	parts, seps := splitNameToken(token)
+	parts, seps, caps := splitNameToken(token)
 	if len(parts) > m.rules.MaxTokenWords {
 		return nil, tokenInfo{} // a blob (base64, hex, minified code), not a name
 	}
@@ -147,6 +195,9 @@ func (m *nameMatcher) hits(token string) ([]nameHit, tokenInfo) {
 		bestEnd := -1
 		if m.skipw[parts[i]] {
 			continue
+		}
+		if ids := m.acronyms[parts[i]]; len(ids) > 0 && caps[i] && !covered[i] && !hexLike(token) {
+			best, bestEnd = nameHit{words: parts[i], ids: ids}, i
 		}
 		for j := i; j < len(parts) && j < i+m.rules.MaxWords; j++ {
 			if m.skipw[parts[j]] {
@@ -277,7 +328,7 @@ func (m *nameMatcher) find(content []byte, file, ctx string, existing []finding.
 	capped := 0
 	for ln, line := range bytes.Split(content, []byte{'\n'}) {
 		lineNo := ln + 1
-		if taken[lineNo] {
+		if taken[lineNo] || hexDump(line) {
 			continue
 		}
 		for i := 0; i < len(line); {
