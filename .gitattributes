@@ -2,5 +2,4 @@
 *.golden text eol=lf
 *.json text eol=lf
 *.sh text eol=lf
-bin/encryp-inv text eol=lf
 *.cmd text eol=crlf
