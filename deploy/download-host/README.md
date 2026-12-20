@@ -10,7 +10,9 @@ data/manifest.json                      signed knowledge manifest (the app's upd
 data/knowledge-<version>.json           the signed knowledge bundle
 ```
 
-`public/` is generated and not committed. `_headers` (committed) sets the cache rules.
+`public/` is generated and not committed, except `index.html`, `_headers` and `fonts/` (two OFL fonts with their licence texts). `_headers` sets the cache rules.
+
+The page's demo video is `public/demo/encryp-demo.mp4`, `.webm` and `poster.jpg`. Regenerate them with `tools/demo-video` (see its comments in `render.mjs`); they are not committed.
 
 ## Publish a release
 

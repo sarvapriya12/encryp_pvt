@@ -24,3 +24,9 @@
   Cache-Control: public, max-age=300
 /data/knowledge-*.json
   Cache-Control: public, max-age=31536000, immutable
+/fonts/*.txt
+  Content-Type: text/plain; charset=utf-8
+/fonts/*
+  Cache-Control: public, max-age=604800
+/demo/*
+  Cache-Control: public, max-age=86400

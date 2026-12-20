@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Encryp demo scene</title>
+<style>
+@font-face{font-family:JB;src:url(../../deploy/download-host/public/fonts/jetbrains-mono.woff2) format('woff2');font-weight:100 800}
+@font-face{font-family:BR;src:url(../../deploy/download-host/public/fonts/bricolage.woff2) format('woff2');font-weight:200 800}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#060913}
+#wall{position:absolute;left:-200px;top:-140px;width:2320px;height:1360px;transform-origin:50% 50%;will-change:auto}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+#cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#win{position:absolute;left:210px;top:130px;width:1500px;height:820px;border-radius:14px;background:#101318;overflow:hidden;
+  box-shadow:0 60px 140px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07)}
+#bar{height:44px;background:#1b1e24;display:flex;align-items:flex-end;position:relative}
+#tab{margin-left:12px;height:36px;padding:0 22px 0 14px;background:#101318;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:10px;font:500 15px BR,system-ui,sans-serif;color:#c9ced8}
+#tab i{width:14px;height:14px;border-radius:3px;background:#2b6cff;display:block}
+#ctl{position:absolute;right:0;top:0;height:36px;display:flex}
+#ctl b{width:54px;height:36px;position:relative;display:block}
+#ctl b:before{content:"";position:absolute;left:21px;top:17px;width:12px;height:1.5px;background:#aeb4c0}
+#ctl b:nth-child(2):before{height:11px;top:12px;background:none;border:1.5px solid #aeb4c0;width:10px}
+#ctl b:nth-child(3):before{transform:rotate(45deg);top:17px;width:14px;left:20px}
+#ctl b:nth-child(3):after{content:"";position:absolute;left:20px;top:17px;width:14px;height:1.5px;background:#aeb4c0;transform:rotate(-45deg)}
+#term{position:absolute;left:28px;top:64px;margin:0;font:400 22px/32px JB,"Cascadia Mono",Consolas,monospace;color:#d4d7de;white-space:pre;text-shadow:0 0 14px rgba(120,170,255,.16)}
+#term i{display:inline-block;width:1ch;text-align:center;font-style:normal}
+#term .a{color:#4fc3d1;font-weight:700}#term .d{color:#7c8494}#term .b{font-weight:700;color:#f1f3f7}
+#term .r{background:#e6e9ef;color:#101318;font-weight:700}#term .g{color:#8bd17c}#term .w{color:#e5c07b}
+#spot{position:absolute;border-radius:12px;box-shadow:0 0 0 3000px rgba(4,7,16,.66),0 0 0 2px rgba(120,200,255,.9),0 0 38px 4px rgba(90,170,255,.45);opacity:0;pointer-events:none}
+#cap{position:absolute;left:96px;bottom:78px;max-width:1280px;padding:16px 30px;border-radius:16px;background:rgba(10,14,28,.62);
+  backdrop-filter:blur(14px);color:#f3f6ff;font:600 38px/1.25 BR,system-ui,sans-serif;letter-spacing:-.01em;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(0,0,0,.6) 100%);pointer-events:none}
+#grain{position:absolute;inset:-40px;opacity:.07;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#f4f7ff;opacity:0;text-align:center}
+#end h1{margin:0;font:700 150px/1 BR,system-ui,sans-serif;letter-spacing:-.03em}
+#end p{margin:0;font:400 30px JB,monospace;color:#b9c6ea}
+#end small{font:500 26px BR,sans-serif;color:#8d9bc4}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="wall">
+    <div class="blob" id="b1" style="width:1100px;height:1100px;background:#4a3cff;left:100px;top:100px;opacity:.55"></div>
+    <div class="blob" id="b2" style="width:1000px;height:900px;background:#1f7bff;left:1100px;top:380px;opacity:.5"></div>
+    <div class="blob" id="b3" style="width:900px;height:800px;background:#12b5a6;left:600px;top:720px;opacity:.30"></div>
+    <div class="blob" id="b4" style="width:700px;height:700px;background:#c24bff;left:1500px;top:-120px;opacity:.28"></div>
+  </div>
+  <div id="cam">
+    <div id="win"><div id="bar"><div id="tab"><i></i>Windows PowerShell</div><div id="ctl"><b></b><b></b><b></b></div></div><pre id="term"></pre></div>
+    <div id="spot"></div>
+  </div>
+  <div id="vig"></div>
+  <div id="cap"></div>
+  <div id="end"><h1>Encryp</h1><p id="endcmd"></p><small>encryp.xenon-sarvapriya.workers.dev</small></div>
+  <div id="grain"></div>
+  <div id="flash"></div>
+</div>
+<script>
+const CW = 13.2, LH = 32, TX = 238, TY = 194, COLS = 109;
+const cell = (c, r) => [TX + c * CW, TY + r * LH];
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = x => 1 - Math.pow(1 - x, 4);
+function fit(c, r, cols, rows, o = {}) {
+  const w = cols * CW, h = rows * LH, [x, y] = cell(c, r);
+  const s = clamp(Math.min(1920 * (o.mw || .8) / w, 1080 * (o.mh || .62) / h), o.min || 1, o.max || 2.5);
+  return { cx: x + w / 2, cy: y + h / 2, s };
+}
+const WIDE = { cx: 960, cy: 540, s: 1.0 };
+
+/* ---------- markup: [[a:x]] accent, [[d:x]] dim, [[b:x]] bold, [[r:x]] reversed, [[g:x]] green, [[w:x]] warn ---------- */
+const mk = l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[\[([adbrwg]):([^\]]*)\]\]/g, '<span class="$1">$2</span>').replace(/[^\x00-\x7f]/g, c => '<i>' + c + '</i>');
+const plain = l => l.replace(/\[\[[adbrwg]:([^\]]*)\]\]/g, '$1');
+
+/* ---------- the shell ---------- */
+const PROMPT = 'PS C:\\Users\\you> ';
+const URLB = 'https://encryp.xenon-sarvapriya.workers.dev';
+const CMD = 'curl.exe -fsSL ' + URLB + '/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -';
+const wrap = s => { const o = []; for (let i = 0; i < s.length || !o.length; i += COLS) o.push(s.slice(i, i + COLS)); return o; };
+function promptRows(typed, cursor) {
+  const rows = wrap(PROMPT + typed + (cursor ? '\u2588' : ''));
+  rows[0] = '[[g:' + PROMPT.trimEnd() + ']] ' + rows[0].slice(PROMPT.length);
+  return rows.map(r => r.replace('\u2588', '[[b:\u2588]]'));
+}
+const T_TYPE = 5.4, T_ENTER = 11.2, T_NEW = 17.0, T_TYPE2 = 17.8, T_ENTER2 = 19.6, T_TUI = 19.8, T_QUIT = 65.6;
+function shell(t) {
+  const blink = Math.floor(t * 2) % 2 === 0;
+  if (t < T_NEW) {
+    if (t < T_ENTER) {
+      const n = Math.floor(clamp((t - T_TYPE) * CMD.length / 5.4, 0, CMD.length));
+      return promptRows(CMD.slice(0, n), t < T_TYPE || blink || n < CMD.length);
+    }
+    const o = promptRows(CMD, false);
+    if (t >= 11.5) o.push('Downloading Encryp for windows/amd64 ...');
+    if (t >= 14.2) o.push('Installed to C:\\Users\\you\\AppData\\Local\\Encryp\\bin');
+    if (t >= 14.6) o.push('Added it to your PATH. Open a new terminal, then type: Encryp');
+    if (t >= 15.2) { o.push(''); o.push(...promptRows('', blink)); }
+    return o;
+  }
+  if (t < T_ENTER2) {
+    const n = Math.floor(clamp((t - T_TYPE2) * 5.5, 0, 6));
+    return promptRows('Encryp'.slice(0, n), true);
+  }
+  const o = promptRows('Encryp', false);
+  o.push(...promptRows('', blink));
+  return o;
+}
+
+/* ---------- the app's screens, as the app draws them ---------- */
+const P = 'D:\\code\\py-pyjwt';
+const sp = ['\u280b', '\u2819', '\u2839', '\u2838', '\u283c', '\u2834', '\u2826', '\u2827', '\u2807', '\u280f'];
+const H = title => '  [[a:Encryp]]' + (title ? '[[d:  /  ]][[b:' + title + ']]' : '');
+const hint = s => '  [[d:' + s + ']]';
+const ptr = (x, on) => on ? '  [[a:\u25b8 ' + x + ']]' : '    ' + x;
+const row = (k, v) => '  [[d:' + k.padEnd(20) + ']]' + v;
+const menu = c => ['', H(''), '', '  [[d:Find where cryptography is used in your code.]]', '', ...['Scan', 'History', 'About', 'Settings', 'Quit'].map((x, i) => ptr(x, i === c)), '', hint('\u2191\u2193 move   enter select   q quit')];
+const picker = (where, items, cur, choose) => ['', H('Choose a folder to scan'), '', '  [[d:' + where + ']]', '', ...(choose ? ['\u2713 Choose this folder', '..'] : []).concat(items).map((x, i) => ptr(x, i === cur)), '', hint('\u2191\u2193 move   enter open   \u2190 up   s choose this folder   esc cancel')];
+const ready = () => ['', H('Scan'), '', '  [[d:Folder]]', '  ' + P, '', '  [[d:Reports are saved to ]]C:\\Users\\you\\Encryp Reports', '', '  [[r: Run scan ]]   Cancel ', '', hint('\u2190\u2192 switch   enter confirm   esc change folder')];
+const scanning = s => ['', H('Scan'), '', '  ' + sp[Math.floor(s / .12) % 10] + ' Scanning ' + P, '', '  [[d:Time  ]]' + s.toFixed(1) + ' s', '', '  [[r: Cancel ]]', '', hint('enter or esc cancel')];
+const result = () => ['', H('Scan complete'), '', row('Folder', P), row('Date', '2026-12-21 01:36'), row('Time taken', '1.0 s'), '', row('Found', '[[b:1,253]]'), row('  code that uses it', '306'), row('  names in code', '947'), row('Leads', '77'), row('Files read', '69'), '', row('Report', 'C:\\Users\\you\\Encryp Reports\\py-pyjwt-20261221-013607.txt'), row('Full data (JSON)', 'C:\\Users\\you\\Encryp Reports\\py-pyjwt-20261221-013607.json'), '', '  [[r: See full report ]]   Menu ', '', hint('\u2190\u2192 switch   enter confirm   o open file   esc back')];
+let REP = [];
+const report = y => ['', H('py-pyjwt-20261221-013607.txt'), '', ...REP.slice(y, y + 16).map(l => '  ' + l), '  [[d:line ' + (y + 1) + ' of 1374]]', '', hint('\u2191\u2193 pgup pgdn scroll   \u2190\u2192 sideways   o open file   esc back')];
+const history = () => ['', H('History'), '', '  [[d:  ' + 'Date'.padEnd(17) + ' ' + 'Folder'.padEnd(24) + ' ' + 'Found'.padStart(9) + '  Time]]', ptr('2026-12-21 01:36  ' + 'py-pyjwt'.padEnd(24) + ' ' + '1,253'.padStart(9) + '  1.0 s', true), '', hint('\u2191\u2193 move   enter details   esc back')];
+const settings = (cur, state, spin) => ['', H('Settings'), '', ptr(state === 1 ? sp[spin % 10] + ' Resyncing\u2026' : 'Resync data', cur === 0), ptr('Report folder   C:\\Users\\you\\Encryp Reports', cur === 1), '',
+  row('Knowledge data', state === 2 ? '2026.12.1 (cache)' : '2026.12.0 (baseline)'), row('Update host', URLB + '/data'),
+  ...(state === 2 ? ['', '  [[d:installed 2026.12.1 (was 2026.12.0); `encryp-inv data rollback` returns to the previous data]]', '  [[d:Knowledge data refresh]]'] : []), '', hint('\u2191\u2193 move   enter select   esc back')];
+const pk0 = ['code/', 'documents/', 'music/'], pk1 = ['notes/', 'py-pyjwt/', 'website/'], pk2 = ['docs/', 'jwt/', 'tests/'];
+const repY = t => { if (t < 42) return 0; let y = Math.min(14, Math.floor((t - 42) / .14) + 1); if (t >= 44.6) y += 15; if (t >= 45.9) y += 15; return Math.min(y, 60); };
+const TUI = [
+  [T_TUI, menu(0)],
+  [22.0, picker('This PC', ['C:\\', 'D:\\'], 0, false)], [23.2, picker('This PC', ['C:\\', 'D:\\'], 1, false)],
+  [23.9, picker('D:\\', pk0, 0, true)], [24.6, picker('D:\\', pk0, 1, true)], [24.95, picker('D:\\', pk0, 2, true)],
+  [25.5, picker('D:\\code', pk1, 0, true)], [26.2, picker('D:\\code', pk1, 1, true)], [26.5, picker('D:\\code', pk1, 2, true)], [26.8, picker('D:\\code', pk1, 3, true)],
+  [27.4, picker(P, pk2, 0, true)],
+  [29.9, ready()],
+  [32.6, t => scanning(t - 32.6)],
+  [33.8, result()],
+  [40.6, t => report(repY(t))],
+  [48.2, result()], [49.0, menu(0)], [49.8, menu(1)], [50.5, history()],
+  [54.6, menu(1)], [55.3, menu(2)], [55.65, menu(3)], [56.3, settings(0, 0, 0)],
+  [58.0, t => settings(0, 1, Math.floor((t - 58) / .12))], [59.5, settings(0, 2, 0)],
+  [64.3, menu(3)],
+];
+function tui(t) { let e = TUI[0]; for (const x of TUI) if (x[0] <= t) e = x; return typeof e[1] === 'function' ? e[1](t) : e[1]; }
+function lines(t) { return t < T_TUI ? shell(t) : t < T_QUIT ? tui(t) : (() => { const o = promptRows('Encryp', false); o.push(...promptRows('', Math.floor(t * 2) % 2 === 0)); return o; })(); }
+
+/* ---------- camera ---------- */
+const K = [
+  { t: 0, ...WIDE, push: .012 },
+  { t: 4.7, d: 1.7, ...fit(0, 0, 72, 4), push: .006 },
+  { t: 8.6, d: 3.0, ...fit(12, 0, 76, 4), push: .006 },
+  { t: 12.0, d: 1.5, ...fit(0, 0, 66, 9), push: .006 },
+  { t: 17.0, d: 1.4, ...fit(0, 0, 50, 3), push: .006 },
+  { t: 19.9, d: 1.8, cx: 960, cy: 540, s: 1.08, push: .004 },
+  { t: 21.4, d: 1.4, ...fit(0, 0, 70, 12, { mw: .7 }), push: .006 },
+  { t: 29.6, d: 1.4, ...fit(0, 0, 70, 11, { mw: .7 }), push: .006 },
+  { t: 33.2, d: 1.2, ...fit(0, 0, 72, 19, { max: 1.2 }), push: .004 },
+  { t: 34.5, d: 1.0, ...fit(0, 6, 56, 7), push: .008 },
+  { t: 37.0, d: 1.0, ...fit(0, 3, 62, 4), push: .008 },
+  { t: 39.2, d: 1.2, ...fit(0, 0, 72, 19, { max: 1.2 }), push: .004 },
+  { t: 40.9, d: 1.1, ...fit(0, 0, 100, 22, { max: 1.1 }), push: .004 },
+  { t: 48.4, d: 1.2, ...fit(0, 0, 72, 19, { max: 1.2 }), push: .004 },
+  { t: 50.6, d: 1.3, ...fit(0, 0, 76, 8, { mw: .78 }), push: .008 },
+  { t: 54.8, d: 1.4, ...fit(0, 0, 76, 11, { mw: .78 }), push: .006 },
+  { t: 59.5, d: 1.3, ...fit(0, 4, 100, 9, { mw: .86 }), push: .006 },
+  { t: 64.5, d: 1.4, cx: 960, cy: 540, s: 1.06, push: .004 },
+  { t: 66.4, d: 1.6, ...fit(0, 0, 50, 3), push: .006 },
+  { t: 69.0, d: 2.2, cx: 960, cy: 540, s: .94, push: 0 },
+];
+function camera(t) {
+  let prev = K[0];
+  const at = (k, tt) => ({ cx: k.cx, cy: k.cy, s: k.s * (1 + (k.push || 0) * Math.max(0, tt - k.t)) });
+  for (let i = 1; i < K.length; i++) {
+    const k = K[i], st = k.t - (k.d || 1.4);
+    if (t < st) return at(prev, t);
+    if (t < k.t) { const a = at(prev, st), f = ease((t - st) / (k.d || 1.4)); return { cx: a.cx + (k.cx - a.cx) * f, cy: a.cy + (k.cy - a.cy) * f, s: a.s + (k.s - a.s) * f }; }
+    prev = k;
+  }
+  return at(prev, t);
+}
+
+/* ---------- spotlight (find text on screen) and captions ---------- */
+const HL = [
+  [8.7, 11.1, 'encryp.xenon-sarvapriya.workers.dev', 0, 0],
+  [11.9, 14.0, 'Downloading Encryp for windows/amd64 ...', 0, 0],
+  [14.4, 16.6, 'Installed to', 1, 60],
+  [18.6, 19.6, 'Encryp', 0, 0, 1],
+  [22.1, 23.1, 'This PC', 0, 0],
+  [27.6, 29.5, 'D:\\code\\py-pyjwt', 0, 0],
+  [30.2, 32.3, 'Run scan', 0, 0],
+  [34.6, 36.9, 'Found', 4, 50],
+  [37.1, 39.0, 'Time taken', 0, 26],
+  [41.0, 42.0, 'LOCATION', 3, 70],
+  [51.0, 54.2, '2026-12-21 01:36', 0, 58],
+  [59.7, 63.8, 'installed 2026.12.1', 1, 100],
+];
+const CAPS = [
+  [5.0, 10.6, 'Install with one command.'],
+  [11.4, 16.6, 'It downloads, checks the SHA-256 and installs.'],
+  [17.4, 19.5, 'Then type Encryp, in any capitalisation.'],
+  [22.2, 27.0, 'Pick a folder. The list starts at This PC.'],
+  [29.8, 32.4, 'Run the scan, or cancel it.'],
+  [34.0, 40.0, '1,253 places found in 1.0 second.', 'top'],
+  [41.4, 47.8, 'The full report opens inside the app.'],
+  [50.8, 54.4, 'Every run is kept in History.'],
+  [58.2, 64.0, 'Resync fetches signed data. The app checks the signature itself.'],
+];
+const cap = document.getElementById('cap'), spot = document.getElementById('spot'), term = document.getElementById('term'), win = document.getElementById('win');
+const stage = document.getElementById('stage'), cam = document.getElementById('cam'), wall = document.getElementById('wall');
+let lastCap = '';
+function seek(t) {
+  /* wallpaper: slow drift, defocus while the window is up */
+  const blobs = ['b1', 'b2', 'b3', 'b4'];
+  blobs.forEach((id, i) => { const e = document.getElementById(id); e.style.transform = `translate(${Math.sin(t / 9 + i * 1.7) * 70}px,${Math.cos(t / 11 + i) * 50}px)`; });
+  const c = camera(t);
+  wall.style.transform = `translate(${(960 - c.cx) * .12}px,${(540 - c.cy) * .12}px) scale(${1 + (c.s - 1) * .18})`;
+  wall.style.filter = `blur(${clamp((t - 3) * 3, 0, 9)}px)`;
+  cam.style.transform = `translate(960px,540px) scale(${c.s}) translate(${-c.cx}px,${-c.cy}px)`;
+
+  /* window opens at 3.2 s and leaves at 69 s */
+  const o = easeOut(clamp((t - 3.2) / 1.2, 0, 1)), l = ease(clamp((t - 70.2) / 1.4, 0, 1));
+  win.style.opacity = o * (1 - l);
+  win.style.transform = `translateY(${(1 - o) * 26 + l * 18}px) scale(${.965 + .035 * o - l * .03})`;
+  win.style.filter = o < 1 ? `blur(${(1 - o) * 8}px)` : 'none';
+
+  /* text */
+  const ls = lines(t), flip = Math.abs(t - T_NEW) < .12 || Math.abs(t - T_TUI) < .1 || Math.abs(t - T_QUIT) < .1;
+  term.innerHTML = ls.map(mk).join('\n');
+  term.style.opacity = flip ? .15 : 1;
+
+  /* spotlight */
+  let so = 0;
+  for (const h of HL) {
+    if (t < h[0] || t > h[1]) continue;
+    const pl = ls.map(plain), r = pl.findIndex(x => x.includes(h[2]));
+    if (r < 0) continue;
+    const col = pl[r].indexOf(h[2]), cols = Math.max(h[2].length, h[4] || 0), rows = 1 + (h[3] || 0), [x, y] = cell(col, r);
+    spot.style.left = x - 12 + 'px'; spot.style.top = y - 5 + 'px'; spot.style.width = cols * CW + 24 + 'px'; spot.style.height = rows * LH + 10 + 'px';
+    so = Math.min(ease(clamp((t - h[0]) / .4, 0, 1)), ease(clamp((h[1] - t) / .4, 0, 1)));
+  }
+  spot.style.opacity = so;
+
+  /* caption */
+  let co = 0, txt = '';
+  for (const k of CAPS) if (t >= k[0] && t <= k[1]) { txt = k[2]; co = Math.min(ease(clamp((t - k[0]) / .45, 0, 1)), ease(clamp((k[1] - t) / .45, 0, 1))); }
+  if (txt !== lastCap && txt) { cap.textContent = txt; lastCap = txt; }
+  const capTop = CAPS.some(k => k[3] === 'top' && t >= k[0] && t <= k[1]);
+  cap.style.bottom = capTop ? 'auto' : '78px'; cap.style.top = capTop ? '22px' : 'auto';
+  cap.style.opacity = co; cap.style.transform = `translateY(${(1 - co) * 12}px)`;
+
+  /* end card */
+  const e = document.getElementById('end');
+  const eo = ease(clamp((t - 72.2) / 1.6, 0, 1));
+  e.style.opacity = eo; e.style.transform = `translateY(${(1 - eo) * 24}px)`;
+  document.getElementById('endcmd').textContent = 'curl -fsSL ' + URLB + '/install.sh | sh';
+  document.getElementById('vig').style.opacity = 1;
+  document.getElementById('grain').style.transform = `translate(${(Math.floor(t * 24) * 37) % 40}px,${(Math.floor(t * 24) * 53) % 40}px)`;
+  document.getElementById('flash').style.opacity = t < .5 ? 0 : 0;
+}
+window.seek = seek;
+window.ready = fetch('report.json').then(r => r.json()).then(x => { REP = x; return document.fonts.load('22px JB').then(() => document.fonts.load('600 38px BR')).then(() => document.fonts.ready); });
+window.DURATION = 79;
+</script>
+</body>
+</html>

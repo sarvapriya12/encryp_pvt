@@ -3,3 +3,4 @@ public/*
 !public/_headers
 !public/index.html
 .wrangler/
+!public/fonts/

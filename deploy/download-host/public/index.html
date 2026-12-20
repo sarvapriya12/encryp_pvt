@@ -5,74 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encryp: find where cryptography is used in your code</title>
 <meta name="description" content="Encryp scans a code folder, without running it, and lists where cryptography is used. A small terminal app for Windows, macOS and Linux. Open source, Apache-2.0.">
-<meta name="theme-color" content="#0d1117">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0f1c">
+<script>
+/* Set the theme before first paint: saved choice, else the system setting. */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('encryp-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  document.documentElement.classList.add('js');
+})();
+</script>
 <style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+
 :root{
-  --bg:#0d1117; --panel:#161b22; --line:#262d36; --text:#e6edf3; --dim:#8b949e; --accent:#2fb5c4; --accent-ink:#06262b; --warn:#d29922;
-  --mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bg:#0a0f1c; --surface:#111830; --surface-2:#18214a; --line:#242e54;
+  --text:#e8ecf8; --dim:#9ca7ca; --accent:#7c9aff; --accent-ink:#0a0f1c; --warn:#ffb454;
+  --glow:rgba(124,154,255,.18); --wave:124,154,255;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --out:cubic-bezier(.16,1,.3,1);
 }
-@media (prefers-color-scheme:light){
-  :root{--bg:#ffffff;--panel:#f6f8fa;--line:#d8dee4;--text:#1f2328;--dim:#59636e;--accent:#0b7f8c;--accent-ink:#ffffff;--warn:#9a6700}
-  .term{--tbg:#0d1117;--ttext:#e6edf3;--tdim:#8b949e;--tacc:#2fb5c4}
+:root[data-theme=light]{
+  --bg:#f4f6fb; --surface:#ffffff; --surface-2:#e9edf9; --line:#d5dbee;
+  --text:#10162a; --dim:#454f70; --accent:#2f4bd8; --accent-ink:#ffffff; --warn:#a85f00;
+  --glow:rgba(47,75,216,.12); --wave:47,75,216;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
 a{color:var(--accent)}
-.wrap{max-width:980px;margin:0 auto;padding:0 24px}
-header{padding:28px 0 0;display:flex;justify-content:space-between;align-items:center}
-.brand{font:700 20px var(--mono);color:var(--accent);letter-spacing:.02em}
-nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-size:15px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+
+header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.brand{font:800 24px var(--sans);letter-spacing:-.03em;color:var(--text);text-decoration:none}
+.right{display:flex;align-items:center;gap:6px}
+nav a{color:var(--dim);text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:8px}
 nav a:hover{color:var(--text)}
-.hero{padding:72px 0 40px}
-h1{font-size:clamp(32px,5.4vw,54px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;max-width:16em}
-.lead{color:var(--dim);font-size:19px;max-width:36em;margin:0 0 36px}
-.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
-.tabs button{all:unset;cursor:pointer;padding:8px 16px;color:var(--dim);font:14px var(--sans)}
-.tabs button[aria-selected=true]{background:var(--panel);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
-.tabs button:focus-visible,.copy:focus-visible,.dl a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:100%}
-.cmd code{font:14px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all;flex:1}
-.copy{all:unset;cursor:pointer;color:var(--accent-ink);background:var(--accent);padding:6px 14px;border-radius:6px;font:600 13px var(--sans);flex:none}
-.copy:hover{filter:brightness(1.08)}
-.note{color:var(--dim);font-size:14px;margin:12px 0 0}
-section{padding:56px 0 0}
-h2{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
-.sub{color:var(--dim);margin:0 0 24px}
-.term{--tbg:#0d1117;--ttext:#e6edf3;--tdim:#8b949e;--tacc:#2fb5c4;background:var(--tbg);color:var(--ttext);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #262d36;color:#8b949e;font:12px var(--mono)}
-.dot{width:10px;height:10px;border-radius:50%;background:#30363d}
-.screen{margin:0;padding:18px 22px;font:14px/1.55 var(--mono);height:23.5em;overflow:hidden;white-space:pre;color:var(--ttext)}
-.a{color:var(--tacc);font-weight:700}.d{color:var(--tdim)}.b{font-weight:700}.r{background:var(--ttext);color:var(--tbg);font-weight:700}
-.caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin-top:10px}
-.caption button{all:unset;cursor:pointer;color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-.card h3{margin:0 0 6px;font-size:16px}
-.card p{margin:0;color:var(--dim);font-size:15px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
-th{color:var(--dim);font-weight:500;font-size:13px}
-td.h{font:12px var(--mono);color:var(--dim)}
-.dl a{color:var(--accent);text-decoration:none;font-weight:600}
-.dl a:hover{text-decoration:underline}
-pre.v{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 var(--mono);margin:0 0 12px}
-footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;color:var(--dim);font-size:14px}
+.theme{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--dim);border:1px solid var(--line)}
+.theme:hover{color:var(--text);background:var(--surface)}
+.theme:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun{display:none}
+:root[data-theme=dark] .theme .sun{display:block}
+:root[data-theme=dark] .theme .moon{display:none}
+
+/* hero */
+.hero{position:relative;padding:56px 0 72px}
+#wave{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.hero>*:not(#wave){position:relative;z-index:1}
+h1{font-weight:800;font-size:clamp(40px,7vw,88px);line-height:1.02;letter-spacing:-.035em;margin:0 0 26px;max-width:12.5em}
+.lead{color:var(--dim);font-size:clamp(18px,2vw,21px);max-width:34em;margin:0 0 40px}
+.stag .w{display:inline-block;white-space:nowrap}
+.js.go .stag .c{display:inline-block;opacity:0;transform:translateY(.55em);animation:rise 1s var(--out) forwards;animation-delay:calc(var(--i) * 24ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:14px}
+.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:8px;color:var(--dim);font:500 15px var(--sans)}
+.tabs button[aria-selected=true]{background:var(--surface-2);color:var(--text)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmd{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 20px;max-width:760px}
+.cmd code{font:500 15px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;flex:1}
+.note{color:var(--dim);font-size:15px;margin:14px 0 0;max-width:46em}
+
+/* liquid button: the hovered box stays still, the fill inside it moves */
+.liquid{all:unset;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;flex:none;padding:12px 22px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--sans)}
+.liquid::before{content:"";position:absolute;left:-10%;width:120%;height:220%;top:100%;border-radius:45% 55% 50% 50%/55% 45% 55% 45%;background:var(--text);opacity:.18;z-index:-1;transition:top .7s var(--out),border-radius 1.2s var(--out)}
+.liquid:hover::before,.liquid:focus-visible::before{top:-60%;border-radius:55% 45% 50% 50%/45% 55% 45% 55%}
+.liquid:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ghost{display:inline-block;margin-top:18px;color:var(--text);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.ghost:hover{color:var(--accent)}
+
+section{padding:88px 0 0}
+h2{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;max-width:16em}
+.sub{color:var(--dim);margin:0 0 36px;max-width:42em}
+
+/* demo video */
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#05070f;box-shadow:0 30px 80px -30px var(--glow)}
+.stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05070f}
+.vnote{color:var(--dim);font-size:14px;margin:14px 0 0;max-width:60em}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.panel{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;--mx:50%;--my:0%}
+.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),var(--glow),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.panel:hover::before{opacity:1}
+.panel>*{position:relative}
+.panel h3{font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.2;margin:0 0 10px}
+.panel p{color:var(--dim);margin:0;font-size:16px}
+.s4{grid-column:span 4}.s2{grid-column:span 2}.s3{grid-column:span 3}.s6{grid-column:span 6}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;font:500 14px var(--mono)}
+.path span{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.path span:last-child{border-color:var(--accent);color:var(--accent)}
+.panel p.big{font:800 clamp(52px,7vw,84px)/1 var(--sans);letter-spacing:-.04em;margin:0 0 10px;color:var(--text)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.counts{display:grid;gap:0;margin:0;font:500 15px var(--mono)}
+.counts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.counts div:last-child{border-bottom:0}
+.counts dt{color:var(--dim)}.counts dd{margin:0;font-weight:700}
+.counts .warn dd{color:var(--warn)}
+
+/* languages marquee */
+.langs{margin-top:16px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:slide 48s linear infinite}
+.langs:hover .track,.langs:focus-within .track{animation-play-state:paused}
+.track ul{display:flex;gap:12px;margin:0;padding:0 6px;list-style:none}
+.track li{font:500 15px var(--mono);padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+.langs.off .track{animation:none}
+
+/* download */
+.tbl{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{color:var(--dim);font-weight:500;font-size:14px}
+td.h{font:13px var(--mono);color:var(--dim)}
+.dl a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)}
+.dl a:hover{color:var(--accent)}
+.tbl-wrap{overflow-x:auto}
+
+footer{margin-top:104px;border-top:1px solid var(--line);padding:32px 0 64px;color:var(--dim);font-size:14px}
+footer p{margin:0 0 10px;max-width:70em}
 footer a{color:var(--dim)}
-@media (max-width:640px){nav{display:none}.hero{padding-top:44px}.screen{font-size:12px;padding:14px}}
+
+@media (max-width:860px){.s4,.s2,.s3{grid-column:span 6}.split{grid-template-columns:1fr}}
+@media (max-width:640px){nav{display:none}.hero{padding-top:28px}th:nth-child(3),td.h{display:none}.cmd{flex-direction:column;align-items:stretch}.cmd .liquid{text-align:center}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js.go .stag .c{animation:none;opacity:1;transform:none}
+  .track{animation:none}
+  .langs{-webkit-mask-image:none;mask-image:none;padding:14px 18px}
+  .track,.track ul{width:auto;flex-wrap:wrap}
+  .track ul[aria-hidden]{display:none}
+  .liquid::before{transition:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#download">Skip to download</a>
 <div class="wrap">
   <header>
-    <div class="brand">Encryp</div>
-    <nav><a href="#demo">Demo</a><a href="#download">Download</a><a href="#verify">Verify</a><a href="#about">About</a></nav>
+    <a class="brand" href="/" aria-label="Encryp home">Encryp</a>
+    <div class="right">
+      <nav aria-label="Sections"><a href="#demo">Demo</a><a href="#what">What it does</a><a href="#download">Download</a><a href="#about">About</a></nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
   <div class="hero">
-    <h1>Find where cryptography is used in your code.</h1>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <h1 class="stag" id="h1" aria-label="Find where cryptography is used in your code.">Find where cryptography is used in your code.</h1>
     <p class="lead">Encryp reads a folder of source code, never runs it, and lists every place that uses encryption, hashing, keys or certificates. It marks what is weak or at risk from quantum computers. One small app in your terminal.</p>
 
     <div class="tabs" role="tablist" aria-label="Operating system">
@@ -81,32 +176,81 @@ footer a{color:var(--dim)}
     </div>
     <div class="cmd" id="cmdbox" role="tabpanel">
       <code id="cmd"></code>
-      <button class="copy" id="copy" type="button">Copy</button>
+      <button class="liquid" id="copy" type="button">Copy</button>
     </div>
-    <p class="note" id="after">Then open a new terminal and type <b>Encryp</b>.</p>
+    <p class="note" id="after">Paste it into a terminal. Then open a new terminal and type <b>Encryp</b>.</p>
+    <a class="ghost" href="#demo">Watch it work, start to finish</a>
   </div>
 
   <section id="demo">
-    <h2>What it looks like</h2>
-    <p class="sub">A recording of a real scan of the open-source PyJWT project, about one second on a laptop. The numbers are the real ones; the folder names are shortened.</p>
-    <div class="term" role="img" aria-label="Animated recording of the Encryp app: the menu, the folder picker starting at This PC, a scan with a spinner, then 1,253 found in 1.0 seconds and the full report.">
-      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="title">Encryp</span></div>
-      <pre class="screen" id="screen" aria-hidden="true"></pre>
+    <h2>From install to a finished report.</h2>
+    <p class="sub">One take: the install command, the folder list, a scan, the report, History and a data update.</p>
+    <div class="stage">
+      <video controls preload="metadata" playsinline poster="/demo/poster.jpg" aria-label="Screen recording of installing Encryp with one command, then scanning a folder and reading the report in the app">
+        <source src="/demo/encryp-demo.webm" type="video/webm">
+        <source src="/demo/encryp-demo.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="/demo/encryp-demo.mp4">Download it</a>.
+      </video>
     </div>
-    <div class="caption"><span id="cap">&nbsp;</span><button id="replay" type="button">Replay</button></div>
+    <p class="vnote">The terminal output is rendered from what the app really prints, from a real scan of the open-source PyJWT project (1,253 places in 1.0 second). The desktop is staged and the folder names are shortened.</p>
   </section>
 
   <section id="what">
-    <div class="grid">
-      <div class="card"><h3>Scan any folder</h3><p>Pick a folder from a simple list that starts at This PC. Run or cancel. See how many places use cryptography, and how long it took.</p></div>
-      <div class="card"><h3>Full report, kept</h3><p>Every scan is saved as a readable report and a JSON file where you choose, and listed in History with its numbers.</p></div>
-      <div class="card"><h3>Private by design</h3><p>It never runs your code, sends nothing about your code, and has no telemetry. It works offline.</p></div>
+    <h2>What you get.</h2>
+    <p class="sub">A small app with four screens: Scan, History, About and Settings.</p>
+    <div class="bento">
+      <div class="panel s4">
+        <h3>Pick a folder, press run.</h3>
+        <p>The folder list starts at This PC, like the Windows file picker, so you can reach any drive. Run the scan, or cancel it at any moment.</p>
+        <div class="path" aria-label="Example: This PC, D drive, code, py-pyjwt"><span>This PC</span><span>D:\</span><span>code</span><span>py-pyjwt</span></div>
+      </div>
+      <div class="panel s2">
+        <p class="big">1,253</p>
+        <p>places found in PyJWT in 1.0 second.</p>
+      </div>
+
+      <div class="panel s2">
+        <h3>It never runs your code.</h3>
+        <p>Files are read as text. Nothing you scan is executed or sent anywhere.</p>
+      </div>
+      <div class="panel s2">
+        <h3>Reports you keep.</h3>
+        <p>Each scan is saved as a readable report and a JSON file, in a folder you choose. History lists every run with its numbers.</p>
+      </div>
+      <div class="panel s2">
+        <h3>Works offline.</h3>
+        <p>No telemetry, no account. Updates to its crypto knowledge are signed, and the app checks the signature itself.</p>
+      </div>
+
+      <div class="panel s6">
+        <div class="split">
+          <div>
+            <h3>Each result says how sure it is.</h3>
+            <p>A call into a crypto library is a firm finding. A name that only appears in code is marked as a lower-confidence mention. Leads are places worth a person's look. Encryp lists; you decide.</p>
+          </div>
+          <dl class="counts" aria-label="Example result for PyJWT">
+            <div><dt>Found</dt><dd>1,253</dd></div>
+            <div><dt>code that uses it</dt><dd>306</dd></div>
+            <div><dt>names in code</dt><dd>947</dd></div>
+            <div class="warn"><dt>Leads to review</dt><dd>77</dd></div>
+            <div><dt>Files read</dt><dd>69</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="langs" id="langs" role="group" aria-label="Languages and file types it reads">
+      <div class="track">
+        <ul><li>Go</li><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C</li><li>C++</li><li>C#</li><li>Rust</li><li>PHP</li><li>Ruby</li><li>Swift</li><li>Dart</li><li>Shell</li><li>Config files</li><li>Keys and certificates</li></ul>
+        <ul aria-hidden="true"><li>Go</li><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C</li><li>C++</li><li>C#</li><li>Rust</li><li>PHP</li><li>Ruby</li><li>Swift</li><li>Dart</li><li>Shell</li><li>Config files</li><li>Keys and certificates</li></ul>
+      </div>
     </div>
   </section>
 
   <section id="download">
-    <h2>Download</h2>
+    <h2>Download.</h2>
     <p class="sub">Version <span id="ver">…</span>. The app and the <code>encryp-inv</code> command for scripts and CI are in the same file.</p>
+    <div class="tbl"><div class="tbl-wrap">
     <table class="dl">
       <thead><tr><th>System</th><th>File</th><th>SHA-256</th></tr></thead>
       <tbody>
@@ -118,31 +262,40 @@ footer a{color:var(--dim)}
         <tr><td>Linux, ARM</td><td><a href="/encryp_linux_arm64.tar.gz">encryp_linux_arm64.tar.gz</a></td><td class="h" data-f="encryp_linux_arm64.tar.gz">…</td></tr>
       </tbody>
     </table>
-    <p class="note">The one-line install above does the download and the check for you. Prefer to read it first? <a href="/install.sh">install.sh</a> and <a href="/install.ps1">install.ps1</a> are plain text.</p>
-  </section>
-
-  <section id="verify">
-    <h2>Verify a download</h2>
-    <p class="sub">Compare the file's SHA-256 with the list at <a href="/SHA256SUMS">SHA256SUMS</a>.</p>
-<pre class="v">Linux / macOS   sha256sum -c --ignore-missing SHA256SUMS
-Windows         Get-FileHash .\encryp_windows_amd64.zip -Algorithm SHA256</pre>
-    <p class="note">The list comes from this same site, so it catches a damaged download, not a hijacked site. Release signing of the archives is not set up yet. The knowledge data the app updates is signed with Ed25519 keys built into the app, and the app checks that signature itself.</p>
+    </div></div>
+    <p class="note">The one-line install above does the download and the SHA-256 check for you. Prefer to read it first? <a href="/install.sh">install.sh</a> and <a href="/install.ps1">install.ps1</a> are plain text.</p>
   </section>
 
   <section id="about">
-    <h2>About</h2>
-    <p class="sub">Encryp lists cryptography; it does not decide for you. Each result says how sure it is: a call into a crypto library is a firm finding, a name written in code is marked low-confidence. It reads Go, Python, Java, JavaScript, TypeScript, C, C++, C#, Rust, PHP, Ruby, Swift, Dart, shell and many config and key file types.</p>
-    <p class="note">Open source under the <a href="/LICENSE">Apache License 2.0</a>. Third-party notices: <a href="/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+    <h2>About.</h2>
+    <p class="sub">Encryp is open source under the <a href="/LICENSE">Apache License 2.0</a>. It reads Go, Python, Java, JavaScript, TypeScript, C, C++, C#, Rust, PHP, Ruby, Swift, Dart, shell, and many config and key file types.</p>
+    <p class="note">Third-party notices: <a href="/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. Privacy: <a href="/PRIVACY.md">PRIVACY.md</a>.</p>
   </section>
   </main>
 
   <footer>
-    <div>Privacy: this site sets no cookies and loads nothing from other sites; the install and update requests carry no version, system or identifier. Cloudflare's own network logs are outside the project's control. See <a href="/PRIVACY.md">PRIVACY.md</a>.</div>
+    <p>This site sets no cookies and loads nothing from other sites. The theme choice is kept only in your browser. The install and update requests carry no version, system or identifier. Cloudflare's own network logs are outside the project's control.</p>
+    <p>Fonts: Bricolage Grotesque and JetBrains Mono, served from this site under the SIL Open Font License 1.1 (<a href="/fonts/OFL-BricolageGrotesque.txt">Bricolage</a>, <a href="/fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>).</p>
   </footer>
 </div>
 
 <script>
 (function(){
+  var root = document.documentElement;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* theme toggle */
+  var meta = document.querySelector('meta[name=theme-color]');
+  function applyMeta(){ meta.setAttribute('content', root.dataset.theme === 'light' ? '#f4f6fb' : '#0a0f1c'); }
+  applyMeta();
+  document.getElementById('theme').addEventListener('click', function(){
+    var n = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = n; applyMeta();
+    try { localStorage.setItem('encryp-theme', n); } catch (e) {}
+    drawStill();
+  });
+
+  /* install command, picked by the visitor's system */
   var BASE = location.origin;
   var cmds = {
     win: 'curl.exe -fsSL ' + BASE + '/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -',
@@ -163,6 +316,7 @@ Windows         Get-FileHash .\encryp_windows_amd64.zip -Algorithm SHA256</pre>
     else { var r = document.createRange(); r.selectNodeContents(cmdEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
   });
 
+  /* version and checksums for the table */
   fetch('/VERSION').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){ if (t.trim()) document.getElementById('ver').textContent = t.trim(); });
   fetch('/SHA256SUMS').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
     t.split('\n').forEach(function(l){
@@ -172,42 +326,60 @@ Windows         Get-FileHash .\encryp_windows_amd64.zip -Algorithm SHA256</pre>
     });
   });
 
-  /* The recording: screens copied from a real run of the app. [[a:x]] accent, [[d:x]] dim, [[b:x]] bold, [[r:x]] button. */
-  var P = 'D:\\code\\py-pyjwt';
-  var F = [
-    {cap:'The menu', ms:2200, t:'\n  [[a:Encryp]]\n\n  [[d:Find where cryptography is used in your code.]]\n\n  [[a:▸ Scan]]\n    History\n    About\n    Settings\n    Quit\n\n  [[d:↑↓ move   enter select   q quit]]'},
-    {cap:'Scan opens a folder list that starts at This PC', ms:2200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Choose a folder to scan]]\n\n  [[d:This PC]]\n\n  [[a:▸ C:\\]]\n    D:\\\n\n  [[d:↑↓ move   enter open   ← up   s choose this folder   esc cancel]]'},
-    {cap:'Walk to the project folder and choose it', ms:2400, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Choose a folder to scan]]\n\n  [[d:' + P + ']]\n\n  [[a:▸ ✓ Choose this folder]]\n    ..\n    docs/\n    jwt/\n    tests/\n\n  [[d:↑↓ move   enter open   ← up   s choose this folder   esc cancel]]'},
-    {cap:'Run scan or Cancel', ms:2200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Scan]]\n\n  [[d:Folder]]\n  ' + P + '\n\n  [[d:Reports are saved to ]]C:\\Users\\you\\Encryp Reports\n\n  [[r: Run scan ]]  [[ Cancel ]]\n\n  [[d:←→ switch   enter confirm   esc change folder]]'},
-    {cap:'Scanning, with a live clock. Cancel works at any moment', spin:true},
-    {cap:'Done: what was found, time taken, where the report is', ms:4200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Scan complete]]\n\n  [[d:Folder              ]]' + P + '\n  [[d:Time taken          ]]1.0 s\n\n  [[d:Found               ]][[b:1,253]]\n  [[d:  code that uses it ]]306\n  [[d:  names in code     ]]947\n  [[d:Leads               ]]77\n  [[d:Files read          ]]69\n\n  [[r: See full report ]]  [[ Menu ]]'},
-    {cap:'The full report opens inside the app', ms:4200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:py-pyjwt-20261221-013607.txt]]\n\n  REVIEW\n  [[d:LOCATION                   STATUS    FINDING]]\n  jwt/algorithms.py:494:16   resolved  HMAC\n  jwt/algorithms.py:683:46   resolved  RSA padding=RSAES-PKCS1-v1_5\n  jwt/algorithms.py:766:37   resolved  ECDSA\n  jwt/algorithms.py:865:33   resolved  P-256\n  jwt/algorithms.py:921:17   resolved  RSASSA-PSS\n  jwt/algorithms.py:1109:32  resolved  Ed25519\n  [[d:line 1 of 1374]]'},
-    {cap:'History keeps every run with its numbers', ms:3600, t:'\n  [[a:Encryp]][[d:  /  ]][[b:History]]\n\n  [[d:  Date              Folder                       Found  Time]]\n  [[a:▸ 2026-12-21 01:36  py-pyjwt                     1,253  1.0 s]]\n\n  [[d:↑↓ move   enter details   esc back]]'}
-  ];
-  var scr = document.getElementById('screen'), cap = document.getElementById('cap'), run = 0;
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-  function render(t){
-    scr.innerHTML = esc(t).replace(/\[\[([adbr]):([^\]]*)\]\]/g, '<span class="$1">$2</span>').replace(/\[\[ ([^\]]*)\]\]/g, '<span class="d">[ $1]</span>');
+  /* headline: letters rise in, once, on load */
+  var h1 = document.getElementById('h1');
+  if (!still) {
+    var txt = h1.textContent, i = 0, out = document.createDocumentFragment();
+    txt.split(' ').forEach(function(word, wi, all){
+      var w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+      word.split('').forEach(function(ch){ var c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i++); c.textContent = ch; w.appendChild(c); });
+      out.appendChild(w); if (wi < all.length - 1) { out.appendChild(document.createTextNode(' ')); i++; }
+    });
+    h1.textContent = ''; h1.appendChild(out);
+    requestAnimationFrame(function(){ root.classList.add('go'); });
   }
-  var sp = ['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏'];
-  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-  async function play(){
-    var me = ++run;
-    for (var i = 0; i < F.length; i++) {
-      if (me !== run) return;
-      var f = F[i]; cap.textContent = f.cap;
-      if (f.spin) {
-        for (var k = 0; k < 9 && me === run; k++) {
-          render('\n  [[a:Encryp]][[d:  /  ]][[b:Scan]]\n\n  ' + sp[k % 10] + ' Scanning ' + P + '\n\n  [[d:Time  ]]' + (k * 0.11).toFixed(1) + ' s\n\n  [[r: Cancel ]]\n\n  [[d:enter or esc cancel]]');
-          await wait(120);
-        }
-      } else { render(f.t); await wait(f.ms); }
+
+  /* cursor glow on the panels (mouse and pen only) */
+  document.querySelectorAll('.panel').forEach(function(p){
+    p.addEventListener('pointermove', function(e){
+      if (e.pointerType === 'touch') return;
+      var b = p.getBoundingClientRect();
+      p.style.setProperty('--mx', (e.clientX - b.left) + 'px'); p.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    });
+  });
+  if (still) document.getElementById('langs').classList.add('off');
+
+  /* hero wave grid: a few slow lines, drawn only while on screen, still under reduced motion */
+  var cv = document.getElementById('wave'), cx = cv.getContext('2d'), W = 0, H = 0, raf = 0, live = false;
+  function size(){
+    var d = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function draw(t){
+    cx.clearRect(0, 0, W, H);
+    var rgb = getComputedStyle(root).getPropertyValue('--wave').trim() || '124,154,255';
+    var rows = 22, top = H * .12, span = H * .88;
+    for (var r = 0; r < rows; r++) {
+      var k = r / (rows - 1), y0 = top + span * (k * k), amp = 6 + 26 * k;
+      cx.beginPath();
+      for (var x = 0; x <= W; x += 14) {
+        var y = y0 + Math.sin(x * .006 + t * .0006 + r * .45) * amp + Math.sin(x * .013 - t * .0004 + r) * amp * .35;
+        if (x === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+      }
+      cx.strokeStyle = 'rgba(' + rgb + ',' + (.1 + .32 * k).toFixed(2) + ')'; cx.lineWidth = 1; cx.stroke();
     }
-    if (me === run) await wait(1500), me === run && play();
   }
-  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) { cap.textContent = 'Done: what was found, time taken, where the report is'; render(F[5].t); document.getElementById('replay').style.display = 'none'; }
-  else { play(); document.getElementById('replay').addEventListener('click', play); }
+  function drawStill(){ size(); draw(0); }
+  function loop(t){ if (!live) return; draw(t); raf = requestAnimationFrame(loop); }
+  size(); draw(0);
+  addEventListener('resize', function(){ size(); draw(performance.now()); });
+  if (!still && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){
+      live = es[0].isIntersecting && !document.hidden;
+      cancelAnimationFrame(raf); if (live) raf = requestAnimationFrame(loop);
+    }).observe(cv.parentNode);
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) { live = false; cancelAnimationFrame(raf); } });
+  }
 })();
 </script>
 </body>
