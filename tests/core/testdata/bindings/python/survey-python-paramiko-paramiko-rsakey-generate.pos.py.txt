@@ -1,0 +1,2 @@
+import paramiko
+paramiko.RSAKey.generate(2048)

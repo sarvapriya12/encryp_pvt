@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-csharp-bouncycastle-cryptography-org-bouncycastle-crypto-digests-sha256digest",
+      "language": "csharp",
+      "library": "BouncyCastle.Cryptography",
+      "symbol": "Org.BouncyCastle.Crypto.Digests.Sha256Digest",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "new Org.BouncyCastle.Crypto.Digests.Sha256Digest();",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Org.BouncyCastle.Crypto.Digests.Sha256Digest(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "BouncyCastle.Cryptography official documentation",
+          "url": "https://www.bouncycastle.org/documentation/documentation-csharp/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-csharp-bouncycastle-cryptography-org-bouncycastle-crypto-engines-aesengine",
+      "language": "csharp",
+      "library": "BouncyCastle.Cryptography",
+      "symbol": "Org.BouncyCastle.Crypto.Engines.AesEngine",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "new Org.BouncyCastle.Crypto.Engines.AesEngine();",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Org.BouncyCastle.Crypto.Engines.AesEngine(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "BouncyCastle.Cryptography official documentation",
+          "url": "https://www.bouncycastle.org/documentation/documentation-csharp/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-csharp-bouncycastle-cryptography-org-bouncycastle-crypto-engines-rsaengine",
+      "language": "csharp",
+      "library": "BouncyCastle.Cryptography",
+      "symbol": "Org.BouncyCastle.Crypto.Engines.RsaEngine",
+      "role": "encrypt",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "new Org.BouncyCastle.Crypto.Engines.RsaEngine();",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Org.BouncyCastle.Crypto.Engines.RsaEngine(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "BouncyCastle.Cryptography official documentation",
+          "url": "https://www.bouncycastle.org/documentation/documentation-csharp/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-csharp-bouncycastle-cryptography-org-bouncycastle-crypto-signers-ecdsasigner",
+      "language": "csharp",
+      "library": "BouncyCastle.Cryptography",
+      "symbol": "Org.BouncyCastle.Crypto.Signers.ECDsaSigner",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "new Org.BouncyCastle.Crypto.Signers.ECDsaSigner();",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Org.BouncyCastle.Crypto.Signers.ECDsaSigner(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "BouncyCastle.Cryptography official documentation",
+          "url": "https://www.bouncycastle.org/documentation/documentation-csharp/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-csharp-bouncycastle-cryptography-org-bouncycastle-crypto-generators-pkcs5s2parametersgenerator",
+      "language": "csharp",
+      "library": "BouncyCastle.Cryptography",
+      "symbol": "Org.BouncyCastle.Crypto.Generators.Pkcs5S2ParametersGenerator",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "new Org.BouncyCastle.Crypto.Generators.Pkcs5S2ParametersGenerator();",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Org.BouncyCastle.Crypto.Generators.Pkcs5S2ParametersGenerator(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "BouncyCastle.Cryptography official documentation",
+          "url": "https://www.bouncycastle.org/documentation/documentation-csharp/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-csharp-bouncycastle-cryptography-org-bouncycastle-security-securerandom",
+      "language": "csharp",
+      "library": "BouncyCastle.Cryptography",
+      "symbol": "Org.BouncyCastle.Security.SecureRandom",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "new Org.BouncyCastle.Security.SecureRandom();",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Org.BouncyCastle.Security.SecureRandom(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "BouncyCastle.Cryptography official documentation",
+          "url": "https://www.bouncycastle.org/documentation/documentation-csharp/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-csharp-konscious-security-cryptography-konscious-security-cryptography-argon2id",
+      "language": "csharp",
+      "library": "Konscious.Security.Cryptography",
+      "symbol": "Konscious.Security.Cryptography.Argon2id",
+      "role": "kdf",
+      "entity": "Argon2id",
+      "tests": {
+        "positive": [
+          {
+            "code": "new Konscious.Security.Cryptography.Argon2id(bytes);",
+            "expect": "Argon2id"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Konscious.Security.Cryptography.Argon2id(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Konscious.Security.Cryptography official documentation",
+          "url": "https://github.com/kmaragon/Konscious.Security.Cryptography",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

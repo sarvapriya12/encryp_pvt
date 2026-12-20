@@ -1,0 +1,2 @@
+import "github.com/go-jose/go-jose/v4"
+func f(){ _ = jose.RS256 }

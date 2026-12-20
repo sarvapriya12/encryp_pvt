@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-python-nacl-public-nacl-public-box",
+      "language": "python",
+      "library": "nacl.public",
+      "symbol": "nacl.public.Box",
+      "role": "encrypt",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import nacl.public\nbox = nacl.public.Box(private, public)",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# nacl.public.Box(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nacl.public official documentation",
+          "url": "https://pynacl.readthedocs.io/en/latest/public/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-nacl-signing-nacl-signing-signingkey",
+      "language": "python",
+      "library": "nacl.signing",
+      "symbol": "nacl.signing.SigningKey",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import nacl.signing\nk = nacl.signing.SigningKey(seed)",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# nacl.signing.SigningKey(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nacl.signing official documentation",
+          "url": "https://pynacl.readthedocs.io/en/latest/signing/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-nacl-pwhash-nacl-pwhash-argon2id-kdf",
+      "language": "python",
+      "library": "nacl.pwhash",
+      "symbol": "nacl.pwhash.argon2id.kdf",
+      "role": "kdf",
+      "entity": "Argon2id",
+      "tests": {
+        "positive": [
+          {
+            "code": "import nacl.pwhash\nnacl.pwhash.argon2id.kdf(32, password, salt)",
+            "expect": "Argon2id"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# nacl.pwhash.argon2id.kdf(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nacl.pwhash official documentation",
+          "url": "https://pynacl.readthedocs.io/en/latest/password_hashing/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-paramiko-paramiko-rsakey-generate",
+      "language": "python",
+      "library": "paramiko",
+      "symbol": "paramiko.RSAKey.generate",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import paramiko\nparamiko.RSAKey.generate(2048)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# paramiko.RSAKey.generate(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "paramiko official documentation",
+          "url": "https://docs.paramiko.org/en/stable/api/keys.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-ecdsa-ecdsa-signingkey-generate",
+      "language": "python",
+      "library": "ecdsa",
+      "symbol": "ecdsa.SigningKey.generate",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import ecdsa\necdsa.SigningKey.generate(curve=ecdsa.NIST256p)",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# ecdsa.SigningKey.generate(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ecdsa official documentation",
+          "url": "https://ecdsa.readthedocs.io/en/latest/ecdsa.keys.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-rsa-rsa-newkeys",
+      "language": "python",
+      "library": "rsa",
+      "symbol": "rsa.newkeys",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import rsa\nrsa.newkeys(2048)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# rsa.newkeys(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "rsa official documentation",
+          "url": "https://stuvel.eu/python-rsa-doc/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-rsa-rsa-encrypt",
+      "language": "python",
+      "library": "rsa",
+      "symbol": "rsa.encrypt",
+      "role": "encrypt",
+      "entity": "RSAES-PKCS1-v1_5",
+      "tests": {
+        "positive": [
+          {
+            "code": "import rsa\nrsa.encrypt(message, public_key)",
+            "expect": "RSAES-PKCS1-v1_5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# rsa.encrypt(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "rsa official documentation",
+          "url": "https://stuvel.eu/python-rsa-doc/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-nacl-signing-nacl-signing-verifykey",
+      "language": "python",
+      "library": "nacl.signing",
+      "symbol": "nacl.signing.VerifyKey",
+      "role": "verify",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import nacl.signing\nv = nacl.signing.VerifyKey(pub)",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# nacl.signing.VerifyKey(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nacl.signing official documentation",
+          "url": "https://pynacl.readthedocs.io/en/latest/signing/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-nacl-public-nacl-public-privatekey-generate",
+      "language": "python",
+      "library": "nacl.public",
+      "symbol": "nacl.public.PrivateKey.generate",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import nacl.public\nk = nacl.public.PrivateKey.generate()",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# nacl.public.PrivateKey.generate(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nacl.public official documentation",
+          "url": "https://pynacl.readthedocs.io/en/latest/public/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-nacl-utils-nacl-utils-random",
+      "language": "python",
+      "library": "nacl.utils",
+      "symbol": "nacl.utils.random",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "import nacl.utils\nnacl.utils.random(32)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# nacl.utils.random(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nacl.utils official documentation",
+          "url": "https://pynacl.readthedocs.io/en/latest/utils/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-ecdsa-ecdsa-signingkey-from-string",
+      "language": "python",
+      "library": "ecdsa",
+      "symbol": "ecdsa.SigningKey.from_string",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import ecdsa\nk = ecdsa.SigningKey.from_string(seed, curve=ecdsa.NIST256p)",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# ecdsa.SigningKey.from_string(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ecdsa official documentation",
+          "url": "https://ecdsa.readthedocs.io/en/latest/ecdsa.keys.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-python-paramiko-paramiko-ecdsakey-generate",
+      "language": "python",
+      "library": "paramiko",
+      "symbol": "paramiko.ECDSAKey.generate",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import paramiko\nk = paramiko.ECDSAKey.generate()",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# paramiko.ECDSAKey.generate(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "paramiko official documentation",
+          "url": "https://docs.paramiko.org/en/stable/api/keys.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

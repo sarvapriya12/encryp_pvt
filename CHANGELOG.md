@@ -9,6 +9,7 @@ First version. Nothing has been published.
 - Signals for possible missing protection and insecure configuration.
 - NIST policy verdicts with dates and sources, replacements by role, severity.
 - Output: text, JSON, SARIF 2.1.0, CycloneDX 1.7.
+- Knowledge survey: 155 more names (EC curve families, legacy ciphers, KDFs, MACs, hashes, JCA/SASL names) and 158 library bindings across 13 languages (noble, forge, tweetnacl, libsodium, jose, Tink, Nimbus, jjwt, Spring crypto, ring, RustCrypto, mbedTLS, wolfSSL, libtomcrypt, NSec, BouncyCastle.NET, CryptoKit, CryptoSwift, sodium, paramiko, PyNaCl, x/crypto/ssh, golang-jwt and others).
 - `scan --evidence-dir` and `--verify-with` for proof-engine evidence.
 - `knowledge`, `files`, `score`, `data` (signed data updates, not yet switched on), `feedback` (not yet connected to a server), `completion`.
 - `--fail-on weak` and `quantum` also fail on resolved `insecure-config` signals (verification switched off), not only on weak algorithms.

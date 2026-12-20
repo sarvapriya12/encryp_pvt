@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-rsassasigner",
+      "language": "java",
+      "library": "com.nimbusds.jose",
+      "symbol": "com.nimbusds.jose.crypto.RSASSASigner",
+      "role": "sign",
+      "entity": "RSASSA-PKCS1-v1_5",
+      "tests": {
+        "positive": [
+          {
+            "code": "import com.nimbusds.jose.crypto.RSASSASigner;\nnew RSASSASigner(key);",
+            "expect": "RSASSA-PKCS1-v1_5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// com.nimbusds.jose.crypto.RSASSASigner(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "com.nimbusds.jose official documentation",
+          "url": "https://connect2id.com/products/nimbus-jose-jwt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-macsigner",
+      "language": "java",
+      "library": "com.nimbusds.jose",
+      "symbol": "com.nimbusds.jose.crypto.MACSigner",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "import com.nimbusds.jose.crypto.MACSigner;\nnew MACSigner(key);",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// com.nimbusds.jose.crypto.MACSigner(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "com.nimbusds.jose official documentation",
+          "url": "https://connect2id.com/products/nimbus-jose-jwt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-io-jsonwebtoken-io-jsonwebtoken-security-keys-hmacshakeyfor",
+      "language": "java",
+      "library": "io.jsonwebtoken",
+      "symbol": "io.jsonwebtoken.security.Keys.hmacShaKeyFor",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "import io.jsonwebtoken.security.Keys;\nKeys.hmacShaKeyFor(bytes);",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// io.jsonwebtoken.security.Keys.hmacShaKeyFor(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "io.jsonwebtoken official documentation",
+          "url": "https://github.com/jwtk/jjwt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-com-google-crypto-tink-com-google-crypto-tink-aead-aesgcmkeymanager",
+      "language": "java",
+      "library": "com.google.crypto.tink",
+      "symbol": "com.google.crypto.tink.aead.AesGcmKeyManager",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [
+          {
+            "code": "import com.google.crypto.tink.aead.AesGcmKeyManager;\nnew AesGcmKeyManager();",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// com.google.crypto.tink.aead.AesGcmKeyManager(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "com.google.crypto.tink official documentation",
+          "url": "https://developers.google.com/tink",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-bcryptpasswordencoder",
+      "language": "java",
+      "library": "org.springframework.security.crypto",
+      "symbol": "org.springframework.security.crypto.password.BCryptPasswordEncoder",
+      "role": "kdf",
+      "entity": "bcrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.springframework.security.crypto.password.BCryptPasswordEncoder;\nnew BCryptPasswordEncoder();",
+            "expect": "bcrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// org.springframework.security.crypto.password.BCryptPasswordEncoder(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "org.springframework.security.crypto official documentation",
+          "url": "https://docs.spring.io/spring-security/reference/features/integrations/cryptography.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-pbkdf2passwordencoder",
+      "language": "java",
+      "library": "org.springframework.security.crypto",
+      "symbol": "org.springframework.security.crypto.password.Pbkdf2PasswordEncoder",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;\nnew Pbkdf2PasswordEncoder();",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// org.springframework.security.crypto.password.Pbkdf2PasswordEncoder(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "org.springframework.security.crypto official documentation",
+          "url": "https://docs.spring.io/spring-security/reference/features/integrations/cryptography.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-argon2passwordencoder",
+      "language": "java",
+      "library": "org.springframework.security.crypto",
+      "symbol": "org.springframework.security.crypto.password.Argon2PasswordEncoder",
+      "role": "kdf",
+      "entity": "Argon2",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.springframework.security.crypto.password.Argon2PasswordEncoder;\nnew Argon2PasswordEncoder();",
+            "expect": "Argon2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// org.springframework.security.crypto.password.Argon2PasswordEncoder(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "org.springframework.security.crypto official documentation",
+          "url": "https://docs.spring.io/spring-security/reference/features/integrations/cryptography.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-scryptpasswordencoder",
+      "language": "java",
+      "library": "org.springframework.security.crypto",
+      "symbol": "org.springframework.security.crypto.password.SCryptPasswordEncoder",
+      "role": "kdf",
+      "entity": "scrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.springframework.security.crypto.password.SCryptPasswordEncoder;\nnew SCryptPasswordEncoder();",
+            "expect": "scrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// org.springframework.security.crypto.password.SCryptPasswordEncoder(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "org.springframework.security.crypto official documentation",
+          "url": "https://docs.spring.io/spring-security/reference/features/integrations/cryptography.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-sha256hex",
+      "language": "java",
+      "library": "org.apache.commons.codec.digest",
+      "symbol": "org.apache.commons.codec.digest.DigestUtils.sha256Hex",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.apache.commons.codec.digest.DigestUtils;\nDigestUtils.sha256Hex(data);",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// org.apache.commons.codec.digest.DigestUtils.sha256Hex(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "org.apache.commons.codec.digest official documentation",
+          "url": "https://commons.apache.org/proper/commons-codec/apidocs/org/apache/commons/codec/digest/DigestUtils.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-md5hex",
+      "language": "java",
+      "library": "org.apache.commons.codec.digest",
+      "symbol": "org.apache.commons.codec.digest.DigestUtils.md5Hex",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "import org.apache.commons.codec.digest.DigestUtils;\nDigestUtils.md5Hex(data);",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// org.apache.commons.codec.digest.DigestUtils.md5Hex(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "org.apache.commons.codec.digest official documentation",
+          "url": "https://commons.apache.org/proper/commons-codec/apidocs/org/apache/commons/codec/digest/DigestUtils.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

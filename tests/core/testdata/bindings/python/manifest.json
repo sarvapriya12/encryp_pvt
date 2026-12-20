@@ -1629,6 +1629,318 @@
         "hits": [],
         "forbid_entities": []
       }
+    },
+    {
+      "bindings": [
+        "survey-python-ecdsa-ecdsa-signingkey-from-string"
+      ],
+      "id": "survey-python-ecdsa-ecdsa-signingkey-from-string",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-ecdsa-ecdsa-signingkey-from-string.neg.py.txt",
+        "forbid_entities": [
+          "ECDSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-ecdsa-ecdsa-signingkey-from-string.pos.py.txt",
+        "hits": [
+          "survey-python-ecdsa-ecdsa-signingkey-from-string=ECDSA"
+        ]
+      },
+      "title": "ecdsa ecdsa.SigningKey.from_string"
+    },
+    {
+      "bindings": [
+        "survey-python-ecdsa-ecdsa-signingkey-generate"
+      ],
+      "id": "survey-python-ecdsa-ecdsa-signingkey-generate",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-ecdsa-ecdsa-signingkey-generate.neg.py.txt",
+        "forbid_entities": [
+          "ECDSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-ecdsa-ecdsa-signingkey-generate.pos.py.txt",
+        "hits": [
+          "survey-python-ecdsa-ecdsa-signingkey-generate=ECDSA"
+        ]
+      },
+      "title": "ecdsa ecdsa.SigningKey.generate"
+    },
+    {
+      "bindings": [
+        "survey-python-nacl-public-nacl-public-box"
+      ],
+      "id": "survey-python-nacl-public-nacl-public-box",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-nacl-public-nacl-public-box.neg.py.txt",
+        "forbid_entities": [
+          "X25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-nacl-public-nacl-public-box.pos.py.txt",
+        "hits": [
+          "survey-python-nacl-public-nacl-public-box=X25519"
+        ]
+      },
+      "title": "nacl.public nacl.public.Box"
+    },
+    {
+      "bindings": [
+        "survey-python-nacl-public-nacl-public-privatekey-generate"
+      ],
+      "id": "survey-python-nacl-public-nacl-public-privatekey-generate",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-nacl-public-nacl-public-privatekey-generate.neg.py.txt",
+        "forbid_entities": [
+          "X25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-nacl-public-nacl-public-privatekey-generate.pos.py.txt",
+        "hits": [
+          "survey-python-nacl-public-nacl-public-privatekey-generate=X25519"
+        ]
+      },
+      "title": "nacl.public nacl.public.PrivateKey.generate"
+    },
+    {
+      "bindings": [
+        "survey-python-nacl-pwhash-nacl-pwhash-argon2id-kdf"
+      ],
+      "id": "survey-python-nacl-pwhash-nacl-pwhash-argon2id-kdf",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-nacl-pwhash-nacl-pwhash-argon2id-kdf.neg.py.txt",
+        "forbid_entities": [
+          "Argon2id"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-nacl-pwhash-nacl-pwhash-argon2id-kdf.pos.py.txt",
+        "hits": [
+          "survey-python-nacl-pwhash-nacl-pwhash-argon2id-kdf=Argon2id"
+        ]
+      },
+      "title": "nacl.pwhash nacl.pwhash.argon2id.kdf"
+    },
+    {
+      "bindings": [
+        "survey-python-nacl-signing-nacl-signing-signingkey"
+      ],
+      "id": "survey-python-nacl-signing-nacl-signing-signingkey",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-nacl-signing-nacl-signing-signingkey.neg.py.txt",
+        "forbid_entities": [
+          "Ed25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-nacl-signing-nacl-signing-signingkey.pos.py.txt",
+        "hits": [
+          "survey-python-nacl-signing-nacl-signing-signingkey=Ed25519"
+        ]
+      },
+      "title": "nacl.signing nacl.signing.SigningKey"
+    },
+    {
+      "bindings": [
+        "survey-python-nacl-signing-nacl-signing-verifykey"
+      ],
+      "id": "survey-python-nacl-signing-nacl-signing-verifykey",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-nacl-signing-nacl-signing-verifykey.neg.py.txt",
+        "forbid_entities": [
+          "Ed25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-nacl-signing-nacl-signing-verifykey.pos.py.txt",
+        "hits": [
+          "survey-python-nacl-signing-nacl-signing-verifykey=Ed25519"
+        ]
+      },
+      "title": "nacl.signing nacl.signing.VerifyKey"
+    },
+    {
+      "bindings": [
+        "survey-python-nacl-utils-nacl-utils-random"
+      ],
+      "id": "survey-python-nacl-utils-nacl-utils-random",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-nacl-utils-nacl-utils-random.neg.py.txt",
+        "forbid_entities": [
+          "OS-CSPRNG"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-nacl-utils-nacl-utils-random.pos.py.txt",
+        "hits": [
+          "survey-python-nacl-utils-nacl-utils-random=OS-CSPRNG"
+        ]
+      },
+      "title": "nacl.utils nacl.utils.random"
+    },
+    {
+      "bindings": [
+        "survey-python-paramiko-paramiko-ecdsakey-generate"
+      ],
+      "id": "survey-python-paramiko-paramiko-ecdsakey-generate",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-paramiko-paramiko-ecdsakey-generate.neg.py.txt",
+        "forbid_entities": [
+          "ECDSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-paramiko-paramiko-ecdsakey-generate.pos.py.txt",
+        "hits": [
+          "survey-python-paramiko-paramiko-ecdsakey-generate=ECDSA"
+        ]
+      },
+      "title": "paramiko paramiko.ECDSAKey.generate"
+    },
+    {
+      "bindings": [
+        "survey-python-paramiko-paramiko-rsakey-generate"
+      ],
+      "id": "survey-python-paramiko-paramiko-rsakey-generate",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-paramiko-paramiko-rsakey-generate.neg.py.txt",
+        "forbid_entities": [
+          "RSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-paramiko-paramiko-rsakey-generate.pos.py.txt",
+        "hits": [
+          "survey-python-paramiko-paramiko-rsakey-generate=RSA"
+        ]
+      },
+      "title": "paramiko paramiko.RSAKey.generate"
+    },
+    {
+      "bindings": [
+        "survey-python-rsa-rsa-encrypt"
+      ],
+      "id": "survey-python-rsa-rsa-encrypt",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-rsa-rsa-encrypt.neg.py.txt",
+        "forbid_entities": [
+          "RSAES-PKCS1-v1_5"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-rsa-rsa-encrypt.pos.py.txt",
+        "hits": [
+          "survey-python-rsa-rsa-encrypt=RSAES-PKCS1-v1_5"
+        ]
+      },
+      "title": "rsa rsa.encrypt"
+    },
+    {
+      "bindings": [
+        "survey-python-rsa-rsa-newkeys"
+      ],
+      "id": "survey-python-rsa-rsa-newkeys",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-python-rsa-rsa-newkeys.neg.py.txt",
+        "forbid_entities": [
+          "RSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-python-rsa-rsa-newkeys.pos.py.txt",
+        "hits": [
+          "survey-python-rsa-rsa-newkeys=RSA"
+        ]
+      },
+      "title": "rsa rsa.newkeys"
     }
   ]
 }

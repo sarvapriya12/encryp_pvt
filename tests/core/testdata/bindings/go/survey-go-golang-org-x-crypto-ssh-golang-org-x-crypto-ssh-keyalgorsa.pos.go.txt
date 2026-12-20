@@ -1,0 +1,2 @@
+import "golang.org/x/crypto/ssh"
+func f(){ _ = ssh.KeyAlgoRSA }

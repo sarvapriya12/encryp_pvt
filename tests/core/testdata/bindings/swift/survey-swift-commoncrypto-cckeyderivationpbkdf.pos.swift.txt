@@ -1,0 +1,2 @@
+import CommonCrypto
+CCKeyDerivationPBKDF(alg, pw, len, salt, slen, prf, rounds, out, olen)

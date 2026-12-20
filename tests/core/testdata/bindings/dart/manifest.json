@@ -145,6 +145,241 @@
         "hits": [],
         "forbid_entities": ["RSA", "ECDSA", "PBKDF2", "scrypt"]
       }
+    },
+    {
+      "bindings": [
+        "survey-dart-dart-math-random-secure"
+      ],
+      "id": "survey-dart-dart-math-random-secure",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-dart-math-random-secure.neg.dart.txt",
+        "forbid_entities": [
+          "OS-CSPRNG"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-dart-math-random-secure.pos.dart.txt",
+        "hits": [
+          "survey-dart-dart-math-random-secure=OS-CSPRNG"
+        ]
+      },
+      "title": "dart:math Random.secure"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-cryptography-cryptography-dart-aesgcm-with256bits"
+      ],
+      "id": "survey-dart-package-cryptography-cryptography-dart-aesgcm-with256bits",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-aesgcm-with256bits.neg.dart.txt",
+        "forbid_entities": [
+          "AES-GCM"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-aesgcm-with256bits.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-cryptography-cryptography-dart-aesgcm-with256bits=AES-GCM"
+        ]
+      },
+      "title": "package:cryptography/cryptography.dart AesGcm.with256bits"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-cryptography-cryptography-dart-ed25519"
+      ],
+      "id": "survey-dart-package-cryptography-cryptography-dart-ed25519",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-ed25519.neg.dart.txt",
+        "forbid_entities": [
+          "Ed25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-ed25519.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-cryptography-cryptography-dart-ed25519=Ed25519"
+        ]
+      },
+      "title": "package:cryptography/cryptography.dart Ed25519"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-cryptography-cryptography-dart-hmac-sha256"
+      ],
+      "id": "survey-dart-package-cryptography-cryptography-dart-hmac-sha256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-hmac-sha256.neg.dart.txt",
+        "forbid_entities": [
+          "HMAC-SHA-256"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-hmac-sha256.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-cryptography-cryptography-dart-hmac-sha256=HMAC-SHA-256"
+        ]
+      },
+      "title": "package:cryptography/cryptography.dart Hmac.sha256"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-cryptography-cryptography-dart-pbkdf2"
+      ],
+      "id": "survey-dart-package-cryptography-cryptography-dart-pbkdf2",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-pbkdf2.neg.dart.txt",
+        "forbid_entities": [
+          "PBKDF2"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-pbkdf2.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-cryptography-cryptography-dart-hmac-sha256=HMAC-SHA-256",
+          "survey-dart-package-cryptography-cryptography-dart-pbkdf2=PBKDF2"
+        ]
+      },
+      "title": "package:cryptography/cryptography.dart Pbkdf2"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-cryptography-cryptography-dart-sha256"
+      ],
+      "id": "survey-dart-package-cryptography-cryptography-dart-sha256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-sha256.neg.dart.txt",
+        "forbid_entities": [
+          "SHA-256"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-sha256.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-cryptography-cryptography-dart-sha256=SHA-256"
+        ]
+      },
+      "title": "package:cryptography/cryptography.dart Sha256"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-cryptography-cryptography-dart-x25519"
+      ],
+      "id": "survey-dart-package-cryptography-cryptography-dart-x25519",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-x25519.neg.dart.txt",
+        "forbid_entities": [
+          "X25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-cryptography-cryptography-dart-x25519.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-cryptography-cryptography-dart-x25519=X25519"
+        ]
+      },
+      "title": "package:cryptography/cryptography.dart X25519"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-encrypt-encrypt-dart-aes"
+      ],
+      "id": "survey-dart-package-encrypt-encrypt-dart-aes",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-encrypt-encrypt-dart-aes.neg.dart.txt",
+        "forbid_entities": [
+          "AES"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-encrypt-encrypt-dart-aes.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-encrypt-encrypt-dart-aes=AES"
+        ]
+      },
+      "title": "package:encrypt/encrypt.dart AES"
+    },
+    {
+      "bindings": [
+        "survey-dart-package-encrypt-encrypt-dart-key-fromsecurerandom"
+      ],
+      "id": "survey-dart-package-encrypt-encrypt-dart-key-fromsecurerandom",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-dart-package-encrypt-encrypt-dart-key-fromsecurerandom.neg.dart.txt",
+        "forbid_entities": [
+          "OS-CSPRNG"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-dart-package-encrypt-encrypt-dart-key-fromsecurerandom.pos.dart.txt",
+        "hits": [
+          "survey-dart-package-encrypt-encrypt-dart-key-fromsecurerandom=OS-CSPRNG"
+        ]
+      },
+      "title": "package:encrypt/encrypt.dart Key.fromSecureRandom"
     }
   ]
 }

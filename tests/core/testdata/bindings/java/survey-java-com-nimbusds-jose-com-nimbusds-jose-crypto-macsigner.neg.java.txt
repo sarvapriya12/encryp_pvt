@@ -1,0 +1,9 @@
+package fx;
+
+
+
+class Fx {
+  void f() {
+    lookalike()
+  }
+}

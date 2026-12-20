@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodhs256",
+      "language": "go",
+      "library": "github.com/golang-jwt/jwt/v5",
+      "symbol": "github.com/golang-jwt/jwt/v5.SigningMethodHS256",
+      "role": "mac",
+      "entity": "HMAC-SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"github.com/golang-jwt/jwt/v5\"\nfunc f(){ _ = jwt.SigningMethodHS256 }",
+            "expect": "HMAC-SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// github.com/golang-jwt/jwt/v5.SigningMethodHS256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "github.com/golang-jwt/jwt/v5 official documentation",
+          "url": "https://pkg.go.dev/github.com/golang-jwt/jwt/v5",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "reference": true
+    },
+    {
+      "id": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodrs256",
+      "language": "go",
+      "library": "github.com/golang-jwt/jwt/v5",
+      "symbol": "github.com/golang-jwt/jwt/v5.SigningMethodRS256",
+      "role": "sign",
+      "entity": "SHA256withRSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"github.com/golang-jwt/jwt/v5\"\nfunc f(){ _ = jwt.SigningMethodRS256 }",
+            "expect": "SHA256withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// github.com/golang-jwt/jwt/v5.SigningMethodRS256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "github.com/golang-jwt/jwt/v5 official documentation",
+          "url": "https://pkg.go.dev/github.com/golang-jwt/jwt/v5",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "reference": true
+    },
+    {
+      "id": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-hs256",
+      "language": "go",
+      "library": "github.com/go-jose/go-jose/v4",
+      "symbol": "github.com/go-jose/go-jose/v4.HS256",
+      "role": "mac",
+      "entity": "HMAC-SHA-256",
+      "reference": true,
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"github.com/go-jose/go-jose/v4\"\nfunc f(){ _ = jose.HS256 }",
+            "expect": "HMAC-SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// github.com/go-jose/go-jose/v4.HS256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "github.com/go-jose/go-jose/v4 official documentation",
+          "url": "https://pkg.go.dev/github.com/go-jose/go-jose/v4",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-rs256",
+      "language": "go",
+      "library": "github.com/go-jose/go-jose/v4",
+      "symbol": "github.com/go-jose/go-jose/v4.RS256",
+      "role": "sign",
+      "entity": "SHA256withRSA",
+      "reference": true,
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"github.com/go-jose/go-jose/v4\"\nfunc f(){ _ = jose.RS256 }",
+            "expect": "SHA256withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// github.com/go-jose/go-jose/v4.RS256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "github.com/go-jose/go-jose/v4 official documentation",
+          "url": "https://pkg.go.dev/github.com/go-jose/go-jose/v4",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgorsa",
+      "language": "go",
+      "library": "golang.org/x/crypto/ssh",
+      "symbol": "golang.org/x/crypto/ssh.KeyAlgoRSA",
+      "role": "sign",
+      "entity": "RSA",
+      "reference": true,
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"golang.org/x/crypto/ssh\"\nfunc f(){ _ = ssh.KeyAlgoRSA }",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// golang.org/x/crypto/ssh.KeyAlgoRSA(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "golang.org/x/crypto/ssh official documentation",
+          "url": "https://pkg.go.dev/golang.org/x/crypto/ssh",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgoed25519",
+      "language": "go",
+      "library": "golang.org/x/crypto/ssh",
+      "symbol": "golang.org/x/crypto/ssh.KeyAlgoED25519",
+      "role": "sign",
+      "entity": "Ed25519",
+      "reference": true,
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"golang.org/x/crypto/ssh\"\nfunc f(){ _ = ssh.KeyAlgoED25519 }",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// golang.org/x/crypto/ssh.KeyAlgoED25519(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "golang.org/x/crypto/ssh official documentation",
+          "url": "https://pkg.go.dev/golang.org/x/crypto/ssh",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-go-golang-org-x-crypto-ssh-keyalgoecdsa256",
+      "language": "go",
+      "library": "golang.org/x/crypto/ssh",
+      "symbol": "golang.org/x/crypto/ssh.KeyAlgoECDSA256",
+      "role": "sign",
+      "entity": "ECDSA",
+      "reference": true,
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"golang.org/x/crypto/ssh\"\nfunc f(){ _ = ssh.KeyAlgoECDSA256 }",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// golang.org/x/crypto/ssh.KeyAlgoECDSA256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "golang.org/x/crypto/ssh official documentation",
+          "url": "https://pkg.go.dev/golang.org/x/crypto/ssh",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-go-golang-org-x-crypto-ssh-keyalgorsasha256",
+      "language": "go",
+      "library": "golang.org/x/crypto/ssh",
+      "symbol": "golang.org/x/crypto/ssh.KeyAlgoRSASHA256",
+      "role": "sign",
+      "entity": "SHA256withRSA",
+      "reference": true,
+      "tests": {
+        "positive": [
+          {
+            "code": "import \"golang.org/x/crypto/ssh\"\nfunc f(){ _ = ssh.KeyAlgoRSASHA256 }",
+            "expect": "SHA256withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// golang.org/x/crypto/ssh.KeyAlgoRSASHA256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "golang.org/x/crypto/ssh official documentation",
+          "url": "https://pkg.go.dev/golang.org/x/crypto/ssh",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

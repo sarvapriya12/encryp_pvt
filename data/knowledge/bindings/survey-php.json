@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-php-sodium-sodium-crypto-sign",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_sign",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_sign($m, $k);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_sign(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/manual/en/book.sodium.php",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-php-sodium-sodium-crypto-pwhash",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_pwhash",
+      "role": "kdf",
+      "entity": "Argon2id",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_pwhash(32, $pw, $salt, 2, 65536, SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13);",
+            "expect": "Argon2id"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_pwhash(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/manual/en/book.sodium.php",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-php-sodium-sodium-crypto-generichash",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_generichash",
+      "role": "hash",
+      "entity": "BLAKE2b",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_generichash($m);",
+            "expect": "BLAKE2b"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_generichash(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/manual/en/book.sodium.php",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-php-sodium-sodium-crypto-sign-detached",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_sign_detached",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_sign_detached($m, $key);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_sign_detached(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/manual/en/book.sodium.php",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-php-sodium-sodium-crypto-scalarmult",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_scalarmult",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_scalarmult($secret, $public);",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_scalarmult(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/manual/en/book.sodium.php",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-php-sodium-sodium-crypto-aead-chacha20poly1305-ietf-encrypt",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_aead_chacha20poly1305_ietf_encrypt",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_aead_chacha20poly1305_ietf_encrypt($m, $ad, $nonce, $key);",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_aead_chacha20poly1305_ietf_encrypt(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/manual/en/book.sodium.php",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-php-sodium-sodium-crypto-aead-xchacha20poly1305-ietf-encrypt",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_aead_xchacha20poly1305_ietf_encrypt",
+      "role": "encrypt",
+      "entity": "XChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_aead_xchacha20poly1305_ietf_encrypt($m, $ad, $nonce, $key);",
+            "expect": "XChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/manual/en/book.sodium.php",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-php-sodium-crypto-box-keypair",
+      "language": "php",
+      "library": "sodium",
+      "symbol": "sodium_crypto_box_keypair",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "<?php sodium_crypto_box_keypair();",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "<?php lookalike();",
+            "expect": "none"
+          },
+          {
+            "code": "// sodium_crypto_box_keypair(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sodium official documentation",
+          "url": "https://www.php.net/sodium-crypto-box-keypair",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

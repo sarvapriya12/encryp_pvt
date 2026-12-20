@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-c-mbedtls-mbedtls-sha256",
+      "language": "c",
+      "library": "mbedtls",
+      "symbol": "mbedtls_sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ mbedtls_sha256(data); }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// mbedtls_sha256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "mbedtls official documentation",
+          "url": "https://mbed-tls.readthedocs.io/projects/api/en/development/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-mbedtls-mbedtls-aes-crypt-cbc",
+      "language": "c",
+      "library": "mbedtls",
+      "symbol": "mbedtls_aes_crypt_cbc",
+      "role": "encrypt",
+      "entity": "AES-CBC",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ mbedtls_aes_crypt_cbc(data); }",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// mbedtls_aes_crypt_cbc(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "mbedtls official documentation",
+          "url": "https://mbed-tls.readthedocs.io/projects/api/en/development/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-mbedtls-mbedtls-rsa-pkcs1-encrypt",
+      "language": "c",
+      "library": "mbedtls",
+      "symbol": "mbedtls_rsa_pkcs1_encrypt",
+      "role": "encrypt",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ mbedtls_rsa_pkcs1_encrypt(data); }",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// mbedtls_rsa_pkcs1_encrypt(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "mbedtls official documentation",
+          "url": "https://mbed-tls.readthedocs.io/projects/api/en/development/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-mbedtls-mbedtls-ecdsa-sign",
+      "language": "c",
+      "library": "mbedtls",
+      "symbol": "mbedtls_ecdsa_sign",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ mbedtls_ecdsa_sign(data); }",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// mbedtls_ecdsa_sign(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "mbedtls official documentation",
+          "url": "https://mbed-tls.readthedocs.io/projects/api/en/development/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-wolfssl-wc-sha256hash",
+      "language": "c",
+      "library": "wolfssl",
+      "symbol": "wc_Sha256Hash",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ wc_Sha256Hash(data); }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// wc_Sha256Hash(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "wolfssl official documentation",
+          "url": "https://www.wolfssl.com/documentation/manuals/wolfssl/group__SHA.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-wolfssl-wc-aesgcmencrypt",
+      "language": "c",
+      "library": "wolfssl",
+      "symbol": "wc_AesGcmEncrypt",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ wc_AesGcmEncrypt(data); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// wc_AesGcmEncrypt(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "wolfssl official documentation",
+          "url": "https://www.wolfssl.com/documentation/manuals/wolfssl/group__SHA.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-wolfssl-wc-initrsakey",
+      "language": "c",
+      "library": "wolfssl",
+      "symbol": "wc_InitRsaKey",
+      "role": "unknown",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ wc_InitRsaKey(data); }",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// wc_InitRsaKey(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "wolfssl official documentation",
+          "url": "https://www.wolfssl.com/documentation/manuals/wolfssl/group__SHA.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-libtomcrypt-sha256-init",
+      "language": "c",
+      "library": "libtomcrypt",
+      "symbol": "sha256_init",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ sha256_init(data); }",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// sha256_init(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libtomcrypt official documentation",
+          "url": "https://github.com/libtom/libtomcrypt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-libtomcrypt-aes-setup",
+      "language": "c",
+      "library": "libtomcrypt",
+      "symbol": "aes_setup",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ aes_setup(data); }",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// aes_setup(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libtomcrypt official documentation",
+          "url": "https://github.com/libtom/libtomcrypt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-libtomcrypt-rsa-make-key",
+      "language": "c",
+      "library": "libtomcrypt",
+      "symbol": "rsa_make_key",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ rsa_make_key(data); }",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// rsa_make_key(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libtomcrypt official documentation",
+          "url": "https://github.com/libtom/libtomcrypt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-c-boringssl-evp-aead-aes-256-gcm",
+      "language": "c",
+      "library": "boringssl",
+      "symbol": "EVP_aead_aes_256_gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [
+          {
+            "code": "void f(){ EVP_aead_aes_256_gcm(data); }",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// EVP_aead_aes_256_gcm(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "boringssl official documentation",
+          "url": "https://boringssl.googlesource.com/boringssl/+/HEAD/include/openssl/aead.h",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}
