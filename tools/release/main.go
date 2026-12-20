@@ -115,6 +115,15 @@ func writeInstallers(out, base string) error {
 			return err
 		}
 	}
+	for _, n := range []string{"LICENSE", "PRIVACY.md", "THIRD_PARTY_NOTICES.md"} { // the notices the page links to
+		b, err := os.ReadFile(n)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(out, n), b, 0o644); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encryp: find where cryptography is used in your code</title>
+<meta name="description" content="Encryp scans a code folder, without running it, and lists where cryptography is used. A small terminal app for Windows, macOS and Linux. Open source, Apache-2.0.">
+<meta name="theme-color" content="#0d1117">
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --line:#262d36; --text:#e6edf3; --dim:#8b949e; --accent:#2fb5c4; --accent-ink:#06262b; --warn:#d29922;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#ffffff;--panel:#f6f8fa;--line:#d8dee4;--text:#1f2328;--dim:#59636e;--accent:#0b7f8c;--accent-ink:#ffffff;--warn:#9a6700}
+  .term{--tbg:#0d1117;--ttext:#e6edf3;--tdim:#8b949e;--tacc:#2fb5c4}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{padding:28px 0 0;display:flex;justify-content:space-between;align-items:center}
+.brand{font:700 20px var(--mono);color:var(--accent);letter-spacing:.02em}
+nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-size:15px}
+nav a:hover{color:var(--text)}
+.hero{padding:72px 0 40px}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;max-width:16em}
+.lead{color:var(--dim);font-size:19px;max-width:36em;margin:0 0 36px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.tabs button{all:unset;cursor:pointer;padding:8px 16px;color:var(--dim);font:14px var(--sans)}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.tabs button:focus-visible,.copy:focus-visible,.dl a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:100%}
+.cmd code{font:14px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all;flex:1}
+.copy{all:unset;cursor:pointer;color:var(--accent-ink);background:var(--accent);padding:6px 14px;border-radius:6px;font:600 13px var(--sans);flex:none}
+.copy:hover{filter:brightness(1.08)}
+.note{color:var(--dim);font-size:14px;margin:12px 0 0}
+section{padding:56px 0 0}
+h2{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--dim);margin:0 0 24px}
+.term{--tbg:#0d1117;--ttext:#e6edf3;--tdim:#8b949e;--tacc:#2fb5c4;background:var(--tbg);color:var(--ttext);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #262d36;color:#8b949e;font:12px var(--mono)}
+.dot{width:10px;height:10px;border-radius:50%;background:#30363d}
+.screen{margin:0;padding:18px 22px;font:14px/1.55 var(--mono);height:23.5em;overflow:hidden;white-space:pre;color:var(--ttext)}
+.a{color:var(--tacc);font-weight:700}.d{color:var(--tdim)}.b{font-weight:700}.r{background:var(--ttext);color:var(--tbg);font-weight:700}
+.caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin-top:10px}
+.caption button{all:unset;cursor:pointer;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--dim);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td.h{font:12px var(--mono);color:var(--dim)}
+.dl a{color:var(--accent);text-decoration:none;font-weight:600}
+.dl a:hover{text-decoration:underline}
+pre.v{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 var(--mono);margin:0 0 12px}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;color:var(--dim);font-size:14px}
+footer a{color:var(--dim)}
+@media (max-width:640px){nav{display:none}.hero{padding-top:44px}.screen{font-size:12px;padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Encryp</div>
+    <nav><a href="#demo">Demo</a><a href="#download">Download</a><a href="#verify">Verify</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1>Find where cryptography is used in your code.</h1>
+    <p class="lead">Encryp reads a folder of source code, never runs it, and lists every place that uses encryption, hashing, keys or certificates. It marks what is weak or at risk from quantum computers. One small app in your terminal.</p>
+
+    <div class="tabs" role="tablist" aria-label="Operating system">
+      <button role="tab" id="tab-win" aria-selected="false" aria-controls="cmdbox" data-os="win">Windows</button>
+      <button role="tab" id="tab-unix" aria-selected="false" aria-controls="cmdbox" data-os="unix">macOS and Linux</button>
+    </div>
+    <div class="cmd" id="cmdbox" role="tabpanel">
+      <code id="cmd"></code>
+      <button class="copy" id="copy" type="button">Copy</button>
+    </div>
+    <p class="note" id="after">Then open a new terminal and type <b>Encryp</b>.</p>
+  </div>
+
+  <section id="demo">
+    <h2>What it looks like</h2>
+    <p class="sub">A recording of a real scan of the open-source PyJWT project, about one second on a laptop. The numbers are the real ones; the folder names are shortened.</p>
+    <div class="term" role="img" aria-label="Animated recording of the Encryp app: the menu, the folder picker starting at This PC, a scan with a spinner, then 1,253 found in 1.0 seconds and the full report.">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="title">Encryp</span></div>
+      <pre class="screen" id="screen" aria-hidden="true"></pre>
+    </div>
+    <div class="caption"><span id="cap">&nbsp;</span><button id="replay" type="button">Replay</button></div>
+  </section>
+
+  <section id="what">
+    <div class="grid">
+      <div class="card"><h3>Scan any folder</h3><p>Pick a folder from a simple list that starts at This PC. Run or cancel. See how many places use cryptography, and how long it took.</p></div>
+      <div class="card"><h3>Full report, kept</h3><p>Every scan is saved as a readable report and a JSON file where you choose, and listed in History with its numbers.</p></div>
+      <div class="card"><h3>Private by design</h3><p>It never runs your code, sends nothing about your code, and has no telemetry. It works offline.</p></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p class="sub">Version <span id="ver">…</span>. The app and the <code>encryp-inv</code> command for scripts and CI are in the same file.</p>
+    <table class="dl">
+      <thead><tr><th>System</th><th>File</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        <tr><td>Windows, 64-bit</td><td><a href="/encryp_windows_amd64.zip">encryp_windows_amd64.zip</a></td><td class="h" data-f="encryp_windows_amd64.zip">…</td></tr>
+        <tr><td>Windows, ARM</td><td><a href="/encryp_windows_arm64.zip">encryp_windows_arm64.zip</a></td><td class="h" data-f="encryp_windows_arm64.zip">…</td></tr>
+        <tr><td>macOS, Apple silicon</td><td><a href="/encryp_darwin_arm64.tar.gz">encryp_darwin_arm64.tar.gz</a></td><td class="h" data-f="encryp_darwin_arm64.tar.gz">…</td></tr>
+        <tr><td>macOS, Intel</td><td><a href="/encryp_darwin_amd64.tar.gz">encryp_darwin_amd64.tar.gz</a></td><td class="h" data-f="encryp_darwin_amd64.tar.gz">…</td></tr>
+        <tr><td>Linux, 64-bit</td><td><a href="/encryp_linux_amd64.tar.gz">encryp_linux_amd64.tar.gz</a></td><td class="h" data-f="encryp_linux_amd64.tar.gz">…</td></tr>
+        <tr><td>Linux, ARM</td><td><a href="/encryp_linux_arm64.tar.gz">encryp_linux_arm64.tar.gz</a></td><td class="h" data-f="encryp_linux_arm64.tar.gz">…</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The one-line install above does the download and the check for you. Prefer to read it first? <a href="/install.sh">install.sh</a> and <a href="/install.ps1">install.ps1</a> are plain text.</p>
+  </section>
+
+  <section id="verify">
+    <h2>Verify a download</h2>
+    <p class="sub">Compare the file's SHA-256 with the list at <a href="/SHA256SUMS">SHA256SUMS</a>.</p>
+<pre class="v">Linux / macOS   sha256sum -c --ignore-missing SHA256SUMS
+Windows         Get-FileHash .\encryp_windows_amd64.zip -Algorithm SHA256</pre>
+    <p class="note">The list comes from this same site, so it catches a damaged download, not a hijacked site. Release signing of the archives is not set up yet. The knowledge data the app updates is signed with Ed25519 keys built into the app, and the app checks that signature itself.</p>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="sub">Encryp lists cryptography; it does not decide for you. Each result says how sure it is: a call into a crypto library is a firm finding, a name written in code is marked low-confidence. It reads Go, Python, Java, JavaScript, TypeScript, C, C++, C#, Rust, PHP, Ruby, Swift, Dart, shell and many config and key file types.</p>
+    <p class="note">Open source under the <a href="/LICENSE">Apache License 2.0</a>. Third-party notices: <a href="/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+  </section>
+  </main>
+
+  <footer>
+    <div>Privacy: this site sets no cookies and loads nothing from other sites; the install and update requests carry no version, system or identifier. Cloudflare's own network logs are outside the project's control. See <a href="/PRIVACY.md">PRIVACY.md</a>.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var BASE = location.origin;
+  var cmds = {
+    win: 'curl.exe -fsSL ' + BASE + '/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -',
+    unix: 'curl -fsSL ' + BASE + '/install.sh | sh'
+  };
+  var os = /Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : 'unix';
+  var cmdEl = document.getElementById('cmd'), tabs = document.querySelectorAll('.tabs button');
+  function show(o){
+    os = o; cmdEl.textContent = cmds[o];
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.os === o)); });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.os); }); });
+  show(os);
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function(){
+    var done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(cmds[os]).then(done, function(){}); }
+    else { var r = document.createRange(); r.selectNodeContents(cmdEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+
+  fetch('/VERSION').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){ if (t.trim()) document.getElementById('ver').textContent = t.trim(); });
+  fetch('/SHA256SUMS').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+    t.split('\n').forEach(function(l){
+      var p = l.trim().split(/\s+/); if (p.length !== 2) return;
+      var td = document.querySelector('td[data-f="' + p[1] + '"]');
+      if (td) { td.textContent = p[0].slice(0, 16) + '…'; td.title = p[0]; }
+    });
+  });
+
+  /* The recording: screens copied from a real run of the app. [[a:x]] accent, [[d:x]] dim, [[b:x]] bold, [[r:x]] button. */
+  var P = 'D:\\code\\py-pyjwt';
+  var F = [
+    {cap:'The menu', ms:2200, t:'\n  [[a:Encryp]]\n\n  [[d:Find where cryptography is used in your code.]]\n\n  [[a:▸ Scan]]\n    History\n    About\n    Settings\n    Quit\n\n  [[d:↑↓ move   enter select   q quit]]'},
+    {cap:'Scan opens a folder list that starts at This PC', ms:2200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Choose a folder to scan]]\n\n  [[d:This PC]]\n\n  [[a:▸ C:\\]]\n    D:\\\n\n  [[d:↑↓ move   enter open   ← up   s choose this folder   esc cancel]]'},
+    {cap:'Walk to the project folder and choose it', ms:2400, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Choose a folder to scan]]\n\n  [[d:' + P + ']]\n\n  [[a:▸ ✓ Choose this folder]]\n    ..\n    docs/\n    jwt/\n    tests/\n\n  [[d:↑↓ move   enter open   ← up   s choose this folder   esc cancel]]'},
+    {cap:'Run scan or Cancel', ms:2200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Scan]]\n\n  [[d:Folder]]\n  ' + P + '\n\n  [[d:Reports are saved to ]]C:\\Users\\you\\Encryp Reports\n\n  [[r: Run scan ]]  [[ Cancel ]]\n\n  [[d:←→ switch   enter confirm   esc change folder]]'},
+    {cap:'Scanning, with a live clock. Cancel works at any moment', spin:true},
+    {cap:'Done: what was found, time taken, where the report is', ms:4200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:Scan complete]]\n\n  [[d:Folder              ]]' + P + '\n  [[d:Time taken          ]]1.0 s\n\n  [[d:Found               ]][[b:1,253]]\n  [[d:  code that uses it ]]306\n  [[d:  names in code     ]]947\n  [[d:Leads               ]]77\n  [[d:Files read          ]]69\n\n  [[r: See full report ]]  [[ Menu ]]'},
+    {cap:'The full report opens inside the app', ms:4200, t:'\n  [[a:Encryp]][[d:  /  ]][[b:py-pyjwt-20261221-013607.txt]]\n\n  REVIEW\n  [[d:LOCATION                   STATUS    FINDING]]\n  jwt/algorithms.py:494:16   resolved  HMAC\n  jwt/algorithms.py:683:46   resolved  RSA padding=RSAES-PKCS1-v1_5\n  jwt/algorithms.py:766:37   resolved  ECDSA\n  jwt/algorithms.py:865:33   resolved  P-256\n  jwt/algorithms.py:921:17   resolved  RSASSA-PSS\n  jwt/algorithms.py:1109:32  resolved  Ed25519\n  [[d:line 1 of 1374]]'},
+    {cap:'History keeps every run with its numbers', ms:3600, t:'\n  [[a:Encryp]][[d:  /  ]][[b:History]]\n\n  [[d:  Date              Folder                       Found  Time]]\n  [[a:▸ 2026-12-21 01:36  py-pyjwt                     1,253  1.0 s]]\n\n  [[d:↑↓ move   enter details   esc back]]'}
+  ];
+  var scr = document.getElementById('screen'), cap = document.getElementById('cap'), run = 0;
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function render(t){
+    scr.innerHTML = esc(t).replace(/\[\[([adbr]):([^\]]*)\]\]/g, '<span class="$1">$2</span>').replace(/\[\[ ([^\]]*)\]\]/g, '<span class="d">[ $1]</span>');
+  }
+  var sp = ['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏'];
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  async function play(){
+    var me = ++run;
+    for (var i = 0; i < F.length; i++) {
+      if (me !== run) return;
+      var f = F[i]; cap.textContent = f.cap;
+      if (f.spin) {
+        for (var k = 0; k < 9 && me === run; k++) {
+          render('\n  [[a:Encryp]][[d:  /  ]][[b:Scan]]\n\n  ' + sp[k % 10] + ' Scanning ' + P + '\n\n  [[d:Time  ]]' + (k * 0.11).toFixed(1) + ' s\n\n  [[r: Cancel ]]\n\n  [[d:enter or esc cancel]]');
+          await wait(120);
+        }
+      } else { render(f.t); await wait(f.ms); }
+    }
+    if (me === run) await wait(1500), me === run && play();
+  }
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { cap.textContent = 'Done: what was found, time taken, where the report is'; render(F[5].t); document.getElementById('replay').style.display = 'none'; }
+  else { play(); document.getElementById('replay').addEventListener('click', play); }
+})();
+</script>
+</body>
+</html>

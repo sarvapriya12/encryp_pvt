@@ -1,4 +1,5 @@
 public/*
 !public/.gitkeep
 !public/_headers
+!public/index.html
 .wrangler/

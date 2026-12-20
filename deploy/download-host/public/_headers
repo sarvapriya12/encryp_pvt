@@ -1,3 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'
+/LICENSE
+  Content-Type: text/plain; charset=utf-8
+/PRIVACY.md
+  Content-Type: text/plain; charset=utf-8
+/THIRD_PARTY_NOTICES.md
+  Content-Type: text/plain; charset=utf-8
+/index.html
+  Cache-Control: no-cache
 /install.sh
   Cache-Control: no-cache
   Content-Type: text/plain; charset=utf-8
