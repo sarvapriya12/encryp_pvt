@@ -1,4 +1,6 @@
-// Renders scene.html to a video: node render.mjs <out.mp4> | node render.mjs --stills <t1,t2,...> <outdir>
+// Renders scene.html to a silent video: node render.mjs <out.mp4>
+//   node render.mjs --stills <t1,t2,...> <outdir>    still frames
+//   node render.mjs --events <out.json>              sound cues for audio.mjs
 // Needs Microsoft Edge or Chrome (EDGE env var), ffmpeg on PATH, and a static server for the repository root on PORT (default 8765).
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
@@ -16,7 +18,9 @@ await page.goto(URL);
 await page.evaluate(() => window.ready);
 const duration = await page.evaluate(() => window.DURATION);
 
-if (args[0] === '--stills') {
+if (args[0] === '--events') {
+  writeFileSync(args[1], JSON.stringify({ duration, events: await page.evaluate(() => window.events()) }));
+} else if (args[0] === '--stills') {
   const out = args[2]; mkdirSync(out, { recursive: true });
   for (const t of args[1].split(',').map(Number)) {
     await page.evaluate(t => seek(t), t);
@@ -25,7 +29,7 @@ if (args[0] === '--stills') {
 } else {
   const out = args[0];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-vcodec', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'slower', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise(r => ff.on('close', r));
   const total = Math.round(duration * FPS);
   for (let f = 0; f < total; f++) {

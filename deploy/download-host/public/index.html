@@ -345,7 +345,7 @@ footer a{color:var(--dim)}
 <section id="demo" class="dark pad">
   <p class="lbl rv">Install to report</p>
   <h2 class="wm" style="margin-top:14px;max-width:13em">From one command to a finished scan.</h2>
-  <p class="sub rv" style="margin-top:20px">One take: the install command, the folder list, a scan, the report, History and a data update.</p>
+  <p class="sub rv" style="margin-top:20px">30 seconds, with sound: the install command, the folder list, a scan, the report, History and a data update.</p>
   <div class="stage rv">
     <video controls preload="metadata" playsinline poster="/demo/poster.jpg" aria-label="Screen recording of installing Encryp with one command, then scanning a folder and reading the report in the app">
       <source src="/demo/encryp-demo.webm" type="video/webm">
@@ -409,9 +409,9 @@ footer a{color:var(--dim)}
   var ease = function(x){ return x * x * (3 - 2 * x); };
 
   /* helper: call fn(visible) whenever an element enters or leaves the screen */
-  function watch(el, fn){
+  function watch(el, fn, margin){
     if (!('IntersectionObserver' in window)) { fn(true); return; }
-    new IntersectionObserver(function(es){ fn(es[0].isIntersecting); }, { rootMargin: '80px' }).observe(el);
+    new IntersectionObserver(function(es){ fn(es[0].isIntersecting); }, { rootMargin: margin || '80px' }).observe(el);
   }
 
   /* theme */
@@ -554,6 +554,22 @@ footer a{color:var(--dim)}
     watch(stick, function(v){ spLive = v; cancelAnimationFrame(spRaf); if (v) spRaf = requestAnimationFrame(spLoop); });
     addEventListener('pointermove', function(e){ mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
   }
+
+  /* the demo video. This host cannot answer byte-range requests, so a streamed file cannot be
+     seeked. The file is small, so load it whole as a blob, which always seeks. */
+  var vid = $('#demo video'), blobbed = false;
+  function useBlob(){
+    if (blobbed || !window.fetch || !window.URL) return; blobbed = true;
+    var src = vid.canPlayType('video/webm; codecs="vp9, opus"') ? '/demo/encryp-demo.webm' : '/demo/encryp-demo.mp4';
+    fetch(src).then(function(r){ if (!r.ok) throw new Error('video'); return r.blob(); }).then(function(b){
+      var t = vid.currentTime, was = !vid.paused;
+      vid.src = URL.createObjectURL(b);
+      vid.addEventListener('loadedmetadata', function f(){ vid.removeEventListener('loadedmetadata', f); if (t) vid.currentTime = t; if (was) vid.play().catch(function(){}); });
+      vid.load();
+    }).catch(function(){ blobbed = false; });
+  }
+  watch(vid, function(v){ if (v) useBlob(); }, '1400px');
+  vid.addEventListener('play', useBlob);
 
   /* big number counts up once */
   var num = $('#num');
