@@ -7,6 +7,12 @@ import (
 	"encrypinv/internal/core/readerdata"
 )
 
+// percentTop is the top of the 0..100 scale of min_coverage_percent.
+const percentTop = 100
+
+// proseWordsFloor is the fewest words that can make a sentence.
+const proseWordsFloor = 2
+
 type nameLayerFile struct {
 	SchemaVersion int      `json:"schema_version"`
 	Docs          string   `json:"docs"`
@@ -67,8 +73,8 @@ func (kb *KB) addNameLayer(f nameLayerFile) error {
 	if f.MaxTokenWords < 1 || f.ShortNameMaxLength < 0 {
 		return fmt.Errorf("namelayer.json: max_token_words must be positive and short_name_max_length not negative")
 	}
-	if f.ProseMinWords < 2 || f.MinCoveragePercent < 0 || f.MinCoveragePercent > 100 {
-		return fmt.Errorf("namelayer.json: prose_min_words must be at least 2 and min_coverage_percent within 0..100")
+	if f.ProseMinWords < proseWordsFloor || f.MinCoveragePercent < 0 || f.MinCoveragePercent > percentTop {
+		return fmt.Errorf("namelayer.json: prose_min_words must be at least two and min_coverage_percent within 0..100")
 	}
 	for _, w := range append(append(append([]string{}, f.WeakWords...), f.NeutralWords...), f.WeakDirectivePrefixes...) {
 		if w == "" || w != strings.ToLower(w) {
