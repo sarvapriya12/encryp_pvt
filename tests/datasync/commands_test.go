@@ -144,12 +144,12 @@ func TestDataStatusOnTheBaseline(t *testing.T) {
 	t.Parallel()
 	c := newCLI(t)
 	code, out, errs := c.do("data", "status")
-	if code != 0 || !strings.Contains(out, "baseline 2026.12.0") || !strings.Contains(out, "none embedded yet") {
+	if code != 0 || !strings.Contains(out, "baseline 2026.12.0") || strings.Contains(out, "none embedded yet") {
 		t.Fatalf("exit %d\n%s\n%s", code, out, errs)
 	}
 	code, out, _ = c.do("data", "status", "--json")
 	var js map[string]any
-	if code != 0 || json.Unmarshal([]byte(out), &js) != nil || js["source"] != "baseline" || js["version"] != "2026.12.0" {
+	if code != 0 || json.Unmarshal([]byte(out), &js) != nil || js["source"] != "baseline" || js["version"] != "2026.12.0" || js["signing_keys"] != float64(2) {
 		t.Fatalf("json status: exit %d %s", code, out)
 	}
 	if code, out, errs := c.do("data", "verify"); code != 0 || !strings.Contains(out, "ok: baseline") {
@@ -206,19 +206,18 @@ func TestOfflineNeverTouchesTheNetwork(t *testing.T) {
 	}
 }
 
-func TestUpdateWithoutEmbeddedKeysIsRefusedWithoutANetworkRequest(t *testing.T) {
+func TestUpdateSignedByAnUnknownKeyIsRefused(t *testing.T) {
 	t.Parallel()
-	pub, sk := newKey(t)
-	_ = pub
+	_, sk := newKey(t) // a key the build does not trust
 	host := newPlainHost(t)
 	host.publish(makePkg(t, treeRev(t, 1), "2026.12.1", sk, nil))
-	c := newCLI(t, datasync.EnvDataURL, host.URL) // placeholder config: no keys
+	c := newCLI(t, datasync.EnvDataURL, host.URL)
 	code, _, errs := c.do("data", "update")
-	if code != 3 || !strings.Contains(errs, "signing keys") {
+	if code != 3 || !strings.Contains(errs, "not valid for any embedded key") {
 		t.Fatalf("exit %d %s", code, errs)
 	}
-	if host.requests() != 0 {
-		t.Fatal("a request was made although no key could verify the answer")
+	if code, out, _ := c.do("data", "status", "--json"); code != 0 || !strings.Contains(out, `"source": "baseline"`) {
+		t.Fatalf("the refused update changed the data in use: %d %s", code, out)
 	}
 }
 
@@ -427,17 +426,6 @@ func TestStartUpdateNoticeHook(t *testing.T) {
 		commands.StartUpdateNotice(context.Background(), env, "knowledge")()
 		if errb.Len() != 0 || host.requests() != before {
 			t.Fatalf("stderr %q", errb.String())
-		}
-	})
-
-	t.Run("placeholder build without keys never contacts anything", func(t *testing.T) {
-		before := host.requests()
-		c := newCLI(t, datasync.EnvDataURL, host.URL)
-		c.tty = true
-		env := c.environ()
-		commands.StartUpdateNotice(context.Background(), env, "knowledge")()
-		if host.requests() != before || env.Stderr.(*bytes.Buffer).Len() != 0 {
-			t.Fatal("contacted a host with no key to verify against")
 		}
 	})
 }

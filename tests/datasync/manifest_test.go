@@ -237,18 +237,18 @@ func TestEnvelopeRejects(t *testing.T) {
 	}
 }
 
-func TestPlaceholderConfigHasNoKeys(t *testing.T) {
+func TestShippedConfigHoldsTheReleaseKeys(t *testing.T) {
 	t.Parallel()
 	cfg, err := datasync.LoadConfig(func(string) string { return "" })
 	if err != nil {
 		t.Fatal(err)
 	}
 	keys, err := cfg.Keys()
-	if err != nil || len(keys) != 0 {
-		t.Fatalf("shipped config must hold no key yet: %v %v", keys, err)
+	if err != nil || len(keys) != 2 {
+		t.Fatalf("shipped config must hold the primary and the backup key: %v %v", keys, err)
 	}
-	if !strings.HasSuffix(cfg.BaseURL, ".invalid") {
-		t.Fatalf("shipped base URL must be a placeholder, got %s", cfg.BaseURL)
+	if strings.HasSuffix(cfg.BaseURL, ".invalid") {
+		t.Fatalf("shipped base URL is still a placeholder: %s", cfg.BaseURL)
 	}
 	if _, err := datasync.CheckBaseURL(cfg.BaseURL); err != nil {
 		t.Fatal(err)
@@ -267,7 +267,7 @@ func TestConfigExtraKeysAndURLOverride(t *testing.T) {
 		t.Fatal(err)
 	}
 	keys, err := cfg.Keys()
-	if err != nil || len(keys) != 1 || !keys[0].Equal(pub) {
+	if err != nil || len(keys) != 3 || !keys[2].Equal(pub) { // the two embedded keys, then the extra one
 		t.Fatalf("keys = %v, %v", keys, err)
 	}
 	if cfg.BaseURL != "https://mirror.example.invalid/data" {

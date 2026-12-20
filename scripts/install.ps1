@@ -1,6 +1,6 @@
 # Installs Encryp on Windows. In PowerShell or cmd:
 #
-#   curl.exe -fsSL https://<download-host>/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
+#   curl.exe -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
 #
 # It downloads the archive for this computer, checks its SHA-256 against the
 # published list, installs `encryp` (the app) and `encryp-inv` (the scanner for

@@ -2,7 +2,7 @@
 
 How the knowledge data (`data/knowledge/`) reaches users separately from the binary. Code: `internal/datasync` (the only network user besides `internal/feedback`), the maintainer tool `tools/bundle`, the CLI in `internal/commands/data.go`. Design background: `docs/PLAN.md` section 9 and `brain.md` section 3.
 
-All hosting names below are placeholders. `https://updates.example.invalid` is not a real host; the real URL and the public keys go into `internal/datasync/config.json` after the key ceremony. Nothing in the logic hard-codes a host.
+The live host is `https://encryp.xenon-sarvapriya.workers.dev` (`deploy/download-host/`, a Cloudflare Worker with static assets); the update URL and the two public keys are in `internal/datasync/config.json`. Nothing in the logic hard-codes a host.
 
 ## What users get
 
@@ -102,7 +102,7 @@ One `GET` per file: path only, headers `User-Agent: encryp-inv`, `Accept: applic
 ## Hosting layout (placeholders; unverified details stay here, not in code)
 
 - **Primary: GitHub Releases.** Each release uploads `manifest.json` and `knowledge-<version>.json`. The "latest release" download path gives a stable base URL of the form `https://github.com/OWNER/REPO/releases/latest/download`. Release downloads redirect to a CDN host over https, which the client follows. Per-file limits and the exact redirect behaviour **[verify]** before the first release.
-- **Mirror: Cloudflare static assets** (or R2) serving the same two files under `https://updates.example.invalid`. Free-tier limits for static assets **[verify]**. Any mirror, even an untrusted one, is safe because the client trusts the signature, not the host.
+- **Mirror: Cloudflare static assets** (or R2) serving the same two files under `https://encryp.xenon-sarvapriya.workers.dev/data`. Free-tier limits for static assets **[verify]**. Any mirror, even an untrusted one, is safe because the client trusts the signature, not the host.
 - Upload the bundle first and `manifest.json` last, so a client never sees a manifest whose bundle is not there yet.
 - `ENCRYP_DATA_URL` or `data update --url <base>` points a client at another mirror. `ENCRYP_DATA_EXTRA_KEYS` (comma-separated hex public keys) adds trusted keys for an organisation's private mirror; `data status` shows when it is active. It only adds keys.
 
@@ -129,7 +129,7 @@ The real signing key is **never in the repository** and never on a networked bui
 
 ## Publishing a release
 
-Two distribution channels use the same manifest/bundle format (`deploy/knowledge-host/`):
+Two distribution channels use the same manifest/bundle format (`deploy/download-host/`):
 
 - **`core`**: the public subset exported by `go run ./tools/bundle export-public --tiers tools/bundle/tiers/public.json --out dist/public-knowledge` (see `docs/PUBLIC_TIER.md`).
 - **`full`**: the complete knowledge base in `data/knowledge/`.
@@ -141,7 +141,7 @@ To publish a release for a channel (`core` or `full`):
 1. **Validate and export:** run `go run . knowledge check` and `go test ./...`. For `core`, run `bundle export-public`.
 2. **Build and sign offline:** on the offline signing machine, run `bundle build -data <dir> -out dist/<channel> -version <V> -key /secure/primary.pem -summary "..."` (strictly greater `<V>` than the last published release).
 3. **Verify:** run `bundle verify -manifest dist/<channel>/manifest.json -bundle dist/<channel>/knowledge-<V>.json -pub <primary hex> -data <dir>` to confirm signature, hash, and byte-reproducibility.
-4. **Upload:** upload `knowledge-<V>.json` first, then `manifest.json` last, to the channel's static host (`deploy/knowledge-host/README.md`).
+4. **Upload:** upload `knowledge-<V>.json` first, then `manifest.json` last, to the channel's static host (`deploy/download-host/README.md`).
 5. **Rollback:** because client version checks strictly reject older versions (`ErrRollback`), rolling back a published release means publishing a newer version number `<V+1>` built from the previous good data tree (or users running `encryp-inv data rollback` locally to return to their previous cached version).
 
 ## Expiry policy

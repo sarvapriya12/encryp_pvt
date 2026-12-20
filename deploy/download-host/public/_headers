@@ -1,0 +1,14 @@
+/install.sh
+  Cache-Control: no-cache
+  Content-Type: text/plain; charset=utf-8
+/install.ps1
+  Cache-Control: no-cache
+  Content-Type: text/plain; charset=utf-8
+/SHA256SUMS
+  Cache-Control: no-cache
+/VERSION
+  Cache-Control: no-cache
+/data/manifest.json
+  Cache-Control: public, max-age=300
+/data/knowledge-*.json
+  Cache-Control: public, max-age=31536000, immutable

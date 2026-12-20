@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs Encryp on Linux and macOS:
 #
-#   curl -fsSL https://<download-host>/install.sh | sh
+#   curl -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.sh | sh
 #
 # It downloads the archive for this computer, checks its SHA-256 against the
 # published list, and installs `encryp` (the app) and `encryp-inv` (the

@@ -1,9 +1,0 @@
-{
-  "format": 1,
-  "files": [
-    {
-      "path": "README.txt",
-      "content": "Placeholder template only. Generate real bundles offline with `go run ./tools/bundle build`."
-    }
-  ]
-}

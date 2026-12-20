@@ -26,7 +26,7 @@ internal/feedback/    user-triggered review (the other)
 data/                 embedded knowledge data (JSON) + data.go
 tests/                commands/, core/, datasync/, e2e/, feedback/, rules/, utils/ (external test packages)
 tools/                real-repository fetch and report scripts, data bundle tool, release builder (tools/release)
-deploy/               the feedback worker (Cloudflare)
+deploy/               the feedback worker and the download host (Cloudflare)
 docs/                 start at docs/README.md: guides, reference, project state, history
 _workspace/           git-ignored: test corpora, cloned repositories, benchmark and research scripts
 ```
