@@ -1274,6 +1274,214 @@
     "hits": [],
     "forbid_entities": []
    }
-  }
+  },
+    {
+      "bindings": [
+        "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-hs256"
+      ],
+      "id": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-hs256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-hs256.neg.go.txt",
+        "forbid_entities": [
+          "HMAC-SHA-256"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-hs256.pos.go.txt",
+        "hits": [
+          "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-hs256=HMAC-SHA-256"
+        ]
+      },
+      "title": "github.com/go-jose/go-jose/v4 github.com/go-jose/go-jose/v4.HS256"
+    },
+    {
+      "bindings": [
+        "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-rs256"
+      ],
+      "id": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-rs256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-rs256.neg.go.txt",
+        "forbid_entities": [
+          "SHA256withRSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-rs256.pos.go.txt",
+        "hits": [
+          "survey-go-github-com-go-jose-go-jose-v4-github-com-go-jose-go-jose-v4-rs256=SHA256withRSA"
+        ]
+      },
+      "title": "github.com/go-jose/go-jose/v4 github.com/go-jose/go-jose/v4.RS256"
+    },
+    {
+      "bindings": [
+        "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodhs256"
+      ],
+      "id": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodhs256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodhs256.neg.go.txt",
+        "forbid_entities": [
+          "HMAC-SHA-256"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodhs256.pos.go.txt",
+        "hits": [
+          "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodhs256=HMAC-SHA-256"
+        ]
+      },
+      "title": "github.com/golang-jwt/jwt/v5 github.com/golang-jwt/jwt/v5.SigningMethodHS256"
+    },
+    {
+      "bindings": [
+        "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodrs256"
+      ],
+      "id": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodrs256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodrs256.neg.go.txt",
+        "forbid_entities": [
+          "SHA256withRSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodrs256.pos.go.txt",
+        "hits": [
+          "survey-go-github-com-golang-jwt-jwt-v5-github-com-golang-jwt-jwt-v5-signingmethodrs256=SHA256withRSA"
+        ]
+      },
+      "title": "github.com/golang-jwt/jwt/v5 github.com/golang-jwt/jwt/v5.SigningMethodRS256"
+    },
+    {
+      "bindings": [
+        "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgoed25519"
+      ],
+      "id": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgoed25519",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgoed25519.neg.go.txt",
+        "forbid_entities": [
+          "Ed25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgoed25519.pos.go.txt",
+        "hits": [
+          "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgoed25519=Ed25519"
+        ]
+      },
+      "title": "golang.org/x/crypto/ssh golang.org/x/crypto/ssh.KeyAlgoED25519"
+    },
+    {
+      "bindings": [
+        "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgorsa"
+      ],
+      "id": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgorsa",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgorsa.neg.go.txt",
+        "forbid_entities": [
+          "RSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgorsa.pos.go.txt",
+        "hits": [
+          "survey-go-golang-org-x-crypto-ssh-golang-org-x-crypto-ssh-keyalgorsa=RSA"
+        ]
+      },
+      "title": "golang.org/x/crypto/ssh golang.org/x/crypto/ssh.KeyAlgoRSA"
+    },
+    {
+      "bindings": [
+        "survey-go-golang-org-x-crypto-ssh-keyalgoecdsa256"
+      ],
+      "id": "survey-go-golang-org-x-crypto-ssh-keyalgoecdsa256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-golang-org-x-crypto-ssh-keyalgoecdsa256.neg.go.txt",
+        "forbid_entities": [
+          "ECDSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-golang-org-x-crypto-ssh-keyalgoecdsa256.pos.go.txt",
+        "hits": [
+          "survey-go-golang-org-x-crypto-ssh-keyalgoecdsa256=ECDSA"
+        ]
+      },
+      "title": "golang.org/x/crypto/ssh golang.org/x/crypto/ssh.KeyAlgoECDSA256"
+    },
+    {
+      "bindings": [
+        "survey-go-golang-org-x-crypto-ssh-keyalgorsasha256"
+      ],
+      "id": "survey-go-golang-org-x-crypto-ssh-keyalgorsasha256",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-go-golang-org-x-crypto-ssh-keyalgorsasha256.neg.go.txt",
+        "forbid_entities": [
+          "SHA256withRSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-go-golang-org-x-crypto-ssh-keyalgorsasha256.pos.go.txt",
+        "hits": [
+          "survey-go-golang-org-x-crypto-ssh-keyalgorsasha256=SHA256withRSA"
+        ]
+      },
+      "title": "golang.org/x/crypto/ssh golang.org/x/crypto/ssh.KeyAlgoRSASHA256"
+    }
  ]
 }

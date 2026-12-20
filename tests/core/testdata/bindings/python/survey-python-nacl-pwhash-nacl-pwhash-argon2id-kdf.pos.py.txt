@@ -1,0 +1,2 @@
+import nacl.pwhash
+nacl.pwhash.argon2id.kdf(32, password, salt)

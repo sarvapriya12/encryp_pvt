@@ -1,0 +1,2 @@
+import CryptoSwift
+let h = SHA2(variant: .sha256)

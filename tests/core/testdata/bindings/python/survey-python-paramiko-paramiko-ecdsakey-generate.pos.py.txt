@@ -1,0 +1,2 @@
+import paramiko
+k = paramiko.ECDSAKey.generate()

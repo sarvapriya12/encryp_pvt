@@ -1,0 +1,2 @@
+import ecdsa
+ecdsa.SigningKey.generate(curve=ecdsa.NIST256p)

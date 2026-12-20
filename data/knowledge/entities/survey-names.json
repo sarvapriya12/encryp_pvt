@@ -1,0 +1,2364 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "id": "secp112r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp112r2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp128r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp128r2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp160k1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp160r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp160r2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp192k1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp224k1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "secp192r1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "prime192v1",
+        "P-192",
+        "NIST-P-192"
+      ],
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "prime192v2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "prime192v3",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "prime239v1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "prime239v2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "prime239v3",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect113r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect113r2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect131r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect131r2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect163k1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "K-163"
+      ],
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect163r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect163r2",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "B-163"
+      ],
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect193r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect193r2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect233k1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "K-233"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect233r1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "B-233"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect239k1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect283k1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "K-283"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect283r1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "B-283"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect409k1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "K-409"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect409r1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "B-409"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect571k1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "K-571"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "sect571r1",
+      "type": "curve",
+      "parent": "ECC",
+      "aliases": [
+        "B-571"
+      ],
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+          "url": "https://www.secg.org/sec2-v2.pdf",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "NIST SP 800-186: Elliptic Curve Domain Parameters",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb163v1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb163v2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb163v3",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb176v1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb191v1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb191v2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb191v3",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb208w1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb239v1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb239v2",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb239v3",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb272w1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb304w1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb359v1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2pnb368w1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "c2tnb431r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP160r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP160t1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP192r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP192t1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "status": [
+        "legacy"
+      ],
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP224r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP224t1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP256t1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP320r1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP320t1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP384t1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "brainpoolP512t1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 5639: ECC Brainpool Standard Curves and Curve Generation",
+          "url": "https://www.rfc-editor.org/rfc/rfc5639",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls1",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls3",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls4",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls5",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls6",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls7",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls8",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls9",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls10",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls11",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "wap-wsg-idm-ecid-wtls12",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Oakley-EC2N-3",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Oakley-EC2N-4",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "OpenSSL ecparam named-curve documentation",
+          "url": "https://docs.openssl.org/master/man1/openssl-ecparam/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Curve25519",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 7748: Elliptic Curves for Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc7748",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Curve448",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 7748: Elliptic Curves for Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc7748",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "edwards25519",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 7748: Elliptic Curves for Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc7748",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "edwards448",
+      "type": "curve",
+      "parent": "ECC",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "RFC 7748: Elliptic Curves for Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc7748",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "DESX",
+      "type": "block-cipher",
+      "aliases": [
+        "DESX-CBC"
+      ],
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "RC5",
+      "type": "block-cipher",
+      "aliases": [
+        "RC5-CBC",
+        "RC5-CFB",
+        "RC5-ECB",
+        "RC5-OFB"
+      ],
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "KISA-SEED",
+      "type": "block-cipher",
+      "aliases": [
+        "SEED-CBC",
+        "SEED-CFB",
+        "SEED-ECB",
+        "SEED-OFB",
+        "SEED-128"
+      ],
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Twofish",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Serpent",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "GOST 28147-89",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Kuznyechik",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Magma",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Skipjack",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Threefish",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "LEA",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "HIGHT",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Kalyna",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "MISTY1",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "KASUMI",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Speck",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Simon",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "PRESENT",
+      "type": "block-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "XSalsa20",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "ChaCha8",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "ChaCha12",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "XChaCha20",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Rabbit",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "HC-128",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Grain",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Trivium",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "ZUC",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SNOW 3G",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "A5/1",
+      "type": "stream-cipher",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP algorithm documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_CIPHER/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SSKDF",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_KDF documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_KDF/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "X963KDF",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_KDF documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_KDF/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "X942KDF",
+      "type": "kdf",
+      "aliases": [
+        "X942KDF-CONCAT",
+        "X942KDF-ASN1"
+      ],
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_KDF documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_KDF/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "PKCS12KDF",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_KDF documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_KDF/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SSHKDF",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_KDF documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_KDF/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "KRB5KDF",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_KDF documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_KDF/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "TLS1-PRF",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_KDF documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_KDF/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "balloon",
+      "type": "password-hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "yescrypt",
+      "type": "password-hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SIPHASH",
+      "type": "mac",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_MAC documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_MAC/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "UMAC",
+      "type": "mac",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_MAC documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_MAC/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "VMAC",
+      "type": "mac",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_MAC documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_MAC/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Pelican",
+      "type": "mac",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL EVP_MAC documentation",
+          "url": "https://docs.openssl.org/3.0/man7/EVP_MAC/",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Keccak-224",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "FIPS 202: SHA-3 Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Keccak-384",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "FIPS 202: SHA-3 Standard",
+          "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "RIPEMD-128",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "RIPEMD-256",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "RIPEMD-320",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Tiger",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "MD6",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Skein",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "Groestl",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "JH",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "TupleHash128",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-185: SHA-3 Derived Functions",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "TupleHash256",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-185: SHA-3 Derived Functions",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "ParallelHash128",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-185: SHA-3 Derived Functions",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "ParallelHash256",
+      "type": "hash",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "NIST SP 800-185: SHA-3 Derived Functions",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "KangarooTwelve",
+      "type": "xof",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "TurboSHAKE128",
+      "type": "xof",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "TurboSHAKE256",
+      "type": "xof",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenSSL supported algorithms",
+          "url": "https://docs.openssl.org/3.0/man1/openssl-list/",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "DHKEM",
+      "type": "kem",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "XDH",
+      "type": "key-agreement",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "NONEwithRSA",
+      "type": "signature",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "NONEwithDSA",
+      "type": "signature",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "NONEwithDSAinP1363Format",
+      "type": "signature",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "NONEwithECDSA",
+      "type": "signature",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "NONEwithECDSAinP1363Format",
+      "type": "signature",
+      "quantum": "shor-vulnerable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SunTlsPrf",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenJDK SunJCE provider registrations",
+          "url": "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/com/sun/crypto/provider/SunJCE.java",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SunTlsKeyMaterial",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenJDK SunJCE provider registrations",
+          "url": "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/com/sun/crypto/provider/SunJCE.java",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SunTlsMasterSecret",
+      "type": "kdf",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenJDK SunJCE provider registrations",
+          "url": "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/com/sun/crypto/provider/SunJCE.java",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SunTlsRsaPremasterSecret",
+      "type": "rng",
+      "quantum": "grover-reduced",
+      "sources": [
+        {
+          "title": "OpenJDK SunJCE provider registrations",
+          "url": "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/com/sun/crypto/provider/SunJCE.java",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "DTLSv1.0",
+      "type": "protocol",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "GSSAPI",
+      "type": "protocol",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "IETF RFC defining the SASL mechanism",
+          "url": "https://www.rfc-editor.org/rfc/rfc4752",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "NTLM",
+      "type": "protocol",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "Java Security Standard Algorithm Names",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "DIGEST-MD5",
+      "type": "protocol",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "IETF RFC defining the SASL mechanism",
+          "url": "https://www.rfc-editor.org/rfc/rfc2831",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "CRAM-MD5",
+      "type": "protocol",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "IETF RFC defining the SASL mechanism",
+          "url": "https://www.rfc-editor.org/rfc/rfc2195",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SCRAM-SHA-1",
+      "type": "protocol",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "IETF RFC defining the SASL mechanism",
+          "url": "https://www.rfc-editor.org/rfc/rfc5802",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "SCRAM-SHA-256",
+      "type": "protocol",
+      "quantum": "not-applicable",
+      "sources": [
+        {
+          "title": "IETF RFC defining the SASL mechanism",
+          "url": "https://www.rfc-editor.org/rfc/rfc7677",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

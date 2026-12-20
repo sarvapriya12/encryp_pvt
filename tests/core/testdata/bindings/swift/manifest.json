@@ -99,6 +99,214 @@
         "hits": [],
         "forbid_entities": ["MD5", "SHA-1", "SHA-224", "SHA-256", "SHA-384", "SHA-512"]
       }
+    },
+    {
+      "bindings": [
+        "survey-swift-commoncrypto-cckeyderivationpbkdf"
+      ],
+      "id": "survey-swift-commoncrypto-cckeyderivationpbkdf",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-commoncrypto-cckeyderivationpbkdf.neg.swift.txt",
+        "forbid_entities": [
+          "PBKDF2"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-commoncrypto-cckeyderivationpbkdf.pos.swift.txt",
+        "hits": [
+          "survey-swift-commoncrypto-cckeyderivationpbkdf=PBKDF2"
+        ]
+      },
+      "title": "CommonCrypto CCKeyDerivationPBKDF"
+    },
+    {
+      "bindings": [
+        "survey-swift-cryptokit-curve25519-keyagreement-privatekey"
+      ],
+      "id": "survey-swift-cryptokit-curve25519-keyagreement-privatekey",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-cryptokit-curve25519-keyagreement-privatekey.neg.swift.txt",
+        "forbid_entities": [
+          "X25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-cryptokit-curve25519-keyagreement-privatekey.pos.swift.txt",
+        "hits": [
+          "survey-swift-cryptokit-curve25519-keyagreement-privatekey=X25519"
+        ]
+      },
+      "title": "CryptoKit Curve25519.KeyAgreement.PrivateKey"
+    },
+    {
+      "bindings": [
+        "survey-swift-cryptokit-curve25519-signing-privatekey"
+      ],
+      "id": "survey-swift-cryptokit-curve25519-signing-privatekey",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-cryptokit-curve25519-signing-privatekey.neg.swift.txt",
+        "forbid_entities": [
+          "Ed25519"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-cryptokit-curve25519-signing-privatekey.pos.swift.txt",
+        "hits": [
+          "survey-swift-cryptokit-curve25519-signing-privatekey=Ed25519"
+        ]
+      },
+      "title": "CryptoKit Curve25519.Signing.PrivateKey"
+    },
+    {
+      "bindings": [
+        "survey-swift-cryptokit-p256-signing-privatekey"
+      ],
+      "id": "survey-swift-cryptokit-p256-signing-privatekey",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-cryptokit-p256-signing-privatekey.neg.swift.txt",
+        "forbid_entities": [
+          "ECDSA"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-cryptokit-p256-signing-privatekey.pos.swift.txt",
+        "hits": [
+          "survey-swift-cryptokit-p256-signing-privatekey=ECDSA"
+        ]
+      },
+      "title": "CryptoKit P256.Signing.PrivateKey"
+    },
+    {
+      "bindings": [
+        "survey-swift-cryptoswift-aes"
+      ],
+      "id": "survey-swift-cryptoswift-aes",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-cryptoswift-aes.neg.swift.txt",
+        "forbid_entities": [
+          "AES"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-cryptoswift-aes.pos.swift.txt",
+        "hits": [
+          "survey-swift-cryptoswift-aes=AES"
+        ]
+      },
+      "title": "CryptoSwift AES"
+    },
+    {
+      "bindings": [
+        "survey-swift-cryptoswift-hmac"
+      ],
+      "id": "survey-swift-cryptoswift-hmac",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-cryptoswift-hmac.neg.swift.txt",
+        "forbid_entities": [
+          "HMAC"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-cryptoswift-hmac.pos.swift.txt",
+        "hits": [
+          "survey-swift-cryptoswift-hmac=HMAC"
+        ]
+      },
+      "title": "CryptoSwift HMAC"
+    },
+    {
+      "bindings": [
+        "survey-swift-cryptoswift-pbkdf2"
+      ],
+      "id": "survey-swift-cryptoswift-pbkdf2",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-cryptoswift-pbkdf2.neg.swift.txt",
+        "forbid_entities": [
+          "PBKDF2"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-cryptoswift-pbkdf2.pos.swift.txt",
+        "hits": [
+          "survey-swift-cryptoswift-pbkdf2=PBKDF2"
+        ]
+      },
+      "title": "CryptoSwift PBKDF2"
+    },
+    {
+      "bindings": [
+        "survey-swift-cryptoswift-sha2"
+      ],
+      "id": "survey-swift-cryptoswift-sha2",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-swift-cryptoswift-sha2.neg.swift.txt",
+        "forbid_entities": [
+          "SHA-2"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-swift-cryptoswift-sha2.pos.swift.txt",
+        "hits": [
+          "survey-swift-cryptoswift-sha2=SHA-2"
+        ]
+      },
+      "title": "CryptoSwift SHA2"
     }
   ]
 }

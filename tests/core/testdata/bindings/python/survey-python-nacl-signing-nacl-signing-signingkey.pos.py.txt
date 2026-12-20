@@ -1,0 +1,2 @@
+import nacl.signing
+k = nacl.signing.SigningKey(seed)

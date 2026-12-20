@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-javascript-node-forge-node-forge-md-sha256-create",
+      "language": "javascript",
+      "library": "node-forge",
+      "symbol": "node-forge.md.sha256.create",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "const forge = require('node-forge'); forge.md.sha256.create();",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// node-forge.md.sha256.create(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node-forge official documentation",
+          "url": "https://github.com/digitalbazaar/forge",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-node-forge-node-forge-pki-rsa-generatekeypair",
+      "language": "javascript",
+      "library": "node-forge",
+      "symbol": "node-forge.pki.rsa.generateKeyPair",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "const forge = require('node-forge'); forge.pki.rsa.generateKeyPair(2048);",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// node-forge.pki.rsa.generateKeyPair(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node-forge official documentation",
+          "url": "https://github.com/digitalbazaar/forge",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-node-forge-node-forge-random-getbytes",
+      "language": "javascript",
+      "library": "node-forge",
+      "symbol": "node-forge.random.getBytes",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "const forge = require('node-forge'); forge.random.getBytes(32);",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// node-forge.random.getBytes(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node-forge official documentation",
+          "url": "https://github.com/digitalbazaar/forge",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-node-forge-node-forge-pkcs5-pbkdf2",
+      "language": "javascript",
+      "library": "node-forge",
+      "symbol": "node-forge.pkcs5.pbkdf2",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "const forge = require('node-forge'); forge.pkcs5.pbkdf2('pw', 'salt', 1000, 32);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// node-forge.pkcs5.pbkdf2(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node-forge official documentation",
+          "url": "https://github.com/digitalbazaar/forge",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-node-forge-node-forge-hmac-create",
+      "language": "javascript",
+      "library": "node-forge",
+      "symbol": "node-forge.hmac.create",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "const forge = require('node-forge'); forge.hmac.create();",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// node-forge.hmac.create(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node-forge official documentation",
+          "url": "https://github.com/digitalbazaar/forge",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-tweetnacl-tweetnacl-sign",
+      "language": "javascript",
+      "library": "tweetnacl",
+      "symbol": "tweetnacl.sign",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "const nacl = require('tweetnacl'); nacl.sign(msg, sec);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// tweetnacl.sign(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "tweetnacl official documentation",
+          "url": "https://github.com/dchest/tweetnacl-js",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-tweetnacl-tweetnacl-hash",
+      "language": "javascript",
+      "library": "tweetnacl",
+      "symbol": "tweetnacl.hash",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "const nacl = require('tweetnacl'); nacl.hash(msg);",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// tweetnacl.hash(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "tweetnacl official documentation",
+          "url": "https://github.com/dchest/tweetnacl-js",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-sha2-noble-hashes-sha2-sha256",
+      "language": "javascript",
+      "library": "@noble/hashes/sha2.js",
+      "symbol": "@noble/hashes/sha2.js.sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/sha2.js'); h.sha256(data);",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/sha2.js.sha256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/sha2 official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-sha2-noble-hashes-sha2-sha512",
+      "language": "javascript",
+      "library": "@noble/hashes/sha2.js",
+      "symbol": "@noble/hashes/sha2.js.sha512",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/sha2.js'); h.sha512(data);",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/sha2.js.sha512(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/sha2 official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-curves-ed25519-noble-curves-ed25519-ed25519-sign",
+      "language": "javascript",
+      "library": "@noble/curves/ed25519.js",
+      "symbol": "@noble/curves/ed25519.js.ed25519.sign",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "const c = require('@noble/curves/ed25519.js'); c.ed25519.sign(msg, key);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/curves/ed25519.js.ed25519.sign(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/curves/ed25519 official documentation",
+          "url": "https://github.com/paulmillr/noble-curves",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-node-forge-node-forge-cipher-createcipher",
+      "language": "javascript",
+      "library": "node-forge",
+      "symbol": "node-forge.cipher.createCipher",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "const forge = require('node-forge'); forge.cipher.createCipher('AES-GCM', key);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// node-forge.cipher.createCipher(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node-forge official documentation",
+          "url": "https://github.com/digitalbazaar/forge",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-libsodium-wrappers-libsodium-wrappers-crypto-sign",
+      "language": "javascript",
+      "library": "libsodium-wrappers",
+      "symbol": "libsodium-wrappers.crypto_sign",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "const sodium = require('libsodium-wrappers'); sodium.crypto_sign(msg, key);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// libsodium-wrappers.crypto_sign(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libsodium-wrappers official documentation",
+          "url": "https://github.com/jedisct1/libsodium.js",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-libsodium-wrappers-libsodium-wrappers-crypto-generichash",
+      "language": "javascript",
+      "library": "libsodium-wrappers",
+      "symbol": "libsodium-wrappers.crypto_generichash",
+      "role": "hash",
+      "entity": "BLAKE2b",
+      "tests": {
+        "positive": [
+          {
+            "code": "const sodium = require('libsodium-wrappers'); sodium.crypto_generichash(32, msg);",
+            "expect": "BLAKE2b"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// libsodium-wrappers.crypto_generichash(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "libsodium-wrappers official documentation",
+          "url": "https://github.com/jedisct1/libsodium.js",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-sjcl-sjcl-hash-sha256-hash",
+      "language": "javascript",
+      "library": "sjcl",
+      "symbol": "sjcl.hash.sha256.hash",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "const sjcl = require('sjcl'); sjcl.hash.sha256.hash(data);",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// sjcl.hash.sha256.hash(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sjcl official documentation",
+          "url": "https://github.com/bitwiseshiftleft/sjcl",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-jssha-jssha-jssha",
+      "language": "javascript",
+      "library": "jssha",
+      "symbol": "jssha",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "const jsSHA = require('jssha'); new jsSHA('SHA-256', 'TEXT');",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// jssha(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "jssha official documentation",
+          "url": "https://github.com/Caligatio/jsSHA",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-sha3-js-noble-hashes-sha3-js-sha3-256",
+      "language": "javascript",
+      "library": "@noble/hashes/sha3.js",
+      "symbol": "@noble/hashes/sha3.js.sha3_256",
+      "role": "hash",
+      "entity": "SHA3-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/sha3.js'); h.sha3_256(data);",
+            "expect": "SHA3-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/sha3.js.sha3_256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/sha3.js official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-blake2-js-noble-hashes-blake2-js-blake2b",
+      "language": "javascript",
+      "library": "@noble/hashes/blake2.js",
+      "symbol": "@noble/hashes/blake2.js.blake2b",
+      "role": "hash",
+      "entity": "BLAKE2b",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/blake2.js'); h.blake2b(data);",
+            "expect": "BLAKE2b"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/blake2.js.blake2b(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/blake2.js official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-blake3-js-noble-hashes-blake3-js-blake3",
+      "language": "javascript",
+      "library": "@noble/hashes/blake3.js",
+      "symbol": "@noble/hashes/blake3.js.blake3",
+      "role": "hash",
+      "entity": "BLAKE3",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/blake3.js'); h.blake3(data);",
+            "expect": "BLAKE3"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/blake3.js.blake3(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/blake3.js official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-hkdf-js-noble-hashes-hkdf-js-hkdf",
+      "language": "javascript",
+      "library": "@noble/hashes/hkdf.js",
+      "symbol": "@noble/hashes/hkdf.js.hkdf",
+      "role": "kdf",
+      "entity": "HKDF",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/hkdf.js'); h.hkdf(hash, ikm, salt, info, 32);",
+            "expect": "HKDF"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/hkdf.js.hkdf(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/hkdf.js official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-pbkdf2-js-noble-hashes-pbkdf2-js-pbkdf2",
+      "language": "javascript",
+      "library": "@noble/hashes/pbkdf2.js",
+      "symbol": "@noble/hashes/pbkdf2.js.pbkdf2",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/pbkdf2.js'); h.pbkdf2(hash, pw, salt, {c:1000,dkLen:32});",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/pbkdf2.js.pbkdf2(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/pbkdf2.js official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-hashes-scrypt-js-noble-hashes-scrypt-js-scrypt",
+      "language": "javascript",
+      "library": "@noble/hashes/scrypt.js",
+      "symbol": "@noble/hashes/scrypt.js.scrypt",
+      "role": "kdf",
+      "entity": "scrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "const h = require('@noble/hashes/scrypt.js'); h.scrypt(pw, salt, {N:1024,r:8,p:1,dkLen:32});",
+            "expect": "scrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/hashes/scrypt.js.scrypt(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/hashes/scrypt.js official documentation",
+          "url": "https://github.com/paulmillr/noble-hashes",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-ciphers-chacha-js-noble-ciphers-chacha-js-chacha20poly1305",
+      "language": "javascript",
+      "library": "@noble/ciphers/chacha.js",
+      "symbol": "@noble/ciphers/chacha.js.chacha20poly1305",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "const c = require('@noble/ciphers/chacha.js'); c.chacha20poly1305(key, nonce);",
+            "expect": "ChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/ciphers/chacha.js.chacha20poly1305(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/ciphers/chacha.js official documentation",
+          "url": "https://github.com/paulmillr/noble-ciphers",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-ciphers-chacha-js-noble-ciphers-chacha-js-xchacha20poly1305",
+      "language": "javascript",
+      "library": "@noble/ciphers/chacha.js",
+      "symbol": "@noble/ciphers/chacha.js.xchacha20poly1305",
+      "role": "encrypt",
+      "entity": "XChaCha20-Poly1305",
+      "tests": {
+        "positive": [
+          {
+            "code": "const c = require('@noble/ciphers/chacha.js'); c.xchacha20poly1305(key, nonce);",
+            "expect": "XChaCha20-Poly1305"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/ciphers/chacha.js.xchacha20poly1305(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/ciphers/chacha.js official documentation",
+          "url": "https://github.com/paulmillr/noble-ciphers",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-javascript-noble-ciphers-aes-js-noble-ciphers-aes-js-gcm",
+      "language": "javascript",
+      "library": "@noble/ciphers/aes.js",
+      "symbol": "@noble/ciphers/aes.js.gcm",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [
+          {
+            "code": "const c = require('@noble/ciphers/aes.js'); c.gcm(key, nonce);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// @noble/ciphers/aes.js.gcm(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "@noble/ciphers/aes.js official documentation",
+          "url": "https://github.com/paulmillr/noble-ciphers",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

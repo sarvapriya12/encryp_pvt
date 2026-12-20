@@ -704,6 +704,266 @@
     "hits": [],
     "forbid_entities": []
    }
-  }
+  },
+    {
+      "bindings": [
+        "survey-java-com-google-crypto-tink-com-google-crypto-tink-aead-aesgcmkeymanager"
+      ],
+      "id": "survey-java-com-google-crypto-tink-com-google-crypto-tink-aead-aesgcmkeymanager",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-com-google-crypto-tink-com-google-crypto-tink-aead-aesgcmkeymanager.neg.java.txt",
+        "forbid_entities": [
+          "AES-GCM"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-com-google-crypto-tink-com-google-crypto-tink-aead-aesgcmkeymanager.pos.java.txt",
+        "hits": [
+          "survey-java-com-google-crypto-tink-com-google-crypto-tink-aead-aesgcmkeymanager=AES-GCM"
+        ]
+      },
+      "title": "com.google.crypto.tink com.google.crypto.tink.aead.AesGcmKeyManager"
+    },
+    {
+      "bindings": [
+        "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-macsigner"
+      ],
+      "id": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-macsigner",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-macsigner.neg.java.txt",
+        "forbid_entities": [
+          "HMAC"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-macsigner.pos.java.txt",
+        "hits": [
+          "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-macsigner=HMAC"
+        ]
+      },
+      "title": "com.nimbusds.jose com.nimbusds.jose.crypto.MACSigner"
+    },
+    {
+      "bindings": [
+        "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-rsassasigner"
+      ],
+      "id": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-rsassasigner",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-rsassasigner.neg.java.txt",
+        "forbid_entities": [
+          "RSASSA-PKCS1-v1_5"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-rsassasigner.pos.java.txt",
+        "hits": [
+          "survey-java-com-nimbusds-jose-com-nimbusds-jose-crypto-rsassasigner=RSASSA-PKCS1-v1_5"
+        ]
+      },
+      "title": "com.nimbusds.jose com.nimbusds.jose.crypto.RSASSASigner"
+    },
+    {
+      "bindings": [
+        "survey-java-io-jsonwebtoken-io-jsonwebtoken-security-keys-hmacshakeyfor"
+      ],
+      "id": "survey-java-io-jsonwebtoken-io-jsonwebtoken-security-keys-hmacshakeyfor",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-io-jsonwebtoken-io-jsonwebtoken-security-keys-hmacshakeyfor.neg.java.txt",
+        "forbid_entities": [
+          "HMAC"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-io-jsonwebtoken-io-jsonwebtoken-security-keys-hmacshakeyfor.pos.java.txt",
+        "hits": [
+          "survey-java-io-jsonwebtoken-io-jsonwebtoken-security-keys-hmacshakeyfor=HMAC"
+        ]
+      },
+      "title": "io.jsonwebtoken io.jsonwebtoken.security.Keys.hmacShaKeyFor"
+    },
+    {
+      "bindings": [
+        "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-md5hex"
+      ],
+      "id": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-md5hex",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-md5hex.neg.java.txt",
+        "forbid_entities": [
+          "MD5"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-md5hex.pos.java.txt",
+        "hits": [
+          "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-md5hex=MD5"
+        ]
+      },
+      "title": "org.apache.commons.codec.digest org.apache.commons.codec.digest.DigestUtils.md5Hex"
+    },
+    {
+      "bindings": [
+        "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-sha256hex"
+      ],
+      "id": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-sha256hex",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-sha256hex.neg.java.txt",
+        "forbid_entities": [
+          "SHA-256"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-sha256hex.pos.java.txt",
+        "hits": [
+          "survey-java-org-apache-commons-codec-digest-org-apache-commons-codec-digest-digestutils-sha256hex=SHA-256"
+        ]
+      },
+      "title": "org.apache.commons.codec.digest org.apache.commons.codec.digest.DigestUtils.sha256Hex"
+    },
+    {
+      "bindings": [
+        "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-argon2passwordencoder"
+      ],
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-argon2passwordencoder",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-argon2passwordencoder.neg.java.txt",
+        "forbid_entities": [
+          "Argon2"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-argon2passwordencoder.pos.java.txt",
+        "hits": [
+          "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-argon2passwordencoder=Argon2"
+        ]
+      },
+      "title": "org.springframework.security.crypto org.springframework.security.crypto.password.Argon2PasswordEncoder"
+    },
+    {
+      "bindings": [
+        "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-bcryptpasswordencoder"
+      ],
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-bcryptpasswordencoder",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-bcryptpasswordencoder.neg.java.txt",
+        "forbid_entities": [
+          "bcrypt"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-bcryptpasswordencoder.pos.java.txt",
+        "hits": [
+          "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-bcryptpasswordencoder=bcrypt"
+        ]
+      },
+      "title": "org.springframework.security.crypto org.springframework.security.crypto.password.BCryptPasswordEncoder"
+    },
+    {
+      "bindings": [
+        "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-pbkdf2passwordencoder"
+      ],
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-pbkdf2passwordencoder",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-pbkdf2passwordencoder.neg.java.txt",
+        "forbid_entities": [
+          "PBKDF2"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-pbkdf2passwordencoder.pos.java.txt",
+        "hits": [
+          "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-pbkdf2passwordencoder=PBKDF2"
+        ]
+      },
+      "title": "org.springframework.security.crypto org.springframework.security.crypto.password.Pbkdf2PasswordEncoder"
+    },
+    {
+      "bindings": [
+        "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-scryptpasswordencoder"
+      ],
+      "id": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-scryptpasswordencoder",
+      "kinds": [
+        "call",
+        "config-key",
+        "reference"
+      ],
+      "lookup_library": "",
+      "negative": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-scryptpasswordencoder.neg.java.txt",
+        "forbid_entities": [
+          "scrypt"
+        ],
+        "hits": []
+      },
+      "positive": {
+        "file": "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-scryptpasswordencoder.pos.java.txt",
+        "hits": [
+          "survey-java-org-springframework-security-crypto-org-springframework-security-crypto-password-scryptpasswordencoder=scrypt"
+        ]
+      },
+      "title": "org.springframework.security.crypto org.springframework.security.crypto.password.SCryptPasswordEncoder"
+    }
   ]
 }
