@@ -31,7 +31,8 @@ Scan a repository (default path: current directory) and report where
 cryptography is used. Nothing in the repository is executed. Every finding is
 resolved (the algorithm is known), ambiguous (candidates are listed) or unknown
 (the expression is shown); an unknown is never a guess. Evidence is called for
-a bound API call and mentioned for a bare name (only with --mentions).
+a bound API call and mentioned for a bare name (name mentions are always
+read; they are background, low confidence; --mentions=false turns them off).
 
 Flags:
   --format <f>          text (default): Review and Background inventory; json: the
@@ -66,8 +67,9 @@ Flags:
   --composite parts|primary
                         parts (default): SHA256withRSA gives one finding per
                         component (RSA and SHA-256); primary: only the RSA one
-  --mentions            also report whole-name matches of strings no binding
-                        nominated (evidence mentioned, confidence low)
+  --mentions            report names written in identifiers and strings that no
+                        binding nominated (evidence mentioned, confidence low,
+                        background); on by default, --mentions=false to turn off
   --no-signals          do not report signals: findings flagged missing-crypto or
                         insecure-config ("possible missing protection", "possible
                         insecure configuration": plain http:// endpoints, disabled
@@ -215,7 +217,7 @@ func parseScanFlags(env *Env, args []string) (*scanFlags, error) {
 	fset.StringVar(&f.prefix, "path-prefix", "", "prefix for finding paths")
 	fset.StringVar(&f.relTo, "rel-to", "", "make finding paths relative to this directory")
 	fset.StringVar(&f.composite, "composite", scan.CompositeParts, "parts or primary")
-	fset.BoolVar(&f.mentions, "mentions", false, "report whole-name mentions")
+	fset.BoolVar(&f.mentions, "mentions", true, "report whole-name mentions")
 	fset.BoolVar(&f.stats, "stats", false, "print statistics on stderr")
 	fset.BoolVar(&f.noSignals, "no-signals", false, "do not report missing-crypto and insecure-config signals")
 	fset.BoolVar(&f.noResolve, "no-resolve", false, "do not look through wrappers, constants and config keys")

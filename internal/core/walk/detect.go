@@ -122,15 +122,16 @@ func detect(rel string, head []byte) (id, kind string) {
 		}
 		return l, kindOf(l, KindOther)
 	}
+	// A picture or font stays an asset even when it embeds a script (graphviz SVG).
+	if assetExt[ext] {
+		return LangUnknown, KindAsset
+	}
 	// An unknown filename can still contain executable browser code. Require
 	// markup at the start so a prose document quoting a script is not promoted.
 	trimmed := bytes.TrimSpace(head)
 	if (bytes.HasPrefix(trimmed, []byte("<")) || bytes.HasPrefix(trimmed, []byte("{{"))) &&
 		bytes.Contains(bytes.ToLower(head), []byte("<script")) {
 		return "component", KindSource
-	}
-	if assetExt[ext] {
-		return LangUnknown, KindAsset
 	}
 	// No telling extension: shebang, then a small content sniff.
 	if l := shebangLang(head); l != "" {

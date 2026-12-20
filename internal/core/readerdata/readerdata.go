@@ -45,6 +45,7 @@ type NameLayer struct {
 	ProseMinWords               int                 `json:"prose_min_words"`
 	MinCoveragePercent          int                 `json:"min_coverage_percent"`
 	ShortNameMaxLength          int                 `json:"short_name_max_length"`
+	MinLetterWordInRun          int                 `json:"min_letter_word_in_run"`
 	LineComments                map[string][]string `json:"line_comments"`
 	MaxWords                    int                 `json:"max_words"`
 	MaxMentionsPerEntityPerFile int                 `json:"max_mentions_per_entity_per_file"`

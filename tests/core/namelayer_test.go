@@ -52,6 +52,8 @@ func TestNameLayer(t *testing.T) {
 		{"go-comment-silent", "a.go", "package x\n// SHA256 and AES_128_GCM here\n/* MD5 */\nvar a = 1\n", nil},
 		{"python-comment-silent", "a.py", "# SHA256 here\nx = 1\n", nil},
 		{"shell-comment-silent", "a.sh", "# md5 here\necho hi\n", nil},
+		{"lone-letter-receiver-silent", "a.go", "package x\nfunc f(s *S) { s.rand.destroy() }\n", nil},
+		{"lone-letter-beside-digit", "a.go", "package x\nvar c = P_256\n", []string{"2:P-256"}},
 		{"css-class-not-md5", "a.js", "const c = 'col-md-5 col-sm-4';\n", nil},
 		{"short-name-in-one-piece", "a.go", "package x\nvar md5Sum = 1\n", []string{"2:MD5"}},
 		{"blob-silent", "a.js", "const i = 'iVBORw0KGgoAAAANSUhEUgAAAWQAAAFhCAYAAABH1tCTAAAgAElEQVR4Xu2de68ty3Xo';\n", nil},
