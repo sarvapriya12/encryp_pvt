@@ -67,6 +67,14 @@ func (kb *KB) addNameLayer(f nameLayerFile) error {
 	if f.MaxTokenWords < 1 || f.ShortNameMaxLength < 0 {
 		return fmt.Errorf("namelayer.json: max_token_words must be positive and short_name_max_length not negative")
 	}
+	if f.ProseMinWords < 2 || f.MinCoveragePercent < 0 || f.MinCoveragePercent > 100 {
+		return fmt.Errorf("namelayer.json: prose_min_words must be at least 2 and min_coverage_percent within 0..100")
+	}
+	for _, w := range append(append(append([]string{}, f.WeakWords...), f.NeutralWords...), f.WeakDirectivePrefixes...) {
+		if w == "" || w != strings.ToLower(w) {
+			return fmt.Errorf("namelayer.json: weak words and prefixes must be lowercase and nonempty")
+		}
+	}
 	kb.nameLayer = f.NameLayer
 	return nil
 }

@@ -100,3 +100,44 @@ func TestNameLayerPerFileCap(t *testing.T) {
 		t.Fatalf("want the per-entity cap of 25 mentions, got %d", len(got))
 	}
 }
+
+func TestNameLayerWeakPositions(t *testing.T) {
+	for _, tc := range []struct {
+		name, file, src string
+		weak            bool
+	}{
+		{"value", "a.py", "h = hashes.SHA256\n", false},
+		{"argument-string", "a.py", "f(\"hmac-sha256-counter\")\n", false},
+		{"enum-constant", "a.go", "package x\nconst KeyAlgoECDSA256 = 1\n", false},
+		{"header-guard", "a.h", "#ifndef ED448_H\n", true},
+		{"define", "a.c", "#define DHGEX1 \"diffie-hellman-group-exchange-sha1\"\n", true},
+		{"include-stays-strong", "a.c", "#include <openssl/md5.h>\n", false},
+		{"test-name", "a.go", "package x\nfunc TestSha256Sum(t *testing.T) {}\n", true},
+		{"message-sentence", "a.go", "package x\nvar e = errors.New(\"unsupported ECDSA key size\")\n", true},
+		{"mostly-other-words", "a.go", "package x\nvar x = flagAuditNonHmacRequestPaths\n", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			res, err := scan.Run(context.Background(), resolveTree(t, map[string]string{tc.file: tc.src}), resolveKB(t), scan.DefaultReaders(),
+				scan.Options{Walk: walk.Options{Git: walk.GitOff}, NoSignals: true, Mentions: true})
+			if err != nil {
+				t.Fatal(err)
+			}
+			seen := false
+			for _, f := range res.Document.Findings {
+				if f.Rule != "mention.name" {
+					continue
+				}
+				seen = true
+				if got := f.TriageReason == "mention-weak-position"; got != tc.weak {
+					t.Fatalf("weak=%v want %v (%s)", got, tc.weak, f.Detail)
+				}
+				if f.Triage != "background" {
+					t.Fatalf("mentions stay background, got %q", f.Triage)
+				}
+			}
+			if !seen {
+				t.Fatal("no mention.name finding")
+			}
+		})
+	}
+}

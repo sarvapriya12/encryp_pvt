@@ -27,7 +27,11 @@ func classifyFinding(f *finding.Finding, destination, securityCaller, configured
 	case f.Context == "test" || f.Context == "vendored":
 		f.Triage, f.TriageReason = finding.TriageBackground, "non-production-context"
 	case f.Evidence == "mentioned":
-		f.Triage, f.TriageReason = finding.TriageBackground, "mention-only"
+		reason := "mention-only"
+		if f.TriageReason == "mention-weak-position" {
+			reason = f.TriageReason
+		}
+		f.Triage, f.TriageReason = finding.TriageBackground, reason
 	case f.Triage == finding.TriageBackground:
 		if f.TriageReason == "" {
 			f.TriageReason = "inventory-only"

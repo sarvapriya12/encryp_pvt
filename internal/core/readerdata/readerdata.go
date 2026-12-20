@@ -39,6 +39,11 @@ type NameLayer struct {
 	ChecksumSuffixes            []string            `json:"checksum_suffixes"`
 	IgnorableWords              []string            `json:"ignorable_words"`
 	MaxTokenWords               int                 `json:"max_token_words"`
+	WeakDirectivePrefixes       []string            `json:"weak_directive_prefixes"`
+	WeakWords                   []string            `json:"weak_words"`
+	NeutralWords                []string            `json:"neutral_words"`
+	ProseMinWords               int                 `json:"prose_min_words"`
+	MinCoveragePercent          int                 `json:"min_coverage_percent"`
 	ShortNameMaxLength          int                 `json:"short_name_max_length"`
 	LineComments                map[string][]string `json:"line_comments"`
 	MaxWords                    int                 `json:"max_words"`

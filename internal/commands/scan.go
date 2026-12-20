@@ -496,6 +496,18 @@ func writeScanTextViewTrace(w io.Writer, res *scan.Result, showSuppressed bool, 
 	return writeScanTextViewOptions(w, res, showSuppressed, view, showTrace, false)
 }
 
+// weakMentionsLast keeps the document order but moves name mentions found in a
+// weak position (a macro, a test name, a sentence in a string) behind the rest,
+// so the first background rows are the ones that look like use.
+func weakMentionsLast(fs []finding.Finding) []finding.Finding {
+	out := make([]finding.Finding, len(fs))
+	copy(out, fs)
+	sort.SliceStable(out, func(i, j int) bool {
+		return out[i].TriageReason != "mention-weak-position" && out[j].TriageReason == "mention-weak-position"
+	})
+	return out
+}
+
 func writeScanTextViewOptions(w io.Writer, res *scan.Result, showSuppressed bool, view string, showTrace, showCoverage bool) error {
 	var displayed []finding.Finding
 	for _, f := range res.Document.Findings {
@@ -518,7 +530,7 @@ func writeScanTextViewOptions(w io.Writer, res *scan.Result, showSuppressed bool
 			header += "\tSUPPRESSED"
 		}
 		fmt.Fprintln(tw, header)
-		for _, f := range res.Document.Findings {
+		for _, f := range weakMentionsLast(res.Document.Findings) {
 			if f.Triage != section.triage && !(f.Triage == "" && section.triage == finding.TriageReview) {
 				continue
 			}
@@ -544,7 +556,7 @@ func writeScanTextViewOptions(w io.Writer, res *scan.Result, showSuppressed bool
 			return err
 		}
 		if showTrace {
-			for _, f := range res.Document.Findings {
+			for _, f := range weakMentionsLast(res.Document.Findings) {
 				if f.Triage != section.triage && !(f.Triage == "" && section.triage == finding.TriageReview) {
 					continue
 				}

@@ -18,6 +18,8 @@ type nameMatcher struct {
 	stop  map[string]bool
 	skip  map[string]bool
 	skipw map[string]bool
+	weakw map[string]bool
+	neutw map[string]bool
 }
 
 func newNameMatcher(kb *knowledge.KB) *nameMatcher {
@@ -25,9 +27,15 @@ func newNameMatcher(kb *knowledge.KB) *nameMatcher {
 		return nil
 	}
 	r := kb.NameLayer()
-	m := &nameMatcher{rules: r, names: kb.NameLayerNames(), stop: map[string]bool{}, skip: map[string]bool{}, skipw: map[string]bool{}}
+	m := &nameMatcher{rules: r, names: kb.NameLayerNames(), stop: map[string]bool{}, skip: map[string]bool{}, skipw: map[string]bool{}, weakw: map[string]bool{}, neutw: map[string]bool{}}
 	for _, s := range r.StopWords {
 		m.stop[s] = true
+	}
+	for _, s := range r.NeutralWords {
+		m.neutw[s] = true
+	}
+	for _, s := range r.WeakWords {
+		m.weakw[s] = true
 	}
 	for _, s := range r.IgnorableWords {
 		m.skipw[s] = true
@@ -113,15 +121,30 @@ type nameHit struct {
 	ids   []string
 }
 
-func (m *nameMatcher) hits(token string) []nameHit {
+// tokenInfo says how much of a token the hits explain and whether it carries a
+// word that marks test or stand-in code.
+type tokenInfo struct {
+	coverage int // percent of the token's words inside some hit
+	weakWord bool
+}
+
+func (m *nameMatcher) hits(token string) ([]nameHit, tokenInfo) {
 	parts, seps := splitNameToken(token)
 	if len(parts) > m.rules.MaxTokenWords {
-		return nil // a blob (base64, hex, minified code), not a name
+		return nil, tokenInfo{} // a blob (base64, hex, minified code), not a name
 	}
 	var out []nameHit
+	covered := make([]bool, len(parts))
+	var info tokenInfo
+	for _, w := range parts {
+		if m.weakw[w] {
+			info.weakWord = true
+		}
+	}
 	for i := range parts {
 		key := ""
 		var best nameHit
+		bestEnd := -1
 		if m.skipw[parts[i]] {
 			continue
 		}
@@ -135,10 +158,14 @@ func (m *nameMatcher) hits(token string) []nameHit {
 			}
 			if ids := m.names[key]; len(ids) > 0 {
 				best = nameHit{words: strings.Join(parts[i:j+1], " "), ids: ids}
+				bestEnd = j
 			}
 		}
 		if len(best.ids) > 0 {
 			out = append(out, best)
+			for k := i; k <= bestEnd; k++ {
+				covered[k] = true
+			}
 		}
 	}
 	compact := strings.Join(parts, "")
@@ -154,11 +181,79 @@ func (m *nameMatcher) hits(token string) []nameHit {
 		for _, c := range candidates {
 			if hasDigit(c) && len(m.names[c]) > 0 {
 				out = append(out, nameHit{words: c, ids: m.names[c]})
+				for k := range covered {
+					covered[k] = true
+				}
 				break
 			}
 		}
 	}
-	return out
+	// Neutral words (key, type, alg, get ...) neither count for nor against a
+	// token: KeyAlgoECDSA256 is as much a name of ECDSA as ECDSA256 is.
+	n, total := 0, 0
+	for k, w := range parts {
+		if m.neutw[w] {
+			continue
+		}
+		total++
+		if covered[k] {
+			n++
+		}
+	}
+	info.coverage = 100
+	if total > 0 {
+		info.coverage = n * 100 / total
+	}
+	return out, info
+}
+
+// weakPosition says why a mention sits in a place that does not use the name:
+// a preprocessor definition, a test or stand-in identifier, a token mostly made
+// of other words, or a sentence in a string. The reason is data driven; ""
+// means the position looks like a use (a value, an argument, an import).
+func (m *nameMatcher) weakPosition(line []byte, start, end int, info tokenInfo) string {
+	trimmed := strings.ToLower(strings.TrimSpace(string(line)))
+	for _, p := range m.rules.WeakDirectivePrefixes {
+		if strings.HasPrefix(trimmed, p) {
+			return "directive"
+		}
+	}
+	if info.weakWord {
+		return "test-or-stand-in-name"
+	}
+	if info.coverage < m.rules.MinCoveragePercent {
+		return "low-coverage"
+	}
+	if m.inProse(line, start, end) {
+		return "sentence-in-string"
+	}
+	return ""
+}
+
+// inProse reports whether the token lies inside a quoted string of several
+// words, as in a log or error message.
+func (m *nameMatcher) inProse(line []byte, start, end int) bool {
+	var q byte
+	open := 0
+	for i := 0; i < start; i++ {
+		c := line[i]
+		if q == 0 && (c == '"' || c == '\'' || c == '`') {
+			q, open = c, i+1
+		} else if q != 0 && c == q && (i == 0 || line[i-1] != '\\') {
+			q = 0
+		}
+	}
+	if q == 0 {
+		return false
+	}
+	closeAt := len(line)
+	for i := end; i < len(line); i++ {
+		if line[i] == q && line[i-1] != '\\' {
+			closeAt = i
+			break
+		}
+	}
+	return len(strings.Fields(string(line[open:closeAt]))) >= m.rules.ProseMinWords
 }
 
 func (m *nameMatcher) find(content []byte, file, ctx string, existing []finding.Finding, ix *Index) ([]finding.Finding, int) {
@@ -195,7 +290,9 @@ func (m *nameMatcher) find(content []byte, file, ctx string, existing []finding.
 				i++
 			}
 			token := string(line[start:i])
-			for _, hit := range m.hits(token) {
+			hitList, info := m.hits(token)
+			weak := m.weakPosition(line, start, i, info)
+			for _, hit := range hitList {
 				ids := hit.ids
 				fresh := true
 				for _, id := range ids {
@@ -239,6 +336,10 @@ func (m *nameMatcher) find(content []byte, file, ctx string, existing []finding.
 						}
 						f.Candidates = append(f.Candidates, finding.Candidate{Algorithm: alg})
 					}
+				}
+				if weak != "" {
+					f.TriageReason = "mention-weak-position"
+					f.Detail += " (weak position: " + weak + ")"
 				}
 				out = append(out, f)
 				if occupied[lineNo] == nil {
