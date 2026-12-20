@@ -181,7 +181,7 @@ a supplied `asset_claims` table must include every built-in key.
 {"schema_version": 1, "algorithm": "sha256", "files": {"entities/hash.json": "<hex>", ...}}
 ```
 
-SHA-256 of every `.json` data file except `LOCK.json`, with CRLF folded to LF, keys sorted. `encryp-inv knowledge lock --dir data/knowledge` rewrites it (and refuses if the data does not validate). `encryp-inv knowledge check` fails on a modified, missing or unlocked file. Editing data without re-locking is therefore always visible, and `go test` fails on it (`TestEmbeddedDataMatchesLock`).
+SHA-256 of every `.json` data file except `LOCK.json`, with CRLF folded to LF, keys sorted. `encrypp-inv knowledge lock --dir data/knowledge` rewrites it (and refuses if the data does not validate). `encrypp-inv knowledge check` fails on a modified, missing or unlocked file. Editing data without re-locking is therefore always visible, and `go test` fails on it (`TestEmbeddedDataMatchesLock`).
 
 ## Validation (load time)
 

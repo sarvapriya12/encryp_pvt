@@ -1,4 +1,4 @@
-# encryp-inv feedback Worker. Nothing here has been deployed; see SETUP.md.
+# encrypp-inv feedback Worker. Nothing here has been deployed; see SETUP.md.
 name = "encryp-feedback"
 main = "src/index.ts"
 compatibility_date = "2026-12-09"

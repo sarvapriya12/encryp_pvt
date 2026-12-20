@@ -18,7 +18,7 @@ import (
 	"encrypinv/internal/utils"
 )
 
-const dataUsage = `Usage: encryp-inv data <subcommand> [flags]
+const dataUsage = `Usage: encrypp-inv data <subcommand> [flags]
 
 The knowledge data ships inside the binary (the baseline) and can be replaced
 by a newer signed bundle. Nothing is ever downloaded or applied automatically.
@@ -49,7 +49,7 @@ Exit codes: 0 ok, 1 verify found a problem, 2 usage error, 3 a download or an up
 const (
 	envCacheDir  = "ENCRYP_CACHE_DIR"
 	envConfigDir = "ENCRYP_CONFIG_DIR"
-	appDirName   = "encryp-inv"
+	appDirName   = "encrypp-inv"
 )
 
 // maxImportFile bounds a file read for import and verify.
@@ -307,22 +307,22 @@ func dataCommand() Command {
 			switch pos[0] {
 			case "status":
 				if len(pos) != 1 {
-					return usageErrorf("usage: encryp-inv data status [--json]")
+					return usageErrorf("usage: encrypp-inv data status [--json]")
 				}
 				return dataStatus(env, st, cfg, settingsFile, *asJSON)
 			case "update":
 				if len(pos) != 1 {
-					return usageErrorf("usage: encryp-inv data update [--check] [--url <base>]")
+					return usageErrorf("usage: encrypp-inv data update [--check] [--url <base>]")
 				}
 				return dataUpdate(ctx, env, st, cfg, settingsFile, *urlFlag, *checkOnly)
 			case "import":
 				if len(pos) != 2 {
-					return usageErrorf("usage: encryp-inv data import <bundle-file> [--manifest <file>]")
+					return usageErrorf("usage: encrypp-inv data import <bundle-file> [--manifest <file>]")
 				}
 				return dataImport(env, st, settingsFile, pos[1], *manifestFlag)
 			case "verify":
 				if len(pos) > 2 {
-					return usageErrorf("usage: encryp-inv data verify [<bundle-file>] [--manifest <file>]")
+					return usageErrorf("usage: encrypp-inv data verify [<bundle-file>] [--manifest <file>]")
 				}
 				if len(pos) == 2 {
 					return dataVerifyFiles(env, st, pos[1], *manifestFlag)
@@ -330,7 +330,7 @@ func dataCommand() Command {
 				return dataVerifyInstalled(env, st)
 			case "rollback":
 				if len(pos) != 1 {
-					return usageErrorf("usage: encryp-inv data rollback")
+					return usageErrorf("usage: encrypp-inv data rollback")
 				}
 				to, err := st.Rollback()
 				if err != nil {
@@ -466,7 +466,7 @@ func dataStatus(env *Env, st *datasync.Store, cfg datasync.Config, settingsFile 
 
 func dataUpdate(ctx context.Context, env *Env, st *datasync.Store, cfg datasync.Config, settingsFile, urlFlag string, checkOnly bool) error {
 	if isOffline(env) {
-		return usageErrorf("offline mode: no network request is made. Use `encryp-inv data import <bundle>` with a bundle obtained elsewhere")
+		return usageErrorf("offline mode: no network request is made. Use `encrypp-inv data import <bundle>` with a bundle obtained elsewhere")
 	}
 	keys, _ := cfg.Keys()
 	if len(keys) == 0 {
@@ -489,12 +489,12 @@ func dataUpdate(ctx context.Context, env *Env, st *datasync.Store, cfg datasync.
 		fmt.Fprintf(env.Stdout, "up to date: %s\n", res.Manifest.Version)
 	case res.Installed:
 		clearChoiceSettings(settingsFile, res.Manifest.Version)
-		fmt.Fprintf(env.Stdout, "installed %s (was %s); `encryp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
+		fmt.Fprintf(env.Stdout, "installed %s (was %s); `encrypp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
 		if res.Manifest.Summary != "" {
 			fmt.Fprintf(env.Stdout, "%s\n", res.Manifest.Summary)
 		}
 	default:
-		fmt.Fprintf(env.Stdout, "update available: %s (%s). Run `encryp-inv data update` to install it.\n", res.Manifest.Version, res.Manifest.Severity)
+		fmt.Fprintf(env.Stdout, "update available: %s (%s). Run `encrypp-inv data update` to install it.\n", res.Manifest.Version, res.Manifest.Severity)
 		if res.Manifest.Summary != "" {
 			fmt.Fprintf(env.Stdout, "%s\n", res.Manifest.Summary)
 		}
@@ -548,7 +548,7 @@ func dataImport(env *Env, st *datasync.Store, settingsFile, bundlePath, manifest
 		return nil
 	}
 	clearChoiceSettings(settingsFile, res.Manifest.Version)
-	fmt.Fprintf(env.Stdout, "installed %s (was %s); `encryp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
+	fmt.Fprintf(env.Stdout, "installed %s (was %s); `encrypp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
 	return nil
 }
 
@@ -613,10 +613,10 @@ func dataNotice(env *Env, settingsFile string, args []string) error {
 				return err
 			}
 		default:
-			return usageErrorf("usage: encryp-inv data notice [on|off]")
+			return usageErrorf("usage: encrypp-inv data notice [on|off]")
 		}
 	default:
-		return usageErrorf("usage: encryp-inv data notice [on|off]")
+		return usageErrorf("usage: encrypp-inv data notice [on|off]")
 	}
 	state := "on"
 	if !settings.UpdateCheckEnabled() {

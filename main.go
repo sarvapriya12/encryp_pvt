@@ -1,4 +1,4 @@
-// Command encryp-inv is the cryptographic inventory tool. main is deliberately
+// Command encrypp-inv is the cryptographic inventory tool. main is deliberately
 // tiny: it wires the real process into commands.Run and exits with its result.
 package main
 

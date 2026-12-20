@@ -51,17 +51,17 @@ func (c CLI) Scan(ctx context.Context, folder, base string) (Run, error) {
 		return r, fmt.Errorf("cannot create the report folder: %w", err)
 	}
 	var out, errb bytes.Buffer
-	args := []string{"scan", folder, "--format", "json", "--output", base + ".json", "--text-report", base + ".txt", "--stats"}
+	args := []string{"scan", folder, "--format", "json", "--output", base + ".json", "--text-report", base + ".txt", "--csv-report", base + ".csv", "--md-report", base + ".md", "--stats"}
 	code := commands.Run(ctx, args, c.env(&out, &errb))
 	if ctx.Err() != nil || code == commands.ExitInterrupt {
-		removeQuiet(base+".json", base+".txt")
+		removeQuiet(base+".json", base+".txt", base+".csv", base+".md")
 		return r, context.Canceled
 	}
 	if code != commands.ExitOK && code != commands.ExitFindings {
-		removeQuiet(base+".json", base+".txt")
+		removeQuiet(base+".json", base+".txt", base+".csv", base+".md")
 		return r, fmt.Errorf("%s", lastLines(errb.String(), 3))
 	}
-	r.JSONPath, r.TextPath = base+".json", base+".txt"
+	r.JSONPath, r.TextPath, r.CSVPath, r.MDPath = base+".json", base+".txt", base+".csv", base+".md"
 	if m := filesRe.FindStringSubmatch(errb.String()); m != nil {
 		r.FilesRead, _ = strconv.Atoi(m[2])
 	}

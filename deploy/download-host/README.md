@@ -1,10 +1,10 @@
-# Encryp download host
+# Encrypp download host
 
 One Cloudflare Worker (static assets only, no code) at `https://encryp.xenon-sarvapriya.workers.dev` serves everything a user downloads:
 
 ```
 install.sh, install.ps1                 the one-command installers
-encryp_<os>_<arch>.tar.gz | .zip        the app and the scanner, six platforms
+encrypp_<os>_<arch>.tar.gz | .zip        the app and the scanner, six platforms
 SHA256SUMS, VERSION                     what the installers check
 data/manifest.json                      signed knowledge manifest (the app's update host is .../data)
 data/knowledge-<version>.json           the signed knowledge bundle

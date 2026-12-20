@@ -25,8 +25,8 @@ const (
 // Defaults for the notice.
 const (
 	DefaultCheckInterval  = 24 * time.Hour
-	updateCommandHint     = "encryp-inv data update"
-	disableCommandHint    = "encryp-inv data notice off"
+	updateCommandHint     = "encrypp-inv data update"
+	disableCommandHint    = "encrypp-inv data notice off"
 	maxNoticeSummaryRunes = MaxSummaryRunes
 )
 

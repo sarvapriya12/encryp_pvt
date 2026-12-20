@@ -1,10 +1,10 @@
-# Encryp Inventory: a cryptographic inventory, advisor and update system on top of the proof engine
+# Encrypp Inventory: a cryptographic inventory, advisor and update system on top of the proof engine
 
 > The original plan (2026-12-09). The scanner is built; for what exists now read [ARCHITECTURE.md](ARCHITECTURE.md), [result.md](result.md) and [brain.md](brain.md). Kept for the reasoning behind the design. Original note: no code is written by this plan. Research date: 2026-12-09. Facts from the web research are marked **[verify]** where they could not be confirmed from a primary source; re-check them against the primary document before they are encoded as data.
 
 ## 1. Context
 
-Encryp today (built, tested) is a local Go CLI that **proves** cryptographic implementations equal to versioned mathematical models: 36 models, 12 of 58 families, 28 of 158 identities proved, Go/Python/C (LLVM IR) readers, a single claim gate (`kernel.Claim`), and whole-message hash proofs for ten hash functions. It cannot tell a user where crypto is in a repo, what is weak, or what to replace. It also has no update or feedback channel.
+Encrypp today (built, tested) is a local Go CLI that **proves** cryptographic implementations equal to versioned mathematical models: 36 models, 12 of 58 families, 28 of 158 identities proved, Go/Python/C (LLVM IR) readers, a single claim gate (`kernel.Claim`), and whole-message hash proofs for ten hash functions. It cannot tell a user where crypto is in a repo, what is weak, or what to replace. It also has no update or feedback channel.
 
 The new goal, agreed in discussion:
 1. **Inventory:** scan a repo (never executing it) in many languages and report every use of cryptography: algorithm, mode, key size, file, line, function, how it was found.

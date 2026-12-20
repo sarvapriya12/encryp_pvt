@@ -157,7 +157,7 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 		rules = append(rules, m{
 			"id":               id,
 			"shortDescription": m{"text": "Cryptography use matched by " + id},
-			"fullDescription":  m{"text": "encryp-inv rule " + id + " matched an API call, configuration value or key in the scanned files."},
+			"fullDescription":  m{"text": "encrypp-inv rule " + id + " matched an API call, configuration value or key in the scanned files."},
 			"help":             m{"text": help},
 			"properties":       props,
 		})
@@ -176,17 +176,17 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 		r := m{
 			"ruleId": f.Rule, "ruleIndex": index[f.Rule], "level": level,
 			"message":    m{"text": message(f)},
-			"properties": m{"encryp-inv:kind": f.Kind, "encryp-inv:triage": f.Triage, "encryp-inv:triageReason": f.TriageReason, "encryp-inv:severityReason": f.SeverityReason},
+			"properties": m{"encrypp-inv:kind": f.Kind, "encrypp-inv:triage": f.Triage, "encrypp-inv:triageReason": f.TriageReason, "encrypp-inv:severityReason": f.SeverityReason},
 			"locations": []m{{"physicalLocation": m{
 				"artifactLocation": m{"uri": (&url.URL{Path: f.File}).String()},
 				"region":           region,
 			}}},
 		}
 		if f.Purpose != "" {
-			r["properties"].(m)["encryp-inv:purpose"] = f.Purpose
+			r["properties"].(m)["encrypp-inv:purpose"] = f.Purpose
 		}
 		if f.TraceStatus != "" {
-			r["properties"].(m)["encryp-inv:traceStatus"] = f.TraceStatus
+			r["properties"].(m)["encrypp-inv:traceStatus"] = f.TraceStatus
 		}
 		if len(f.Trace) > 1 {
 			locations := make([]m, 0, len(f.Trace))
@@ -211,7 +211,7 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 		results = append(results, r)
 	}
 
-	driver := m{"name": "encryp-inv", "rules": rules}
+	driver := m{"name": "encrypp-inv", "rules": rules}
 	if version != "" {
 		driver["version"] = version
 	}
@@ -224,13 +224,13 @@ func SARIF(w io.Writer, doc finding.Document, version string) (dropped int, err 
 			depLeads = append(depLeads, lead)
 		}
 	}
-	runProps := m{"encryp-inv:coverageGaps": doc.Coverage, "encryp-inv:dependencyLeads": depLeads}
+	runProps := m{"encrypp-inv:coverageGaps": doc.Coverage, "encrypp-inv:dependencyLeads": depLeads}
 	if len(unmodeledLeads) > 0 {
-		runProps["encryp-inv:unmodeledCallLeads"] = unmodeledLeads
+		runProps["encrypp-inv:unmodeledCallLeads"] = unmodeledLeads
 	}
 	run := m{"tool": m{"driver": driver}, "results": results, "properties": runProps}
 	if dropped > 0 {
-		run["properties"].(m)["encryp-inv:resultsDropped"] = dropped
+		run["properties"].(m)["encrypp-inv:resultsDropped"] = dropped
 	}
 	return dropped, encode(w, m{
 		"$schema": "https://json.schemastore.org/sarif-2.1.0.json",

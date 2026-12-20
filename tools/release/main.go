@@ -1,5 +1,5 @@
 // Command release builds the downloadable files the install scripts fetch:
-// one archive per platform holding both commands (encryp, encryp-inv), plus
+// one archive per platform holding both commands (encrypp, encrypp-inv), plus
 // SHA256SUMS and VERSION. Upload the whole output folder to the download host.
 //
 //	go run ./tools/release -version 0.1.0 -base-url https://get.example.com -out dist
@@ -29,7 +29,7 @@ var targets = []target{
 }
 
 // commands are the two programs in every archive: the app and the scanner CLI.
-var commands = []struct{ name, pkg string }{{"encryp", "./cmd/encryp"}, {"encryp-inv", "."}}
+var commands = []struct{ name, pkg string }{{"encrypp", "./cmd/encrypp"}, {"encrypp-inv", "."}}
 
 func main() {
 	version := flag.String("version", "dev", "version stamped into the binaries")
@@ -129,7 +129,7 @@ func writeInstallers(out, base string) error {
 
 // build compiles one command for one platform into memory.
 func build(pkg string, t target, version string) ([]byte, error) {
-	tmp, err := os.MkdirTemp("", "encryp-release")
+	tmp, err := os.MkdirTemp("", "encrypp-release")
 	if err != nil {
 		return nil, err
 	}
@@ -144,7 +144,7 @@ func build(pkg string, t target, version string) ([]byte, error) {
 	return os.ReadFile(exe)
 }
 
-// pack makes encryp_<os>_<arch>.zip for Windows and .tar.gz elsewhere.
+// pack makes encrypp_<os>_<arch>.zip for Windows and .tar.gz elsewhere.
 func pack(t target, files map[string][]byte) (string, []byte, error) {
 	names := make([]string, 0, len(files))
 	for n := range files {
@@ -166,7 +166,7 @@ func pack(t target, files map[string][]byte) (string, []byte, error) {
 		if err := zw.Close(); err != nil {
 			return "", nil, err
 		}
-		return fmt.Sprintf("encryp_%s_%s.zip", t.goos, t.goarch), buf.Bytes(), nil
+		return fmt.Sprintf("encrypp_%s_%s.zip", t.goos, t.goarch), buf.Bytes(), nil
 	}
 	gz, tw := gzip.NewWriter(&buf), (*tar.Writer)(nil)
 	tw = tar.NewWriter(gz)
@@ -184,5 +184,5 @@ func pack(t target, files map[string][]byte) (string, []byte, error) {
 	if err := gz.Close(); err != nil {
 		return "", nil, err
 	}
-	return fmt.Sprintf("encryp_%s_%s.tar.gz", t.goos, t.goarch), buf.Bytes(), nil
+	return fmt.Sprintf("encrypp_%s_%s.tar.gz", t.goos, t.goarch), buf.Bytes(), nil
 }

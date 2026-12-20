@@ -139,7 +139,7 @@ type PolicyVerdict struct {
 
 // Suppression kinds: where a suppression of a finding was written.
 const (
-	SuppressInline     = "inline"      // an "encryp-inv:ignore" comment in the source
+	SuppressInline     = "inline"      // an "encrypp-inv:ignore" comment in the source
 	SuppressIgnoreFile = "ignore-file" // a line of the suppressions file
 	SuppressBaseline   = "baseline"    // the finding's fingerprint is in the baseline file
 )

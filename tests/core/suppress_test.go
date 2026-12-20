@@ -48,7 +48,7 @@ func TestSuppressInlineDirectives(t *testing.T) {
 func TestSuppressedFindingsDoNotFailTheRun(t *testing.T) {
 	t.Parallel()
 	dir := resolveTree(t, map[string]string{
-		"m.py": "import hashlib\n\n\ndef auth_hash(d):\n    return hashlib.md5(d)  # encryp-inv:ignore python-hashlib-md5 -- accepted legacy authentication hash\n",
+		"m.py": "import hashlib\n\n\ndef auth_hash(d):\n    return hashlib.md5(d)  # encrypp-inv:ignore python-hashlib-md5 -- accepted legacy authentication hash\n",
 	})
 	if _, r := suppressFindings(t, dir, "--fail-on", "weak"); r.code != 0 {
 		t.Errorf("exit %d, want 0: the only finding is suppressed\nstderr: %s", r.code, r.err)
@@ -66,7 +66,7 @@ func TestSuppressedFindingsDoNotFailTheRun(t *testing.T) {
 func TestSuppressTextHidesUntilAsked(t *testing.T) {
 	t.Parallel()
 	dir := resolveTree(t, map[string]string{
-		"m.py": "import hashlib\n\n\ndef a(d):\n    return hashlib.md5(d)  # encryp-inv:ignore python-hashlib-md5 -- checksum of a cache key\n\n\ndef b(d):\n    return hashlib.sha1(d)\n",
+		"m.py": "import hashlib\n\n\ndef a(d):\n    return hashlib.md5(d)  # encrypp-inv:ignore python-hashlib-md5 -- checksum of a cache key\n\n\ndef b(d):\n    return hashlib.sha1(d)\n",
 	})
 	plain := suppressRun(t, dir, "--no-signals", "--no-libraries")
 	if strings.Contains(plain.stdout, "MD5") || !strings.Contains(plain.stdout, "SHA-1") {
@@ -269,7 +269,7 @@ func TestSuppressDoesNotChangeFingerprints(t *testing.T) {
 func TestSuppressDirectiveInsideStringIsIgnored(t *testing.T) {
 	t.Parallel()
 	dir := resolveTree(t, map[string]string{
-		"m.py": "import hashlib\n\n\ndef a(d):\n    s = \"encryp-inv:ignore python-hashlib-md5 -- not a comment\"\n    return hashlib.md5(d)\n",
+		"m.py": "import hashlib\n\n\ndef a(d):\n    s = \"encrypp-inv:ignore python-hashlib-md5 -- not a comment\"\n    return hashlib.md5(d)\n",
 	})
 	fs, _ := suppressFindings(t, dir)
 	if f, ok := suppressByLine(fs, "m.py", 6); !ok || f.Suppressed != nil {

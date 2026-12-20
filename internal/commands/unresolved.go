@@ -20,8 +20,8 @@ import (
 )
 
 const unresolvedUsage = `Usage:
-  encryp-inv unresolved <scan.json> [--format text|json]
-  encryp-inv unresolved --scan <dir> [--names] [--format text|json]
+  encrypp-inv unresolved <scan.json> [--format text|json]
+  encrypp-inv unresolved --scan <dir> [--names] [--format text|json]
 
 Summarize unknown findings from a saved scan by rule and recorded reason, or
 rescan a directory offline in memory. With --scan and --names, prints grouped

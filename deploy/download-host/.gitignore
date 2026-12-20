@@ -4,3 +4,5 @@ public/*
 !public/index.html
 .wrangler/
 !public/fonts/
+!public/sample-report.json
+!public/icon.svg

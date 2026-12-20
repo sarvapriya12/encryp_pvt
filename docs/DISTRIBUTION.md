@@ -7,7 +7,7 @@ The live host is `https://encryp.xenon-sarvapriya.workers.dev` (`deploy/download
 ## What users get
 
 - The binary embeds a **baseline** copy of the data (`data/data.go`). Every command works offline from it. `internal/datasync/config.json` records its version (`baseline_version`).
-- `encryp-inv data update` downloads a newer signed bundle, verifies it, and activates it. `data import` does the same from files obtained elsewhere (air-gapped machines). `data rollback` returns to the previous version. `data verify` re-checks everything offline. `data status` shows what is in use.
+- `encrypp-inv data update` downloads a newer signed bundle, verifies it, and activates it. `data import` does the same from files obtained elsewhere (air-gapped machines). `data rollback` returns to the previous version. `data verify` re-checks everything offline. `data status` shows what is in use.
 - A once-a-day notice on a terminal says when a newer bundle exists. It is never applied automatically.
 
 ## The bundle contains data only
@@ -37,7 +37,7 @@ Two files per release, side by side under one base URL:
 }
 ```
 
-The signature covers the string `encryp-inv data manifest v1\n` followed by the decoded payload bytes exactly as stored, so no canonical JSON is needed. A client accepts the manifest when at least one signature verifies with one of the embedded public keys. The `key` label is informational.
+The signature covers the string `encrypp-inv data manifest v1\n` followed by the decoded payload bytes exactly as stored, so no canonical JSON is needed. A client accepts the manifest when at least one signature verifies with one of the embedded public keys. The `key` label is informational.
 
 ### payload
 
@@ -91,13 +91,13 @@ last-check                time of the last check attempt
 
 - At most one check per 24 hours, started in the background, 2 second budget, timestamp cached (written before the request, so an offline or slow network is not retried on every run). The run never waits longer than what is left of the 2 seconds.
 - Output goes to stderr only, only when stdout is a terminal, never in CI (`CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `JENKINS_URL`, `TF_BUILD`, `BUILDKITE` and others; `CI=false` or `0` does not count).
-- Opt-outs (any non-empty value): `ENCRYP_NO_UPDATE_CHECK`, `NO_UPDATE_NOTIFIER`, `DO_NOT_TRACK`. Or `encryp-inv data notice off` (setting file in the user config directory, `ENCRYP_CONFIG_DIR` moves it). `--offline` or `ENCRYP_OFFLINE` turns it off with every other network use.
+- Opt-outs (any non-empty value): `ENCRYP_NO_UPDATE_CHECK`, `NO_UPDATE_NOTIFIER`, `DO_NOT_TRACK`. Or `encrypp-inv data notice off` (setting file in the user config directory, `ENCRYP_CONFIG_DIR` moves it). `--offline` or `ENCRYP_OFFLINE` turns it off with every other network use.
 - The notice repeats on every run until the user updates; it comes from the cached, re-verified manifest, so repeating costs no request. `critical` is shown on several lines with a `!!` prefix; both stay skippable.
 - The `data`, `version` and `feedback` commands never show it.
 
 ## What a request contains
 
-One `GET` per file: path only, headers `User-Agent: encryp-inv`, `Accept: application/json` and the transport's `Accept-Encoding`. No tool version, platform, identifier, cookie, query string or Referer (redirects strip it). https only (plain http only for a loopback host, for local mirrors and tests); redirects only to https, at most five. The host and any network in between still see the client's IP address and the request time; this document does not claim otherwise, and Cloudflare's own retention was **not verified** (docs/brain.md section 5). Users who object use `--offline` and `data import`.
+One `GET` per file: path only, headers `User-Agent: encrypp-inv`, `Accept: application/json` and the transport's `Accept-Encoding`. No tool version, platform, identifier, cookie, query string or Referer (redirects strip it). https only (plain http only for a loopback host, for local mirrors and tests); redirects only to https, at most five. The host and any network in between still see the client's IP address and the request time; this document does not claim otherwise, and Cloudflare's own retention was **not verified** (docs/brain.md section 5). Users who object use `--offline` and `data import`.
 
 ## Hosting layout (placeholders; unverified details stay here, not in code)
 
@@ -116,7 +116,7 @@ The real signing key is **never in the repository** and never on a networked bui
    The private files are created with mode 0600 and the tool never overwrites a key.
 3. Put the primary on an encrypted removable drive or a hardware token in daily use; put the backup in a different physical place (safe, sealed copy) and never use it for routine releases. Whether a given hardware token supports Ed25519 signing **[verify]**; `tools/bundle` reads a PKCS#8 PEM or hex key file, so an unverified token means an encrypted file.
 4. Copy the two public keys (hex) into `internal/datasync/config.json` as `primary_key` and `backup_key`, set `base_url`, commit, and ship that binary before any bundle is published.
-5. Sign a test bundle, run `bundle verify` with each public key, and run `encryp-inv data import` against a build that embeds them. Record the key fingerprints (the public hex) in the release notes.
+5. Sign a test bundle, run `bundle verify` with each public key, and run `encrypp-inv data import` against a build that embeds them. Record the key fingerprints (the public hex) in the release notes.
 6. Decide who holds each key and write it down outside the repo (open question for the maintainer).
 
 ## Release procedure
@@ -142,7 +142,7 @@ To publish a release for a channel (`core` or `full`):
 2. **Build and sign offline:** on the offline signing machine, run `bundle build -data <dir> -out dist/<channel> -version <V> -key /secure/primary.pem -summary "..."` (strictly greater `<V>` than the last published release).
 3. **Verify:** run `bundle verify -manifest dist/<channel>/manifest.json -bundle dist/<channel>/knowledge-<V>.json -pub <primary hex> -data <dir>` to confirm signature, hash, and byte-reproducibility.
 4. **Upload:** upload `knowledge-<V>.json` first, then `manifest.json` last, to the channel's static host (`deploy/download-host/README.md`).
-5. **Rollback:** because client version checks strictly reject older versions (`ErrRollback`), rolling back a published release means publishing a newer version number `<V+1>` built from the previous good data tree (or users running `encryp-inv data rollback` locally to return to their previous cached version).
+5. **Rollback:** because client version checks strictly reject older versions (`ErrRollback`), rolling back a published release means publishing a newer version number `<V+1>` built from the previous good data tree (or users running `encrypp-inv data rollback` locally to return to their previous cached version).
 
 ## Expiry policy
 

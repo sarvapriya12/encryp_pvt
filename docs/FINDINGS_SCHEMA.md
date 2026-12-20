@@ -62,7 +62,7 @@ Zero values mean "not stated" and are left out of the JSON. Field order below is
 | `confidence` | `high` `medium` `low` | How sure the scanner is of the identification. Categorical on purpose: a number such as 0.83 would suggest a calibration the tool does not have. |
 | `fingerprint` | string | `fp0-` plus 32 hex digits, see below. |
 | `replacement` | `{to: [..], profile, note}` | Advice (policy). Filled by the advisor; ignored by scoring. |
-| `suppressed` | `{kind, reason, source}` | Present when the user suppressed the finding (stage 08, additive; the schema string does not change). `kind` is `inline` (an `encryp-inv:ignore <rule> -- reason` comment), `ignore-file` (a line of `.encrypinv-suppressions`) or `baseline` (the fingerprint is in the baseline file); `reason` is required; `source` is where it is written (`path:line`, or the baseline file name). A suppressed finding stays in the document and stays visible; it is only left out of the `--fail-on` counts, and SARIF will map it to `suppressions`. Scoring ignores the field. |
+| `suppressed` | `{kind, reason, source}` | Present when the user suppressed the finding (stage 08, additive; the schema string does not change). `kind` is `inline` (an `encrypp-inv:ignore <rule> -- reason` comment), `ignore-file` (a line of `.encrypinv-suppressions`) or `baseline` (the fingerprint is in the baseline file); `reason` is required; `source` is where it is written (`path:line`, or the baseline file name). A suppressed finding stays in the document and stays visible; it is only left out of the `--fail-on` counts, and SARIF will map it to `suppressions`. Scoring ignores the field. |
 
 Status rules (checked on load):
 
@@ -95,10 +95,10 @@ These bands are review priorities, not claims of exploitability. SHA-256's `grov
 
 It does not depend on `line`, `col`, `id`, `severity`, `confidence`, `evidence`, `flags`, `context` or `replacement`, so editing code above a finding, or changing a judgement, keeps its identity. Renaming the file or the function, or changing what the finding says, changes it. This is a suppression key, not a security feature.
 
-## Scoring (`encryp-inv score`)
+## Scoring (`encrypp-inv score`)
 
 ```
-encryp-inv score --truth <test_repos dir> --findings <file.json|-> [--json] [--lenient] [--details] [--bootstrap N] [--seed N]
+encrypp-inv score --truth <test_repos dir> --findings <file.json|-> [--json] [--lenient] [--details] [--bootstrap N] [--seed N]
 ```
 
 The truth directory holds one directory per language or file kind with a `ground_truth.jsonl` (label schema in `test_repos/README.md`). A directory without that file (such as `tools/`) is skipped. **Finding paths are relative to the truth directory**, so a finding for `python/app/aes_modes.py` is scored against the label file `app/aes_modes.py` in `python/`. Scanning the whole corpus directory produces exactly these paths.

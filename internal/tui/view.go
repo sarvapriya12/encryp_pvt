@@ -31,7 +31,7 @@ func (m *Model) View() string {
 	case scSettings:
 		title, body, hint = "Settings", m.vSettings(), "↑↓ move   enter select   esc back"
 	}
-	head := sTitle.Render("Encryp")
+	head := sTitle.Render("Encrypp")
 	if title != "" {
 		head += sDim.Render("  /  ") + sBold.Render(title)
 	}
@@ -153,6 +153,8 @@ func (m *Model) vResult() string {
 		b.WriteString(row("Files read", num(r.FilesRead)))
 		b.WriteString("\n" + row("Report", clip(r.TextPath, m.width()-20)))
 		b.WriteString(row("Full data (JSON)", clip(r.JSONPath, m.width()-20)))
+		b.WriteString(row("Spreadsheet (CSV)", clip(r.CSVPath, m.width()-20)))
+		b.WriteString(row("Summary (Markdown)", clip(r.MDPath, m.width()-20)))
 	case "failed":
 		b.WriteString("\n" + sWarn.Render(r.Error) + "\n")
 	default:
@@ -221,7 +223,7 @@ func (m *Model) vViewer() string {
 func (m *Model) vAbout() string {
 	in := m.info
 	var b strings.Builder
-	b.WriteString(row("Encryp", in.AppVersion))
+	b.WriteString(row("Encrypp", in.AppVersion))
 	b.WriteString(row("Knowledge data", orDash(in.DataVersion)+" ("+orDash(in.DataSource)+")"))
 	if in.Expires != "" {
 		b.WriteString(row("Data valid until", in.Expires))
@@ -233,7 +235,7 @@ func (m *Model) vAbout() string {
 	b.WriteString(sDim.Render("  1. ") + "Scan → pick the folder of a project → Run scan\n")
 	b.WriteString(sDim.Render("  2. ") + "When it finishes, see the numbers and open the full report\n")
 	b.WriteString(sDim.Render("  3. ") + "History keeps every run; Settings changes where reports go\n")
-	b.WriteString("\n" + sDim.Render("Encryp reads code and never runs it. Names written in code are marked as\nlow-confidence; a call to a crypto library is a firm finding."))
+	b.WriteString("\n" + sDim.Render("Encrypp reads code and never runs it. Names written in code are marked as\nlow-confidence; a call to a crypto library is a firm finding."))
 	return b.String()
 }
 

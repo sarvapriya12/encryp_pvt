@@ -411,7 +411,7 @@ func (cfg *Config) Validate(kb *knowledge.KB) error {
 		}
 		if b.Entity != "" {
 			if _, ok := kb.Entity(b.Entity); !ok {
-				c.add(b.Line, "binding %q: unknown entity %q (see: encryp-inv knowledge list)", b.ID, b.Entity)
+				c.add(b.Line, "binding %q: unknown entity %q (see: encrypp-inv knowledge list)", b.ID, b.Entity)
 			}
 		}
 		if b.EntityFrom != nil && !knowledge.ParseFormats[b.EntityFrom.Parse] {

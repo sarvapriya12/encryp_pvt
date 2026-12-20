@@ -12,7 +12,7 @@ import (
 	"encrypinv/internal/core/score"
 )
 
-const scoreUsage = `Usage: encryp-inv score --truth <dir> --findings <file.json> [flags]
+const scoreUsage = `Usage: encrypp-inv score --truth <dir> --findings <file.json> [flags]
 
 Scores a findings file (schema encryp-inv/findings/v1; legacy v0 is accepted)
 against the labelled corpus: one <dir>/<language>/ground_truth.jsonl per directory.

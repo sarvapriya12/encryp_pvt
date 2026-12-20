@@ -1,12 +1,12 @@
-# Using encryp-inv
+# Using encrypp-inv
 
-`encryp-inv` reads the files of a repository and reports where cryptography is used. It never runs the code it scans, and scanning never uses the network.
+`encrypp-inv` reads the files of a repository and reports where cryptography is used. It never runs the code it scans, and scanning never uses the network.
 
 ## Scan
 
 ```
-encryp-inv scan                      # the current directory, text report
-encryp-inv scan ../service --stats
+encrypp-inv scan                      # the current directory, text report
+encrypp-inv scan ../service --stats
 ```
 
 The text report is a table of findings followed by an **ADVICE** list, most urgent first.
@@ -47,16 +47,16 @@ A finding is a lead to check, not proof of a vulnerability. No finding does not 
 ## Output formats
 
 ```
-encryp-inv scan --format json   --output findings.json   # schema: docs/FINDINGS_SCHEMA.md
-encryp-inv scan --format sarif  --output results.sarif   # SARIF 2.1.0
-encryp-inv scan --format cbom   --output cbom.cdx.json   # CycloneDX 1.7
+encrypp-inv scan --format json   --output findings.json   # schema: docs/FINDINGS_SCHEMA.md
+encrypp-inv scan --format sarif  --output results.sarif   # SARIF 2.1.0
+encrypp-inv scan --format cbom   --output cbom.cdx.json   # CycloneDX 1.7
 ```
 
 ## Fail a CI job
 
 ```
-encryp-inv scan --fail-on weak       # exit 1 on weak or deprecated use
-encryp-inv scan --fail-on quantum    # also on quantum-vulnerable use
+encrypp-inv scan --fail-on weak       # exit 1 on weak or deprecated use
+encrypp-inv scan --fail-on quantum    # also on quantum-vulnerable use
 ```
 
 - Applied configuration settings gate `--fail-on`.
@@ -69,17 +69,17 @@ Exit codes: 0 ok, 1 findings, 2 usage error, 3 runtime error, 130 interrupted.
 ### Accept what you already have
 
 ```
-encryp-inv scan --write-baseline .encrypinv-baseline.json
-encryp-inv scan --baseline .encrypinv-baseline.json --fail-on weak
+encrypp-inv scan --write-baseline .encrypinv-baseline.json
+encrypp-inv scan --baseline .encrypinv-baseline.json --fail-on weak
 ```
 
-Single findings can be suppressed in a comment or in `.encrypinv-suppressions`, each with a reason. Suppressed findings stay in the report. `encryp-inv help scan` gives the syntax.
+Single findings can be suppressed in a comment or in `.encrypinv-suppressions`, each with a reason. Suppressed findings stay in the report. `encrypp-inv help scan` gives the syntax.
 
 ## Policy
 
 ```
-encryp-inv scan --policy nist --as-of 2032-01-01
-encryp-inv scan --include-unverified
+encrypp-inv scan --policy nist --as-of 2032-01-01
+encrypp-inv scan --include-unverified
 ```
 
 | Profile | Source | Covers |
@@ -98,26 +98,26 @@ A `.encryp.yml` in the scanned directory declares wrapper functions, extra bindi
 ## Look up an algorithm
 
 ```
-encryp-inv knowledge resolve sha512_256
-encryp-inv knowledge show RSA
+encrypp-inv knowledge resolve sha512_256
+encrypp-inv knowledge show RSA
 ```
 
 ## Inspect unknown findings
 
 ```
-encryp-inv unresolved findings.json                  # rule and reason summary from a saved scan
-encryp-inv unresolved --scan .                       # rescan offline in memory, rule and reason summary
-encryp-inv unresolved --scan . --names               # also list sanitised unknown algorithm names
+encrypp-inv unresolved findings.json                  # rule and reason summary from a saved scan
+encrypp-inv unresolved --scan .                       # rescan offline in memory, rule and reason summary
+encrypp-inv unresolved --scan . --names               # also list sanitised unknown algorithm names
 ```
 
 `--names` requires `--scan` and prints only values from algorithm-name positions (truncating long names to 64 characters, replacing control characters, and redacting credentialed URLs and base64/hex blobs). Output goes to stdout with a notice on stderr that it contains text from the scanned source and should not be shared; `scan` JSON, SARIF and CBOM exports never include raw names.
 
 ## Update the knowledge data
 
-The data is built into the binary. `encryp-inv data` can replace it with a newer signed bundle; nothing is downloaded unless you ask. Release keys and URLs are not set up yet, so `data update` is off. See `docs/DISTRIBUTION.md`.
+The data is built into the binary. `encrypp-inv data` can replace it with a newer signed bundle; nothing is downloaded unless you ask. Release keys and URLs are not set up yet, so `data update` is off. See `docs/DISTRIBUTION.md`.
 
 ## Shell completion
 
 ```
-encryp-inv completion bash|zsh|fish|powershell
+encrypp-inv completion bash|zsh|fish|powershell
 ```

@@ -8,15 +8,15 @@ import (
 	"strings"
 )
 
-const completionUsage = `Usage: encryp-inv completion <shell>
+const completionUsage = `Usage: encrypp-inv completion <shell>
 
 Prints a completion script for bash, zsh, fish or powershell. It completes the
 command names and falls back to file names.
 
-  bash:        source <(encryp-inv completion bash)
-  zsh:         source <(encryp-inv completion zsh)
-  fish:        encryp-inv completion fish > ~/.config/fish/completions/encryp-inv.fish
-  powershell:  encryp-inv completion powershell | Out-String | Invoke-Expression`
+  bash:        source <(encrypp-inv completion bash)
+  zsh:         source <(encrypp-inv completion zsh)
+  fish:        encrypp-inv completion fish > ~/.config/fish/completions/encrypp-inv.fish
+  powershell:  encrypp-inv completion powershell | Out-String | Invoke-Expression`
 
 func completionCommand() Command {
 	return Command{Name: "completion", Summary: "print a shell completion script", Usage: completionUsage, Run: runCompletion}
@@ -45,10 +45,10 @@ func runCompletion(_ context.Context, env *Env, args []string) error {
     COMPREPLY=($(compgen -W "` + words + `" -- "${COMP_WORDS[1]}"))
   fi
 }
-complete -o default -F _encryp_inv encryp-inv
+complete -o default -F _encryp_inv encrypp-inv
 `
 	case "zsh":
-		script = `#compdef encryp-inv
+		script = `#compdef encrypp-inv
 _encryp_inv() {
   if (( CURRENT == 2 )); then
     compadd ` + words + `
@@ -56,12 +56,12 @@ _encryp_inv() {
     _files
   fi
 }
-compdef _encryp_inv encryp-inv
+compdef _encryp_inv encrypp-inv
 `
 	case "fish":
-		script = "complete -c encryp-inv -n __fish_use_subcommand -f -a '" + words + "'\n"
+		script = "complete -c encrypp-inv -n __fish_use_subcommand -f -a '" + words + "'\n"
 	case "powershell":
-		script = `Register-ArgumentCompleter -Native -CommandName encryp-inv -ScriptBlock {
+		script = `Register-ArgumentCompleter -Native -CommandName encrypp-inv -ScriptBlock {
   param($wordToComplete, $commandAst, $cursorPosition)
   if ($commandAst.CommandElements.Count -le 2) {
     '` + strings.Join(names, "','") + `' | Where-Object { $_ -like "$wordToComplete*" }

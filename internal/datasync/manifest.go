@@ -37,7 +37,7 @@ const (
 	// ClockSkew is how far in the future issued_at may be.
 	ClockSkew = 24 * time.Hour
 
-	signContext = "encryp-inv data manifest v1\n"
+	signContext = "encrypp-inv data manifest v1\n"
 
 	SeverityNormal   = "normal"
 	SeverityCritical = "critical"

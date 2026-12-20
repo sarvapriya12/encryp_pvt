@@ -97,7 +97,7 @@ func CheckLock(fsys fs.FS) ([]string, error) {
 		case !ok:
 			out = append(out, fmt.Sprintf("%s: in the lock file but missing from the data", name))
 		case got != want:
-			out = append(out, fmt.Sprintf("%s: modified since it was locked (re-run `encryp-inv knowledge lock` after review)", name))
+			out = append(out, fmt.Sprintf("%s: modified since it was locked (re-run `encrypp-inv knowledge lock` after review)", name))
 		}
 	}
 	for name := range actual.Files {

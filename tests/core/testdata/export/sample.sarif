@@ -3,8 +3,8 @@
   "runs": [
     {
       "properties": {
-        "encryp-inv:coverageGaps": null,
-        "encryp-inv:dependencyLeads": null
+        "encrypp-inv:coverageGaps": null,
+        "encrypp-inv:dependencyLeads": null
       },
       "results": [
         {
@@ -29,10 +29,10 @@
             "encrypInv/v0": "fp0-sample"
           },
           "properties": {
-            "encryp-inv:kind": "",
-            "encryp-inv:severityReason": "supported-unsafe-security-use",
-            "encryp-inv:triage": "",
-            "encryp-inv:triageReason": ""
+            "encrypp-inv:kind": "",
+            "encrypp-inv:severityReason": "supported-unsafe-security-use",
+            "encrypp-inv:triage": "",
+            "encrypp-inv:triageReason": ""
           },
           "ruleId": "javascript-crypto-createhash",
           "ruleIndex": 2,
@@ -62,10 +62,10 @@
             "text": "AES mode GCM 256-bit used for encrypt. evidence: called. flags: grover-reduced."
           },
           "properties": {
-            "encryp-inv:kind": "",
-            "encryp-inv:severityReason": "policy-or-protection-review",
-            "encryp-inv:triage": "",
-            "encryp-inv:triageReason": ""
+            "encrypp-inv:kind": "",
+            "encrypp-inv:severityReason": "policy-or-protection-review",
+            "encrypp-inv:triage": "",
+            "encrypp-inv:triageReason": ""
           },
           "ruleId": "javascript-crypto-createcipheriv",
           "ruleIndex": 1
@@ -89,10 +89,10 @@
             "text": "RSA 1024-bit used for sign. evidence: called. flags: quantum-vulnerable, weak. nist policy: deprecated from 2031-01-01 \"Deprecated after 2030\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]. nist policy: disallowed from 2036-01-01 \"Disallowed after 2035\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]. nist policy: min-key-bits since 2019-03-01 \"len(n) >= 2048 for signature generation; smaller is disallowed\" [NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths]. consider ML-DSA-65 (unconfirmed against a primary document; IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement.)."
           },
           "properties": {
-            "encryp-inv:kind": "",
-            "encryp-inv:severityReason": "supported-unsafe-security-use",
-            "encryp-inv:triage": "",
-            "encryp-inv:triageReason": ""
+            "encrypp-inv:kind": "",
+            "encrypp-inv:severityReason": "supported-unsafe-security-use",
+            "encrypp-inv:triage": "",
+            "encrypp-inv:triageReason": ""
           },
           "ruleId": "javascript-crypto-generatekeypairsync",
           "ruleIndex": 3
@@ -116,10 +116,10 @@
             "text": "unresolved cryptography used for hash. evidence: called. argument 0 of crypto.createHash: nested call does not resolve."
           },
           "properties": {
-            "encryp-inv:kind": "",
-            "encryp-inv:severityReason": "",
-            "encryp-inv:triage": "",
-            "encryp-inv:triageReason": ""
+            "encrypp-inv:kind": "",
+            "encrypp-inv:severityReason": "",
+            "encrypp-inv:triage": "",
+            "encrypp-inv:triageReason": ""
           },
           "ruleId": "javascript-crypto-createhash",
           "ruleIndex": 2
@@ -143,10 +143,10 @@
             "text": "TLS-1.0 used for encrypt. evidence: called. flags: deprecated. nist policy: disallowed since 2019-08-01 \"Government-only servers shall not use TLS 1.0; discouraged elsewhere\" [NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations]."
           },
           "properties": {
-            "encryp-inv:kind": "",
-            "encryp-inv:severityReason": "supported-unsafe-security-use",
-            "encryp-inv:triage": "",
-            "encryp-inv:triageReason": ""
+            "encrypp-inv:kind": "",
+            "encrypp-inv:severityReason": "supported-unsafe-security-use",
+            "encrypp-inv:triage": "",
+            "encrypp-inv:triageReason": ""
           },
           "ruleId": "config-ssl-protocols",
           "ruleIndex": 0
@@ -170,10 +170,10 @@
             "text": "TLS-1.3 used for encrypt. evidence: called."
           },
           "properties": {
-            "encryp-inv:kind": "",
-            "encryp-inv:severityReason": "",
-            "encryp-inv:triage": "",
-            "encryp-inv:triageReason": ""
+            "encrypp-inv:kind": "",
+            "encrypp-inv:severityReason": "",
+            "encrypp-inv:triage": "",
+            "encrypp-inv:triageReason": ""
           },
           "ruleId": "config-ssl-protocols",
           "ruleIndex": 0
@@ -197,10 +197,10 @@
             "text": "pycrypto. evidence: mentioned."
           },
           "properties": {
-            "encryp-inv:kind": "",
-            "encryp-inv:severityReason": "",
-            "encryp-inv:triage": "",
-            "encryp-inv:triageReason": ""
+            "encrypp-inv:kind": "",
+            "encrypp-inv:severityReason": "",
+            "encrypp-inv:triage": "",
+            "encrypp-inv:triageReason": ""
           },
           "ruleId": "mention.dependency",
           "ruleIndex": 4
@@ -208,11 +208,11 @@
       ],
       "tool": {
         "driver": {
-          "name": "encryp-inv",
+          "name": "encrypp-inv",
           "rules": [
             {
               "fullDescription": {
-                "text": "encryp-inv rule config-ssl-protocols matched an API call, configuration value or key in the scanned files."
+                "text": "encrypp-inv rule config-ssl-protocols matched an API call, configuration value or key in the scanned files."
               },
               "help": {
                 "text": "Review the algorithm named in each result and the dated source of any policy verdict. A result reports what the code calls or names; it is not a proof that the use is exploitable."
@@ -231,7 +231,7 @@
             },
             {
               "fullDescription": {
-                "text": "encryp-inv rule javascript-crypto-createcipheriv matched an API call, configuration value or key in the scanned files."
+                "text": "encrypp-inv rule javascript-crypto-createcipheriv matched an API call, configuration value or key in the scanned files."
               },
               "help": {
                 "text": "Review the algorithm named in each result and the dated source of any policy verdict. A result reports what the code calls or names; it is not a proof that the use is exploitable."
@@ -250,7 +250,7 @@
             },
             {
               "fullDescription": {
-                "text": "encryp-inv rule javascript-crypto-createhash matched an API call, configuration value or key in the scanned files."
+                "text": "encrypp-inv rule javascript-crypto-createhash matched an API call, configuration value or key in the scanned files."
               },
               "help": {
                 "text": "Review the algorithm named in each result and the dated source of any policy verdict. A result reports what the code calls or names; it is not a proof that the use is exploitable."
@@ -269,7 +269,7 @@
             },
             {
               "fullDescription": {
-                "text": "encryp-inv rule javascript-crypto-generatekeypairsync matched an API call, configuration value or key in the scanned files."
+                "text": "encrypp-inv rule javascript-crypto-generatekeypairsync matched an API call, configuration value or key in the scanned files."
               },
               "help": {
                 "text": "Review the algorithm named in each result and the dated source of any policy verdict. A result reports what the code calls or names; it is not a proof that the use is exploitable."
@@ -288,7 +288,7 @@
             },
             {
               "fullDescription": {
-                "text": "encryp-inv rule mention.dependency matched an API call, configuration value or key in the scanned files."
+                "text": "encrypp-inv rule mention.dependency matched an API call, configuration value or key in the scanned files."
               },
               "help": {
                 "text": "Review the algorithm named in each result and the dated source of any policy verdict. A result reports what the code calls or names; it is not a proof that the use is exploitable."

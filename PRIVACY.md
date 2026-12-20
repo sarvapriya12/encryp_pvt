@@ -7,26 +7,26 @@ description, not legal advice.
 
 ## In short
 
-- `encryp-inv` has no telemetry, no usage statistics, no install counting, no
+- `encrypp-inv` has no telemetry, no usage statistics, no install counting, no
   account and no identifier. Scanning a repository never sends repository
   content or scan results over the network.
 - In interactive terminal (TTY) sessions for commands such as `scan` (at most
-  once a day), `encryp-inv` checks for signed knowledge-data updates in the
+  once a day), `encrypp-inv` checks for signed knowledge-data updates in the
   background unless disabled with `--offline`, `ENCRYP_OFFLINE=1`, or local
   data settings.
 - The only data you can send is a **review that you choose to send** with
-  `encryp-inv feedback`, after it has shown you the exact request and you have
+  `encrypp-inv feedback`, after it has shown you the exact request and you have
   confirmed (or passed `--yes`).
 - A review is a rating (`good`, `okay` or `bad`) and an optional comment of up to
   1,000 characters. Nothing else.
 
 ## What is sent, and when
 
-- When you run `encryp-inv data update` (or when an interactive TTY session
+- When you run `encrypp-inv data update` (or when an interactive TTY session
   performs the once-daily background update check, unless `--offline` or
   `ENCRYP_OFFLINE=1` is set), the tool fetches the signed knowledge-data
   manifest/bundle with no user or repository data.
-- When you run `encryp-inv feedback`, the command shows you this before it
+- When you run `encrypp-inv feedback`, the command shows you this before it
   sends anything:
 
 ```
@@ -50,7 +50,7 @@ The tool version, your operating system, your language or locale, your user or
 machine name, file names, paths, repository content, scan results, any contact
 detail, any identifier or token, any timestamp from your side. The tool does not
 read your repository when you run `feedback`. The HTTP client identifies itself
-only as `encryp-inv`, without a version.
+only as `encrypp-inv`, without a version.
 
 Because nothing in the request identifies you, the service cannot link two
 reviews to one person, and you cannot be asked for "your" data later except by
@@ -110,7 +110,7 @@ should not have, delete it (next section).
 - Right after you send a review the command prints a **receipt id** (32 hex
   characters). It is shown once and not saved anywhere. Keep it if you may want
   to delete the review.
-- To delete: `encryp-inv feedback --delete <receipt id>` (it shows the request
+- To delete: `encrypp-inv feedback --delete <receipt id>` (it shows the request
   and asks first), or with any HTTP client:
   `curl -X DELETE https://<feedback address>/v1/feedback/<receipt id>`.
   The database stores only a hash of the receipt id, so nobody can delete a

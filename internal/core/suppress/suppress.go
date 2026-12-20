@@ -1,7 +1,7 @@
 // Package suppress lets the user set findings aside, with a reason, without
 // the tool ever hiding them. There are three sources, tried in this order:
 //
-//  1. inline: a comment "encryp-inv:ignore <rule> -- reason" on the line of the
+//  1. inline: a comment "encrypp-inv:ignore <rule> -- reason" on the line of the
 //     finding, or alone on the line above it;
 //  2. the suppressions file (".encrypinv-suppressions"): one line per rule,
 //     "<path pattern> <rule> -- reason";
@@ -37,7 +37,7 @@ import (
 const IgnoreFileName = ".encrypinv-suppressions"
 
 // DirectivePrefix is the text that starts an inline suppression.
-const DirectivePrefix = "encryp-inv:ignore"
+const DirectivePrefix = "encrypp-inv:ignore"
 
 // BaselineSchema is the schema string of a baseline file.
 const BaselineSchema = "encryp-inv/baseline/v0"
@@ -331,4 +331,4 @@ func Apply(fs []finding.Finding, src Sources, strip func(string) string) (Stats,
 }
 
 // ErrNoReason is returned by ParseDirective for a directive without a reason.
-var ErrNoReason = errors.New("an inline suppression needs a reason: encryp-inv:ignore <rule> -- <reason>")
+var ErrNoReason = errors.New("an inline suppression needs a reason: encrypp-inv:ignore <rule> -- <reason>")

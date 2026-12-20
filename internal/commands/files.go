@@ -15,7 +15,7 @@ import (
 )
 
 func filesCommand() Command {
-	const usage = `Usage: encryp-inv files [<path>] [flags]
+	const usage = `Usage: encrypp-inv files [<path>] [flags]
 
 List and classify the files of a repository (default path: current directory).
 Each file shows its language, kind (source, manifest, config, key, doc, other),

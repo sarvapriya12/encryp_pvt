@@ -1,6 +1,6 @@
 """Scan the public repositories fetched by fetch_real_repos.sh and report.
 
-    python -I tools/real_repo_report.py <encryp-inv binary> <repos dir> <output dir>
+    python -I tools/real_repo_report.py <encrypp-inv binary> <repos dir> <output dir>
 
 Prints a line per repository, the scores against the two repositories that ship
 an answer key (OWASP Benchmark, CryptoAPI-Bench) and which algorithms of the

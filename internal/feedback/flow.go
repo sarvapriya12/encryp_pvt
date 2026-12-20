@@ -113,7 +113,7 @@ func Run(ctx context.Context, o Options) error {
 	}
 	fmt.Fprintf(o.Out, "Thank you for the review. For more detail you can leave feedback here: %s\n", o.Client.Config.DiscussionsURL)
 	fmt.Fprintf(o.Out, "Receipt id: %s\n", receipt)
-	fmt.Fprintf(o.Out, "Keep it if you may want to delete this review later: encryp-inv feedback --delete %s\n", receipt)
+	fmt.Fprintf(o.Out, "Keep it if you may want to delete this review later: encrypp-inv feedback --delete %s\n", receipt)
 	return nil
 }
 

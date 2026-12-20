@@ -25,7 +25,7 @@ import (
 	"encrypinv/internal/utils"
 )
 
-const scanUsage = `Usage: encryp-inv scan [<path>] [flags]
+const scanUsage = `Usage: encrypp-inv scan [<path>] [flags]
 
 Scan a repository (default path: current directory) and report where
 cryptography is used. Nothing in the repository is executed. Every finding is
@@ -37,6 +37,7 @@ read; they are background, low confidence; --mentions=false turns them off).
 Flags:
   --format <f>          text (default): Review and Background inventory; json: the
                         findings document (schema encryp-inv/findings/v1);
+                        csv: one row per finding; md: a short Markdown report;
                         sarif: SARIF 2.1.0; cbom: CycloneDX 1.7
   --view <v>            text sections: all (default), review, background;
                         JSON, SARIF and CBOM always retain all findings
@@ -55,6 +56,8 @@ Flags:
                         the scanned code. Off unless given; never taken from PATH
   --output <file>       write the report to a file instead of standard output
   --text-report <file>  also write the readable text report to <file> (used when --format is not text)
+  --csv-report <file>   also write the CSV report to <file>
+  --md-report <file>    also write the Markdown report to <file>
   --fail-on <level>     exit 1 when findings reach a level: none (default), weak
                         (resolved findings flagged weak or deprecated), quantum
                         (those plus quantum-vulnerable). Flags come from the
@@ -110,7 +113,7 @@ Flags:
   --no-ignore           ignore no ignore files at all (still skips .git)
   --follow-symlinks     follow symlinks that stay inside the path
 
-Suppressed findings (a comment "encryp-inv:ignore <rule> -- <reason>" on the line
+Suppressed findings (a comment "encrypp-inv:ignore <rule> -- <reason>" on the line
 or the line above, a suppressions-file line, or a baseline entry) are never
 removed: they stay in the JSON with a "suppressed" marker and their reason, and
 are only left out of the --fail-on count.
@@ -139,7 +142,7 @@ type scanFlags struct {
 	cfgPath                               string
 	noConfig                              bool
 	suppPath, baselinePath, writeBaseline string
-	textReport                            string
+	textReport, csvReport, mdReport       string
 	noSuppress, showSuppressed            bool
 	showTrace, showCoverage               bool
 	workers                               int
@@ -193,9 +196,12 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 	if err := f.writeReport(env, kb, res); err != nil {
 		return err
 	}
-	if f.textReport != "" {
+	for _, extra := range [][2]string{{"text", f.textReport}, {"csv", f.csvReport}, {"md", f.mdReport}} {
+		if extra[1] == "" {
+			continue
+		}
 		t := *f
-		t.format, t.output, t.stats = "text", f.textReport, false
+		t.format, t.output, t.stats = extra[0], extra[1], false
 		if err := t.writeReport(env, kb, res); err != nil {
 			return err
 		}
@@ -214,7 +220,7 @@ func runScan(ctx context.Context, env *Env, args []string) error {
 func parseScanFlags(env *Env, args []string) (*scanFlags, error) {
 	f := &scanFlags{}
 	fset := flag.NewFlagSet("scan", flag.ContinueOnError)
-	fset.StringVar(&f.format, "format", "text", "text, json, sarif or cbom")
+	fset.StringVar(&f.format, "format", "text", "text, json, csv, md, sarif or cbom")
 	fset.StringVar(&f.view, "view", "all", "text sections: all, review or background")
 	fset.StringVar(&f.policy, "policy", "", "policy profile for verdicts (default nist)")
 	fset.StringVar(&f.asOf, "as-of", "", "date the policy is applied, YYYY-MM-DD")
@@ -223,6 +229,8 @@ func parseScanFlags(env *Env, args []string) (*scanFlags, error) {
 	fset.StringVar(&f.verifyWith, "verify-with", "", "proof engine binary to run")
 	fset.StringVar(&f.output, "output", "", "write the report to a file")
 	fset.StringVar(&f.textReport, "text-report", "", "also write the readable text report to a file")
+	fset.StringVar(&f.csvReport, "csv-report", "", "also write the CSV report to a file")
+	fset.StringVar(&f.mdReport, "md-report", "", "also write the Markdown report to a file")
 	fset.StringVar(&f.failOn, "fail-on", scan.FailNone, "none, weak or quantum")
 	fset.StringVar(&f.prefix, "path-prefix", "", "prefix for finding paths")
 	fset.StringVar(&f.relTo, "rel-to", "", "make finding paths relative to this directory")
@@ -254,9 +262,9 @@ func parseScanFlags(env *Env, args []string) (*scanFlags, error) {
 		return nil, usageErrorf("scan takes one path, got %d", len(pos))
 	}
 	switch f.format {
-	case "text", "json", "sarif", "cbom":
+	case "text", "json", "csv", "md", "sarif", "cbom":
 	default:
-		return nil, usageErrorf("--format must be text, json, sarif or cbom, got %q", f.format)
+		return nil, usageErrorf("--format must be text, json, csv, md, sarif or cbom, got %q", f.format)
 	}
 	if f.view != "all" && f.view != "review" && f.view != "background" {
 		return nil, usageErrorf("--view must be all, review or background, got %q", f.view)
@@ -426,6 +434,10 @@ func (f *scanFlags) writeReport(env *Env, kb *knowledge.KB, res *scan.Result) er
 		}
 	case "cbom":
 		werr = export.CBOM(out, kb, res.Document, env.Version)
+	case "csv":
+		werr = writeScanCSV(out, res, f.showSuppressed)
+	case "md":
+		werr = writeScanMarkdown(out, res, f.showSuppressed)
 	default:
 		werr = writeScanTextViewOptions(out, res, f.showSuppressed, f.view, f.showTrace, f.showCoverage)
 	}

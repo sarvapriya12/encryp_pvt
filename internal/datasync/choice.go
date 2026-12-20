@@ -195,7 +195,7 @@ func RunChoice(ctx context.Context, opt PromptOptions) (ChoiceAction, error) {
 		case res.UpToDate:
 			fmt.Fprintf(opt.Err, "up to date: %s\n", res.Manifest.Version)
 		case res.Installed:
-			fmt.Fprintf(opt.Err, "installed %s (was %s); `encryp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
+			fmt.Fprintf(opt.Err, "installed %s (was %s); `encrypp-inv data rollback` returns to the previous data\n", res.Manifest.Version, res.Previous)
 			if res.Manifest.Summary != "" {
 				fmt.Fprintf(opt.Err, "%s\n", res.Manifest.Summary)
 			}
@@ -219,7 +219,7 @@ func RunChoice(ctx context.Context, opt PromptOptions) (ChoiceAction, error) {
 		if !strings.HasSuffix(answer, "\n") {
 			fmt.Fprintln(opt.Err)
 		}
-		fmt.Fprintf(opt.Err, "skipped knowledge update %s; run `encryp-inv data update` to install it later\n", m.Version)
+		fmt.Fprintf(opt.Err, "skipped knowledge update %s; run `encrypp-inv data update` to install it later\n", m.Version)
 	}
 	return action, nil
 }

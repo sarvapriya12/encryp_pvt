@@ -29,7 +29,7 @@ func TestSARIFCarriesSourcePath(t *testing.T) {
 	}
 	runs := parsed["runs"].([]any)
 	result := runs[0].(map[string]any)["results"].([]any)[0].(map[string]any)
-	if result["properties"].(map[string]any)["encryp-inv:traceStatus"] != "supporting" {
+	if result["properties"].(map[string]any)["encrypp-inv:traceStatus"] != "supporting" {
 		t.Errorf("trace status missing: %+v", result["properties"])
 	}
 	flows := result["codeFlows"].([]any)

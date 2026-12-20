@@ -1,4 +1,4 @@
-"""Print the 30 most frequent unmodeled symbols from an encryp-inv JSON report.
+"""Print the 30 most frequent unmodeled symbols from an encrypp-inv JSON report.
 
     python -I tools/unmodeled_hist.py <report.json>
 

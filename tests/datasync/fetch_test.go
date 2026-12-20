@@ -24,7 +24,7 @@ func TestFetchHappyPathSendsOnlyAGenericClientName(t *testing.T) {
 	srv.mu.Lock()
 	hdr, url := srv.lastHdr.Clone(), srv.lastURL
 	srv.mu.Unlock()
-	if hdr.Get("User-Agent") != "encryp-inv" {
+	if hdr.Get("User-Agent") != "encrypp-inv" {
 		t.Errorf("User-Agent = %q, want the generic name with no version", hdr.Get("User-Agent"))
 	}
 	allowed := map[string]bool{"User-Agent": true, "Accept": true, "Accept-Encoding": true}

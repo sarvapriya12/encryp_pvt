@@ -1,4 +1,4 @@
-# Benchmark report: encryp-inv after the engine restructure
+# Benchmark report: encrypp-inv after the engine restructure
 
 Run on branch `refactor/engine`, 2026-12-15, tagged build (`-tags gotreesitter_no_copyleft`), strict mode.
 Source of every number: `D:\Encryp\Encryp\_workspace\refactor\runs\FINAL` (final run) and `D:\Encryp\Encryp\_workspace\refactor\baseline\out-tagged` (frozen baseline).

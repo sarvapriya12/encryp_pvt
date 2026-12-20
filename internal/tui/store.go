@@ -32,6 +32,8 @@ type Run struct {
 	FilesRead  int       `json:"files_read"`
 	JSONPath   string    `json:"json_path,omitempty"`
 	TextPath   string    `json:"text_path,omitempty"`
+	CSVPath    string    `json:"csv_path,omitempty"`
+	MDPath     string    `json:"md_path,omitempty"`
 }
 
 // Settings are the few things the user can change.
@@ -57,9 +59,9 @@ func DefaultDir(getenv func(string) string) (string, error) {
 // DefaultReportDir is where reports go until the user picks another place.
 func DefaultReportDir() string {
 	if h, err := os.UserHomeDir(); err == nil {
-		return filepath.Join(h, "Encryp Reports")
+		return filepath.Join(h, "Encrypp Reports")
 	}
-	return "Encryp Reports"
+	return "Encrypp Reports"
 }
 
 func (s *Store) Settings() Settings {

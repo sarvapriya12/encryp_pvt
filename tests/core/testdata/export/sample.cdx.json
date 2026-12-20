@@ -28,23 +28,23 @@
       "name": "AES mode GCM 256-bit",
       "properties": [
         {
-          "name": "encryp-inv:status",
+          "name": "encrypp-inv:status",
           "value": "resolved"
         },
         {
-          "name": "encryp-inv:flags",
+          "name": "encrypp-inv:flags",
           "value": "grover-reduced"
         },
         {
-          "name": "encryp-inv:evidence",
+          "name": "encrypp-inv:evidence",
           "value": "called"
         },
         {
-          "name": "encryp-inv:severity",
+          "name": "encrypp-inv:severity",
           "value": "low"
         },
         {
-          "name": "encryp-inv:severity-reason",
+          "name": "encrypp-inv:severity-reason",
           "value": "policy-or-protection-review"
         }
       ],
@@ -75,27 +75,27 @@
       "name": "MD5",
       "properties": [
         {
-          "name": "encryp-inv:status",
+          "name": "encrypp-inv:status",
           "value": "resolved"
         },
         {
-          "name": "encryp-inv:flags",
+          "name": "encrypp-inv:flags",
           "value": "grover-reduced; weak"
         },
         {
-          "name": "encryp-inv:evidence",
+          "name": "encrypp-inv:evidence",
           "value": "called"
         },
         {
-          "name": "encryp-inv:severity",
+          "name": "encrypp-inv:severity",
           "value": "high"
         },
         {
-          "name": "encryp-inv:advice",
+          "name": "encrypp-inv:advice",
           "value": "consider SHA-256"
         },
         {
-          "name": "encryp-inv:severity-reason",
+          "name": "encrypp-inv:severity-reason",
           "value": "supported-unsafe-security-use"
         }
       ],
@@ -128,27 +128,27 @@
       "name": "RSA 1024-bit",
       "properties": [
         {
-          "name": "encryp-inv:status",
+          "name": "encrypp-inv:status",
           "value": "resolved"
         },
         {
-          "name": "encryp-inv:flags",
+          "name": "encrypp-inv:flags",
           "value": "quantum-vulnerable; weak"
         },
         {
-          "name": "encryp-inv:evidence",
+          "name": "encrypp-inv:evidence",
           "value": "called"
         },
         {
-          "name": "encryp-inv:severity",
+          "name": "encrypp-inv:severity",
           "value": "high"
         },
         {
-          "name": "encryp-inv:advice",
+          "name": "encrypp-inv:advice",
           "value": "consider ML-DSA-65 (unconfirmed against a primary document; IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement.); nist policy: deprecated from 2031-01-01 \"Deprecated after 2030\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]; nist policy: disallowed from 2036-01-01 \"Disallowed after 2035\" [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)]; nist policy: min-key-bits since 2019-03-01 \"len(n) >= 2048 for signature generation; smaller is disallowed\" [NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths]"
         },
         {
-          "name": "encryp-inv:severity-reason",
+          "name": "encrypp-inv:severity-reason",
           "value": "supported-unsafe-security-use"
         }
       ],
@@ -176,27 +176,27 @@
       "name": "TLS-1.0",
       "properties": [
         {
-          "name": "encryp-inv:status",
+          "name": "encrypp-inv:status",
           "value": "resolved"
         },
         {
-          "name": "encryp-inv:flags",
+          "name": "encrypp-inv:flags",
           "value": "deprecated"
         },
         {
-          "name": "encryp-inv:evidence",
+          "name": "encrypp-inv:evidence",
           "value": "called"
         },
         {
-          "name": "encryp-inv:severity",
+          "name": "encrypp-inv:severity",
           "value": "high"
         },
         {
-          "name": "encryp-inv:advice",
+          "name": "encrypp-inv:advice",
           "value": "nist policy: disallowed since 2019-08-01 \"Government-only servers shall not use TLS 1.0; discouraged elsewhere\" [NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations]"
         },
         {
-          "name": "encryp-inv:severity-reason",
+          "name": "encrypp-inv:severity-reason",
           "value": "supported-unsafe-security-use"
         }
       ],
@@ -224,15 +224,15 @@
       "name": "TLS-1.3",
       "properties": [
         {
-          "name": "encryp-inv:status",
+          "name": "encrypp-inv:status",
           "value": "resolved"
         },
         {
-          "name": "encryp-inv:evidence",
+          "name": "encrypp-inv:evidence",
           "value": "called"
         },
         {
-          "name": "encryp-inv:severity",
+          "name": "encrypp-inv:severity",
           "value": "info"
         }
       ],
@@ -253,15 +253,15 @@
       "name": "pycrypto",
       "properties": [
         {
-          "name": "encryp-inv:status",
+          "name": "encrypp-inv:status",
           "value": "resolved"
         },
         {
-          "name": "encryp-inv:evidence",
+          "name": "encrypp-inv:evidence",
           "value": "mentioned"
         },
         {
-          "name": "encryp-inv:severity",
+          "name": "encrypp-inv:severity",
           "value": "info"
         }
       ],
@@ -288,15 +288,15 @@
       "name": "unresolved cryptography",
       "properties": [
         {
-          "name": "encryp-inv:status",
+          "name": "encrypp-inv:status",
           "value": "unknown"
         },
         {
-          "name": "encryp-inv:evidence",
+          "name": "encrypp-inv:evidence",
           "value": "called"
         },
         {
-          "name": "encryp-inv:detail",
+          "name": "encrypp-inv:detail",
           "value": "argument 0 of crypto.createHash: nested call does not resolve"
         }
       ],
@@ -306,14 +306,14 @@
   "metadata": {
     "properties": [
       {
-        "name": "encryp-inv:signalsNotListed",
+        "name": "encrypp-inv:signalsNotListed",
         "value": "0"
       }
     ],
     "tools": {
       "components": [
         {
-          "name": "encryp-inv",
+          "name": "encrypp-inv",
           "type": "application",
           "version": "test"
         }

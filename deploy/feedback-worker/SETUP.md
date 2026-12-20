@@ -81,11 +81,11 @@ Point the CLI at the real URL without rebuilding:
 
 ```
 $env:ENCRYP_FEEDBACK_URL = "https://<your address>"     # PowerShell
-encryp-inv feedback
+encrypp-inv feedback
 ```
 
 Send one review, note the receipt, check it in D1 (`select * from reviews`), delete it with
-`encryp-inv feedback --delete <receipt>`, confirm exit code 1 on a second delete.
+`encrypp-inv feedback --delete <receipt>`, confirm exit code 1 on a second delete.
 Check `select * from rate` shows only 32-hex buckets, no address.
 
 ## 9. Put the real addresses into the project

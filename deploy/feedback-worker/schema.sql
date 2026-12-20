@@ -1,4 +1,4 @@
--- D1 schema for the encryp-inv feedback Worker (D1 is SQLite).
+-- D1 schema for the encrypp-inv feedback Worker (D1 is SQLite).
 -- Apply with: wrangler d1 execute encryp-feedback --remote --file=schema.sql
 --
 -- What is stored, and what is not:

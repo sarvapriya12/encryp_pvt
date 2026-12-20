@@ -20,7 +20,7 @@ state one once there is a team to keep it.
 
 ## What is in scope
 
-- `encryp-inv`: the CLI and its embedded data. It reads source files and never
+- `encrypp-inv`: the CLI and its embedded data. It reads source files and never
   executes them; a way to make it execute scanned code, write outside its
   output, or read files the user did not point it at is a vulnerability.
 - The signed data update mechanism (when implemented): signature, rollback,

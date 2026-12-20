@@ -104,7 +104,7 @@ func Check(fsys fs.FS, opt CheckOptions) Report {
 	switch {
 	case lerr != nil:
 		if errors.Is(lerr, fs.ErrNotExist) {
-			rep.Problems = append(rep.Problems, "lock: "+LockFile+" is missing (run `encryp-inv knowledge lock`)")
+			rep.Problems = append(rep.Problems, "lock: "+LockFile+" is missing (run `encrypp-inv knowledge lock`)")
 		} else {
 			rep.Problems = append(rep.Problems, "lock: "+lerr.Error())
 		}

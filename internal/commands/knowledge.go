@@ -16,7 +16,7 @@ import (
 	"encrypinv/internal/core/knowledge"
 )
 
-const knowledgeUsage = `Usage: encryp-inv knowledge <subcommand> [flags]
+const knowledgeUsage = `Usage: encrypp-inv knowledge <subcommand> [flags]
 
   list                 list every entity in the knowledge base
   resolve <name>       resolve a complete name or alias to an entity (exit 1 if unknown)
@@ -54,12 +54,12 @@ func knowledgeCommand() Command {
 			switch pos[0] {
 			case "check":
 				if len(pos) != 1 {
-					return usageErrorf("usage: encryp-inv knowledge check [--dir <path>] [--fail-on-stale] [--json]")
+					return usageErrorf("usage: encrypp-inv knowledge check [--dir <path>] [--fail-on-stale] [--json]")
 				}
 				return knowledgeCheck(env, *dir, *failOnStale, *asJSON)
 			case "lock":
 				if len(pos) != 1 {
-					return usageErrorf("usage: encryp-inv knowledge lock [--dir <path>]")
+					return usageErrorf("usage: encrypp-inv knowledge lock [--dir <path>]")
 				}
 				return knowledgeLock(env, *dir)
 			}
@@ -72,12 +72,12 @@ func knowledgeCommand() Command {
 				return knowledgeList(env, kb, *asJSON)
 			case "resolve":
 				if len(pos) != 2 {
-					return usageErrorf("usage: encryp-inv knowledge resolve <name>")
+					return usageErrorf("usage: encrypp-inv knowledge resolve <name>")
 				}
 				return knowledgeResolve(env, kb, pos[1], *eco, *asJSON)
 			case "show":
 				if len(pos) != 2 {
-					return usageErrorf("usage: encryp-inv knowledge show <name>")
+					return usageErrorf("usage: encrypp-inv knowledge show <name>")
 				}
 				return knowledgeShow(env, kb, pos[1], *eco, *profile, *includeUnverified, *asJSON)
 			case "stale":

@@ -102,7 +102,7 @@ func TestLockIsDeterministicAndSorted(t *testing.T) {
 }
 
 // The data embedded in the binary must match its lock file. If this fails,
-// someone edited a data file without running `encryp-inv knowledge lock`.
+// someone edited a data file without running `encrypp-inv knowledge lock`.
 func TestEmbeddedDataMatchesLock(t *testing.T) {
 	p, err := knowledge.CheckLock(data.Knowledge())
 	if err != nil {

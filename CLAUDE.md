@@ -4,7 +4,7 @@ Read this first, then `docs/brain.md` (decisions, research, current state), `doc
 
 ## What this is
 
-`encryp-inv`: a local, open-source CLI that scans a source repository (never executing it), reports where cryptography is used, what is weak or quantum-vulnerable, what to replace it with, and where protection may be missing. Written in Go, one static binary, no cgo, minimal dependencies.
+`encrypp-inv`: a local, open-source CLI that scans a source repository (never executing it), reports where cryptography is used, what is weak or quantum-vulnerable, what to replace it with, and where protection may be missing. Written in Go, one static binary, no cgo, minimal dependencies.
 
 ## Self-contained (hard rule)
 
@@ -13,8 +13,8 @@ This is a **single, self-contained module** (`encrypinv`). It imports no other l
 ## Layout (base structure; Go flavour)
 
 ```
-main.go               tiny: wires the process into commands.Run, exits with its result (the encryp-inv CLI)
-cmd/encryp/           the interactive app (command "Encryp"); a thin main over internal/tui
+main.go               tiny: wires the process into commands.Run, exits with its result (the encrypp-inv CLI)
+cmd/encrypp/          the interactive app (command "Encrypp"); a thin main over internal/tui
 internal/tui/         the app screens; calls commands.Run, holds no scan logic
 scripts/              install.sh, install.ps1: the one-command installers (download, check SHA-256, install)
 internal/commands/    CLI: command table, flag parsing, output, exit-code mapping. No business logic.

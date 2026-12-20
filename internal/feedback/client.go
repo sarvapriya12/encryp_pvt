@@ -16,7 +16,7 @@ import (
 const (
 	// maxReplyBytes caps what the client reads back from the server.
 	maxReplyBytes = 64 * 1024
-	userAgent     = "encryp-inv" // generic on purpose: no version, no platform
+	userAgent     = "encrypp-inv" // generic on purpose: no version, no platform
 	feedbackPath  = "/v1/feedback"
 )
 

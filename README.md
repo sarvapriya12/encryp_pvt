@@ -1,4 +1,4 @@
-# encryp-inv
+# encrypp-inv
 
 A local, open-source command-line tool that scans a source repository, without executing it, and reports where cryptography is used, what is weak or quantum-vulnerable, what to replace it with, and where protection may be missing.
 
@@ -8,7 +8,7 @@ The held-out release benchmark and its current unmet status are documented in [d
 
 ## The app
 
-`Encryp` (any capitalisation) opens a small full-screen menu in any terminal: **Scan** (pick a folder, run or cancel, see the count and time taken, open the full report), **History** (every run with its numbers), **About** and **Settings** (resync the knowledge data, choose where reports are saved).
+`Encrypp` (any capitalisation) opens a small full-screen menu in any terminal: **Scan** (pick a folder, run or cancel, see the count and time taken, open the full report), **History** (every run with its numbers), **About** and **Settings** (resync the knowledge data, choose where reports are saved).
 
 Install with one command:
 
@@ -17,19 +17,20 @@ curl -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.sh | sh          
 curl.exe -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -   # Windows
 ```
 
-Then open a new terminal and type `Encryp`. The installer checks the download against a published SHA-256 list, installs the app and the `encryp-inv` scanner, and on Windows adds the folder to your PATH. From a clone, `go build ./cmd/encryp` builds the app.
+Then open a new terminal and type `Encrypp`. The installer checks the download against a published SHA-256 list, installs the app and the `encrypp-inv` scanner, and on Windows adds the folder to your PATH. From a clone, `go build ./cmd/encrypp` builds the app.
 
-The app is a front end over the same engine. Scripts and CI keep using `encryp-inv` below.
+The app is a front end over the same engine. Scripts and CI keep using `encrypp-inv` below.
 
 ## Try it
 
 ```
-go build -tags gotreesitter_no_copyleft -o encryp-inv .
-./encryp-inv scan path/to/repository
-./encryp-inv scan path/to/repository --format sarif --output results.sarif
-./encryp-inv scan path/to/repository --fail-on weak
-./encryp-inv scan path/to/repository --policy bsi
-./encryp-inv scan path/to/repository --show-trace
+go build -tags gotreesitter_no_copyleft -o encrypp-inv .
+./encrypp-inv scan path/to/repository
+./encrypp-inv scan path/to/repository --format sarif --output results.sarif
+./encrypp-inv scan path/to/repository --format csv --output report.csv   # also: md, json, cbom
+./encrypp-inv scan path/to/repository --fail-on weak
+./encrypp-inv scan path/to/repository --policy bsi
+./encrypp-inv scan path/to/repository --show-trace
 ```
 
 Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [security](SECURITY.md).

@@ -1,6 +1,6 @@
-# encryp-inv feedback Worker
+# encrypp-inv feedback Worker
 
-Receives the reviews sent by `encryp-inv feedback`. Cloudflare Worker (TypeScript)
+Receives the reviews sent by `encrypp-inv feedback`. Cloudflare Worker (TypeScript)
 plus one D1 database. **Not deployed.** Setup by the maintainer: see `SETUP.md`.
 What users are told: `../../PRIVACY.md`.
 
@@ -80,10 +80,10 @@ requests. Type checking needs TypeScript: `npm install` then `npm run typecheck`
 ## Manual test plan (after setup, before announcing)
 
 1. `npx wrangler dev` (local mode). With `ENCRYP_FEEDBACK_URL=http://127.0.0.1:8787` run
-   `encryp-inv feedback` interactively: preview, decline (nothing sent), then send; note the receipt.
+   `encrypp-inv feedback` interactively: preview, decline (nothing sent), then send; note the receipt.
 2. `npx wrangler d1 execute encryp-feedback --local --command "select * from reviews"`:
    one row, receipt hash not equal to the receipt, no address anywhere in `rate`.
-3. `encryp-inv feedback --delete <receipt> --yes`: success, second time exit 1 (not found).
+3. `encrypp-inv feedback --delete <receipt> --yes`: success, second time exit 1 (not found).
 4. Send 6 reviews in an hour from one machine: the 6th gets 429 (exit 3 with the Discussions link).
 5. After deploying: repeat 1 to 3 against the real URL, then check the dashboard shows no
    Workers Logs and that `wrangler tail` is not left running.

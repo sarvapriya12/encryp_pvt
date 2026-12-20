@@ -131,15 +131,15 @@ func exitCode(ctx context.Context, env *Env, err error) int {
 
 func helpText(cmds []Command) string {
 	var b strings.Builder
-	b.WriteString("encryp-inv: cryptographic inventory scanner (reports where cryptography is used)\n\n")
-	b.WriteString("Usage:\n  encryp-inv <command> [flags]\n\nCommands:\n")
+	b.WriteString("encrypp-inv: cryptographic inventory scanner (reports where cryptography is used)\n\n")
+	b.WriteString("Usage:\n  encrypp-inv <command> [flags]\n\nCommands:\n")
 	for _, c := range cmds {
 		fmt.Fprintf(&b, "  %-12s %s\n", c.Name, c.Summary)
 	}
 	b.WriteString("\nGlobal flags:\n")
 	b.WriteString("  --no-color   disable ANSI colour output (same as NO_COLOR=1)\n")
 	b.WriteString("  --offline    make no network request (data update is refused, the update notice is off)\n")
-	b.WriteString("\nRun 'encryp-inv help <command>' for details.\n\n")
+	b.WriteString("\nRun 'encrypp-inv help <command>' for details.\n\n")
 	b.WriteString("Exit codes: 0 ok, 1 findings or no match, 2 usage error, 3 runtime error, 130 interrupted.\n")
 	return b.String()
 }

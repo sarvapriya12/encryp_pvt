@@ -7,7 +7,7 @@ import (
 	"encrypinv/internal/core/finding"
 )
 
-// directive is one parsed "encryp-inv:ignore" comment.
+// directive is one parsed "encrypp-inv:ignore" comment.
 type directive struct {
 	line    int // 1-based
 	rules   []string
@@ -51,10 +51,10 @@ func parseDirectives(file string, lines []string) ([]directive, []string) {
 		rules := splitRules(head)
 		switch {
 		case len(rules) == 0:
-			warnings = append(warnings, fmt.Sprintf("%s:%d: encryp-inv:ignore names no rule; not applied", file, i+1))
+			warnings = append(warnings, fmt.Sprintf("%s:%d: encrypp-inv:ignore names no rule; not applied", file, i+1))
 			continue
 		case !hasReason || reason == "":
-			warnings = append(warnings, fmt.Sprintf("%s:%d: encryp-inv:ignore %s has no reason (%s); not applied", file, i+1, strings.Join(rules, ","), ErrNoReason.Error()))
+			warnings = append(warnings, fmt.Sprintf("%s:%d: encrypp-inv:ignore %s has no reason (%s); not applied", file, i+1, strings.Join(rules, ","), ErrNoReason.Error()))
 			continue
 		}
 		own := strings.TrimSpace(before) == strings.TrimSpace(leader) || strings.Trim(strings.TrimSpace(before), "/*#-;<!%") == ""

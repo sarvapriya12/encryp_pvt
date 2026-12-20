@@ -38,7 +38,7 @@ func buildVersion(stamped string) versionInfo {
 }
 
 func versionCommand() Command {
-	const usage = "Usage: encryp-inv version [--json]\n\nPrint the version, commit and Go version."
+	const usage = "Usage: encrypp-inv version [--json]\n\nPrint the version, commit and Go version."
 	return Command{
 		Name: "version", Summary: "print version information", Usage: usage,
 		Run: func(ctx context.Context, env *Env, args []string) error {
@@ -57,7 +57,7 @@ func versionCommand() Command {
 				enc.SetIndent("", "  ")
 				return enc.Encode(v)
 			}
-			fmt.Fprintf(env.Stdout, "encryp-inv %s (%s/%s, %s)", v.Version, v.OS, v.Arch, v.Go)
+			fmt.Fprintf(env.Stdout, "encrypp-inv %s (%s/%s, %s)", v.Version, v.OS, v.Arch, v.Go)
 			if v.Commit != "" {
 				fmt.Fprintf(env.Stdout, " commit %s", v.Commit)
 			}

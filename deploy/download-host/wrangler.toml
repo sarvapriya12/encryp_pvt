@@ -1,4 +1,4 @@
-# Encryp download host: the install scripts, the release archives, SHA256SUMS and
+# Encrypp download host: the install scripts, the release archives, SHA256SUMS and
 # the signed knowledge data, served as static files from one Cloudflare Worker.
 # The public/ folder is generated (see README.md) and is not committed.
 name = "encryp"

@@ -322,8 +322,8 @@ func TestRequestCarriesNothingExtra(t *testing.T) {
 	if req.Method != "POST" || req.Path != "/v1/feedback" {
 		t.Fatalf("%s %s", req.Method, req.Path)
 	}
-	if ua := req.Header.Get("User-Agent"); ua != "encryp-inv" {
-		t.Errorf("User-Agent = %q, want the generic \"encryp-inv\" with no version", ua)
+	if ua := req.Header.Get("User-Agent"); ua != "encrypp-inv" {
+		t.Errorf("User-Agent = %q, want the generic \"encrypp-inv\" with no version", ua)
 	}
 	// Whatever is set must be on this short allow-list.
 	allowed := map[string]bool{"User-Agent": true, "Accept": true, "Content-Type": true, "Content-Length": true,

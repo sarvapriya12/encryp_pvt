@@ -1,6 +1,6 @@
 # Built binaries
-bin/encryp-inv-bin
-bin/encryp-inv-bin.exe
+bin/encrypp-inv-bin
+bin/encrypp-inv-bin.exe
 *.exe
 # Test and tool output
 coverage.out
@@ -12,7 +12,7 @@ coverage.out
 .idea/
 .DS_Store
 Thumbs.db
-/encryp-inv
+/encrypp-inv
 dist/
 __pycache__/
 # Feedback server: installed packages, local state and secrets

@@ -53,18 +53,18 @@ func CBOM(w io.Writer, kb *knowledge.KB, doc finding.Document, version string) e
 		c["bom-ref"] = fmt.Sprintf("crypto-%04d", i+1)
 		components = append(components, c)
 	}
-	tool := m{"type": "application", "name": "encryp-inv"}
+	tool := m{"type": "application", "name": "encrypp-inv"}
 	if version != "" {
 		tool["version"] = version
 	}
-	metadataProps := []m{{"name": "encryp-inv:signalsNotListed", "value": fmt.Sprint(signals)}}
+	metadataProps := []m{{"name": "encrypp-inv:signalsNotListed", "value": fmt.Sprint(signals)}}
 	for _, gap := range doc.Coverage {
-		metadataProps = append(metadataProps, m{"name": "encryp-inv:coverageGap", "value": gap.File + ": " + gap.Reason})
+		metadataProps = append(metadataProps, m{"name": "encrypp-inv:coverageGap", "value": gap.File + ": " + gap.Reason})
 	}
 	for _, lead := range doc.Leads {
-		name := "encryp-inv:dependencyLead"
+		name := "encrypp-inv:dependencyLead"
 		if lead.Kind == finding.LeadUnmodeledCall {
-			name = "encryp-inv:unmodeledCallLead"
+			name = "encrypp-inv:unmodeledCallLead"
 		}
 		metadataProps = append(metadataProps, m{"name": name, "value": fmt.Sprintf("%s:%d %s", lead.File, lead.Line, lead.Detail)})
 	}
@@ -89,7 +89,7 @@ func component(kb *knowledge.KB, a *asset) m {
 		slices.Sort(values)
 		values = slices.Compact(values)
 		if len(values) > 0 {
-			props = append(props, m{"name": "encryp-inv:" + name, "value": strings.Join(values, "; ")})
+			props = append(props, m{"name": "encrypp-inv:" + name, "value": strings.Join(values, "; ")})
 		}
 	}
 	var flags, evidence, severities, advice, details, triage, triageReasons, severityReasons, kinds, traceStatuses []string

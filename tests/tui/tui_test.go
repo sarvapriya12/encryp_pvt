@@ -295,7 +295,7 @@ func TestRealEngineScan(t *testing.T) {
 	if r.Real < 1 || r.Total < r.Real || r.FilesRead < 1 {
 		t.Fatalf("metrics %+v", r)
 	}
-	for _, p := range []string{r.JSONPath, r.TextPath} {
+	for _, p := range []string{r.JSONPath, r.TextPath, r.CSVPath, r.MDPath} {
 		if st, err := os.Stat(p); err != nil || st.Size() == 0 {
 			t.Fatalf("report file %s: %v", p, err)
 		}

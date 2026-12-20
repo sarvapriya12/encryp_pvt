@@ -11,7 +11,7 @@ import (
 	"encrypinv/internal/core/finding"
 )
 
-// suppressRun runs "encryp-inv scan <args>" in process.
+// suppressRun runs "encrypp-inv scan <args>" in process.
 type suppressResult struct {
 	code        int
 	stdout, err string
@@ -52,16 +52,16 @@ const suppressPy = `import hashlib
 
 
 def a(d):
-    return hashlib.md5(d)  # encryp-inv:ignore python-hashlib-md5 -- legacy checksum, not security
+    return hashlib.md5(d)  # encrypp-inv:ignore python-hashlib-md5 -- legacy checksum, not security
 
 
 def b(d):
-    # encryp-inv:ignore python-hashlib-* -- the line above the call
+    # encrypp-inv:ignore python-hashlib-* -- the line above the call
     return hashlib.sha1(d)
 
 
 def c(d):
-    return hashlib.md5(d)  # encryp-inv:ignore python-hashlib-md5
+    return hashlib.md5(d)  # encrypp-inv:ignore python-hashlib-md5
 
 
 def d(x):

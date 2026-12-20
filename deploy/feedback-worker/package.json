@@ -2,7 +2,7 @@
   "name": "encryp-feedback-worker",
   "private": true,
   "version": "0.0.0",
-  "description": "Cloudflare Worker that receives encryp-inv reviews. Not published, not deployed.",
+  "description": "Cloudflare Worker that receives encrypp-inv reviews. Not published, not deployed.",
   "type": "module",
   "scripts": {
     "test": "node --test \"test/*.test.ts\"",

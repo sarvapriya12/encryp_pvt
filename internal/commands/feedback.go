@@ -14,8 +14,8 @@ import (
 // network code: that lives in internal/feedback, the only package (besides the
 // future datasync) the rule test allows to use it.
 func feedbackCommand() Command {
-	const usage = `Usage: encryp-inv feedback [--rating good|okay|bad] [--comment text] [--yes]
-       encryp-inv feedback --delete RECEIPT [--yes]
+	const usage = `Usage: encrypp-inv feedback [--rating good|okay|bad] [--comment text] [--yes]
+       encrypp-inv feedback --delete RECEIPT [--yes]
 
 Send a short review. Nothing is sent until you have seen the exact request and
 confirmed it (or passed --yes). The review is a rating and an optional comment

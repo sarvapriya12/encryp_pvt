@@ -20,7 +20,7 @@ func TestMain(m *testing.M) {
 	if err != nil {
 		panic(err)
 	}
-	binary = filepath.Join(dir, "encryp-inv")
+	binary = filepath.Join(dir, "encrypp-inv")
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}

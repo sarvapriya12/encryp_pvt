@@ -19,7 +19,7 @@ import (
 //   - every reply is size-limited while it is read
 //   - the reply is untrusted until the signature and hash checks pass
 const (
-	UserAgent    = "encryp-inv" // generic on purpose
+	UserAgent    = "encrypp-inv" // generic on purpose
 	ManifestFile = "manifest.json"
 )
 

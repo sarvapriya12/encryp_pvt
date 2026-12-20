@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Encryp demo scene</title>
+<title>Encrypp demo scene</title>
 <style>
-@font-face{font-family:JB;src:url(../../deploy/download-host/public/fonts/jetbrains-mono.woff2) format('woff2');font-weight:100 800}
-@font-face{font-family:GE;src:url(../../deploy/download-host/public/fonts/geist.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:JB;src:url(fonts/plex-mono-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:JB;src:url(fonts/plex-mono-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:JB;src:url(fonts/plex-mono-700.woff2) format('woff2');font-weight:600 800}
+@font-face{font-family:GE;src:url(fonts/inter-tight.woff2) format('woff2');font-weight:100 900}
 html,body{margin:0;background:#000;overflow:hidden}
 #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#f1eee7}
 #cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
@@ -44,7 +46,7 @@ html,body{margin:0;background:#000;overflow:hidden}
   </div>
   <div id="cap"></div>
   <div id="wipe"></div>
-  <div id="end"><h1>Encryp</h1><p id="endcmd"></p><small>encryp.xenon-sarvapriya.workers.dev</small></div>
+  <div id="end"><h1>Encrypp</h1><p id="endcmd"></p><small>encryp.xenon-sarvapriya.workers.dev</small></div>
 </div>
 <script>
 const CW = 13.2, LH = 32, TX = 238, TY = 194, COLS = 109;
@@ -82,17 +84,17 @@ function shell(t) {
       return promptRows(CMD.slice(0, n), t < T_TYPE || blink || n < CMD.length);
     }
     const o = promptRows(CMD, false);
-    if (t >= 3.2) o.push('Downloading Encryp for windows/amd64 ...');
-    if (t >= 4.2) o.push('Installed to C:\\Users\\you\\AppData\\Local\\Encryp\\bin');
-    if (t >= 4.5) o.push('Added it to your PATH. Open a new terminal, then type: Encryp');
+    if (t >= 3.2) o.push('Downloading Encrypp for windows/amd64 ...');
+    if (t >= 4.2) o.push('Installed to C:\\Users\\you\\AppData\\Local\\Encrypp\\bin');
+    if (t >= 4.5) o.push('Added it to your PATH. Open a new terminal, then type: Encrypp');
     if (t >= 4.9) { o.push(''); o.push(...promptRows('', blink)); }
     return o;
   }
   if (t < T_ENTER2) {
     const n = Math.floor(clamp((t - T_TYPE2) * 10, 0, 6));
-    return promptRows('Encryp'.slice(0, n), true);
+    return promptRows('Encrypp'.slice(0, n), true);
   }
-  const o = promptRows('Encryp', false);
+  const o = promptRows('Encrypp', false);
   o.push(...promptRows('', blink));
   return o;
 }
@@ -100,21 +102,21 @@ function shell(t) {
 /* ---------- the app's screens, as the app draws them ---------- */
 const P = 'D:\\code\\py-pyjwt';
 const sp = ['\u280b', '\u2819', '\u2839', '\u2838', '\u283c', '\u2834', '\u2826', '\u2827', '\u2807', '\u280f'];
-const H = title => '  [[a:Encryp]]' + (title ? '[[d:  /  ]][[b:' + title + ']]' : '');
+const H = title => '  [[a:Encrypp]]' + (title ? '[[d:  /  ]][[b:' + title + ']]' : '');
 const hint = s => '  [[d:' + s + ']]';
 const ptr = (x, on) => on ? '  [[a:\u25b8 ' + x + ']]' : '    ' + x;
 const row = (k, v) => '  [[d:' + k.padEnd(20) + ']]' + v;
 const menu = c => ['', H(''), '', '  [[d:Find where cryptography is used in your code.]]', '', ...['Scan', 'History', 'About', 'Settings', 'Quit'].map((x, i) => ptr(x, i === c)), '', hint('\u2191\u2193 move   enter select   q quit')];
 const picker = (where, items, cur, choose) => ['', H('Choose a folder to scan'), '', '  [[d:' + where + ']]', '', ...(choose ? ['\u2713 Choose this folder', '..'] : []).concat(items).map((x, i) => ptr(x, i === cur)), '', hint('\u2191\u2193 move   enter open   \u2190 up   s choose this folder   esc cancel')];
-const ready = () => ['', H('Scan'), '', '  [[d:Folder]]', '  ' + P, '', '  [[d:Reports are saved to ]]C:\\Users\\you\\Encryp Reports', '', '  [[r: Run scan ]]   Cancel ', '', hint('\u2190\u2192 switch   enter confirm   esc change folder')];
+const ready = () => ['', H('Scan'), '', '  [[d:Folder]]', '  ' + P, '', '  [[d:Reports are saved to ]]C:\\Users\\you\\Encrypp Reports', '', '  [[r: Run scan ]]   Cancel ', '', hint('\u2190\u2192 switch   enter confirm   esc change folder')];
 const scanning = s => ['', H('Scan'), '', '  ' + sp[Math.floor(s / .12) % 10] + ' Scanning ' + P, '', '  [[d:Time  ]]' + s.toFixed(1) + ' s', '', '  [[r: Cancel ]]', '', hint('enter or esc cancel')];
-const result = () => ['', H('Scan complete'), '', row('Folder', P), row('Date', '2026-12-21 01:36'), row('Time taken', '1.0 s'), '', row('Found', '[[b:1,253]]'), row('  code that uses it', '306'), row('  names in code', '947'), row('Leads', '77'), row('Files read', '69'), '', row('Report', 'C:\\Users\\you\\Encryp Reports\\py-pyjwt-20261221-013607.txt'), row('Full data (JSON)', 'C:\\Users\\you\\Encryp Reports\\py-pyjwt-20261221-013607.json'), '', '  [[r: See full report ]]   Menu ', '', hint('\u2190\u2192 switch   enter confirm   o open file   esc back')];
+const result = () => ['', H('Scan complete'), '', row('Folder', P), row('Date', '2026-12-21 01:36'), row('Time taken', '1.0 s'), '', row('Found', '[[b:1,253]]'), row('  code that uses it', '306'), row('  names in code', '947'), row('Leads', '77'), row('Files read', '69'), '', row('Report', 'C:\\Users\\you\\Encrypp Reports\\py-pyjwt-20261221-013607.txt'), row('Full data (JSON)', 'C:\\Users\\you\\Encrypp Reports\\py-pyjwt-20261221-013607.json'), row('Spreadsheet (CSV)', 'C:\\Users\\you\\Encrypp Reports\\py-pyjwt-20261221-013607.csv'), row('Summary (Markdown)', 'C:\\Users\\you\\Encrypp Reports\\py-pyjwt-20261221-013607.md'), '', '  [[r: See full report ]]   Menu ', '', hint('\u2190\u2192 switch   enter confirm   o open file   esc back')];
 let REP = [];
 const report = y => ['', H('py-pyjwt-20261221-013607.txt'), '', ...REP.slice(y, y + 16).map(l => '  ' + l), '  [[d:line ' + (y + 1) + ' of 1374]]', '', hint('\u2191\u2193 pgup pgdn scroll   \u2190\u2192 sideways   o open file   esc back')];
 const history = () => ['', H('History'), '', '  [[d:  ' + 'Date'.padEnd(17) + ' ' + 'Folder'.padEnd(24) + ' ' + 'Found'.padStart(9) + '  Time]]', ptr('2026-12-21 01:36  ' + 'py-pyjwt'.padEnd(24) + ' ' + '1,253'.padStart(9) + '  1.0 s', true), '', hint('\u2191\u2193 move   enter details   esc back')];
-const settings = (cur, state, spin) => ['', H('Settings'), '', ptr(state === 1 ? sp[spin % 10] + ' Resyncing\u2026' : 'Resync data', cur === 0), ptr('Report folder   C:\\Users\\you\\Encryp Reports', cur === 1), '',
+const settings = (cur, state, spin) => ['', H('Settings'), '', ptr(state === 1 ? sp[spin % 10] + ' Resyncing\u2026' : 'Resync data', cur === 0), ptr('Report folder   C:\\Users\\you\\Encrypp Reports', cur === 1), '',
   row('Knowledge data', state === 2 ? '2026.12.1 (cache)' : '2026.12.0 (baseline)'), row('Update host', URLB + '/data'),
-  ...(state === 2 ? ['', '  [[d:installed 2026.12.1 (was 2026.12.0); `encryp-inv data rollback` returns to the previous data]]', '  [[d:Knowledge data refresh]]'] : []), '', hint('\u2191\u2193 move   enter select   esc back')];
+  ...(state === 2 ? ['', '  [[d:installed 2026.12.1 (was 2026.12.0); `encrypp-inv data rollback` returns to the previous data]]', '  [[d:Knowledge data refresh]]'] : []), '', hint('\u2191\u2193 move   enter select   esc back')];
 const pk0 = ['code/', 'documents/', 'music/'], pk1 = ['notes/', 'py-pyjwt/', 'website/'], pk2 = ['docs/', 'jwt/', 'tests/'];
 const REP0 = 15.0, repY = t => { if (t < REP0) return 0; let y = Math.min(14, Math.floor((t - REP0) / .08) + 1); if (t >= 16.9) y += 15; if (t >= 17.7) y += 15; return Math.min(y, 60); };
 const TUI = [
@@ -133,7 +135,7 @@ const TUI = [
   [26.2, menu(3)],
 ];
 function tui(t) { let e = TUI[0]; for (const x of TUI) if (x[0] <= t) e = x; return typeof e[1] === 'function' ? e[1](t) : e[1]; }
-function lines(t) { return t < T_TUI ? shell(t) : t < T_QUIT ? tui(t) : (() => { const o = promptRows('Encryp', false); o.push(...promptRows('', Math.floor(t * 2) % 2 === 0)); return o; })(); }
+function lines(t) { return t < T_TUI ? shell(t) : t < T_QUIT ? tui(t) : (() => { const o = promptRows('Encrypp', false); o.push(...promptRows('', Math.floor(t * 2) % 2 === 0)); return o; })(); }
 
 /* ---------- camera ---------- */
 const K = [
@@ -175,9 +177,9 @@ function camera(t) {
 /* ---------- spotlight (find text on screen) and captions ---------- */
 const HL = [
   [2.2, 3.0, 'encryp.xenon-sarvapriya.workers.dev', 0, 0],
-  [3.3, 4.1, 'Downloading Encryp for windows/amd64 ...', 0, 0],
+  [3.3, 4.1, 'Downloading Encrypp for windows/amd64 ...', 0, 0],
   [4.3, 5.2, 'Installed to', 1, 60],
-  [5.9, 6.6, 'Encryp', 0, 0],
+  [5.9, 6.6, 'Encrypp', 0, 0],
   [7.5, 8.0, 'This PC', 0, 0],
   [9.7, 10.3, 'D:\\code\\py-pyjwt', 0, 0],
   [10.5, 11.2, 'Run scan', 0, 0],
@@ -188,8 +190,8 @@ const HL = [
 ];
 const CAPS = [
   [0.9, 3.0, 'One command to install.'],
-  [3.2, 5.2, 'It checks the SHA-256, then installs.'],
-  [5.8, 6.9, 'Then type Encryp.'],
+  [3.2, 5.2, 'It checks the download is intact, then installs.'],
+  [5.8, 6.9, 'Then type Encrypp.'],
   [7.5, 10.3, 'Pick any folder. The list starts at This PC.'],
   [10.5, 11.3, 'Run the scan.'],
   [12.4, 14.9, '1,253 places found in 1.0 second.', 'top'],

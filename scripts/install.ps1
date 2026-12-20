@@ -1,10 +1,10 @@
-# Installs Encryp on Windows. In PowerShell or cmd:
+# Installs Encrypp on Windows. In PowerShell or cmd:
 #
 #   curl.exe -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
 #
 # It downloads the archive for this computer, checks its SHA-256 against the
-# published list, installs `encryp` (the app) and `encryp-inv` (the scanner for
-# scripts and CI) and adds the folder to your user PATH. Then `Encryp` opens the app.
+# published list, installs `encrypp` (the app) and `encrypp-inv` (the scanner for
+# scripts and CI) and adds the folder to your user PATH. Then `Encrypp` opens the app.
 #
 # Settings by environment variable: ENCRYP_BASE_URL (where the files are),
 # ENCRYP_INSTALL_DIR (where to install), ENCRYP_NO_PATH=1 (leave PATH alone).
@@ -14,12 +14,12 @@ try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 } catch {}
 
-function Fail($msg) { [Console]::Error.WriteLine("Encryp install failed: $msg"); exit 1 }
+function Fail($msg) { [Console]::Error.WriteLine("Encrypp install failed: $msg"); exit 1 }
 
 $base = $env:ENCRYP_BASE_URL; if (-not $base) { $base = '__BASE_URL__' }
 $base = $base.TrimEnd('/')
 if ($base -like '__*' -or $base -like '*.invalid*') { Fail 'no download host is set; set ENCRYP_BASE_URL=https://your-host' }
-$dest = $env:ENCRYP_INSTALL_DIR; if (-not $dest) { $dest = Join-Path $env:LOCALAPPDATA 'Encryp\bin' }
+$dest = $env:ENCRYP_INSTALL_DIR; if (-not $dest) { $dest = Join-Path $env:LOCALAPPDATA 'Encrypp\bin' }
 
 $cpu = $env:PROCESSOR_ARCHITEW6432; if (-not $cpu) { $cpu = $env:PROCESSOR_ARCHITECTURE }
 switch ($cpu) {
@@ -27,11 +27,11 @@ switch ($cpu) {
     'ARM64' { $arch = 'arm64' }
     default { Fail "unsupported processor '$cpu'" }
 }
-$file = "encryp_windows_$arch.zip"
-$tmp = Join-Path ([IO.Path]::GetTempPath()) ('encryp-' + [Guid]::NewGuid().ToString('N'))
+$file = "encrypp_windows_$arch.zip"
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ('encrypp-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 try {
-    Write-Host "Downloading Encryp for windows/$arch ..."
+    Write-Host "Downloading Encrypp for windows/$arch ..."
     try {
         Invoke-WebRequest -UseBasicParsing "$base/SHA256SUMS" -OutFile (Join-Path $tmp 'SHA256SUMS')
         Invoke-WebRequest -UseBasicParsing "$base/$file" -OutFile (Join-Path $tmp $file)
@@ -48,10 +48,10 @@ try {
 
     Expand-Archive -Force (Join-Path $tmp $file) (Join-Path $tmp 'x')
     New-Item -ItemType Directory -Force $dest | Out-Null
-    foreach ($c in 'encryp.exe', 'encryp-inv.exe') {
+    foreach ($c in 'encrypp.exe', 'encrypp-inv.exe') {
         $src = Join-Path $tmp "x\$c"
         if (-not (Test-Path $src)) { Fail "the archive has no $c" }
-        try { Copy-Item -Force $src (Join-Path $dest $c) } catch { Fail "cannot write $dest\$c (is Encryp open? close it and run this again)" }
+        try { Copy-Item -Force $src (Join-Path $dest $c) } catch { Fail "cannot write $dest\$c (is Encrypp open? close it and run this again)" }
     }
 } finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 
@@ -60,7 +60,7 @@ if ($env:ENCRYP_NO_PATH -eq '1') { exit 0 }
 $user = [Environment]::GetEnvironmentVariable('Path', 'User')
 if (($user -split ';') -notcontains $dest) {
     [Environment]::SetEnvironmentVariable('Path', (($user.TrimEnd(';') + ';' + $dest).TrimStart(';')), 'User')
-    Write-Host 'Added it to your PATH. Open a new terminal, then type: Encryp'
+    Write-Host 'Added it to your PATH. Open a new terminal, then type: Encrypp'
 } else {
-    Write-Host 'Type: Encryp'
+    Write-Host 'Type: Encrypp'
 }

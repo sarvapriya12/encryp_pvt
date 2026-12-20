@@ -57,7 +57,7 @@ only packages allowed to use the network, and nothing in the scan path calls the
 
 Everything that names an algorithm, library, protocol or policy is JSON under `data/knowledge`:
 `entities/`, `bindings/`, `namespaces.json`, `signals.json`, `policies/`, `paramspecs.json`,
-`readers.json`, `constructions.json`. `LOCK.json` pins their hashes; `encryp-inv knowledge check`
+`readers.json`, `constructions.json`. `LOCK.json` pins their hashes; `encrypp-inv knowledge check`
 verifies them and `knowledge lock` refreshes the pin after a reviewed change. The field-by-field
 description is `docs/KNOWLEDGE_SCHEMA.md`.
 

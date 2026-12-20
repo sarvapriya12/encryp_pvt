@@ -1,4 +1,4 @@
-// encryp-inv feedback Worker.
+// encrypp-inv feedback Worker.
 //
 //   POST   /v1/feedback            {"rating":"good|okay|bad","comment":"..."}  -> 201 {"receipt":"<32 hex>"}
 //   DELETE /v1/feedback/<receipt>                                              -> 200 {"deleted":true} | 404

@@ -110,7 +110,7 @@ func (e External) Prove(ctx context.Context, repoRoot string, f finding.Finding,
 	if maxOut <= 0 {
 		maxOut = DefaultExternalMaxOutput
 	}
-	evDir, err := os.MkdirTemp(e.TempDir, "encryp-inv-evidence-")
+	evDir, err := os.MkdirTemp(e.TempDir, "encrypp-inv-evidence-")
 	if err != nil {
 		return nil, fmt.Errorf("making the evidence directory: %w", err)
 	}

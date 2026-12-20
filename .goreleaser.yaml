@@ -3,12 +3,12 @@
 # OWNER/REPO are placeholders and every publisher has uploading switched off.
 version: 2
 
-project_name: encryp-inv
+project_name: encrypp-inv
 
 builds:
-  - id: encryp-inv
+  - id: encrypp-inv
     main: .
-    binary: encryp-inv
+    binary: encrypp-inv
     env: [CGO_ENABLED=0]
     goos: [linux, darwin, windows]
     goarch: [amd64, arm64]
@@ -16,9 +16,9 @@ builds:
     flags: [-trimpath]
     ldflags: ["-s -w -X main.version={{ .Version }}"]
     mod_timestamp: "{{ .CommitTimestamp }}"
-  - id: encryp
-    main: ./cmd/encryp
-    binary: encryp
+  - id: encrypp
+    main: ./cmd/encrypp
+    binary: encrypp
     env: [CGO_ENABLED=0]
     goos: [linux, darwin, windows]
     goarch: [amd64, arm64]

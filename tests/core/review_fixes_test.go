@@ -381,13 +381,13 @@ func TestReviewFix9ExportLeadLabelsByKind(t *testing.T) {
 		p := raw.(map[string]any)
 		name := p["name"].(string)
 		val := p["value"].(string)
-		if name == "encryp-inv:dependencyLead" {
+		if name == "encrypp-inv:dependencyLead" {
 			gotDep++
 			if strings.Contains(val, "unmodeled call") {
 				t.Errorf("CBOM labeled unmodeled-call as dependencyLead: %s", val)
 			}
 		}
-		if name == "encryp-inv:unmodeledCallLead" {
+		if name == "encrypp-inv:unmodeledCallLead" {
 			gotUnmodeled++
 		}
 	}
@@ -404,8 +404,8 @@ func TestReviewFix9ExportLeadLabelsByKind(t *testing.T) {
 		t.Fatal(err)
 	}
 	runProps := sarif["runs"].([]any)[0].(map[string]any)["properties"].(map[string]any)
-	depLeads, _ := runProps["encryp-inv:dependencyLeads"].([]any)
-	unmodeledLeads, _ := runProps["encryp-inv:unmodeledCallLeads"].([]any)
+	depLeads, _ := runProps["encrypp-inv:dependencyLeads"].([]any)
+	unmodeledLeads, _ := runProps["encrypp-inv:unmodeledCallLeads"].([]any)
 	if len(depLeads) != 1 || len(unmodeledLeads) != 1 {
 		t.Errorf("SARIF leads: dependencyLeads=%d unmodeledCallLeads=%d, want 1 and 1", len(depLeads), len(unmodeledLeads))
 	}
