@@ -58,9 +58,8 @@ try {
 Write-Host "Installed to $dest"
 if ($env:ENCRYP_NO_PATH -eq '1') { exit 0 }
 $user = [Environment]::GetEnvironmentVariable('Path', 'User')
-if (($user -split ';') -notcontains $dest) {
-    [Environment]::SetEnvironmentVariable('Path', (($user.TrimEnd(';') + ';' + $dest).TrimStart(';')), 'User')
-    Write-Host 'Added it to your PATH. Open a new terminal, then type: Encrypp'
-} else {
-    Write-Host 'Type: Encrypp'
-}
+# One line per branch: PowerShell stops silently on a multi-line if/else read from a pipe.
+$have = (($user -split ';') -contains $dest)
+if (-not $have) { [Environment]::SetEnvironmentVariable('Path', (($user.TrimEnd(';') + ';' + $dest).TrimStart(';')), 'User') }
+if ($have) { Write-Host 'Type: Encrypp' }
+if (-not $have) { Write-Host 'Added it to your PATH. Open a new terminal, then type: Encrypp' }
