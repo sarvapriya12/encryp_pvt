@@ -9,6 +9,8 @@ import (
 	"unicode"
 
 	tea "github.com/charmbracelet/bubbletea"
+
+	"encrypinv/internal/gitscan"
 )
 
 type screen int
@@ -23,9 +25,14 @@ const (
 	scViewer
 	scAbout
 	scSettings
+	scSource
+	scLink
 )
 
 var menuItems = []string{"Scan", "History", "About", "Settings", "Quit"}
+
+// sourceItems are the two things the Scan screen can scan.
+var sourceItems = []string{"Folder on this computer", "GitHub link"}
 
 type (
 	scanDoneMsg struct {
@@ -55,8 +62,16 @@ type Model struct {
 
 	pk      *picker
 	pickFor string // "scan" or "reports"
-	folder  string
+	folder  string // what is being scanned: a folder path, or owner/repo for a link
+	kind    string // "" for a folder, KindGitHub for a link
 	btn     int
+
+	src       int    // cursor of the choice between a folder and a link
+	link      []rune // the link typed or pasted
+	token     []rune // a pasted access token, shown masked, never saved
+	linkStage int
+	linkErr   string
+	prog      *Progress
 
 	run     *Run
 	runFrom screen // where the result screen was opened from
@@ -84,6 +99,9 @@ type Model struct {
 func New(be Backend, st *Store, now func() time.Time) *Model {
 	if now == nil {
 		now = time.Now
+	}
+	if st.Dir != "" {
+		go gitscan.CleanLeftovers(filepath.Join(st.Dir, "clones"), time.Now())
 	}
 	return &Model{be: be, st: st, set: st.Settings(), now: now, w: 80, h: 24}
 }
@@ -116,6 +134,9 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.info = m.be.Info()
 	case tea.KeyMsg:
+		if m.scr == scLink {
+			return m, m.keyLink(v)
+		}
 		return m, m.key(v.String())
 	}
 	return m, nil
@@ -156,6 +177,8 @@ func (m *Model) key(k string) tea.Cmd {
 		}
 	case scSettings:
 		return m.keySettings(k)
+	case scSource:
+		return m.keySource(k)
 	}
 	return nil
 }
@@ -192,7 +215,7 @@ func (m *Model) keyMenu(k string) tea.Cmd {
 	case "enter":
 		switch menuItems[m.cur] {
 		case "Scan":
-			m.pk, m.pickFor, m.scr = newPicker(""), "scan", scPicker
+			m.src, m.scr = 0, scSource
 		case "History":
 			m.hist, m.cur, m.top, m.scr = m.st.History(), 0, 0, scHistory
 		case "About":
@@ -210,7 +233,7 @@ func (m *Model) keyPicker(k string) tea.Cmd {
 	p := m.pk
 	switch k {
 	case "esc", "q":
-		m.cur, m.scr = 0, scMenu
+		m.src, m.scr = 0, scSource
 		if m.pickFor == "reports" {
 			m.cur, m.scr = 1, scSettings
 		}
@@ -244,7 +267,22 @@ func (m *Model) picked(dir string) tea.Cmd {
 		m.cur, m.scr = 1, scSettings
 		return nil
 	}
-	m.folder, m.btn, m.scr = dir, 0, scReady
+	m.folder, m.kind, m.btn, m.scr = dir, "", 0, scReady
+	return nil
+}
+
+func (m *Model) keySource(k string) tea.Cmd {
+	m.src = moveCursor(k, m.src, len(sourceItems))
+	switch k {
+	case "esc", "q":
+		m.cur, m.scr = 0, scMenu
+	case "enter", "right", "l":
+		if m.src == 0 {
+			m.pk, m.pickFor, m.scr = newPicker(""), "scan", scPicker
+			return nil
+		}
+		m.link, m.token, m.linkErr, m.linkStage, m.scr = nil, nil, "", stageLink, scLink
+	}
 	return nil
 }
 
@@ -284,20 +322,31 @@ func (m *Model) reportBase() string {
 }
 
 func (m *Model) startScan() tea.Cmd {
+	folder := m.folder
+	return m.launch(func(ctx context.Context, be Backend, base string) (Run, error) {
+		return be.Scan(ctx, folder, base)
+	})
+}
+
+// launch runs one scan in the background and starts the clock.
+func (m *Model) launch(fn func(ctx context.Context, be Backend, base string) (Run, error)) tea.Cmd {
 	ctx, cancel := context.WithCancel(context.Background())
 	m.cancel, m.started, m.frame, m.scr = cancel, m.now(), 0, scScanning
-	folder, base, be, started := m.folder, m.reportBase(), m.be, m.started
+	folder, kind, base, be, started := m.folder, m.kind, m.reportBase(), m.be, m.started
 	run := func() tea.Msg {
-		r, err := be.Scan(ctx, folder, base)
-		r.Folder, r.Started = folder, started
+		r, err := fn(ctx, be, base)
+		r.Folder, r.Kind, r.Started = folder, kind, started
 		return scanDoneMsg{run: r, err: err}
 	}
 	return tea.Batch(run, tick())
 }
 
 func (m *Model) finishScan(v scanDoneMsg) tea.Cmd {
+	if m.needsToken(v.err) {
+		return nil
+	}
 	r := v.run
-	r.ID, r.Folder, r.Started = m.started.Format("20060102-150405.000"), m.folder, m.started
+	r.ID, r.Folder, r.Kind, r.Started = m.started.Format("20060102-150405.000"), m.folder, m.kind, m.started
 	r.DurationMS = m.now().Sub(m.started).Milliseconds()
 	switch {
 	case v.err == nil:

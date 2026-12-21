@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"encrypinv/internal/gitscan"
 )
 
 var spin = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
@@ -30,6 +32,13 @@ func (m *Model) View() string {
 		title, body, hint = "About", m.vAbout(), "esc back"
 	case scSettings:
 		title, body, hint = "Settings", m.vSettings(), "↑↓ move   enter select   esc back"
+	case scSource:
+		title, body, hint = "Scan", m.vSource(), "↑↓ move   enter select   esc back"
+	case scLink:
+		title, body, hint = "Scan a GitHub link", m.vLink(), "enter scan   ctrl+u clear   esc back"
+		if m.linkStage == stageToken {
+			hint = "enter continue   ctrl+u clear   esc back"
+		}
 	}
 	head := sTitle.Render("Encrypp")
 	if title != "" {
@@ -116,8 +125,68 @@ func (m *Model) vReady() string {
 		buttons([]string{"Run scan", "Cancel"}, m.btn)
 }
 
+func (m *Model) vSource() string {
+	var b strings.Builder
+	b.WriteString(sDim.Render("What do you want to scan?") + "\n\n")
+	for i, it := range sourceItems {
+		b.WriteString(pointer(i == m.src, it) + "\n")
+	}
+	b.WriteString("\n" + sDim.Render("A GitHub link is copied into a temporary folder, scanned, and then deleted."))
+	return b.String()
+}
+
+// box draws a one-line text box with a cursor.
+func box(text string, w int) string {
+	return sBold.Render("> ") + clip(text, w-4) + sSel.Render("█")
+}
+
+func (m *Model) vLink() string {
+	var b strings.Builder
+	if m.linkStage == stageToken {
+		b.WriteString(sWarn.Render(m.linkErr) + "\n\n")
+		b.WriteString(sDim.Render("Access token (hidden)") + "\n")
+		b.WriteString(box(strings.Repeat("•", len(m.token)), m.width()) + "\n\n")
+		b.WriteString(sDim.Render("It needs read access to the repository: a fine-grained token with Contents: read,\nor a classic token with the repo scope. It is used for this scan only and is never\nsaved, written to a report or shown.") + "\n")
+		return b.String()
+	}
+	b.WriteString(sDim.Render("Paste the link of a repository, for example https://github.com/owner/repository") + "\n")
+	b.WriteString(box(string(m.link), m.width()) + "\n\n")
+	b.WriteString(linkHint(string(m.link), m.linkErr) + "\n\n")
+	b.WriteString(sDim.Render("Reports are saved to ") + clip(m.set.ReportDir, m.width()-24) + "\n")
+	b.WriteString(sDim.Render("Private repository you have access to: Encrypp tries your saved git or GitHub CLI\nlogin first, then asks for an access token."))
+	return b.String()
+}
+
+// linkHint is the live line under the text box.
+func linkHint(text, problem string) string {
+	if problem != "" {
+		return sWarn.Render("✗ " + problem)
+	}
+	if strings.TrimSpace(text) == "" {
+		return sDim.Render("Waiting for a link")
+	}
+	repo, err := gitscan.ParseURL(text)
+	if err != nil {
+		return sWarn.Render("✗ " + linkProblem(err))
+	}
+	s := "✓ " + repo.Display()
+	if repo.Branch != "" {
+		s += "  (branch " + repo.Branch + ")"
+	}
+	return sSel.Render(s)
+}
+
 func (m *Model) vScanning() string {
 	el := m.now().Sub(m.started)
+	if m.kind == KindGitHub {
+		stage := m.prog.Get()
+		if stage == "" {
+			stage = "Checking link"
+		}
+		return spin[m.frame%len(spin)] + " " + stage + "  " + sDim.Render(clip(m.folder, m.width()-24)) + "\n\n" +
+			sDim.Render("Time  ") + dur(el) + "\n\n" +
+			buttons([]string{"Cancel"}, 0)
+	}
 	return spin[m.frame%len(spin)] + " Scanning " + clip(m.folder, m.width()-12) + "\n\n" +
 		sDim.Render("Time  ") + dur(el) + "\n\n" +
 		buttons([]string{"Cancel"}, 0)
@@ -140,7 +209,11 @@ func row(label, value string) string {
 func (m *Model) vResult() string {
 	r := m.run
 	var b strings.Builder
-	b.WriteString(row("Folder", clip(r.Folder, m.width()-20)))
+	what := "Folder"
+	if r.Kind == KindGitHub {
+		what = "Repository"
+	}
+	b.WriteString(row(what, clip(r.Folder, m.width()-20)))
 	b.WriteString(row("Date", r.Started.Local().Format("2006-01-02 15:04")))
 	b.WriteString(row("Time taken", dur(time.Duration(r.DurationMS)*time.Millisecond)))
 	switch r.Status {
@@ -191,10 +264,17 @@ func (m *Model) vHistory() string {
 			found = r.Status
 		}
 		line := fmt.Sprintf("%-17s %-24s %9s  %s", r.Started.Local().Format("2006-01-02 15:04"),
-			clip(filepath.Base(r.Folder), 24), found, dur(time.Duration(r.DurationMS)*time.Millisecond))
+			clip(historyName(r), 24), found, dur(time.Duration(r.DurationMS)*time.Millisecond))
 		b.WriteString(pointer(i == m.cur, line) + "\n")
 	}
 	return strings.TrimRight(b.String(), "\n")
+}
+
+func historyName(r Run) string {
+	if r.Kind == KindGitHub {
+		return r.Folder
+	}
+	return filepath.Base(r.Folder)
 }
 
 func (m *Model) vViewer() string {
@@ -232,7 +312,7 @@ func (m *Model) vAbout() string {
 	b.WriteString(sDim.Render("  Data: ") + updateLine(in) + "\n")
 	b.WriteString(sDim.Render("  App:  ") + "install a newer build to update the app itself\n")
 	b.WriteString("\nHow to use\n")
-	b.WriteString(sDim.Render("  1. ") + "Scan → pick the folder of a project → Run scan\n")
+	b.WriteString(sDim.Render("  1. ") + "Scan → pick the folder of a project, or paste a GitHub link → Run scan\n")
 	b.WriteString(sDim.Render("  2. ") + "When it finishes, see the numbers and open the full report\n")
 	b.WriteString(sDim.Render("  3. ") + "History keeps every run; Settings changes where reports go\n")
 	b.WriteString("\n" + sDim.Render("Encrypp reads code and never runs it. Names written in code are marked as\nlow-confidence; a call to a crypto library is a firm finding."))

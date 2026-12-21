@@ -8,7 +8,7 @@ The held-out release benchmark and its current unmet status are documented in [d
 
 ## The app
 
-`Encrypp` (any capitalisation) opens a small full-screen menu in any terminal: **Scan** (pick a folder, run or cancel, see the count and time taken, open the full report), **History** (every run with its numbers), **About** and **Settings** (resync the knowledge data, choose where reports are saved).
+`Encrypp` (any capitalisation) opens a small full-screen menu in any terminal: **Scan** (pick a folder, run or cancel, see the count and time taken, open the full report; or paste a GitHub link and it clones the repository into a temporary folder, scans it and deletes the copy), **History** (every run with its numbers), **About** and **Settings** (resync the knowledge data, choose where reports are saved).
 
 Install with one command:
 
@@ -17,7 +17,9 @@ curl -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.sh | sh          
 curl.exe -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -   # Windows
 ```
 
-Then open a new terminal and type `Encrypp`. The installer checks the download against a published SHA-256 list, installs the app and the `encrypp-inv` scanner, and on Windows adds the folder to your PATH. From a clone, `go build ./cmd/encrypp` builds the app.
+Then open a new terminal and type `Encrypp`.
+
+**Scanning a GitHub link.** In the app choose Scan, then "GitHub link", and paste `https://github.com/<owner>/<repo>` (a `/tree/<branch>` link scans that branch). The app needs `git` (git-scm.com). It checks the link, clones a shallow copy into its own temporary folder, scans it, deletes the copy and saves the usual reports under the repository's name. For a private repository you have access to, it uses your saved git or GitHub CLI login if there is one, and otherwise asks for an access token (hidden, used once, never saved). The clone is never built or run. The installer checks the download against a published SHA-256 list, installs the app and the `encrypp-inv` scanner, and on Windows adds the folder to your PATH. From a clone, `go build ./cmd/encrypp` builds the app.
 
 The app is a front end over the same engine. Scripts and CI keep using `encrypp-inv` below.
 

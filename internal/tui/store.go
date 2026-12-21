@@ -20,7 +20,8 @@ const historyKept = 500
 // Run is one scan as the history keeps it.
 type Run struct {
 	ID         string    `json:"id"`
-	Folder     string    `json:"folder"`
+	Folder     string    `json:"folder"`         // a folder path, or owner/repo for a GitHub link
+	Kind       string    `json:"kind,omitempty"` // "github" for a link scan
 	Started    time.Time `json:"started"`
 	DurationMS int64     `json:"duration_ms"`
 	Status     string    `json:"status"` // done, cancelled or failed

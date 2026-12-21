@@ -16,6 +16,7 @@ This is a **single, self-contained module** (`encrypinv`). It imports no other l
 main.go               tiny: wires the process into commands.Run, exits with its result (the encrypp-inv CLI)
 cmd/encrypp/          the interactive app (command "Encrypp"); a thin main over internal/tui
 internal/tui/         the app screens; calls commands.Run, holds no scan logic
+internal/gitscan/     GitHub link check and safe clone (runs the external git program; no network library, never runs cloned code)
 scripts/              install.sh, install.ps1: the one-command installers (download, check SHA-256, install)
 internal/commands/    CLI: command table, flag parsing, output, exit-code mapping. No business logic.
 internal/core/        business logic, one package per pipeline stage (see docs/ARCHITECTURE.md).
@@ -59,6 +60,7 @@ Test repos, benchmarks and research notes live in `_workspace/` (git-ignored, ig
 ## Network and privacy rules
 
 - Network access only in two future packages: `internal/datasync` (signed data updates) and `internal/feedback` (user-triggered review). A rule test will enforce it. Scanner and core never use the network.
+- Scanning a GitHub link (`internal/gitscan`, used by the app) runs the external `git` program on a link the user pasted; the Go code imports no network package, and the rule test still passes. Tokens are never persisted, logged or put in argv.
 - No usage telemetry, no IDs, no install counting. The only data ever sent is a review the user chose to send after seeing a preview.
 - Downloadable data is JSON only, signed (Ed25519), versioned monotonically, with expiry; the binary embeds a baseline copy and works offline.
 

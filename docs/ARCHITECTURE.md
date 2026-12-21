@@ -36,6 +36,10 @@ repository on disk
 | `score` | benchmark scoring with confidence intervals | measuring the scanner |
 | `config` | the project's `.encryp.yml` | user-declared wrappers |
 
+`internal/gitscan` checks a GitHub repository link and clones it with the external `git` program into a
+folder of its own (`<app data>/clones/<random>`), for the app's "GitHub link" scan; `internal/tui` calls it
+and then scans the copy with the same engine and deletes it. It uses no network package.
+
 `internal/commands` is the command line (flags, output, exit codes) and holds no scanning logic.
 `internal/utils` is files, terminal and logging. `internal/datasync` and `internal/feedback` are the
 only packages allowed to use the network, and nothing in the scan path calls them.

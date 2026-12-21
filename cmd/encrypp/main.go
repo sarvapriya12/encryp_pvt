@@ -25,7 +25,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Encrypp cannot find a place to keep its settings:", err)
 		os.Exit(3)
 	}
-	m := tui.New(tui.CLI{Version: version}, &tui.Store{Dir: dir}, nil)
+	m := tui.New(tui.CLI{Version: version, Dir: dir}, &tui.Store{Dir: dir}, nil)
 	if _, err := tea.NewProgram(m, tea.WithAltScreen()).Run(); err != nil {
 		fmt.Fprintln(os.Stderr, "Encrypp stopped:", err)
 		os.Exit(3)

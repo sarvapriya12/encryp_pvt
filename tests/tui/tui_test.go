@@ -19,6 +19,33 @@ type fake struct {
 	block   chan struct{} // when set, Scan waits for it or for cancellation
 	resync  error
 	scanned []string
+
+	links    []tui.LinkRequest
+	linkErr  func(tui.LinkRequest) error // when set, ScanLink returns its error
+	linkBase []string
+}
+
+func (f *fake) ScanLink(ctx context.Context, req tui.LinkRequest, base string, prog *tui.Progress) (tui.Run, error) {
+	f.links = append(f.links, req)
+	f.linkBase = append(f.linkBase, base)
+	prog.Set("Cloning")
+	if f.linkErr != nil {
+		if err := f.linkErr(req); err != nil {
+			return tui.Run{}, err
+		}
+	}
+	if f.block != nil {
+		select {
+		case <-ctx.Done():
+			return tui.Run{}, context.Canceled
+		case <-f.block:
+		}
+	}
+	prog.Set("Scanning")
+	_ = os.MkdirAll(filepath.Dir(base), 0o755)
+	_ = os.WriteFile(base+".json", []byte("{}"), 0o644)
+	_ = os.WriteFile(base+".txt", []byte("REVIEW\nreport of a repository\n"), 0o644)
+	return tui.Run{Total: 5, Real: 2, Mentions: 3, FilesRead: 9, JSONPath: base + ".json", TextPath: base + ".txt"}, nil
 }
 
 func (f *fake) Scan(ctx context.Context, folder, base string) (tui.Run, error) {
@@ -63,6 +90,10 @@ func keyMsg(k string) tea.KeyMsg {
 		return tea.KeyMsg{Type: tea.KeyRight}
 	case "left":
 		return tea.KeyMsg{Type: tea.KeyLeft}
+	case "backspace":
+		return tea.KeyMsg{Type: tea.KeyBackspace}
+	case "ctrl+u":
+		return tea.KeyMsg{Type: tea.KeyCtrlU}
 	}
 	return tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(k)}
 }
@@ -151,7 +182,9 @@ func TestScanFlowFromFolderToFullReport(t *testing.T) {
 	m, st := newModel(t, be)
 	target := t.TempDir()
 
-	press(m, "enter") // Scan: the picker opens at the top, not in the working directory
+	press(m, "enter") // Scan: first choose what to scan
+	mustContain(t, m, "Folder on this computer", "GitHub link")
+	press(m, "enter") // Folder: the picker opens at the top, not in the working directory
 	mustContain(t, m, "Choose a folder to scan")
 	walkTo(t, m, target)
 	mustContain(t, m, "Choose this folder")
@@ -178,7 +211,7 @@ func TestScanFlowFromFolderToFullReport(t *testing.T) {
 func TestCancelBeforeAndDuringScan(t *testing.T) {
 	be := &fake{block: make(chan struct{})}
 	m, st := newModel(t, be)
-	press(m, "enter")
+	press(m, "enter", "enter")
 	walkTo(t, m, t.TempDir())
 	press(m, "s")
 	press(m, "right", "enter") // Cancel on the ready screen
@@ -187,7 +220,7 @@ func TestCancelBeforeAndDuringScan(t *testing.T) {
 		t.Fatal("scan started although Cancel was chosen")
 	}
 
-	press(m, "enter")
+	press(m, "enter", "enter")
 	walkTo(t, m, t.TempDir())
 	press(m, "s")
 	_, cmd := m.Update(keyMsg("enter")) // Run scan; the scan now blocks
@@ -319,7 +352,7 @@ func TestRealEngineScan(t *testing.T) {
 // TestPickerStartsAtTheTopAndClimbsBackToIt checks the browser reaches every level.
 func TestPickerStartsAtTheTopAndClimbsBackToIt(t *testing.T) {
 	m, _ := newModel(t, &fake{})
-	press(m, "enter")
+	press(m, "enter", "enter")
 	top := screen(m)
 	if strings.Contains(top, "Choose this folder") {
 		t.Fatalf("the top list has no folder to choose:\n%s", top)

@@ -14,6 +14,11 @@ description, not legal advice.
   once a day), `encrypp-inv` checks for signed knowledge-data updates in the
   background unless disabled with `--offline`, `ENCRYP_OFFLINE=1`, or local
   data settings.
+- If you paste a GitHub link into the app, it runs your own `git` program to
+  read that one repository from github.com (GitHub sees your IP address and the
+  repository you asked for, as for any `git clone`). Nothing is sent to us. An
+  access token you paste is given to that one git process only and is never
+  saved, logged or shown.
 - The only data you can send is a **review that you choose to send** with
   `encrypp-inv feedback`, after it has shown you the exact request and you have
   confirmed (or passed `--yes`).

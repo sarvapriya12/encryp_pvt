@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -13,6 +14,7 @@ import (
 	"time"
 
 	"encrypinv/internal/commands"
+	"encrypinv/internal/gitscan"
 )
 
 // Info is what the About and Settings screens show about the app and its data.
@@ -32,12 +34,64 @@ type Backend interface {
 	// Scan scans folder and writes <base>.json and <base>.txt. It fills the
 	// metrics of the returned run; the caller fills the identity and the times.
 	Scan(ctx context.Context, folder, base string) (Run, error)
+	// ScanLink clones a GitHub repository into a temporary folder of its own,
+	// scans it, deletes the copy, and writes the same reports as Scan. It
+	// returns an *AuthNeededError when the repository needs a login.
+	ScanLink(ctx context.Context, req LinkRequest, base string, prog *Progress) (Run, error)
 	Resync(ctx context.Context) (string, error)
 	Info() Info
 }
 
 // CLI runs the real commands in this process.
-type CLI struct{ Version string }
+type CLI struct {
+	Version string
+	// Dir is the app's own folder (settings, history, temporary clones). Empty means the default.
+	Dir string
+	// Cloner replaces the default one; tests use it.
+	Cloner *gitscan.Cloner
+}
+
+func (c CLI) cloner() (*gitscan.Cloner, error) {
+	if c.Cloner != nil {
+		return c.Cloner, nil
+	}
+	dir := c.Dir
+	if dir == "" {
+		d, err := DefaultDir(os.Getenv)
+		if err != nil {
+			return nil, fmt.Errorf("cannot find a place for the temporary copy: %w", err)
+		}
+		dir = d
+	}
+	return gitscan.New(filepath.Join(dir, "clones")), nil
+}
+
+func (c CLI) ScanLink(ctx context.Context, req LinkRequest, base string, prog *Progress) (Run, error) {
+	var r Run
+	cl, err := c.cloner()
+	if err != nil {
+		return r, err
+	}
+	clone, err := cl.Fetch(ctx, req.URL, gitscan.Options{Token: req.Token, Progress: prog.Set})
+	if err != nil {
+		var ge *gitscan.Error
+		switch {
+		case ctx.Err() != nil || errors.Is(err, context.Canceled):
+			return r, context.Canceled
+		case errors.As(err, &ge) && (ge.Kind == gitscan.KindAuthRequired || ge.Kind == gitscan.KindAuthRejected):
+			return r, &AuthNeededError{Rejected: ge.Kind == gitscan.KindAuthRejected, Msg: ge.Msg}
+		}
+		return r, err
+	}
+	defer clone.Remove()
+	prog.Set("Scanning")
+	r, err = c.Scan(ctx, clone.Dir, base)
+	if err != nil {
+		// the scanner names the temporary folder; show the repository instead
+		return r, errors.New(strings.ReplaceAll(err.Error(), clone.Dir, clone.Repo.Display()))
+	}
+	return r, nil
+}
 
 func (c CLI) env(out, errb *bytes.Buffer) *commands.Env {
 	return &commands.Env{Stdout: out, Stderr: errb, Stdin: strings.NewReader(""), Getenv: os.Getenv, Version: c.Version}
