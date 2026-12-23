@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: the scan progress bar could stop short of full when files finished at the same moment; progress is now reported in order.
+- Documentation tidied: one document per topic (the FAQ is part of `USAGE.md`, the public subset is part of `KNOWLEDGE_SCHEMA.md`), workflow diagrams in `ARCHITECTURE`, `USAGE`, `DISTRIBUTION` and `PUBLISHING`.
 - The download host moves to a Cloudflare Pages project at `oss.encrypp.com`; the app's update address in `internal/datasync/config.json` follows. The old workers.dev Worker stays up for apps that have not updated yet.
 - `tools/publish`: one command that builds, signs, verifies, deploys, checks the live files like a client and keeps an audit record; also `data`, `status`, `rollback`, `adopt` and `export` (the clean source to the public repository).
 - `deploy/build-server`: container files for the build server (amd64 and arm64). Everything is reported in Discord: release started, finished with the time taken or failed with the step, expiry warnings and a Monday summary; `publish notify-test` proves the connection.

@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"sort"
 	"strings"
+	"sync"
 	"sync/atomic"
 
 	"encrypinv/internal/core/constructs"
@@ -43,6 +44,7 @@ type pipeline struct {
 	detector  *constructs.Detector
 	workers   int
 	steps     atomic.Int64 // files finished, over all passes
+	stepMu    sync.Mutex   // makes the count and its report one action, so reports arrive in order
 	total     int64
 }
 
@@ -640,6 +642,10 @@ func (p *pipeline) passes() int64 {
 
 // step reports one finished file to Options.Progress.
 func (p *pipeline) step() {
+	// Workers finish at the same moment. Counting and reporting under one lock keeps the reports in
+	// order: "5 of 6" can never arrive after "6 of 6", so the progress bar always ends full.
+	p.stepMu.Lock()
+	defer p.stepMu.Unlock()
 	n := p.steps.Add(1)
 	if p.opts.Progress != nil {
 		p.opts.Progress(int(n), int(p.total))

@@ -2,7 +2,36 @@
 
 How a release reaches users. The command is `tools/publish`; it runs on the build server and reads everything from environment variables.
 
+## Branches and release
+
+Developers work on one branch, `feature`. A pull request merges it into `main` (merge commits only); the tests run there. A tag `vX.Y.Z` on `main` is the release.
+
+```mermaid
+flowchart LR
+  F[feature branch] -->|pull request, tests| M[main]
+  M -->|tag vX.Y.Z| T[release workflow on the build server]
+  T --> P[publish release]
+  P -->|everything passed| X[publish export]
+  X --> PUB[public repository: one commit and the tag]
+  P -->|a step failed| AL[Discord alert, site unchanged or put back]
+```
+
 ## The flow
+
+```mermaid
+flowchart TD
+  A[1 preflight] --> B[2 gates: format, vet, tests]
+  B --> C[3 build and sign, six archives]
+  C --> D[4 verify like a client]
+  D --> E[5 deploy to Cloudflare Pages]
+  E --> F{6 live check}
+  F -- fails --> RB[previous deployment put back, alert]
+  F -- ok --> G{7 update test}
+  G -- fails --> RB
+  G -- ok --> H[8 keep copy and audit record, Discord report]
+  H --> I[9 export source to public repository]
+```
+
 
 ```
 tag vX.Y.Z (private repo) -> approval -> publish release -> publish export

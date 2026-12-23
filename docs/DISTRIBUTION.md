@@ -1,6 +1,6 @@
 # Signed data distribution
 
-How the knowledge data (`data/knowledge/`) reaches users separately from the binary. Code: `internal/datasync` (the only network user besides `internal/feedback`), the maintainer tool `tools/bundle`, the CLI in `internal/commands/data.go`. Design background: `docs/PLAN.md` section 9 and `brain.md` section 3.
+How the knowledge data (`data/knowledge/`) reaches users separately from the binary. Code: `internal/datasync` (the only network user besides `internal/feedback`), the maintainer tool `tools/bundle`, the CLI in `internal/commands/data.go`. Design background: `brain.md` section 3 (private).
 
 The live host is `https://oss.encrypp.com` (`deploy/download-host/`, a Cloudflare Pages project, static files); the update URL and the two public keys are in `internal/datasync/config.json`. Nothing in the logic hard-codes a host.
 
@@ -56,6 +56,21 @@ The signature covers the string `encrypp-inv data manifest v1\n` followed by the
 Unknown fields are rejected. Because `bundle.sha256` is inside the signed payload, a bundle cannot be swapped for another one (mix-and-match).
 
 ## Checks the client makes, in order
+
+```mermaid
+flowchart TD
+  S[Download manifest] --> C1{Signature from an embedded key?}
+  C1 -- no --> X[Stop: cache and data untouched]
+  C1 -- yes --> C2{Not expired, version newer, schema supported?}
+  C2 -- no --> X
+  C2 -- yes --> C3[Download bundle]
+  C3 --> C4{Exact size and SHA-256?}
+  C4 -- no --> X
+  C4 -- yes --> C5{Layout and full data validation?}
+  C5 -- no --> X
+  C5 -- yes --> OK[Activate atomically]
+```
+
 
 1. Manifest size, envelope syntax, at least one embedded key exists.
 2. Signature from an embedded key. Nothing in the payload is parsed before this passes.
@@ -145,6 +160,18 @@ To publish a release for a channel (`core` or `full`):
 5. **Rollback:** because client version checks strictly reject older versions (`ErrRollback`), rolling back a published release means publishing a newer version number `<V+1>` built from the previous good data tree (or users running `encrypp-inv data rollback` locally to return to their previous cached version).
 
 ## App updates (the program itself)
+
+```mermaid
+flowchart TD
+  ST[App starts] --> CK[Background check of release.json, 4 s limit]
+  CK -->|offline, bad signature, expired, not newer| RUN[Start as usual]
+  CK -->|newer and valid| REQ{required?}
+  REQ -- no --> OPT[Offer the update, can be put off]
+  REQ -- yes --> UP[Update required page: Update now or Quit]
+  UP --> DL[Download archive, check size and SHA-256]
+  DL -->|ok| SW[Swap files, keep .old, restart]
+  DL -->|error| FB[Show reason, nothing changed]
+```
 
 The interactive app (`encrypp`) updates itself. It is separate from the knowledge data above but uses the same keys and the same envelope format.
 

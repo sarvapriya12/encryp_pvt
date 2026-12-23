@@ -33,7 +33,7 @@ go build -tags gotreesitter_no_copyleft -o encrypp-inv .
 ./encrypp-inv scan path/to/repository --show-trace
 ```
 
-Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [security](SECURITY.md).
+Guides: [usage and FAQ](docs/USAGE.md), [privacy](PRIVACY.md), [security](SECURITY.md).
 
 ## What it reads
 

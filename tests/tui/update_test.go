@@ -3,6 +3,7 @@ package tui_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -303,8 +304,9 @@ func TestScanProgressBarFillsWithTheFilesRead(t *testing.T) {
 // A real scan reports its progress to the screen and ends at the whole.
 func TestARealScanFillsTheProgressBar(t *testing.T) {
 	dir := t.TempDir()
-	for _, f := range []string{"a.py", "b.py", "c.py"} {
-		if err := os.WriteFile(filepath.Join(dir, f), []byte("import hashlib\nhashlib.md5(b'x')\n"), 0o644); err != nil {
+	for i := 0; i < 30; i++ { // many files, so the scan's workers finish at the same moment
+		name := filepath.Join(dir, fmt.Sprintf("f%02d.py", i))
+		if err := os.WriteFile(name, []byte("import hashlib\nhashlib.md5(b'x')\n"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}

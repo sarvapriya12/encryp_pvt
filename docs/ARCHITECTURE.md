@@ -15,6 +15,18 @@ repository on disk
   7. export      text, JSON, SARIF 2.1.0, CycloneDX 1.7 CBOM
 ```
 
+```mermaid
+flowchart LR
+  R[Repository on disk] --> W[walk: files, languages, test and vendored tags]
+  W --> RD[readers: observations]
+  RD --> RS[resolve: follow values across files]
+  RS --> M[scan: match against the knowledge base]
+  KB[(data/knowledge, signed updates)] --> M
+  M --> S[signals: missing protection]
+  S --> A[advise: policy, replacement, priority]
+  A --> E[export: text, JSON, SARIF, CBOM]
+```
+
 ## Packages (`internal/core`)
 
 | Package | Job | Change it when |
