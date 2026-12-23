@@ -14,7 +14,6 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
-	"time"
 )
 
 // excludeFile lists what never goes to the public repository: one path per
@@ -113,8 +112,7 @@ func (a *app) export(args []string) error {
 	if err := a.timed("Add the release to the public repository (one new commit and the tag, no force)", func() error { return a.push(tree, *version) }); err != nil {
 		return a.fail("Push to the public repository", err)
 	}
-	a.notify(a.cfg.Hook, fmt.Sprintf("✅ **Source for v%s is on the public repository** (took %s)\nTag `v%s` was added on top of the existing history, nothing was rewritten.\nNothing private was included: no keys, secrets files or internal notes (checked before the push).\n%s\n%s",
-		*version, fmtDuration(int(time.Since(a.started).Seconds())), *version, runURLLine(), stepsBlock(a.steps)))
+	a.notify(a.cfg.Hook, a.publicMessage(*version))
 	return nil
 }
 
@@ -248,11 +246,4 @@ func (a *app) push(tree, version string) error {
 		return err
 	}
 	return git("push", "origin", "HEAD:refs/heads/main", "refs/tags/v"+version) // no force: a diverged history makes this fail
-}
-
-func runURLLine() string {
-	if u := runURL(); u != "" {
-		return "Run: " + u
-	}
-	return ""
 }

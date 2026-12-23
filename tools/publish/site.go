@@ -633,7 +633,7 @@ func (a *app) rollback(args []string) error {
 	if err := copyTree(pick, site); err != nil {
 		return err
 	}
-	a.notify(a.cfg.AlertHook, "Rolled back to "+filepath.Base(pick)+". Apps that already updated stay on the newer version.")
+	a.notify(a.cfg.AlertHook, "## "+symPtr+" Rolled back\n-# "+a.cfg.Base+"\n\n### What happened\n"+symPtr+" The live site is now the saved copy "+filepath.Base(pick)+".\n"+symPtr+" Apps that already updated stay on the newer version.")
 	return nil
 }
 
@@ -720,7 +720,12 @@ func (a *app) status(args []string) error {
 	msg := "Needs attention at " + a.cfg.Base + ": " + strings.Join(problems, "; ")
 	fmt.Println(msg)
 	if *notify {
-		a.notify(a.cfg.AlertHook, msg)
+		var d strings.Builder
+		d.WriteString("## " + symFail + " Needs attention\n-# " + a.cfg.Base + "\n\n### Problems\n")
+		for _, p := range problems {
+			d.WriteString(symPtr + " " + p + "\n")
+		}
+		a.notify(a.cfg.AlertHook, d.String())
 	}
 	return errors.New(strings.Join(problems, "; "))
 }
@@ -846,18 +851,20 @@ func (a *app) requireOnMain(root string) error {
 // weeklySummary is the short message posted once a week: what is live and the last runs.
 func (a *app) weeklySummary(rel *selfupdate.Release) string {
 	var b strings.Builder
-	b.WriteString("Weekly summary for " + a.cfg.Base + "\n")
+	b.WriteString("## " + symPtr + " Weekly summary\n-# " + a.cfg.Base + "\n\n### State\n")
 	if rel != nil {
-		fmt.Fprintf(&b, "App %s, release.json valid for %d more days.\n", rel.Version, daysLeft(rel.ExpiresAt, time.Now()))
+		fmt.Fprintf(&b, "%s App %s, release.json valid for %d more days.\n", symPtr, rel.Version, daysLeft(rel.ExpiresAt, time.Now()))
 	}
+	b.WriteString("\n### Last runs\n")
 	runs := a.recentRuns(5)
 	if len(runs) == 0 {
 		b.WriteString("No runs recorded yet.")
 	} else {
-		b.WriteString("Last runs:\n")
+		var lines []string
 		for _, r := range runs {
-			b.WriteString("- " + summaryLine(r) + "\n")
+			lines = append(lines, summaryLine(r))
 		}
+		b.WriteString(codeBlock(strings.Join(lines, "\n")))
 	}
 	return b.String()
 }

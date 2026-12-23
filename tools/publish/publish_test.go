@@ -390,7 +390,7 @@ func TestDiscordMessagesNameTheStepsTheReasonAndTheLiveState(t *testing.T) {
 	}
 
 	msg := a.failureMessage("Deploy", failure)
-	for _, want := range []string{"failed at: Deploy", "2m 05s", "wrangler exited 1", "nothing was deployed", "✅ Tests", "⚪ Update test", "rehearsal keys", "❌ Deploy", "Last log lines"} {
+	for _, want := range []string{"failed at: Deploy", "2m 05s", "wrangler exited 1", "nothing was deployed", symOK + " Tests", symSkip + " Update test", "rehearsal keys", symFail + " Deploy", "Last log lines", "### Reason", "### Live site"} {
 		if !strings.Contains(msg, want) {
 			t.Errorf("failure message lacks %q:\n%s", want, msg)
 		}
@@ -407,13 +407,20 @@ func TestDiscordMessagesNameTheStepsTheReasonAndTheLiveState(t *testing.T) {
 		t.Errorf("a rolled back failure must say so:\n%s", m)
 	}
 	ok := a.successMessage("release-0.6.0", "Faster scans", "0123456789abcdef")
-	for _, want := range []string{"release-0.6.0 is live", "Faster scans", "https://oss.example", "✅ Tests"} {
+	for _, want := range []string{"release-0.6.0 is live", "Faster scans", "https://oss.example", symOK + " Tests", "### Steps"} {
 		if !strings.Contains(ok, want) {
 			t.Errorf("success message lacks %q:\n%s", want, ok)
 		}
 	}
 	if strings.Contains(start+msg+ok, "SECRETTOKEN") {
 		t.Error("a message contains the webhook")
+	}
+	for _, m := range []string{start, msg, ok} {
+		for _, r := range m {
+			if r >= 0x1F000 || r == 0x2705 || r == 0x274C || r == 0x26AA || r == 0xFE0F {
+				t.Errorf("no emoji in Discord messages: %q", r)
+			}
+		}
 	}
 	if len(msg) > 2000 || len(ok) > 2000 {
 		t.Errorf("a Discord message must stay under 2000 characters: %d and %d", len(msg), len(ok))
