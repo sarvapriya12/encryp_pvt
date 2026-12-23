@@ -426,3 +426,28 @@ func TestDiscordMessagesNameTheStepsTheReasonAndTheLiveState(t *testing.T) {
 		t.Errorf("a Discord message must stay under 2000 characters: %d and %d", len(msg), len(ok))
 	}
 }
+
+// A commit that already carries an older release tag can still be released under a new tag.
+func TestPreflightAcceptsTheWantedTagAmongSeveral(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("git is not installed")
+	}
+	dir := t.TempDir()
+	gitIn(t, dir, "init", "-q", "--initial-branch=main")
+	os.WriteFile(filepath.Join(dir, "a.txt"), []byte("1"), 0o644)
+	gitIn(t, dir, "add", "-A")
+	gitIn(t, dir, "commit", "-q", "-m", "one")
+	gitIn(t, dir, "tag", "-a", "v0.5.4", "-m", "older release")
+	gitIn(t, dir, "tag", "-a", "v0.5.5", "-m", "this release")
+	a := &app{log: &bytes.Buffer{}, ctx: context.Background()}
+	tags, err := a.out(dir, "git", "tag", "--points-at", "HEAD")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !hasLine(tags, "v0.5.5") || !hasLine(tags, "v0.5.4") {
+		t.Errorf("both tags must be found, got %q", tags)
+	}
+	if hasLine(tags, "v0.5") || hasLine(tags, "v0.5.55") {
+		t.Errorf("a tag must match as a whole name, got %q", tags)
+	}
+}

@@ -224,9 +224,10 @@ func (a *app) preflight(root, version string, dry bool) (string, error) {
 		return "", err
 	}
 	if version != "" {
-		tag, _ := a.out(root, "git", "describe", "--exact-match", "--tags", "HEAD")
-		if tag != "v"+version && !dry {
-			return "", fmt.Errorf("HEAD is not tagged v%s (tag found: %q)", version, tag)
+		// A commit can carry several tags (an older release and this one); the wanted one must be among them.
+		tags, _ := a.out(root, "git", "tag", "--points-at", "HEAD")
+		if !hasLine(tags, "v"+version) && !dry {
+			return "", fmt.Errorf("HEAD is not tagged v%s (tags found: %q)", version, strings.Join(strings.Fields(tags), " "))
 		}
 	}
 	a.logf("commit %s", commit)
@@ -744,6 +745,16 @@ func (a *app) fail(step string, err error) error {
 func (a *app) alert(format string, args ...any) {
 	a.logf(format, args...)
 	a.notify(a.cfg.AlertHook, fmt.Sprintf(format, args...))
+}
+
+// hasLine reports whether one of the lines of text is exactly want.
+func hasLine(text, want string) bool {
+	for _, l := range strings.Split(text, "\n") {
+		if strings.TrimSpace(l) == want {
+			return true
+		}
+	}
+	return false
 }
 
 func firstLine(s string) string {
