@@ -1,0 +1,3 @@
+# Secrets and local settings never go in git
+/secrets/
+/.env

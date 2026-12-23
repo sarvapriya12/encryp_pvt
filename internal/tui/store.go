@@ -40,6 +40,9 @@ type Run struct {
 // Settings are the few things the user can change.
 type Settings struct {
 	ReportDir string `json:"report_dir"`
+	// NotifyOff turns off the desktop notification when a scan ends. It is
+	// stored as "off" so that settings written before it existed keep it on.
+	NotifyOff bool `json:"notify_off,omitempty"`
 }
 
 // Store keeps settings and history as two small JSON files in one directory.

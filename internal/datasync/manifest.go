@@ -116,6 +116,7 @@ var (
 	bundleNameRE = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.json$`)
 	sha256RE     = regexp.MustCompile(`^[0-9a-f]{64}$`)
 	keyLabelRE   = regexp.MustCompile(`^[A-Za-z0-9._-]{1,32}$`)
+	fileNameRE   = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$`) // a plain file name, no folders
 )
 
 // ParseEnvelope decodes the outer file. It does not check any signature.
@@ -305,7 +306,14 @@ func VerifyManifest(raw []byte, p Policy) (*Manifest, error) {
 }
 
 func signedByAny(env *Envelope, payload []byte, keys []ed25519.PublicKey) bool {
-	msg := append([]byte(signContext), payload...)
+	return signedByAnyIn(signContext, env, payload, keys)
+}
+
+// signedByAnyIn checks the signatures against one signing context. Each kind of
+// signed file has its own context, so a signature made for one kind is never
+// valid for another.
+func signedByAnyIn(context string, env *Envelope, payload []byte, keys []ed25519.PublicKey) bool {
+	msg := append([]byte(context), payload...)
 	for _, s := range env.Signatures {
 		sig, err := base64.StdEncoding.Strict().DecodeString(s.Sig)
 		if err != nil || len(sig) != ed25519.SignatureSize {
@@ -349,10 +357,14 @@ func SignManifest(m Manifest, signers ...Signer) ([]byte, error) {
 // envelope. It exists so tests can sign malformed payloads and prove the
 // verifier rejects them; production code uses SignManifest.
 func SignPayload(payload []byte, signers ...Signer) ([]byte, error) {
+	return signPayloadIn(signContext, payload, signers...)
+}
+
+func signPayloadIn(context string, payload []byte, signers ...Signer) ([]byte, error) {
 	if len(signers) == 0 {
 		return nil, errors.New("at least one signer is required")
 	}
-	msg := append([]byte(signContext), payload...)
+	msg := append([]byte(context), payload...)
 	env := Envelope{Format: ManifestFormat, Payload: base64.StdEncoding.EncodeToString(payload)}
 	for _, s := range signers {
 		if len(s.Key) != ed25519.PrivateKeySize || !keyLabelRE.MatchString(s.Label) {

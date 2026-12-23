@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- The download host moves to a Cloudflare Pages project at `oss.encrypp.com`; the app's update address in `internal/datasync/config.json` follows. The old workers.dev Worker stays up for apps that have not updated yet.
+- `tools/publish`: one command that builds, signs, verifies, deploys, checks the live files like a client and keeps an audit record; also `data`, `status`, `rollback`, `adopt` and `export` (the clean source to the public repository).
+- `deploy/build-server`: container files for the build server (amd64 and arm64). Everything is reported in Discord: release started, finished with the time taken or failed with the step, expiry warnings and a Monday summary; `publish notify-test` proves the connection.
+- A release is refused unless its commit is part of `main`, and after every deploy the previous app's own `--update` must reach the new version, or the last deployment is put back.
+
+## 0.5.0 (2026-12-22, on the download host)
+
+- **A real progress bar.** The scan screen shows a bar that fills as files are read, with a percentage, instead of a block sweeping back and forth. The scanner reports its progress through `scan.Options.Progress` (two passes over the files, so the bar counts both); the result does not depend on it.
+
+- **A short command name.** `encrp` starts the app just like `encrypp` (any capitalisation). The installers add it, and every app update writes it beside the app (a copy, so both names always run the same version; a link made by the user is left alone). An app updated by an older version (0.4.0 does not know the short name) makes it on its first start.
+
+- **Notification when a scan finishes.** A desktop notification appears when a scan ends and the app's window is not in front (it never appears while you are looking at the app, and never for a scan you cancelled). On/Off in Settings; on by default. On Windows the focus is read from the system (Bubble Tea gives no focus events there); other terminals report it themselves.
+- Bubble Tea is updated to 1.3.11 for those focus events.
+- The self-update code now lives in its own package, `internal/selfupdate`, with the network and signing parts in `internal/datasync`. The release reader ignores fields and platforms it does not know, and a release may list its programs, so later releases can add things without breaking installed apps.
+- Removed the unvalidated `.goreleaser.yaml` placeholder (`tools/release` is the release tool) and ten merged local branches.
+
+## 0.4.0 (2026-12-21, on the download host)
+
+- **The app updates itself.** On start it checks the download host (in the background, 4 s limit, silent when offline). When a newer, signed release is announced it opens a full-screen "Update required" page; one key downloads it, checks the signed SHA-256, replaces the app and the scanner, and starts the new version in the same terminal. The previous files are removed at the next start. A failed update changes nothing and lets you continue. `encrypp --update` does the same without the screen, `encrypp --version` prints the version, `ENCRYP_NO_UPDATE_CHECK=1` switches it off. `tools/release -key` now also writes the signed `release.json`. Versions released before this cannot ask for an update; they update once by running the installer again.
+
+- The app now follows the approved final design (`docs/design/`): dark canvas with header and footer bars, the pixel ENCRYPP logo, the GitHub input with a green recognition line, a scan screen with the solid-block typing cat (11.7 frames a second, `internal/tui/cat`, checked byte for byte against the original asset) and a main button whose label rotates in place (Ciphering..., Fingerprinting..., Unsealing..., Handshaking..., Nonce-hunting...), and a result screen with the numbers row and saved reports. Live Files read and Found stay as dashes while scanning because the scanner reports no counts until it ends.
+
+- The app fills the whole terminal edge to edge with no header and no margin, and follows the window when it is resized while open (before, on Windows it kept the size it started with).
+
+## 0.3.0 (2026-12-21, on the download host)
+
+- Fixed: the Windows one-line install did not add `Encrypp` to your PATH, because PowerShell stops reading a multi-line `if/else` from a pipe. The PATH step is rewritten and tested through the real command.
+- Download page: the hero rings and the reveal circle now share one exact centre.
 - Scan a GitHub repository by link, in the app (`internal/gitscan`, `internal/tui`): Scan now asks "Folder on this computer" or "GitHub link". The link must be `https://github.com/<owner>/<repo>` (also `.git`, a trailing slash, `/tree/<branch>`, `www.`); other hosts, schemes, user names, ports, queries, `..`, spaces and option-like text are refused with a reason shown as you type. The app checks the repository with `git ls-remote` (never a prompt, with a timeout), clones it shallowly into its own `clones` folder under the app data folder with hooks, filters, symlinks, submodules, LFS and non-https transports switched off, scans the copy, deletes it (also after a failure or cancel, and leftovers older than an hour at start-up) and writes the same four reports named after the repository. Private repositories: the app tries your saved git login and the GitHub CLI login, then asks for a masked access token that is used for that one scan and never saved, logged or put on a command line. History shows `owner/repo`. Needs git 2.31 or newer to use a token; if git is missing the app says so.
 - Download page hero is now a GPU-drawn text tunnel (click and hold to scatter, release to fly through) and the numbers section stays pinned until the hero animation ends.
 - Renamed to Encrypp: the app is `Encrypp` (`cmd/encrypp`), the scanner command is `encrypp-inv`. The module path, `ENCRYP_*` variables, config file names and schema ids are unchanged.
@@ -13,7 +41,7 @@
 - Demo video re-cut: 30 seconds, solid colours, synthesised sound; the slider now seeks (the page loads the file whole).
 - Removed the `bin/` launcher shims, a stale built binary and Python caches.
 
-First version. Nothing has been published.
+Earlier changes, first version of the scanner itself:
 
 - `scan`: cryptographic inventory of Go, Java, Python, C, C++, JavaScript, TypeScript, Rust and C# source, config files, dependency manifests and PEM/DER keys and certificates. Findings are resolved, ambiguous or unknown, with an evidence level.
 - Looks through one-hop wrappers, constants and config keys; user declarations in `.encryp.yml`; suppressions and baselines.

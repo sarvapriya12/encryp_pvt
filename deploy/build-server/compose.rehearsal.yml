@@ -1,0 +1,28 @@
+# Rehearsal add-on: a stand-in for Cloudflare Pages (a web server on the container's own
+# loopback address) and a stand-in public repository (a bare git repository in the volume), so a
+# whole release can be run without any real account. Use it together with compose.yml:
+#   docker compose -f compose.yml -f compose.rehearsal.yml up -d
+# The real server never uses this file.
+services:
+  buildbox:
+    environment:
+      PUBLISH_BASE_URL: http://127.0.0.1
+      PUBLISH_PROJECT: rehearsal
+      PUBLISH_REHEARSAL: "1"
+      PUBLISH_DEPLOY_COMMAND: /opt/rehearsal-deploy.sh
+      PUBLIC_REPO_URL: /state/fake-public.git
+      PUBLIC_GIT_NAME: Rehearsal
+      PUBLIC_GIT_EMAIL: rehearsal@example.invalid
+    volumes:
+      - pages:/pages
+  fakepages:
+    image: nginx:alpine
+    network_mode: "service:buildbox"   # shares the loopback address, so the app's http://127.0.0.1 check works
+    depends_on: [buildbox]
+    # nginx runs as root here, so it opens the folder for the build user (which has no root rights).
+    command: ["sh", "-c", "chmod 0777 /usr/share/nginx/html && exec nginx -g 'daemon off;'"]
+    volumes:
+      - pages:/usr/share/nginx/html
+
+volumes:
+  pages:

@@ -1,0 +1,10 @@
+# Test add-on: push the clean source to a private test repository instead of the stand-in one.
+# Use together with the other two files (no Cloudflare is involved):
+#   docker compose -f compose.yml -f compose.rehearsal.yml -f compose.pvt-test.yml up -d
+# The deploy key in secrets/public_repo_key must be added to that repository with write access.
+services:
+  buildbox:
+    environment:
+      PUBLIC_REPO_URL: git@github.com:sarvapriya12/encryp_pvt.git
+      PUBLIC_GIT_NAME: Encrypp build
+      PUBLIC_GIT_EMAIL: build@encrypp.invalid

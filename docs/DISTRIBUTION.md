@@ -2,7 +2,7 @@
 
 How the knowledge data (`data/knowledge/`) reaches users separately from the binary. Code: `internal/datasync` (the only network user besides `internal/feedback`), the maintainer tool `tools/bundle`, the CLI in `internal/commands/data.go`. Design background: `docs/PLAN.md` section 9 and `brain.md` section 3.
 
-The live host is `https://encryp.xenon-sarvapriya.workers.dev` (`deploy/download-host/`, a Cloudflare Worker with static assets); the update URL and the two public keys are in `internal/datasync/config.json`. Nothing in the logic hard-codes a host.
+The live host is `https://oss.encrypp.com` (`deploy/download-host/`, a Cloudflare Pages project, static files); the update URL and the two public keys are in `internal/datasync/config.json`. Nothing in the logic hard-codes a host.
 
 ## What users get
 
@@ -102,7 +102,7 @@ One `GET` per file: path only, headers `User-Agent: encrypp-inv`, `Accept: appli
 ## Hosting layout (placeholders; unverified details stay here, not in code)
 
 - **Primary: GitHub Releases.** Each release uploads `manifest.json` and `knowledge-<version>.json`. The "latest release" download path gives a stable base URL of the form `https://github.com/OWNER/REPO/releases/latest/download`. Release downloads redirect to a CDN host over https, which the client follows. Per-file limits and the exact redirect behaviour **[verify]** before the first release.
-- **Mirror: Cloudflare static assets** (or R2) serving the same two files under `https://encryp.xenon-sarvapriya.workers.dev/data`. Free-tier limits for static assets **[verify]**. Any mirror, even an untrusted one, is safe because the client trusts the signature, not the host.
+- **Mirror: Cloudflare static assets** (or R2) serving the same two files under `https://oss.encrypp.com/data`. Free-tier limits for static assets **[verify]**. Any mirror, even an untrusted one, is safe because the client trusts the signature, not the host.
 - Upload the bundle first and `manifest.json` last, so a client never sees a manifest whose bundle is not there yet.
 - `ENCRYP_DATA_URL` or `data update --url <base>` points a client at another mirror. `ENCRYP_DATA_EXTRA_KEYS` (comma-separated hex public keys) adds trusted keys for an organisation's private mirror; `data status` shows when it is active. It only adds keys.
 
@@ -131,7 +131,7 @@ The real signing key is **never in the repository** and never on a networked bui
 
 Two distribution channels use the same manifest/bundle format (`deploy/download-host/`):
 
-- **`core`**: the public subset exported by `go run ./tools/bundle export-public --tiers tools/bundle/tiers/public.json --out dist/public-knowledge` (see `docs/PUBLIC_TIER.md`).
+- **`core`**: the public subset exported by `go run ./tools/bundle export-public --tiers tools/bundle/tiers/public.json --out dist/public-knowledge`.
 - **`full`**: the complete knowledge base in `data/knowledge/`.
 
 > **OPEN DECISION:** Who may download the `full` channel (open to everyone, or gated behind a token) is an open decision for the project owner. No access control is implemented; update checks remain a plain `GET` with no user or tool identifiers (`PRIVACY.md`).
@@ -143,6 +143,32 @@ To publish a release for a channel (`core` or `full`):
 3. **Verify:** run `bundle verify -manifest dist/<channel>/manifest.json -bundle dist/<channel>/knowledge-<V>.json -pub <primary hex> -data <dir>` to confirm signature, hash, and byte-reproducibility.
 4. **Upload:** upload `knowledge-<V>.json` first, then `manifest.json` last, to the channel's static host (`deploy/download-host/README.md`).
 5. **Rollback:** because client version checks strictly reject older versions (`ErrRollback`), rolling back a published release means publishing a newer version number `<V+1>` built from the previous good data tree (or users running `encrypp-inv data rollback` locally to return to their previous cached version).
+
+## App updates (the program itself)
+
+The interactive app (`encrypp`) updates itself. It is separate from the knowledge data above but uses the same keys and the same envelope format.
+
+- **What is published:** `release.json` at the root of the download host, signed by `tools/release -key <primary.pem> -backup-key <backup.pem>` with its own signing context (`encrypp app release v1`), so a data-manifest signature is never valid for it. It holds the version, `required`, a one-line summary and, for each platform, the archive name, SHA-256 and size. The archives are the same `encrypp_<os>_<arch>.zip|tar.gz` the installers use.
+- **Check:** every start, in the background, with a 4 second limit. It downloads `release.json` (a plain GET, generic client name, nothing else) and verifies in order: envelope, signature from an embedded key, payload, issue and expiry time, and that the version is newer than the running one. Any failure (offline, bad signature, expired) is silent and the app starts as usual.
+- **Forced update:** when a newer release has `required: true` (the default; `-optional` makes it skippable), the app opens on a full-screen "Update required" page with `Update now` and `Quit`. A running scan is never interrupted; the page appears when it ends.
+- **Install:** the archive must have exactly the signed size and SHA-256. Only the files named `encrypp` and `encrypp-inv` (with `.exe` on Windows) are taken from it, whatever folders it claims. Each new file is written beside the old one, the old one is renamed `<name>.old`, the new one takes its name; on any error everything is put back. Renaming works while a program runs (Windows does not allow overwriting or deleting it), so the app replaces itself, then starts the new version in the same terminal. The `.old` files are deleted at the next start (Windows keeps the running one locked until it exits).
+- **If it fails** (no write permission, disk full, connection lost) the page shows the reason with `Try again` and `Continue without updating`; nothing was changed.
+- **Not covered:** development builds (no release version) never update; `ENCRYP_NO_UPDATE_CHECK=1` switches the check off; `ENCRYP_APP_URL` points it at a mirror (the signature still decides). Versions released before this feature cannot ask for an update, because the code is not in them: those users update once by running the installer again.
+- **`release.json` expires** (90 days by default, `-valid-days`): publish a release or re-run `tools/release -key` before then, otherwise clients stop seeing updates (they never lose the app).
+- Command line: `encrypp --version`, `encrypp --update` (check and install without the screen).
+
+### How the app update may grow
+
+The update path must keep working for apps that are already installed, so the format is built to be extended, not changed:
+
+- **Tolerant reader.** `selfupdate.Verify` ignores fields and platforms it does not know. A later release may add a field (a notes URL, a rollout hint) or a platform (`linux/riscv64`) and older apps still update.
+- **Fixed for ever:** `format: 1`, the signing context `encrypp app release v1`, the file name `release.json`, and the keys' ability to sign it. Apps in the field verify with these. A new kind of signed file gets its own context (`datasync.SignDocument`), never a changed one.
+- **Compatibility rule.** 0.4.0 apps are strict about unknown fields; apps newer than 0.4.0 ignore them. So until every app that must still update is newer than 0.4.0, a release's `release.json` keeps exactly the 0.4.0 fields, and archive names stay `encrypp_<os>_<arch>.zip|tar.gz`. The test `TestAReleaseThatWasPublishedStillReads` keeps the real 0.4.0 file and fails if a code change could no longer read it.
+- **Add a program:** list it in `programs` (it must start with `encrypp`, and `encrypp` itself must be listed). Apps newer than 0.4.0 install every listed program beside the app; the default list is `encrypp` and `encrypp-inv`.
+- **Add a platform:** add its archive to `tools/release` targets; older apps skip an archive they do not know.
+- **Channels (beta, stable):** another folder on the host with its own `release.json`, selected with `ENCRYP_APP_URL` or a new `app_url` in `internal/datasync/config.json`. No format change is needed.
+- **Rotate keys:** sign `release.json` with the backup key and ship the new public key list inside a release; the app trusts every embedded key (`primary_key`, `backup_key`).
+- **After an update:** the new version starts as a new process, so it migrates its own settings; the updater never edits user data.
 
 ## Expiry policy
 

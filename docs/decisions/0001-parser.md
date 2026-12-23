@@ -22,7 +22,7 @@ go build -tags 'gotreesitter_no_copyleft grammar_subset grammar_subset_java gram
 
 ## Context
 
-CLAUDE.md promises one static binary, no cgo, minimal dependencies. The scanner must turn Java, C, C++, JS/TS, Rust and C# sources into observations (calls with literal/identifier arguments, string and number literals, enclosing function) without reporting text from comments. Go uses `go/parser` (standard library) and is out of scope here. docs/brain.md planned: spike gotreesitter first, official go-tree-sitter via cgo as fallback, then decide. Stage 02 added a third option, a hand-written tokenizer, to measure what no dependency at all would give.
+The project rules promise one static binary, no cgo, minimal dependencies. The scanner must turn Java, C, C++, JS/TS, Rust and C# sources into observations (calls with literal/identifier arguments, string and number literals, enclosing function) without reporting text from comments. Go uses `go/parser` (standard library) and is out of scope here. docs/brain.md planned: spike gotreesitter first, official go-tree-sitter via cgo as fallback, then decide. Stage 02 added a third option, a hand-written tokenizer, to measure what no dependency at all would give.
 
 ## Options measured
 

@@ -11,6 +11,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 
 	"encrypinv/internal/gitscan"
+	"encrypinv/internal/tui/cat"
 )
 
 type screen int
@@ -27,6 +28,7 @@ const (
 	scSettings
 	scSource
 	scLink
+	scUpdate
 )
 
 var menuItems = []string{"Scan", "History", "About", "Settings", "Quit"}
@@ -93,6 +95,11 @@ type Model struct {
 	resyncMsg string
 	resyncBad bool
 	note      string
+
+	upd updateState
+
+	focused  bool     // the app's window is the one in front (assumed until told otherwise)
+	notifier Notifier // nil: no desktop notifications
 }
 
 // New builds the model. now is the clock (tests pass a fixed one).
@@ -103,24 +110,46 @@ func New(be Backend, st *Store, now func() time.Time) *Model {
 	if st.Dir != "" {
 		go gitscan.CleanLeftovers(filepath.Join(st.Dir, "clones"), time.Now())
 	}
-	return &Model{be: be, st: st, set: st.Settings(), now: now, w: 80, h: 24}
+	return &Model{be: be, st: st, set: st.Settings(), now: now, w: 80, h: 24, focused: true}
 }
 
-func (m *Model) Init() tea.Cmd { return nil }
+func (m *Model) Init() tea.Cmd { return m.checkUpdate() }
 
-// frameEvery is how often the spinner and the clock redraw.
-const frameEvery = time.Second / 8
+// frameEvery is how often the screen redraws while something runs: the cat's
+// frame rate, 11.7 a second (85.47 ms).
+var frameEvery = frameInterval()
+
+func frameInterval() time.Duration {
+	fps := cat.FPS
+	return time.Duration(float64(time.Second) / fps)
+}
 
 func tick() tea.Cmd {
 	return tea.Tick(frameEvery, func(t time.Time) tea.Msg { return tickMsg(t) })
 }
 
 func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	mod, cmd := m.update(msg)
+	m.showUpdate()
+	return mod, cmd
+}
+
+func (m *Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch v := msg.(type) {
+	case tea.FocusMsg:
+		m.focused = true
+	case tea.BlurMsg:
+		m.focused = false
+	case updateFoundMsg:
+		if v.info != nil && m.upd.info == nil {
+			m.upd.info = v.info
+		}
+	case updateDoneMsg:
+		return m, m.updateDone(v.err)
 	case tea.WindowSizeMsg:
 		m.w, m.h = v.Width, v.Height
 	case tickMsg:
-		if m.scr == scScanning || m.resyncing {
+		if m.scr == scScanning || m.resyncing || (m.scr == scUpdate && m.upd.state == updRunning) {
 			m.frame++
 			return m, tick()
 		}
@@ -148,6 +177,9 @@ func (m *Model) key(k string) tea.Cmd {
 		case m.scr == scScanning && m.cancel != nil:
 			m.cancel()
 			return nil
+		case m.scr == scUpdate && m.upd.state == updRunning && m.cancel != nil:
+			m.cancel()
+			return nil
 		case m.resyncing && m.cancel != nil:
 			m.cancel()
 			return nil
@@ -155,6 +187,8 @@ func (m *Model) key(k string) tea.Cmd {
 		return tea.Quit
 	}
 	switch m.scr {
+	case scUpdate:
+		return m.keyUpdate(k)
 	case scMenu:
 		return m.keyMenu(k)
 	case scPicker:
@@ -331,6 +365,10 @@ func (m *Model) startScan() tea.Cmd {
 // launch runs one scan in the background and starts the clock.
 func (m *Model) launch(fn func(ctx context.Context, be Backend, base string) (Run, error)) tea.Cmd {
 	ctx, cancel := context.WithCancel(context.Background())
+	if m.kind != KindGitHub || m.prog == nil {
+		m.prog = &Progress{}
+	}
+	ctx = WithProgress(ctx, m.prog)
 	m.cancel, m.started, m.frame, m.scr = cancel, m.now(), 0, scScanning
 	folder, kind, base, be, started := m.folder, m.kind, m.reportBase(), m.be, m.started
 	run := func() tea.Msg {
@@ -364,7 +402,7 @@ func (m *Model) finishScan(v scanDoneMsg) tea.Cmd {
 		m.cancel = nil
 	}
 	m.run, m.runFrom, m.btn, m.scr = &r, scMenu, 0, scResult
-	return nil
+	return m.scanNotice(r)
 }
 
 // resultButtons are the buttons of the result screen for the run being shown.
@@ -441,13 +479,6 @@ func (m *Model) showReport(back screen) {
 	m.scr = scViewer
 }
 
-func (m *Model) bodyHeight() int {
-	if h := m.h - 6; h > 5 {
-		return h
-	}
-	return 5
-}
-
 func (m *Model) keyViewer(k string) {
 	page, max := m.bodyHeight()-1, len(m.vLines)-1
 	switch k {
@@ -498,7 +529,7 @@ func (m *Model) keyHistory(k string) {
 }
 
 func (m *Model) keySettings(k string) tea.Cmd {
-	const rows = 2
+	const rows = 3
 	if m.resyncing {
 		return nil
 	}
@@ -518,6 +549,12 @@ func (m *Model) keySettings(k string) tea.Cmd {
 			}, tick())
 		case 1:
 			m.pk, m.pickFor, m.note, m.scr = newPicker(m.set.ReportDir), "reports", "", scPicker
+		case 2:
+			m.set.NotifyOff = !m.set.NotifyOff
+			m.note = ""
+			if err := m.st.SaveSettings(m.set); err != nil {
+				m.note = "The setting could not be saved: " + err.Error()
+			}
 		}
 	}
 	return nil

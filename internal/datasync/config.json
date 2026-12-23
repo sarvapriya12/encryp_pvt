@@ -1,5 +1,6 @@
 {
-  "base_url": "https://encryp.xenon-sarvapriya.workers.dev/data",
+  "base_url": "https://oss.encrypp.com/data",
+  "app_url": "https://oss.encrypp.com",
   "baseline_version": "2026.12.0",
   "primary_key": "edfeab27724934769809a7cca32b9a44680fc3d979ee2f8e2bb2eb0b295cea6a",
   "backup_key": "dbc05cd1559fed05ee990b88c510b179f4e34e0cbbb8f31261f6e22382a7e23c"

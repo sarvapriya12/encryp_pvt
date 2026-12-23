@@ -1,0 +1,23 @@
+# OLD HOST (Cloudflare Worker at the workers.dev address), kept only so apps that still look there can update
+# to the first release that knows the new address. Deploy with: wrangler deploy -c wrangler.worker.toml
+# Encrypp download host: the install scripts, the release archives, SHA256SUMS and
+# the signed knowledge data, served as static files from one Cloudflare Worker.
+# The public/ folder is generated (see README.md) and is not committed.
+name = "encryp"
+compatibility_date = "2026-12-09"
+
+# No custom domain yet, so the site is served on its workers.dev address.
+# When a domain exists: set workers_dev = false and add
+#   routes = [{ pattern = "get.example.com", custom_domain = true }]
+workers_dev = true
+preview_urls = false
+
+# Workers Logs OFF. New Workers have observability ON by default, and the docs
+# warn that invocation logs can retain client IPs (cf-connecting-ip), so this is
+# stated explicitly and must stay false.
+[observability]
+enabled = false
+head_sampling_rate = 0
+
+[assets]
+directory = "./public"

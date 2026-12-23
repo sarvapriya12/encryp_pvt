@@ -2,8 +2,7 @@
 // imports, string and number literals, module and class constants.
 //
 // The reader is an in-tree tokenizer and recursive-descent parser (standard
-// library only; see docs/history/stages/05-readers-go-python-java/answers/python-reader/decisions.md
-// for why it is used instead of a tree-sitter grammar). It never executes
+// library only, used instead of a tree-sitter grammar). It never executes
 // anything and holds no algorithm knowledge: it records symbols, resolved
 // import paths, literal and constant arguments, and leaves their meaning to
 // later stages.

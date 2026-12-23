@@ -18,6 +18,10 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
+
+	"encrypinv/internal/datasync"
+	"encrypinv/internal/selfupdate"
 )
 
 type target struct{ goos, goarch string }
@@ -36,11 +40,66 @@ func main() {
 	out := flag.String("out", "dist", "output folder")
 	only := flag.String("only", "", "build one platform, for example windows/amd64")
 	base := flag.String("base-url", "", "download host written into the install scripts")
+	keyPath := flag.String("key", "", "signing key file: also writes the signed release.json the app updates from")
+	backupPath := flag.String("backup-key", "", "second signing key file")
+	validDays := flag.Int("valid-days", defaultValidDays, "days release.json stays valid")
+	summary := flag.String("summary", "", "one line shown to users when the app updates")
+	optional := flag.Bool("optional", false, "let users skip this update (default: the app requires it)")
 	flag.Parse()
 	if err := run(*version, *out, *only, *base); err != nil {
 		fmt.Fprintln(os.Stderr, "release:", err)
 		os.Exit(1)
 	}
+	if *keyPath == "" {
+		return
+	}
+	if *only != "" {
+		fmt.Fprintln(os.Stderr, "release: -key needs a full build (all platforms); release.json lists every archive")
+		os.Exit(1)
+	}
+	if err := writeRelease(*out, *version, *summary, !*optional, *validDays, *keyPath, *backupPath); err != nil {
+		fmt.Fprintln(os.Stderr, "release:", err)
+		os.Exit(1)
+	}
+}
+
+// defaultValidDays is how long release.json stays valid. A signed file that
+// never expired would let a server keep an old release up for ever.
+const defaultValidDays = 90
+
+// writeRelease signs release.json: the version and, for each platform, the
+// archive's name, SHA-256 and size, read from the files just built.
+func writeRelease(out, version, summary string, required bool, validDays int, keyPath, backupPath string) error {
+	var signers []datasync.Signer
+	for _, k := range []struct{ label, path string }{{"primary", keyPath}, {"backup", backupPath}} {
+		if k.path == "" {
+			continue
+		}
+		raw, err := os.ReadFile(k.path)
+		if err != nil {
+			return err
+		}
+		key, err := datasync.ParsePrivateKey(raw)
+		if err != nil {
+			return fmt.Errorf("%s: %w", k.path, err)
+		}
+		signers = append(signers, datasync.Signer{Label: k.label, Key: key})
+	}
+	rel := selfupdate.Release{Version: version, Required: required, Summary: summary, IssuedAt: time.Now(), ExpiresAt: time.Now().AddDate(0, 0, validDays)}
+	for _, t := range targets {
+		name := selfupdate.AssetName(t.goos, t.goarch)
+		b, err := os.ReadFile(filepath.Join(out, name))
+		if err != nil {
+			return err
+		}
+		rel.Assets = append(rel.Assets, selfupdate.Asset{OS: t.goos, Arch: t.goarch, Name: name, SHA256: fmt.Sprintf("%x", sha256.Sum256(b)), Size: int64(len(b))})
+	}
+	signed, err := selfupdate.Sign(rel, signers...)
+	if err != nil {
+		return err
+	}
+	fmt.Println("signed", selfupdate.ReleaseFile, "for version", version)
+	return os.WriteFile(filepath.Join(out, selfupdate.ReleaseFile), signed, 0o644)
 }
 
 func run(version, out, only, base string) error {

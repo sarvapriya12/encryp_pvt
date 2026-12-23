@@ -1114,7 +1114,7 @@ func TestPyreaderLargeRealisticFilePerformance(t *testing.T) {
 	if len(pyreaderCalls(obs)) < 20000 {
 		t.Errorf("calls %d", len(pyreaderCalls(obs)))
 	}
-	if d := time.Since(start); d > 5*time.Second {
+	if d := time.Since(start); d > perfLimit(5*time.Second) {
 		t.Errorf("%d bytes took %v", b.Len(), d)
 	}
 }

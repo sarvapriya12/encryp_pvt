@@ -31,15 +31,15 @@ func TestSourceScreenOffersFolderAndLink(t *testing.T) {
 	press(m, "esc")
 	mustContain(t, m, "History", "Settings")
 	toLinkScreen(m)
-	mustContain(t, m, "Scan a GitHub link", "Waiting for a link", "https://github.com/owner/repository")
+	mustContain(t, m, "Enter a GitHub repository URL", "Repository URL")
 	press(m, "esc")
 	mustContain(t, m, "Folder on this computer")
 }
 
 func TestLinkHintIsLive(t *testing.T) {
 	for _, tc := range []struct{ typed, want string }{
-		{"https://github.com/jpadilla/pyjwt", "✓ jpadilla/pyjwt"},
-		{"https://github.com/o/r/tree/dev", "(branch dev)"},
+		{"https://github.com/jpadilla/pyjwt", "[ok] Repository URL recognized"},
+		{"https://github.com/o/r/tree/dev", "branch: dev"},
 		{"https://gitlab.com/o/r", "only github.com links are accepted"},
 		{"https://github.com/o/r --upload-pack=x", "space or a control character"},
 		{"git@github.com:o/r.git", "must start with https://github.com/"},
@@ -58,7 +58,7 @@ func TestInvalidLinkIsNotScanned(t *testing.T) {
 	toLinkScreen(m)
 	typeText(m, "https://example.com/o/r")
 	press(m, "enter")
-	mustContain(t, m, "only github.com links are accepted", "Scan a GitHub link")
+	mustContain(t, m, "only github.com links are accepted")
 	if len(be.links) != 0 {
 		t.Fatal("an invalid link reached the backend")
 	}
@@ -72,11 +72,11 @@ func TestPastedNewlineDoesNotSubmit(t *testing.T) {
 	if len(be.links) != 0 {
 		t.Fatal("a pasted newline started a scan")
 	}
-	mustContain(t, m, "✓ o/rr")
+	mustContain(t, m, "[ok] Repository URL recognized", "[root] o/rr ")
 	press(m, "backspace")
-	mustContain(t, m, "✓ o/r")
+	mustContain(t, m, "[root] o/r ")
 	press(m, "ctrl+u")
-	mustContain(t, m, "Waiting for a link")
+	mustContain(t, m, "Enter a GitHub repository URL")
 }
 
 func TestLinkScanShowsRepositoryAndSavesReports(t *testing.T) {
@@ -220,7 +220,7 @@ func TestRejectedTokenAsksAgain(t *testing.T) {
 		t.Fatalf("calls = %d, history = %+v", calls, st.History())
 	}
 	press(m, "esc") // back to the link box, link kept
-	mustContain(t, m, "✓ o/r")
+	mustContain(t, m, "[ok] Repository URL recognized", "[root] o/r ")
 }
 
 func TestFailureShowsAPlainMessage(t *testing.T) {

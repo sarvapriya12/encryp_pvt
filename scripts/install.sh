@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs Encrypp on Linux and macOS:
 #
-#   curl -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.sh | sh
+#   curl -fsSL https://oss.encrypp.com/install.sh | sh
 #
 # It downloads the archive for this computer, checks its SHA-256 against the
 # published list, and installs `encrypp` (the app) and `encrypp-inv` (the
@@ -50,12 +50,12 @@ for c in encrypp encrypp-inv; do
 done
 # File names are case-sensitive here, so the capitalised names are links. On a
 # case-insensitive disk the name already exists and nothing is added.
-for alias in Encrypp ENCRYPP; do
+for alias in Encrypp ENCRYPP encrp; do
   [ -e "$DEST/$alias" ] || [ -L "$DEST/$alias" ] || ln -s encrypp "$DEST/$alias"
 done
 
 say "Installed to $DEST"
 case ":$PATH:" in
-  *":$DEST:"*) say "Type: Encrypp" ;;
-  *) say "Add it to your PATH, then type Encrypp:"; say "  export PATH=\"$DEST:\$PATH\"" ;;
+  *":$DEST:"*) say "Type: encrypp (or encrp)" ;;
+  *) say "Add it to your PATH, then type encrypp (or encrp):"; say "  export PATH=\"$DEST:\$PATH\"" ;;
 esac

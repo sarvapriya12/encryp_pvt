@@ -6,3 +6,5 @@ public/*
 !public/fonts/
 !public/sample-report.json
 !public/icon.svg
+!public/demo/
+!public/demo/*

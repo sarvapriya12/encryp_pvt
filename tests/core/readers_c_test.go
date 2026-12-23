@@ -64,7 +64,7 @@ func creaderEvidence(o observe.Observation, match string) bool {
 // creaderKnownGaps lists corpus labels that point at a reference, an import or a
 // definition rather than a call, config key or PEM block. No reader emits an
 // observation for them yet (an identifier-reference observation kind would be
-// needed; see docs/history/stages/09-more-languages/answers/open-questions.md). A listed gap
+// needed). A listed gap
 // that starts to pass fails the test, so the list cannot go stale.
 var creaderKnownGaps = map[string]string{
 	"c-rsa-pkcs1":          "label is `return RSA_PKCS1_PADDING`: a constant reference, no call",

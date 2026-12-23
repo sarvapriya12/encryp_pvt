@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -23,12 +24,16 @@ type fake struct {
 	links    []tui.LinkRequest
 	linkErr  func(tui.LinkRequest) error // when set, ScanLink returns its error
 	linkBase []string
+	counts   [2]int // when set, the scan reports this much progress (done, total)
 }
 
 func (f *fake) ScanLink(ctx context.Context, req tui.LinkRequest, base string, prog *tui.Progress) (tui.Run, error) {
 	f.links = append(f.links, req)
 	f.linkBase = append(f.linkBase, base)
 	prog.Set("Cloning")
+	if f.counts[1] > 0 {
+		prog.SetCount(f.counts[0], f.counts[1])
+	}
 	if f.linkErr != nil {
 		if err := f.linkErr(req); err != nil {
 			return tui.Run{}, err
@@ -148,18 +153,29 @@ func walkTo(t *testing.T, m *tui.Model, dir string) {
 		}
 	}
 	for _, name := range parts {
-		want := "▸ " + name
+		want := "> " + name
 		if vol == "" || name != vol+`\` {
 			want += "/"
 		}
-		for i := 0; !strings.Contains(m.View(), want+"\n") && i < 5000; i++ {
+		for i := 0; !hasLine(m.View(), want) && i < 5000; i++ {
 			press(m, "down")
 		}
-		if !strings.Contains(m.View(), want+"\n") {
+		if !hasLine(m.View(), want) {
 			t.Fatalf("folder %q not found while walking to %s:\n%s", name, dir, m.View())
 		}
 		press(m, "enter")
 	}
+}
+
+// hasLine reports whether some line of the screen is exactly want, ignoring
+// the margin and trailing spaces.
+func hasLine(screen, want string) bool {
+	for _, l := range strings.Split(screen, "\n") {
+		if strings.TrimSpace(l) == want {
+			return true
+		}
+	}
+	return false
 }
 
 func mustContain(t *testing.T, m *tui.Model, want ...string) {
@@ -185,7 +201,7 @@ func TestScanFlowFromFolderToFullReport(t *testing.T) {
 	press(m, "enter") // Scan: first choose what to scan
 	mustContain(t, m, "Folder on this computer", "GitHub link")
 	press(m, "enter") // Folder: the picker opens at the top, not in the working directory
-	mustContain(t, m, "Choose a folder to scan")
+	mustContain(t, m, "choose folder")
 	walkTo(t, m, target)
 	mustContain(t, m, "Choose this folder")
 	press(m, "s")
@@ -275,7 +291,7 @@ func TestSettingsReportFolderAndResync(t *testing.T) {
 		t.Fatal(err)
 	}
 	press(m, "down", "enter") // change report folder: opens at the current report folder
-	mustContain(t, m, "Choose the report folder")
+	mustContain(t, m, "report folder")
 	press(m, "s")
 	if got := st.Settings().ReportDir; got == "" {
 		t.Fatal("report folder not saved")
@@ -354,11 +370,26 @@ func TestPickerStartsAtTheTopAndClimbsBackToIt(t *testing.T) {
 	m, _ := newModel(t, &fake{})
 	press(m, "enter", "enter")
 	top := screen(m)
+	if runtime.GOOS != "windows" {
+		// the top is the root folder "/", which can itself be chosen
+		if !hasLine(top, "choose folder  /") {
+			t.Fatalf("the picker does not start at the root folder:\n%s", top)
+		}
+		walkTo(t, m, t.TempDir())
+		for i := 0; i < 40 && !hasLine(screen(m), "choose folder  /"); i++ {
+			press(m, "left") // up one level at a time
+		}
+		if v := screen(m); !hasLine(v, "choose folder  /") {
+			t.Fatalf("never got back to the root:\n%s", v)
+		}
+		return
+	}
+	// on Windows the top is the list of drives, with no folder to choose
 	if strings.Contains(top, "Choose this folder") {
 		t.Fatalf("the top list has no folder to choose:\n%s", top)
 	}
 	press(m, "s") // nothing to choose here: stays on the picker
-	mustContain(t, m, "Choose a folder to scan")
+	mustContain(t, m, "choose folder")
 	walkTo(t, m, t.TempDir())
 	for i := 0; i < 40 && strings.Contains(screen(m), "Choose this folder"); i++ {
 		press(m, "left") // up one level at a time

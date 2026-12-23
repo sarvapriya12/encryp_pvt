@@ -18,6 +18,8 @@
   Content-Type: text/plain; charset=utf-8
 /SHA256SUMS
   Cache-Control: no-cache
+/release.json
+  Cache-Control: no-cache
 /VERSION
   Cache-Control: no-cache
 /data/manifest.json

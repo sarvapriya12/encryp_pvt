@@ -319,7 +319,8 @@ func (f *scanFlags) options(env *Env, kb *knowledge.KB) (scan.Options, error) {
 	opts := scan.Options{
 		Workers: f.workers, PathPrefix: f.prefix, Composite: f.composite, Mentions: f.mentions, NoSignals: f.noSignals,
 		NoResolve: f.noResolve, Libraries: !f.noLibraries,
-		Walk: walk.Options{MaxFileSize: f.maxSize, FollowSymlinks: f.follow, NoIgnore: f.noIgnore},
+		Walk:     walk.Options{MaxFileSize: f.maxSize, FollowSymlinks: f.follow, NoIgnore: f.noIgnore},
+		Progress: env.Progress,
 	}
 	if !f.noConfig {
 		path, explicit := f.cfgPath, f.cfgPath != ""

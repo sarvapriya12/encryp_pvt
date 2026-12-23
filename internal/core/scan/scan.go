@@ -49,6 +49,11 @@ const (
 
 // Options configures Match and Run. The zero value is a sensible default.
 type Options struct {
+	// Progress, when set, is called after each step of the work with the steps
+	// done so far and the total. Every file is one step per pass (two passes,
+	// one with NoResolve). It is called from several goroutines at once, so it
+	// must be safe for that and quick. The result never depends on it.
+	Progress func(done, total int)
 	// Workers is the number of files read and matched at once. Zero means
 	// min(GOMAXPROCS, 8). The result never depends on it.
 	Workers int

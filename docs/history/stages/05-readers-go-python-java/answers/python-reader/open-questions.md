@@ -1,7 +1,0 @@
-# Python reader: open questions
-
-1. **GPL-derived scanner code in the untagged default build** (affects Java and the later readers, not this one). Needs an orchestrator or user decision: always build with `gotreesitter_no_copyleft` (wrapper, goreleaser, documented `go install` line), add a rule test, or vendor. See report.md, "Notes for brain.md".
-2. **Observe gaps** listed in report.md (definition observation, class on observation, bytes literal type, typed `Resolved`). The two def-line corpus cases stay on the weaker check until gap 1 is closed.
-3. **Function-local constants** (`algo = "md5"` then `hashlib.new(algo)`) are deliberately unresolved; a later data-flow stage may want the reader to do single-assignment folding inside functions. Not done: the plan names module-level UPPER names and the corpus case `py-env-algo` must stay unknown.
-4. **Number literals** are reported everywhere outside call arguments and constants (0 in `a[0]` included). If that volume is a problem for stage 06, the reader can drop numbers below a threshold; no algorithm knowledge needed, but the hand-written-cipher cases need the large constants.
-5. **Unverified:** Linux and macOS (only Windows ran); `go test -race` (cannot run here); Python 3.14 template strings (`t"..."`) are lexed as a name followed by a string, so their replacement fields are not walked; 3.12 type-parameter syntax (`def f[T](x)`, `class A[T]`) was tried and keeps the def and class scopes (the header is recovered), but calls inside the type parameter list are found only by the fallback scan.

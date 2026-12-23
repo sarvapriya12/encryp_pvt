@@ -499,7 +499,7 @@ func TestEveryEntityHasSourceReviewAndQuantum(t *testing.T) {
 	}
 }
 
-// Tier 1 from docs/PLAN.md section 4 must be present.
+// The first tier of algorithms must be present.
 func TestTier1Coverage(t *testing.T) {
 	kb := knLoad(t)
 	names := []string{

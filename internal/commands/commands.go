@@ -31,6 +31,9 @@ type Env struct {
 	IsTTY     bool   // stdout is a terminal
 	StdinTTY  bool   // stdin is a terminal
 	StderrTTY bool   // stderr is a terminal
+	// Progress, when set, receives the progress of a scan (steps done, total).
+	// It is called from several goroutines at once.
+	Progress func(done, total int)
 }
 
 // Command is one entry in the table.

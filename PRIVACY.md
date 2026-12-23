@@ -130,7 +130,15 @@ should not have, delete it (next section).
   remain recoverable by the account owner for up to 7 days after deletion. We
   have no control over that setting.
 
-## The update check
+## Desktop notifications
+
+When a scan ends and the app's window is not in front, Encrypp can show a desktop notification with the name of what was scanned and the number of findings. It is made by a local program (PowerShell, `osascript` or `notify-send`) and nothing is sent anywhere; your system may keep it in its notification history. Switch it off in Settings ("Notify when a scan finishes").
+
+## The app update check
+
+The interactive app asks the download host, each time it starts, whether a newer version exists: one plain GET of `release.json`, with a generic client name and no version, platform, identifier or cookie. It reveals your IP address to the host as any download does. If a newer version is announced and you accept, the app downloads the archive for your platform (the file name tells the host which platform). The release file is signed and the archive is checked against a signed SHA-256 before anything is replaced. Switch it off with `ENCRYP_NO_UPDATE_CHECK=1`. The scanner command (`encrypp-inv`) never checks. Nothing about a scan is sent.
+
+## The data update check
 
 Planned, not implemented yet (stage 11). The design rule is that the check for
 newer knowledge data is a plain download of a public, signed file at most once a

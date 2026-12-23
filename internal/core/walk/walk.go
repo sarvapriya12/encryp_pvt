@@ -20,6 +20,7 @@ import (
 	"runtime"
 	"sort"
 	"sync"
+	"syscall"
 
 	langpkg "encrypinv/internal/core/lang"
 	"encrypinv/internal/utils"
@@ -132,11 +133,11 @@ func Walk(ctx context.Context, root string, opts Options) (*Result, error) {
 	}
 	real, err := filepath.EvalSymlinks(abs)
 	if err != nil {
-		return nil, fmt.Errorf("walk: %w", err)
+		return nil, rootError(root, err)
 	}
 	info, err := os.Stat(real)
 	if err != nil {
-		return nil, fmt.Errorf("walk: %w", err)
+		return nil, rootError(root, err)
 	}
 	if !info.IsDir() {
 		return nil, fmt.Errorf("walk: %s: %w", root, ErrNotDirectory)
@@ -311,4 +312,14 @@ func relOf(root, p string) (string, error) {
 		return "", fs.ErrInvalid
 	}
 	return rel, nil
+}
+
+// rootError wraps a failure to reach the scan root. A path that goes through a
+// file ("file.py/x") fails with ENOTDIR on Unix, and is reported the same as a
+// root that is not a directory, not as a runtime error.
+func rootError(root string, err error) error {
+	if errors.Is(err, syscall.ENOTDIR) {
+		return fmt.Errorf("walk: %s: %w", root, ErrNotDirectory)
+	}
+	return fmt.Errorf("walk: %w", err)
 }

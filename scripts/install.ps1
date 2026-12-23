@@ -1,6 +1,6 @@
 # Installs Encrypp on Windows. In PowerShell or cmd:
 #
-#   curl.exe -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
+#   curl.exe -fsSL https://oss.encrypp.com/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
 #
 # It downloads the archive for this computer, checks its SHA-256 against the
 # published list, installs `encrypp` (the app) and `encrypp-inv` (the scanner for
@@ -53,6 +53,8 @@ try {
         if (-not (Test-Path $src)) { Fail "the archive has no $c" }
         try { Copy-Item -Force $src (Join-Path $dest $c) } catch { Fail "cannot write $dest\$c (is Encrypp open? close it and run this again)" }
     }
+    # The short name: a copy of the app, so both commands always run the same version.
+    try { Copy-Item -Force (Join-Path $tmp 'x\encrypp.exe') (Join-Path $dest 'encrp.exe') } catch { Fail "cannot write $dest\encrp.exe (is Encrypp open? close it and run this again)" }
 } finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 
 Write-Host "Installed to $dest"
@@ -61,5 +63,5 @@ $user = [Environment]::GetEnvironmentVariable('Path', 'User')
 # One line per branch: PowerShell stops silently on a multi-line if/else read from a pipe.
 $have = (($user -split ';') -contains $dest)
 if (-not $have) { [Environment]::SetEnvironmentVariable('Path', (($user.TrimEnd(';') + ';' + $dest).TrimStart(';')), 'User') }
-if ($have) { Write-Host 'Type: Encrypp' }
-if (-not $have) { Write-Host 'Added it to your PATH. Open a new terminal, then type: Encrypp' }
+if ($have) { Write-Host 'Type: encrypp (or encrp)' }
+if (-not $have) { Write-Host 'Added it to your PATH. Open a new terminal, then type: encrypp (or encrp)' }

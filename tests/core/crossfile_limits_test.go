@@ -67,7 +67,7 @@ func TestManyImportsFinishQuickly(t *testing.T) {
 	for name, src := range map[string]string{"a.js": js.String(), "a.c": c.String()} {
 		start := time.Now()
 		batch2Scan(t, map[string]string{name: src})
-		if d := time.Since(start); d > 20*time.Second {
+		if d := time.Since(start); d > perfLimit(20*time.Second) {
 			t.Errorf("%s took %s", name, d)
 		}
 	}

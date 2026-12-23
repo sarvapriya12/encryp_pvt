@@ -29,6 +29,7 @@ const EnvExtraKeys = "ENCRYP_DATA_EXTRA_KEYS"
 // both keys are empty until the key ceremony in docs/DISTRIBUTION.md has run.
 type Config struct {
 	BaseURL         string `json:"base_url"`
+	AppURL          string `json:"app_url"`          // where release.json and the app archives are served
 	BaselineVersion string `json:"baseline_version"` // version of the data embedded in the binary
 	PrimaryKey      string `json:"primary_key"`      // hex Ed25519 public key
 	BackupKey       string `json:"backup_key"`       // hex Ed25519 public key, kept offline for rotation
@@ -49,6 +50,7 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 		}
 	}
 	c.BaseURL = strings.TrimRight(c.BaseURL, "/")
+	c.AppURL = strings.TrimRight(c.AppURL, "/")
 	if getenv != nil {
 		for _, h := range strings.Split(getenv(EnvExtraKeys), ",") {
 			if h = strings.TrimSpace(h); h != "" {

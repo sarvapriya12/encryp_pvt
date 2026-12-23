@@ -40,6 +40,8 @@ repository on disk
 folder of its own (`<app data>/clones/<random>`), for the app's "GitHub link" scan; `internal/tui` calls it
 and then scans the copy with the same engine and deletes it. It uses no network package.
 
+`internal/selfupdate` is how the installed app replaces itself: `release.json` (format and checks, `release.go`), the archive and the swap by rename (`apply.go`), and the orchestration (`updater.go`). It holds no network code: files are fetched and signatures opened through `internal/datasync` (`OpenDocument`, `Fetcher.Document`, `Fetcher.File`), which any new kind of signed file can use. The format is read tolerantly and may grow (see `docs/DISTRIBUTION.md`, "How the app update may grow"). `internal/notify` shows a desktop notification; `internal/tui` decides when (a scan ended, the option is on, and the app's window is not in front: Windows asks the system, other terminals report focus themselves). `internal/tui` draws the app. Its colours and screens follow the design in `docs/design/` (see the table there); `internal/tui/cat` is the typing cat shown while a scan runs, a port of the approved asset that the tests compare with the original byte for byte.
+
 `internal/commands` is the command line (flags, output, exit codes) and holds no scanning logic.
 `internal/utils` is files, terminal and logging. `internal/datasync` and `internal/feedback` are the
 only packages allowed to use the network, and nothing in the scan path calls them.

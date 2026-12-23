@@ -32,3 +32,12 @@ const (
 	// maxVersionDigit caps digits per version component, so a component always fits an int.
 	maxVersionDigit = 9
 )
+
+const (
+	// MaxDownloadBytes caps one large signed download (an app archive).
+	MaxDownloadBytes = 128 << 20
+	// DownloadBudget bounds downloading one large file on a slow line.
+	DownloadBudget = 10 * time.Minute
+	// downloadChunk is how much is read between two progress reports.
+	downloadChunk = 64 << 10
+)

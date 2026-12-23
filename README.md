@@ -2,22 +2,20 @@
 
 A local, open-source command-line tool that scans a source repository, without executing it, and reports where cryptography is used, what is weak or quantum-vulnerable, what to replace it with, and where protection may be missing.
 
-**Status: unreleased.** It works from source. There are no published packages, no release signing keys and no hosted data or feedback server yet.
-
-The held-out release benchmark and its current unmet status are documented in [docs/HELDOUT_BENCHMARK.md](docs/HELDOUT_BENCHMARK.md).
+**Status:** installable with the one-line installers below; the app and the knowledge data update themselves from signed files.
 
 ## The app
 
-`Encrypp` (any capitalisation) opens a small full-screen menu in any terminal: **Scan** (pick a folder, run or cancel, see the count and time taken, open the full report; or paste a GitHub link and it clones the repository into a temporary folder, scans it and deletes the copy), **History** (every run with its numbers), **About** and **Settings** (resync the knowledge data, choose where reports are saved).
+`encrypp` or the short `encrp` (any capitalisation) opens a small full-screen menu in any terminal: **Scan** (pick a folder, run or cancel, see the count and time taken, open the full report; or paste a GitHub link and it clones the repository into a temporary folder, scans it and deletes the copy), **History** (every run with its numbers), **About** and **Settings** (resync the knowledge data, choose where reports are saved).
 
 Install with one command:
 
 ```
-curl -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.sh | sh                                    # Linux, macOS
-curl.exe -fsSL https://encryp.xenon-sarvapriya.workers.dev/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -   # Windows
+curl -fsSL https://oss.encrypp.com/install.sh | sh                                    # Linux, macOS
+curl.exe -fsSL https://oss.encrypp.com/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -   # Windows
 ```
 
-Then open a new terminal and type `Encrypp`.
+Then open a new terminal and type `encrypp` (or `encrp`).
 
 **Scanning a GitHub link.** In the app choose Scan, then "GitHub link", and paste `https://github.com/<owner>/<repo>` (a `/tree/<branch>` link scans that branch). The app needs `git` (git-scm.com). It checks the link, clones a shallow copy into its own temporary folder, scans it, deletes the copy and saves the usual reports under the repository's name. For a private repository you have access to, it uses your saved git or GitHub CLI login if there is one, and otherwise asks for an access token (hidden, used once, never saved). The clone is never built or run. The installer checks the download against a published SHA-256 list, installs the app and the `encrypp-inv` scanner, and on Windows adds the folder to your PATH. From a clone, `go build ./cmd/encrypp` builds the app.
 
@@ -64,7 +62,6 @@ Guides: [usage](docs/USAGE.md), [FAQ](docs/FAQ.md), [privacy](PRIVACY.md), [secu
 - JSON findings carry a bounded, source-located `trace` and `trace_status`; `--show-trace` displays these in text. An `anchor-only` trace means the scanner recognized the call but has no supporting value path. Coverage records every visited file; `partial` means the file was only partially analyzed (a reader returned invalid observations, only embedded `<script>` or template blocks were read, HCL expressions were not fully resolved, or a token/lexical-only fallback reader was used).
 - **A clean report does not mean there is no weak cryptography.** It misses invented ciphers, much indirect use, and libraries it has no rules for.
 - Many facts about library APIs are marked unverified against their documentation.
-- Measured numbers, and how far to trust them, are in [docs/result.md](docs/result.md).
 
 ## Layout
 
@@ -75,12 +72,12 @@ internal/core/       walker, readers, matcher, advisor, exporters, knowledge bas
 internal/datasync/   signed data updates      internal/feedback/   opt-in reviews
 data/knowledge/      algorithm facts, library bindings, signals, policy rules
 tests/               unit, command and end-to-end tests
-docs/                guides, schemas, decisions, development history
+docs/                guides, schemas, decisions
 tools/               test-repository scripts and the data bundle tool
 deploy/              feedback server
 ```
 
-Contributors: [CLAUDE.md](CLAUDE.md) has the working rules, [docs/brain.md](docs/brain.md) the decisions and state.
+Contributors: see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for where things live and [deploy/download-host/README.md](deploy/download-host/README.md) for the download host.
 
 ## Licence
 

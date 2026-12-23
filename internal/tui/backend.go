@@ -106,7 +106,9 @@ func (c CLI) Scan(ctx context.Context, folder, base string) (Run, error) {
 	}
 	var out, errb bytes.Buffer
 	args := []string{"scan", folder, "--format", "json", "--output", base + ".json", "--text-report", base + ".txt", "--csv-report", base + ".csv", "--md-report", base + ".md", "--stats"}
-	code := commands.Run(ctx, args, c.env(&out, &errb))
+	env := c.env(&out, &errb)
+	env.Progress = ProgressFrom(ctx).SetCount
+	code := commands.Run(ctx, args, env)
 	if ctx.Err() != nil || code == commands.ExitInterrupt {
 		removeQuiet(base+".json", base+".txt", base+".csv", base+".md")
 		return r, context.Canceled

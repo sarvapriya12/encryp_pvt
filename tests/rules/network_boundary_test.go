@@ -20,11 +20,12 @@ import (
 // updates (internal/datasync) and the user-triggered review (internal/feedback).
 // Their external test packages need net/http/httptest, so tests/datasync and
 // tests/feedback are allowed too. Everything else, the scanner and core
-// included, must not touch the network. See CLAUDE.md, "Network and privacy rules".
+// included, must not touch the network. See docs/ARCHITECTURE.md and PRIVACY.md.
 var allowedDirs = []string{
 	"internal/datasync",
 	"internal/feedback",
 	"tests/datasync",
+	"tests/selfupdate",
 	"tests/feedback",
 }
 

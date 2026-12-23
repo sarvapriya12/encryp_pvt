@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"sort"
 	"strings"
+	"sync/atomic"
 
 	"encrypinv/internal/core/constructs"
 	"encrypinv/internal/core/finding"
@@ -41,6 +42,8 @@ type pipeline struct {
 	sig       *signals.Engine
 	detector  *constructs.Detector
 	workers   int
+	steps     atomic.Int64 // files finished, over all passes
+	total     int64
 }
 
 // loaded is what reading one file produced: its valid observations sorted, or
@@ -265,7 +268,9 @@ func (p *pipeline) load(f walk.File) loaded {
 // weakness package. A file that cannot be read has a nil summary.
 func (p *pipeline) summaries(files []walk.File) []*resolve.FileSummary {
 	sums := make([]*resolve.FileSummary, len(files))
+	p.total = int64(len(files)) * p.passes()
 	forEach(p.ctx, len(files), p.workers, func(i int) {
+		defer p.step()
 		f := files[i]
 		if f.SkipReason != "" || f.Lang == "" || f.Lang == walk.LangUnknown {
 			return
@@ -345,7 +350,9 @@ func (p *pipeline) goModules(files []walk.File) map[string]string {
 // returns one result per file, in the order of files.
 func (p *pipeline) matchFiles(files []walk.File, repo *resolve.Repo) []fileResult {
 	results := make([]fileResult, len(files))
+	p.total = int64(len(files)) * p.passes()
 	forEach(p.ctx, len(files), p.workers, func(i int) {
+		defer p.step()
 		p.matchFile(files[i], repo, &results[i])
 	})
 	return results
@@ -620,5 +627,21 @@ func (p *pipeline) finish(wres *walk.Result, results []fileResult, repo *resolve
 	return &Result{
 		Document: finding.Document{Schema: finding.SchemaVersion, Findings: c.all, Leads: c.leads, Coverage: c.gaps, CoverageFiles: c.coverage},
 		Stats:    *st, Warnings: c.warnings,
+	}
+}
+
+// passes is how many times every file is read.
+func (p *pipeline) passes() int64 {
+	if p.opts.NoResolve {
+		return 1
+	}
+	return 2
+}
+
+// step reports one finished file to Options.Progress.
+func (p *pipeline) step() {
+	n := p.steps.Add(1)
+	if p.opts.Progress != nil {
+		p.opts.Progress(int(n), int(p.total))
 	}
 }

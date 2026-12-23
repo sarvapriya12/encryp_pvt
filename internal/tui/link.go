@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	tea "github.com/charmbracelet/bubbletea"
 
@@ -20,11 +21,48 @@ type LinkRequest struct {
 	Token string // a personal access token the user pasted; used for this one scan, never kept
 }
 
-// Progress is the stage a link scan is in. The scan runs on its own goroutine
-// and the screen reads it, so access is locked.
+// Progress is how far a scan is: the stage of a link scan, and the files read.
+// The scan runs on its own goroutine and the screen reads it, so access is
+// locked or atomic.
 type Progress struct {
-	mu sync.Mutex
-	s  string
+	mu          sync.Mutex
+	s           string
+	done, total atomic.Int64 // files read: set by the scanner, read by the screen
+}
+
+// SetCount records how far the scanner is (steps done of total).
+func (p *Progress) SetCount(done, total int) {
+	if p == nil {
+		return
+	}
+	p.total.Store(int64(total))
+	p.done.Store(int64(done))
+}
+
+// Fraction is how much of the scan is done, from 0 to 1; known is false until
+// the scanner has said how much there is to do.
+func (p *Progress) Fraction() (frac float64, known bool) {
+	if p == nil {
+		return 0, false
+	}
+	total := p.total.Load()
+	if total <= 0 {
+		return 0, false
+	}
+	return min(1, float64(p.done.Load())/float64(total)), true
+}
+
+type progressKey struct{}
+
+// WithProgress lets a backend find the Progress of the scan it runs.
+func WithProgress(ctx context.Context, p *Progress) context.Context {
+	return context.WithValue(ctx, progressKey{}, p)
+}
+
+// ProgressFrom is the Progress of the scan a context belongs to; nil outside a scan.
+func ProgressFrom(ctx context.Context) *Progress {
+	p, _ := ctx.Value(progressKey{}).(*Progress)
+	return p
 }
 
 func (p *Progress) Set(s string) {

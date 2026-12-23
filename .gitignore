@@ -19,5 +19,7 @@ __pycache__/
 deploy/feedback-worker/node_modules/
 deploy/feedback-worker/.wrangler/
 deploy/feedback-worker/.dev.vars
-# Local assistant settings
-.claude/settings.local.json
+
+# Signing keys must never be committed
+*.pem
+.encryp-signing/
