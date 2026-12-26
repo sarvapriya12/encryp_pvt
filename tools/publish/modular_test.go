@@ -213,6 +213,9 @@ func TestAFailedDeployDoesNotCountAsDeployed(t *testing.T) {
 // The release workflow runs the public export after the release, and nothing may let it run after a failure.
 func TestReleaseWorkflowExportsLastAndOnlyAfterTheReleasePassed(t *testing.T) {
 	raw, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "release.yml"))
+	if os.IsNotExist(err) {
+		t.Skip("release.yml exists only in the private build repository (.publish-exclude keeps it out of the public one)")
+	}
 	if err != nil {
 		t.Fatal(err)
 	}

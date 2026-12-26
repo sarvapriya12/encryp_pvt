@@ -50,6 +50,16 @@ function Install-EncryppCore {
 
     function Fail($msg) { throw $msg }
 
+    # The hash and the unzip use .NET, not Get-FileHash and Expand-Archive: those two
+    # come from modules that PowerShell loads by itself, and that fails when the
+    # module search path was set by another PowerShell (for example a PowerShell 7
+    # parent, as on CI machines). .NET is always there.
+    function Get-Sha256($path) {
+        $sha = [Security.Cryptography.SHA256]::Create()
+        $in = [IO.File]::OpenRead($path)
+        try { return (($sha.ComputeHash($in) | ForEach-Object { $_.ToString('x2') }) -join '') } finally { $in.Dispose(); $sha.Dispose() }
+    }
+
     $base = $env:ENCRYP_BASE_URL; if (-not $base) { $base = $DefaultBase }
     $base = $base.TrimEnd('/')
     if ($base -like '__*' -or $base -like '*.invalid*') { Fail 'no download host is set; set ENCRYP_BASE_URL=https://your-host' }
@@ -103,10 +113,11 @@ function Install-EncryppCore {
             if ($p.Count -eq 2 -and $p[1].Trim() -eq $file) { $want = $p[0].ToLower() }
         }
         if (-not $want) { Fail "$file is not in the published checksum list" }
-        $got = (Get-FileHash -Algorithm SHA256 (Join-Path $tmp $file)).Hash.ToLower()
+        $got = Get-Sha256 (Join-Path $tmp $file)
         if ($got -ne $want) { Fail 'the download does not match its checksum; nothing was installed' }
 
-        Expand-Archive -Force (Join-Path $tmp $file) (Join-Path $tmp 'x')
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $tmp $file), (Join-Path $tmp 'x'))
         New-Item -ItemType Directory -Force $dest | Out-Null
         foreach ($c in $Binaries) {
             $src = Join-Path $tmp "x\$c"
