@@ -1,0 +1,2 @@
+import 'package:encrypt/encrypt.dart';
+final k = Key.fromSecureRandom(32);

@@ -1,0 +1,55 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "javascript-crypto-createhash",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.js",
+      "line": 4,
+      "col": 18,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.js",
+          "line": 4,
+          "kind": "call",
+          "symbol": "crypto.createHash"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-571fab1582d86836230882b1c679c6be",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.js",
+      "language": "javascript",
+      "kind": "source",
+      "status": "read",
+      "observations": 8
+    }
+  ]
+}

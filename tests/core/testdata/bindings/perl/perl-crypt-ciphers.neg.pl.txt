@@ -1,0 +1,6 @@
+use strict;
+# use Crypt::Mode::ECB;
+my $cbc = Crypt::CBC->new(-key => $k, -cipher => 'AES');
+my $ecb = Crypt::Mode::ECB->new("AES");
+my $mcbc = Crypt::Mode::CBC->new('AES');
+my $aes = Crypt::OpenSSL::AES->new($k);

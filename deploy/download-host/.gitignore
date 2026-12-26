@@ -1,0 +1,10 @@
+public/*
+!public/.gitkeep
+!public/_headers
+!public/index.html
+.wrangler/
+!public/fonts/
+!public/sample-report.json
+!public/icon.svg
+!public/demo/
+!public/demo/*

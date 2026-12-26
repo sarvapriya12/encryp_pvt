@@ -1,0 +1,38 @@
+package fixture
+
+import (
+	"crypto/pbkdf2"
+	"crypto/hkdf"
+	scrypt "example.com/scrypt"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	k, _ := pbkdf2.Key2(h, pw, salt, 1, 32)
+}
+
+func f2() {
+	k := scrypt.Key(pw, salt, 1<<15, 8, 1, 32)
+}
+
+func f3() {
+	lookalike.Key(h, pw, salt, 600000, 32)
+}
+
+func f4() {
+	lookalike.Key(h, secret, salt, info, 32)
+}
+
+func f5() {
+	lookalike.Extract(h, secret, salt)
+}
+
+func f6() {
+	lookalike.Expand(h, prk, info, 32)
+}
+
+func f7() {
+	// k, _ := pbkdf2.Key(h, pw, salt, 600000, 32)
+	Key := 1
+	_ = "k, _ := pbkdf2.Key(h, pw, salt, 600000, 32)"
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "0.6",
+  "spec": {
+    "id": "md5.hash",
+    "version": "1",
+    "fingerprint": "0192fe92ab3d10fd0f1fc3e3d58444eeffe435af3f19669b516929abf902afb5",
+    "algorithm": "MD5",
+    "variant": "RFC 1321",
+    "scope": "hash",
+    "provenance": {
+      "document": "RFC 1321 The MD5 Message-Digest Algorithm",
+      "section": "3.4",
+      "url": "https://www.rfc-editor.org/rfc/rfc1321"
+    }
+  },
+  "contract": "md5-rfc1321-hash",
+  "target": {
+    "dir": "testdata\\mathfixtures\\familyfx",
+    "symbol": "MD5Sum",
+    "goos": "windows",
+    "goarch": "amd64",
+    "int_bits": 64,
+    "file_hashes": [
+      "ascon.go:93576d2df37c13a0ff9f39483ef4591257f345d6e0ff7e0a235e0c2245fb5d74",
+      "blake2.go:30cbfe8426c71a6aed80415aac5ddfba7147e7c0cbd56dfe3879a50eecb4c360",
+      "chachavar.go:ea62b3d6e7253ac08e919d4a699afce402011cb87ccf47a57978c7b14a62bf0e",
+      "hashes.go:92438dc0007e06b3e3fb1059cc048f5bd3ecc6c3e6df0cc4395a4378711e55b6",
+      "keccak.go:2200bf4dc4638a9b11fb405a3e5cfce6daac89ad20cebaf7fe947c91ed3c5d4e",
+      "md5.go:09a06420a39dab697b64f912d6e8947f9f74392a575aabe2a1177fa69acf8035",
+      "ripemd160.go:b84bd5a277a0aede881cf074fe9921b4d1b3473fa70a05ac6f81d642a7612bcb",
+      "salsa.go:1e97b8f372ca4416c2dd6c198a746249a1b975c534a6d4c354fa1e832c2fe9da",
+      "sha1.go:cebb34d3a5a3c539e5642b96d3f5860309b2b97f3d74d1870aa4d35dee73ba20",
+      "sha256.go:ef43a69764c95620c135ec13d1b0be8fee76f8a167ca5062562be0630d48168d",
+      "sha512.go:13550320bf8fb184666d5fc5a39647ea8cea18f728e8848efd5be5c6b012522c",
+      "sm3.go:1027a63ea555323f4c467e260d154a6d3c898a16e5439004993ad628c303eee1"
+    ]
+  },
+  "binding": {
+    "params": [
+      {
+        "kind": "symslice",
+        "port": "message"
+      }
+    ],
+    "results": [
+      {
+        "kind": "result",
+        "port": "digest"
+      }
+    ]
+  },
+  "status": "proved",
+  "obligations": [
+    {
+      "id": "loop_step#0",
+      "case": "MD5Sum#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@hashes.go:38[0] equals specification state word 0 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#1",
+      "case": "MD5Sum#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@hashes.go:38[1] equals specification state word 1 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#2",
+      "case": "MD5Sum#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@hashes.go:38[2] equals specification state word 2 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "loop_step#3",
+      "case": "MD5Sum#3@0 residue=0 ",
+      "kind": "loop_step",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "memory state@hashes.go:38[3] equals specification state word 3 after one chunk, for all values of every free variable (including scratch memory)",
+      "occurrences": 1
+    },
+    {
+      "id": "output:digest#4",
+      "case": "MD5Sum#3@0 residue=0 ",
+      "kind": "output:digest",
+      "status": "proved",
+      "method": "structural identity",
+      "detail": "all 16 elements are identical canonical terms",
+      "occurrences": 64
+    },
+    {
+      "id": "no_panic:slice_bounds#5",
+      "case": "MD5Sum#3@0 residue=0 ",
+      "kind": "no_panic:slice_bounds",
+      "status": "proved",
+      "method": "validity under the contract's preconditions",
+      "detail": "1 conditions",
+      "occurrences": 64
+    },
+    {
+      "id": "frame#6",
+      "case": "MD5Sum#3@0 residue=0 ",
+      "kind": "frame",
+      "status": "proved",
+      "method": "term identity",
+      "detail": "0 memory cells reachable from pointer parameters are unchanged outside the declared post-state",
+      "occurrences": 64
+    }
+  ],
+  "folds": [
+    {
+      "key": "MD5Sum#3@0",
+      "function": "MD5Sum",
+      "chunk_bytes": 64,
+      "carried_values": 4,
+      "matched_to_spec_state": 4,
+      "residue_cases": 64,
+      "step_proof": "proved"
+    }
+  ],
+  "components": [
+    {
+      "symbol": "MD5Compress",
+      "spec": "md5.compress",
+      "spec_fingerprint": "15a5fb9844a69188054b861e31d602e2f61cd4606713cc5742ef71a4fcc49535",
+      "status": "proved",
+      "duration_ms": 401
+    }
+  ],
+  "cases": 64,
+  "library_summaries": [
+    "encoding/binary.littleEndian.PutUint32",
+    "encoding/binary.littleEndian.PutUint64",
+    "proved:mathfixtures/familyfx.MD5Compress"
+  ],
+  "functions_executed": [
+    "mathfixtures/familyfx.MD5Sum"
+  ],
+  "bindings_tried": 1,
+  "solver": "Z3 version 5.5.0 - 64 bit - build hashcode a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c",
+  "solver_queries": 64,
+  "structural_proofs": 1092,
+  "ssa_instructions_executed": 6984,
+  "duration_ms": 2794,
+  "verified_claim": "MD5 hash"
+}

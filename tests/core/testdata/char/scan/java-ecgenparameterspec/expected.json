@@ -1,0 +1,54 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-KeyPairGenerator-getInstance",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "dated-policy-or-classical-key-establishment",
+      "severity": "medium",
+      "file": "A.java",
+      "line": 7,
+      "col": 26,
+      "function": "f",
+      "algorithm": "ECC",
+      "curve": "P-256",
+      "primitive": "pke",
+      "role": "encrypt",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "A.java",
+          "line": 7,
+          "kind": "call",
+          "symbol": "java.security.KeyPairGenerator.getInstance"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-0a7fefcd860a73baa878b81647e581a9",
+      "replacement": {
+        "to": [
+          "ML-KEM-768"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 5
+    }
+  ]
+}

@@ -1,0 +1,2282 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "typescript-crypto-createhash",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.createHash",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.createHash(\"sha256\")",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto API",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-createcipheriv",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.createCipheriv",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.createCipheriv(\"aes-256-cbc\", key, iv)",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto API",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-randombytes",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.randomBytes",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.randomBytes(...)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike(...)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto API",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-hash",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.hash",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.hash('md5')",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.myhash('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-createdecipheriv",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.createDecipheriv",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.createDecipheriv('aes-256-gcm', k, iv)",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mycreateDecipheriv('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-createhmac",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.createHmac",
+      "role": "mac",
+      "entity": "HMAC",
+      "params": [
+        {
+          "arg": 0,
+          "as": "hash"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.createHmac('sha256', k)",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mycreateHmac('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-pbkdf2",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.pbkdf2",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "params": [
+        {
+          "arg": 2,
+          "as": "iterations"
+        },
+        {
+          "arg": 4,
+          "as": "hash"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.pbkdf2(p, s, 1000, 32, 'sha256')",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mypbkdf2('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-pbkdf2sync",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.pbkdf2Sync",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "params": [
+        {
+          "arg": 2,
+          "as": "iterations"
+        },
+        {
+          "arg": 4,
+          "as": "hash"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.pbkdf2Sync(p, s, 1000, 32, 'sha256')",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mypbkdf2Sync('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-scrypt",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.scrypt",
+      "role": "kdf",
+      "entity": "scrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.scrypt(p, s, 32)",
+            "expect": "scrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.myscrypt('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-scryptsync",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.scryptSync",
+      "role": "kdf",
+      "entity": "scrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.scryptSync(p, s, 32)",
+            "expect": "scrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.myscryptSync('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-generatekeypair",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.generateKeyPair",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "modulusLength",
+          "as": "key-bits"
+        },
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.generateKeyPair('rsa', { modulusLength: 2048 })",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mygenerateKeyPair('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-generatekeypairsync",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.generateKeyPairSync",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "modulusLength",
+          "as": "key-bits"
+        },
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mygenerateKeyPairSync('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-createecdh",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.createECDH",
+      "role": "key-agree",
+      "entity": "ECDH",
+      "params": [
+        {
+          "arg": 0,
+          "as": "curve"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.createECDH('secp256k1')",
+            "expect": "ECDH"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mycreateECDH('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-creatediffiehellman",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.createDiffieHellman",
+      "role": "key-agree",
+      "entity": "DH",
+      "params": [
+        {
+          "arg": 0,
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.createDiffieHellman(2048)",
+            "expect": "DH"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mycreateDiffieHellman('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-publicencrypt",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.publicEncrypt",
+      "role": "encrypt",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.publicEncrypt(k, d)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mypublicEncrypt('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-privatedecrypt",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.privateDecrypt",
+      "role": "encrypt",
+      "entity": "RSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.privateDecrypt(k, d)",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.myprivateDecrypt('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-randomfillsync",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.randomFillSync",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.randomFillSync(16)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.myrandomFillSync('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-randomint",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.randomInt",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.randomInt(16)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.myrandomInt('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-randomuuid",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.randomUUID",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.randomUUID(16)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.myrandomUUID('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-getrandomvalues",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.getRandomValues",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto'); crypto.getRandomValues(16)",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "const crypto = require('crypto'); crypto.mygetRandomValues('md5');",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-digest",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.digest",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.digest('SHA-1', d);",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.digest('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-generatekey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.generateKey",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        },
+        {
+          "arg": -1,
+          "name": "modulusLength",
+          "as": "key-bits"
+        },
+        {
+          "arg": -1,
+          "name": "length",
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, u);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.generateKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-encrypt",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.encrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.encrypt({ name: 'AES-CBC', iv: iv }, k, d);",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.encrypt('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-decrypt",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.decrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.decrypt({ name: 'AES-CBC', iv: iv }, k, d);",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.decrypt('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-sign",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.sign",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.sign('Ed25519', k, d);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.sign('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-verify",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.verify",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.verify('Ed25519', k, s, d);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.verify('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-importkey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.importKey",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 2,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, u);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.importKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-derivekey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.deriveKey",
+      "role": "kdf",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "iterations",
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.deriveKey({ name: 'PBKDF2', iterations: 1000 }, k, t, false, u);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.deriveKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-subtle-derivebits",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "crypto.subtle.deriveBits",
+      "role": "kdf",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "iterations",
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "crypto.subtle.deriveBits({ name: 'PBKDF2', iterations: 1000 }, k, 256);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.deriveBits('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-digest",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.digest",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.digest('SHA-1', d);",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.digest('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-generatekey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.generateKey",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        },
+        {
+          "arg": -1,
+          "name": "modulusLength",
+          "as": "key-bits"
+        },
+        {
+          "arg": -1,
+          "name": "length",
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, u);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.generateKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-encrypt",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.encrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.encrypt({ name: 'AES-CBC', iv: iv }, k, d);",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.encrypt('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-decrypt",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.decrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.decrypt({ name: 'AES-CBC', iv: iv }, k, d);",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.decrypt('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-sign",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.sign",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.sign('Ed25519', k, d);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.sign('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-verify",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.verify",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.verify('Ed25519', k, s, d);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.verify('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-importkey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.importKey",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 2,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, u);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.importKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-derivekey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.deriveKey",
+      "role": "kdf",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "iterations",
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.deriveKey({ name: 'PBKDF2', iterations: 1000 }, k, t, false, u);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.deriveKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-window-crypto-subtle-derivebits",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "window.crypto.subtle.deriveBits",
+      "role": "kdf",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "iterations",
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "window.crypto.subtle.deriveBits({ name: 'PBKDF2', iterations: 1000 }, k, 256);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.deriveBits('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-digest",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.digest",
+      "role": "hash",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.digest('SHA-1', d);",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.digest('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-generatekey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.generateKey",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        },
+        {
+          "arg": -1,
+          "name": "modulusLength",
+          "as": "key-bits"
+        },
+        {
+          "arg": -1,
+          "name": "length",
+          "as": "key-bits"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, u);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.generateKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-encrypt",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.encrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.encrypt({ name: 'AES-CBC', iv: iv }, k, d);",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.encrypt('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-decrypt",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.decrypt",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.decrypt({ name: 'AES-CBC', iv: iv }, k, d);",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.decrypt('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-sign",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.sign",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.sign('Ed25519', k, d);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.sign('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-verify",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.verify",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.verify('Ed25519', k, s, d);",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.verify('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-importkey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.importKey",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 2,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "namedCurve",
+          "as": "curve"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, u);",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.importKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-derivekey",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.deriveKey",
+      "role": "kdf",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "iterations",
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.deriveKey({ name: 'PBKDF2', iterations: 1000 }, k, t, false, u);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.deriveKey('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-globalthis-crypto-subtle-derivebits",
+      "language": "typescript",
+      "library": "crypto.subtle",
+      "symbol": "globalThis.crypto.subtle.deriveBits",
+      "role": "kdf",
+      "entity_from": {
+        "arg": 0,
+        "name": "name",
+        "parse": "name"
+      },
+      "params": [
+        {
+          "arg": -1,
+          "name": "iterations",
+          "as": "iterations"
+        }
+      ],
+      "tests": {
+        "positive": [
+          {
+            "code": "globalThis.crypto.subtle.deriveBits({ name: 'PBKDF2', iterations: 1000 }, k, 256);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "my.deriveBits('SHA-1', d);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C Web Cryptography API",
+          "url": "https://www.w3.org/TR/WebCryptoAPI/",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-jsonwebtoken-sign",
+      "language": "typescript",
+      "library": "jsonwebtoken",
+      "symbol": "jsonwebtoken.sign",
+      "role": "sign",
+      "entity_from": {
+        "arg": -1,
+        "name": "algorithm",
+        "parse": "jose-alg"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "const jwt = require('jsonwebtoken'); jwt.sign(p, k, { algorithm: 'RS256' });",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "jwt2.sign(p, k, { algorithm: 'RS256' });",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "jsonwebtoken README",
+          "url": "https://github.com/auth0/node-jsonwebtoken",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-bcrypt-hash",
+      "language": "typescript",
+      "library": "bcrypt",
+      "symbol": "bcrypt.hash",
+      "role": "kdf",
+      "entity": "bcrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "const b = require('bcrypt'); b.hash(p, 10);",
+            "expect": "bcrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other.hash(p, 10);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node.bcrypt.js README",
+          "url": "https://github.com/kelektiv/node.bcrypt.js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-bcrypt-hashsync",
+      "language": "typescript",
+      "library": "bcrypt",
+      "symbol": "bcrypt.hashSync",
+      "role": "kdf",
+      "entity": "bcrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "const b = require('bcrypt'); b.hashSync(p, 10);",
+            "expect": "bcrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other.hashSync(p, 10);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node.bcrypt.js README",
+          "url": "https://github.com/kelektiv/node.bcrypt.js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-bcryptjs-hash",
+      "language": "typescript",
+      "library": "bcryptjs",
+      "symbol": "bcryptjs.hash",
+      "role": "kdf",
+      "entity": "bcrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "const b = require('bcryptjs'); b.hash(p, 10);",
+            "expect": "bcrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other.hash(p, 10);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node.bcrypt.js README",
+          "url": "https://github.com/kelektiv/node.bcrypt.js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-bcryptjs-hashsync",
+      "language": "typescript",
+      "library": "bcryptjs",
+      "symbol": "bcryptjs.hashSync",
+      "role": "kdf",
+      "entity": "bcrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "const b = require('bcryptjs'); b.hashSync(p, 10);",
+            "expect": "bcrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other.hashSync(p, 10);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "node.bcrypt.js README",
+          "url": "https://github.com/kelektiv/node.bcrypt.js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-md5",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.MD5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.MD5(m, k);",
+            "expect": "MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.MD5(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-sha1",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.SHA1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.SHA1(m, k);",
+            "expect": "SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.SHA1(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-sha256",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.SHA256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.SHA256(m, k);",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.SHA256(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-sha512",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.SHA512",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.SHA512(m, k);",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.SHA512(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-des-encrypt",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.DES.encrypt",
+      "role": "encrypt",
+      "entity": "DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.DES.encrypt(m, k);",
+            "expect": "DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.DES.encrypt(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-tripledes-encrypt",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.TripleDES.encrypt",
+      "role": "encrypt",
+      "entity": "3DES",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.TripleDES.encrypt(m, k);",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.TripleDES.encrypt(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-rc4-encrypt",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.RC4.encrypt",
+      "role": "encrypt",
+      "entity": "RC4",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.RC4.encrypt(m, k);",
+            "expect": "RC4"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.RC4.encrypt(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-js-aes-encrypt",
+      "language": "typescript",
+      "library": "crypto-js",
+      "symbol": "crypto-js.AES.encrypt",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "const C = require('crypto-js'); C.AES.encrypt(m, k);",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "C2.AES.encrypt(m, k);",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "crypto-js README",
+          "url": "https://github.com/brix/crypto-js",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-math-random",
+      "language": "typescript",
+      "library": "Math",
+      "symbol": "Math.random",
+      "role": "rng",
+      "entity": "Math.random",
+      "tests": {
+        "positive": [
+          {
+            "code": "Math.random();",
+            "expect": "Math.random"
+          }
+        ],
+        "negative": [
+          {
+            "code": "MyMath.random();",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js crypto documentation",
+          "url": "https://nodejs.org/api/crypto.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-getdiffiehellman",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.getDiffieHellman",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "DH"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto');\ncrypto.getDiffieHellman('modp14');",
+            "expect": "DH-group14"
+          },
+          {
+            "code": "const crypto = require('crypto');\ncrypto.getDiffieHellman('modp2');",
+            "expect": "DH-group1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.getGroup('modp14');",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "A group with no entry of its own (modp1, modp5, modp15 and above) is reported as DH with the name in the detail.",
+      "sources": [
+        {
+          "title": "Node.js crypto: Diffie-Hellman groups",
+          "url": "https://nodejs.org/api/crypto.html#cryptogetdiffiehellmangroupname",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "typescript-crypto-creatediffiehellmangroup",
+      "language": "typescript",
+      "library": "crypto",
+      "symbol": "crypto.createDiffieHellmanGroup",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "fallback": "DH"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "const crypto = require('crypto');\ncrypto.createDiffieHellmanGroup('modp14');",
+            "expect": "DH-group14"
+          },
+          {
+            "code": "const crypto = require('crypto');\ncrypto.createDiffieHellmanGroup('modp2');",
+            "expect": "DH-group1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike.getGroup('modp14');",
+            "expect": "none"
+          }
+        ]
+      },
+      "notes": "A group with no entry of its own (modp1, modp5, modp15 and above) is reported as DH with the name in the detail.",
+      "sources": [
+        {
+          "title": "Node.js crypto: Diffie-Hellman groups",
+          "url": "https://nodejs.org/api/crypto.html#cryptogetdiffiehellmangroupname",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

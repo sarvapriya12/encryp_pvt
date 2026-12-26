@@ -1,0 +1,97 @@
+package fx;
+
+import org.bouncycastle.crypto.engines.AESEngine;
+import org.bouncycastle.crypto.engines.AESLightEngine;
+import org.bouncycastle.crypto.engines.DESEngine;
+import org.bouncycastle.crypto.engines.DESedeEngine;
+import org.bouncycastle.crypto.engines.RC2Engine;
+import org.bouncycastle.crypto.engines.RC4Engine;
+import org.bouncycastle.crypto.engines.BlowfishEngine;
+import org.bouncycastle.crypto.engines.CamelliaEngine;
+import org.bouncycastle.crypto.engines.ARIAEngine;
+import org.bouncycastle.crypto.engines.SM4Engine;
+import org.bouncycastle.crypto.engines.ChaChaEngine;
+import org.bouncycastle.crypto.engines.ChaCha7539Engine;
+import org.bouncycastle.crypto.engines.RSAEngine;
+import org.bouncycastle.crypto.engines.ElGamalEngine;
+import org.bouncycastle.crypto.engines.TwofishEngine;
+import org.bouncycastle.crypto.engines.SerpentEngine;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new TwofishEngine();
+    }
+
+    void f2() throws Exception {
+        Object o = new SerpentEngine();
+    }
+
+    void f3() throws Exception {
+        Object o = new AESEngineX();
+    }
+
+    void f4() throws Exception {
+        Object o = new lookalike.AESEngine(x);
+    }
+
+    void f5() throws Exception {
+        Object o = new lookalike.AESLightEngine(x);
+    }
+
+    void f6() throws Exception {
+        Object o = new lookalike.DESEngine(x);
+    }
+
+    void f7() throws Exception {
+        Object o = new lookalike.DESedeEngine(x);
+    }
+
+    void f8() throws Exception {
+        Object o = new lookalike.RC2Engine(x);
+    }
+
+    void f9() throws Exception {
+        Object o = new lookalike.RC4Engine(x);
+    }
+
+    void f10() throws Exception {
+        Object o = new lookalike.BlowfishEngine(x);
+    }
+
+    void f11() throws Exception {
+        Object o = new lookalike.CamelliaEngine(x);
+    }
+
+    void f12() throws Exception {
+        Object o = new lookalike.ARIAEngine(x);
+    }
+
+    void f13() throws Exception {
+        Object o = new lookalike.SM4Engine(x);
+    }
+
+    void f14() throws Exception {
+        Object o = new lookalike.ChaChaEngine(x);
+    }
+
+    void f15() throws Exception {
+        Object o = new lookalike.ChaCha7539Engine(x);
+    }
+
+    void f16() throws Exception {
+        Object o = new lookalike.RSAEngine(x);
+    }
+
+    void f17() throws Exception {
+        Object o = new lookalike.ElGamalEngine(x);
+    }
+
+    void f18() throws Exception {
+        // Object o = new AESEngine();
+        int AESEngine = 1;
+        String s = "Object o = new AESEngine();";
+    }
+
+}

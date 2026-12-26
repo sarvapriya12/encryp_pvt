@@ -1,0 +1,21 @@
+package fixture
+
+import (
+	"crypto/ecdh"
+)
+
+func f1() {
+	c := ecdh.P256()
+}
+
+func f2() {
+	c := ecdh.P384()
+}
+
+func f3() {
+	c := ecdh.P521()
+}
+
+func f4() {
+	c := ecdh.X25519()
+}

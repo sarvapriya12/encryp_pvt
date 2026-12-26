@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "language": "batch",
+  "groups": [
+    {
+      "id": "batch-certutil",
+      "title": "certutil -hashfile",
+      "lookup_library": "",
+      "kinds": ["call"],
+      "bindings": [
+        "batch-certutil-hashfile"
+      ],
+      "positive": {
+        "file": "batch-certutil.pos.bat.txt",
+        "hits": [
+          "batch-certutil-hashfile=MD5"
+        ]
+      },
+      "negative": {
+        "file": "batch-certutil.neg.bat.txt",
+        "hits": [],
+        "forbid_entities": ["MD5", "SHA-1"]
+      }
+    }
+  ]
+}

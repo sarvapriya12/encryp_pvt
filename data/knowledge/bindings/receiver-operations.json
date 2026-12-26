@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "python-fernet-encrypt-use", "language": "python", "library": "cryptography",
+      "symbol": "cryptography.fernet.Fernet.encrypt", "receiver_type": "cryptography.fernet.Fernet",
+      "role": "encrypt", "entity": "Fernet",
+      "tests": {"positive": [{"code": "from cryptography.fernet import Fernet\ncipher = Fernet(key)\ncipher.encrypt(data)", "expect": "Fernet"}], "negative": [{"code": "lookalike.encrypt(data)", "expect": "none"}]},
+      "sources": [{"title": "cryptography: Fernet", "url": "https://cryptography.io/en/latest/fernet/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-fernet-decrypt-use", "language": "python", "library": "cryptography",
+      "symbol": "cryptography.fernet.Fernet.decrypt", "receiver_type": "cryptography.fernet.Fernet",
+      "role": "decrypt", "entity": "Fernet",
+      "tests": {"positive": [{"code": "from cryptography.fernet import Fernet\ncipher = Fernet(key)\ncipher.decrypt(data)", "expect": "Fernet"}], "negative": [{"code": "lookalike.decrypt(data)", "expect": "none"}]},
+      "sources": [{"title": "cryptography: Fernet", "url": "https://cryptography.io/en/latest/fernet/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-aesgcm-encrypt-use", "language": "python", "library": "cryptography",
+      "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM.encrypt", "receiver_type": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+      "role": "encrypt", "entity": "AES-GCM",
+      "tests": {"positive": [{"code": "from cryptography.hazmat.primitives.ciphers.aead import AESGCM\naesgcm = AESGCM(key)\naesgcm.encrypt(nonce, data, None)", "expect": "AES-GCM"}], "negative": [{"code": "lookalike.encrypt(nonce, data, None)", "expect": "none"}]},
+      "sources": [{"title": "cryptography: Authenticated encryption", "url": "https://cryptography.io/en/latest/hazmat/primitives/aead/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-aesgcm-decrypt-use", "language": "python", "library": "cryptography",
+      "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM.decrypt", "receiver_type": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+      "role": "decrypt", "entity": "AES-GCM",
+      "tests": {"positive": [{"code": "from cryptography.hazmat.primitives.ciphers.aead import AESGCM\naesgcm = AESGCM(key)\naesgcm.decrypt(nonce, data, None)", "expect": "AES-GCM"}], "negative": [{"code": "lookalike.decrypt(nonce, data, None)", "expect": "none"}]},
+      "sources": [{"title": "cryptography: Authenticated encryption", "url": "https://cryptography.io/en/latest/hazmat/primitives/aead/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-pyotp-totp-verify", "language": "python", "library": "pyotp",
+      "symbol": "pyotp.TOTP.verify", "receiver_type": "pyotp.TOTP",
+      "role": "mac", "operation_kind": "security-control",
+      "unknown_reason": "TOTP verification; digest and effective secret depend on the constructed receiver",
+      "tests": {"positive": [{"code": "import pyotp\ntotp = pyotp.TOTP(secret)\ntotp.verify(code)", "expect": "unknown"}], "negative": [{"code": "lookalike.verify(code)", "expect": "none"}]},
+      "sources": [{"title": "PyOTP documentation", "url": "https://pyauth.github.io/pyotp/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-pyotp-totp-at", "language": "python", "library": "pyotp",
+      "symbol": "pyotp.TOTP.at", "receiver_type": "pyotp.TOTP",
+      "role": "mac", "operation_kind": "security-control",
+      "unknown_reason": "TOTP one-time-code generation; digest depends on the constructed receiver",
+      "tests": {"positive": [{"code": "import pyotp\ntotp = pyotp.TOTP(secret)\ntotp.at(step)", "expect": "unknown"}], "negative": [{"code": "lookalike.at(step)", "expect": "none"}]},
+      "sources": [{"title": "PyOTP documentation", "url": "https://pyauth.github.io/pyotp/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-pyotp-totp-provisioning-uri", "language": "python", "library": "pyotp",
+      "symbol": "pyotp.TOTP.provisioning_uri", "receiver_type": "pyotp.TOTP",
+      "role": "mac", "operation_kind": "security-control",
+      "unknown_reason": "TOTP provisioning URI contains an OTP secret; digest depends on the constructed receiver",
+      "tests": {"positive": [{"code": "import pyotp\npyotp.TOTP(secret).provisioning_uri(name=user)", "expect": "unknown"}], "negative": [{"code": "lookalike.TOTP(secret).provisioning_uri(name=user)", "expect": "none"}]},
+      "sources": [{"title": "PyOTP documentation", "url": "https://pyauth.github.io/pyotp/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "python-pyotp-random-base32", "language": "python", "library": "pyotp",
+      "symbol": "pyotp.random_base32", "role": "rng", "operation_kind": "security-control",
+      "unknown_reason": "TOTP secret generation; the exact random source depends on the installed PyOTP implementation",
+      "tests": {"positive": [{"code": "import pyotp\npyotp.random_base32()", "expect": "unknown"}], "negative": [{"code": "lookalike.random_base32()", "expect": "none"}]},
+      "sources": [{"title": "PyOTP documentation", "url": "https://pyauth.github.io/pyotp/", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    }
+  ]
+}

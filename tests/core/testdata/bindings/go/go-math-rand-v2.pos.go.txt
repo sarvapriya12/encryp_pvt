@@ -1,0 +1,81 @@
+package fixture
+
+import (
+	rand "math/rand/v2"
+)
+
+func f1() {
+	x := rand.Int()
+}
+
+func f2() {
+	x := rand.IntN(10)
+}
+
+func f3() {
+	x := rand.Int32()
+}
+
+func f4() {
+	x := rand.Int32N(10)
+}
+
+func f5() {
+	x := rand.Int64()
+}
+
+func f6() {
+	x := rand.Int64N(10)
+}
+
+func f7() {
+	x := rand.Uint()
+}
+
+func f8() {
+	x := rand.UintN(10)
+}
+
+func f9() {
+	x := rand.Uint32()
+}
+
+func f10() {
+	x := rand.Uint32N(10)
+}
+
+func f11() {
+	x := rand.Uint64()
+}
+
+func f12() {
+	x := rand.Uint64N(10)
+}
+
+func f13() {
+	x := rand.Float32()
+}
+
+func f14() {
+	x := rand.Float64()
+}
+
+func f15() {
+	x := rand.ExpFloat64()
+}
+
+func f16() {
+	x := rand.NormFloat64()
+}
+
+func f17() {
+	x := rand.Perm(10)
+}
+
+func f18() {
+	x := rand.N(10)
+}
+
+func f19() {
+	rand.Shuffle(n, swap)
+}

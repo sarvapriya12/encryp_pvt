@@ -1,0 +1,47 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "handwritten-aes-tables",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "mention-only",
+      "severity": "info",
+      "file": "a.py",
+      "line": 2,
+      "col": 10,
+      "function": "f",
+      "algorithm": "AES",
+      "primitive": "block-cipher",
+      "role": "encrypt",
+      "evidence": "mentioned",
+      "flags": [
+        "grover-reduced"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.py",
+          "line": 2,
+          "kind": "reported-use",
+          "symbol": "handwritten-aes-tables"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "possible hand-written implementation: entries of the AES lookup tables",
+      "confidence": "low",
+      "fingerprint": "fp0-59ccd9c072c34d0bbc12e0843a6c256c"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 4
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+package fx;
+
+import org.bouncycastle.crypto.engines.AESEngine;
+import org.bouncycastle.crypto.engines.AESLightEngine;
+import org.bouncycastle.crypto.engines.DESEngine;
+import org.bouncycastle.crypto.engines.DESedeEngine;
+import org.bouncycastle.crypto.engines.RC2Engine;
+import org.bouncycastle.crypto.engines.RC4Engine;
+import org.bouncycastle.crypto.engines.BlowfishEngine;
+import org.bouncycastle.crypto.engines.CamelliaEngine;
+import org.bouncycastle.crypto.engines.ARIAEngine;
+import org.bouncycastle.crypto.engines.SM4Engine;
+import org.bouncycastle.crypto.engines.ChaChaEngine;
+import org.bouncycastle.crypto.engines.ChaCha7539Engine;
+import org.bouncycastle.crypto.engines.RSAEngine;
+import org.bouncycastle.crypto.engines.ElGamalEngine;
+import org.bouncycastle.crypto.engines.TwofishEngine;
+import org.bouncycastle.crypto.engines.SerpentEngine;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new AESEngine();
+    }
+
+    void f2() throws Exception {
+        Object o = new AESLightEngine();
+    }
+
+    void f3() throws Exception {
+        Object o = new DESEngine();
+    }
+
+    void f4() throws Exception {
+        Object o = new DESedeEngine();
+    }
+
+    void f5() throws Exception {
+        Object o = new RC2Engine();
+    }
+
+    void f6() throws Exception {
+        Object o = new RC4Engine();
+    }
+
+    void f7() throws Exception {
+        Object o = new BlowfishEngine();
+    }
+
+    void f8() throws Exception {
+        Object o = new CamelliaEngine();
+    }
+
+    void f9() throws Exception {
+        Object o = new ARIAEngine();
+    }
+
+    void f10() throws Exception {
+        Object o = new SM4Engine();
+    }
+
+    void f11() throws Exception {
+        Object o = new ChaChaEngine();
+    }
+
+    void f12() throws Exception {
+        Object o = new ChaCha7539Engine();
+    }
+
+    void f13() throws Exception {
+        Object o = new RSAEngine();
+    }
+
+    void f14() throws Exception {
+        Object o = new ElGamalEngine();
+    }
+
+}

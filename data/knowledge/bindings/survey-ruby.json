@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-ruby-bcrypt-bcrypt-password-create",
+      "language": "ruby",
+      "library": "bcrypt",
+      "symbol": "BCrypt::Password.create",
+      "role": "kdf",
+      "entity": "bcrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "require \"bcrypt\"\nBCrypt::Password.create(password)",
+            "expect": "bcrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# BCrypt::Password.create(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "bcrypt official documentation",
+          "url": "https://github.com/bcrypt-ruby/bcrypt-ruby",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-rbnacl-rbnacl-signatures-ed25519-signingkey-new",
+      "language": "ruby",
+      "library": "rbnacl",
+      "symbol": "RbNaCl::Signatures::Ed25519::SigningKey.new",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "require \"rbnacl\"\nRbNaCl::Signatures::Ed25519::SigningKey.new(seed)",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# RbNaCl::Signatures::Ed25519::SigningKey.new(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "rbnacl official documentation",
+          "url": "https://github.com/RubyCrypto/rbnacl",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-jwt-jwt-encode",
+      "language": "ruby",
+      "library": "jwt",
+      "symbol": "JWT.encode",
+      "role": "sign",
+      "tests": {
+        "positive": [
+          {
+            "code": "require \"jwt\"\nJWT.encode(payload, key, \"HS256\")",
+            "expect": "HMAC-SHA-256"
+          },
+          {
+            "code": "require \"jwt\"\nJWT.encode(payload, key, \"RS256\")",
+            "expect": "RSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# JWT.encode(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "jwt official documentation",
+          "url": "https://github.com/jwt/ruby-jwt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20",
+      "entity_from": {
+        "arg": 2,
+        "parse": "jose-alg"
+      }
+    },
+    {
+      "id": "survey-ruby-openssl-openssl-hmac-digest",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::HMAC.digest",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::HMAC.digest(\"SHA256\", key, data)",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# OpenSSL::HMAC.digest(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl official documentation",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-openssl-openssl-kdf-pbkdf2-hmac",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::KDF.pbkdf2_hmac",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::KDF.pbkdf2_hmac(password, salt: salt, iterations: 1000, length: 32, hash: \"SHA256\")",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# OpenSSL::KDF.pbkdf2_hmac(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl official documentation",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-openssl-openssl-kdf-scrypt",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::KDF.scrypt",
+      "role": "kdf",
+      "entity": "scrypt",
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::KDF.scrypt(password, salt: salt, N: 1024, r: 8, p: 1, length: 32)",
+            "expect": "scrypt"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# OpenSSL::KDF.scrypt(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl official documentation",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-openssl-openssl-hmac-hexdigest",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::HMAC.hexdigest",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::HMAC.hexdigest(\"SHA256\", key, data)",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# OpenSSL::HMAC.hexdigest(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl official documentation",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-openssl-openssl-random-random-bytes",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::Random.random_bytes",
+      "role": "rng",
+      "entity": "OpenSSL-RAND",
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::Random.random_bytes(32)",
+            "expect": "OpenSSL-RAND"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# OpenSSL::Random.random_bytes(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl official documentation",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-openssl-openssl-digest-sha256-new",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::Digest::SHA256.new",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::Digest::SHA256.new()",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# OpenSSL::Digest::SHA256.new(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl official documentation",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-ruby-openssl-openssl-digest-sha512-new",
+      "language": "ruby",
+      "library": "openssl",
+      "symbol": "OpenSSL::Digest::SHA512.new",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [
+          {
+            "code": "OpenSSL::Digest::SHA512.new()",
+            "expect": "SHA-512"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "# OpenSSL::Digest::SHA512.new(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "openssl official documentation",
+          "url": "https://ruby-doc.org/stdlib/libdoc/openssl/rdoc/OpenSSL.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

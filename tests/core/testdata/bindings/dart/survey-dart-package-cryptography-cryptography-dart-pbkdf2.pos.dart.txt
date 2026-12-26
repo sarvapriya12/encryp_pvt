@@ -1,0 +1,2 @@
+import 'package:cryptography/cryptography.dart';
+final c = Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: 1000, bits: 256);

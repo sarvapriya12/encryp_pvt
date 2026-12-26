@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-swift-cryptokit-curve25519-signing-privatekey",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "Curve25519.Signing.PrivateKey",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CryptoKit\nlet k = Curve25519.Signing.PrivateKey()",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Curve25519.Signing.PrivateKey(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CryptoKit official documentation",
+          "url": "https://developer.apple.com/documentation/cryptokit",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-swift-cryptokit-curve25519-keyagreement-privatekey",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "Curve25519.KeyAgreement.PrivateKey",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CryptoKit\nlet k = Curve25519.KeyAgreement.PrivateKey()",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Curve25519.KeyAgreement.PrivateKey(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CryptoKit official documentation",
+          "url": "https://developer.apple.com/documentation/cryptokit",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-swift-cryptokit-p256-signing-privatekey",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "P256.Signing.PrivateKey",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CryptoKit\nlet k = P256.Signing.PrivateKey()",
+            "expect": "ECDSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// P256.Signing.PrivateKey(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CryptoKit official documentation",
+          "url": "https://developer.apple.com/documentation/cryptokit",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-swift-cryptoswift-aes",
+      "language": "swift",
+      "library": "CryptoSwift",
+      "symbol": "AES",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CryptoSwift\nlet c = try AES(key: key, blockMode: CBC(iv: iv))",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// AES(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CryptoSwift official documentation",
+          "url": "https://github.com/krzyzanowskim/CryptoSwift",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-swift-cryptoswift-sha2",
+      "language": "swift",
+      "library": "CryptoSwift",
+      "symbol": "SHA2",
+      "role": "hash",
+      "entity": "SHA-2",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CryptoSwift\nlet h = SHA2(variant: .sha256)",
+            "expect": "SHA-2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// SHA2(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CryptoSwift official documentation",
+          "url": "https://github.com/krzyzanowskim/CryptoSwift",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-swift-cryptoswift-hmac",
+      "language": "swift",
+      "library": "CryptoSwift",
+      "symbol": "HMAC",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CryptoSwift\nlet h = HMAC(key: key, variant: .sha256)",
+            "expect": "HMAC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// HMAC(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CryptoSwift official documentation",
+          "url": "https://github.com/krzyzanowskim/CryptoSwift",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-swift-cryptoswift-pbkdf2",
+      "language": "swift",
+      "library": "CryptoSwift",
+      "symbol": "PBKDF2",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CryptoSwift\nlet k = try PBKDF2(password: pw, salt: salt)",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// PBKDF2(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CryptoSwift official documentation",
+          "url": "https://github.com/krzyzanowskim/CryptoSwift",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-swift-commoncrypto-cckeyderivationpbkdf",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CCKeyDerivationPBKDF",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "import CommonCrypto\nCCKeyDerivationPBKDF(alg, pw, len, salt, slen, prf, rounds, out, olen)",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// CCKeyDerivationPBKDF(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CommonCrypto official documentation",
+          "url": "https://developer.apple.com/documentation/commoncrypto",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+package fixture
+
+import (
+	"crypto/aes"
+	"crypto/des"
+	"crypto/rc4"
+	"golang.org/x/crypto/blowfish"
+	rc5 "example.com/rc5"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	b, _ := aes.NewCipherGCM(key)
+}
+
+func f2() {
+	b, _ := des.NewCipher3(key)
+}
+
+func f3() {
+	c, _ := rc5.NewCipher(key)
+}
+
+func f4() {
+	lookalike.NewCipher(key)
+}
+
+func f5() {
+	lookalike.NewCipher(key)
+}
+
+func f6() {
+	lookalike.NewTripleDESCipher(key)
+}
+
+func f7() {
+	lookalike.NewCipher(key)
+}
+
+func f8() {
+	lookalike.NewCipher(key)
+}
+
+func f9() {
+	lookalike.NewSaltedCipher(key, salt)
+}
+
+func f10() {
+	// b, _ := aes.NewCipher(key)
+	NewCipher := 1
+	_ = "b, _ := aes.NewCipher(key)"
+}

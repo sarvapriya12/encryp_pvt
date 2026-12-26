@@ -1,0 +1,21 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 2
+    }
+  ]
+}

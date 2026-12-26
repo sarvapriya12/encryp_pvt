@@ -1,0 +1,20 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_gaps": [
+    {
+      "file": "app.conf.example",
+      "language": "unknown",
+      "reason": "unclassified"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "app.conf.example",
+      "language": "unknown",
+      "kind": "other",
+      "status": "skipped",
+      "reason": "unclassified"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "swift-cryptokit-insecure-md5-hash",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "Insecure.MD5.hash",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet d = Insecure.MD5.hash(data: bytes)", "expect": "MD5"}],
+        "negative": [{"code": "import Other\nlet d = Insecure.MD5.hash(data: bytes)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: Insecure.MD5", "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-insecure-md5-init",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "Insecure.MD5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nvar h = Insecure.MD5()", "expect": "MD5"}],
+        "negative": [{"code": "var h = Insecure.MD5()", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: Insecure.MD5", "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-insecure-sha1-hash",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "Insecure.SHA1.hash",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet d = Insecure.SHA1.hash(data: bytes)", "expect": "SHA-1"}],
+        "negative": [{"code": "import Other\nlet d = Insecure.SHA1.hash(data: bytes)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: Insecure.SHA1", "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-insecure-sha1-init",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "Insecure.SHA1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nvar h = Insecure.SHA1()", "expect": "SHA-1"}],
+        "negative": [{"code": "var h = Insecure.SHA1()", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: Insecure.SHA1", "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-sha256-hash",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "SHA256.hash",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet d = SHA256.hash(data: bytes)", "expect": "SHA-256"}],
+        "negative": [{"code": "import Other\nlet d = SHA256.hash(data: bytes)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: SHA256", "url": "https://developer.apple.com/documentation/cryptokit/sha256", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-sha256-init",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "SHA256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nvar h = SHA256()", "expect": "SHA-256"}],
+        "negative": [{"code": "var h = SHA256()", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: SHA256", "url": "https://developer.apple.com/documentation/cryptokit/sha256", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-sha384-hash",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "SHA384.hash",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet d = SHA384.hash(data: bytes)", "expect": "SHA-384"}],
+        "negative": [{"code": "import Other\nlet d = SHA384.hash(data: bytes)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: SHA384", "url": "https://developer.apple.com/documentation/cryptokit/sha384", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-sha384-init",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "SHA384",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nvar h = SHA384()", "expect": "SHA-384"}],
+        "negative": [{"code": "var h = SHA384()", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: SHA384", "url": "https://developer.apple.com/documentation/cryptokit/sha384", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-sha512-hash",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "SHA512.hash",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet d = SHA512.hash(data: bytes)", "expect": "SHA-512"}],
+        "negative": [{"code": "import Other\nlet d = SHA512.hash(data: bytes)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: SHA512", "url": "https://developer.apple.com/documentation/cryptokit/sha512", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-sha512-init",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "SHA512",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nvar h = SHA512()", "expect": "SHA-512"}],
+        "negative": [{"code": "var h = SHA512()", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: SHA512", "url": "https://developer.apple.com/documentation/cryptokit/sha512", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-aes-gcm-seal",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "AES.GCM.seal",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet box = try AES.GCM.seal(msg, using: key)", "expect": "AES-GCM"}],
+        "negative": [{"code": "import Other\nlet box = try AES.GCM.seal(msg, using: key)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: AES.GCM", "url": "https://developer.apple.com/documentation/cryptokit/aes/gcm", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-aes-gcm-open",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "AES.GCM.open",
+      "role": "decrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet pt = try AES.GCM.open(box, using: key)", "expect": "AES-GCM"}],
+        "negative": [{"code": "import Other\nlet pt = try AES.GCM.open(box, using: key)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: AES.GCM", "url": "https://developer.apple.com/documentation/cryptokit/aes/gcm", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-chachapoly-seal",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "ChaChaPoly.seal",
+      "role": "encrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet box = try ChaChaPoly.seal(msg, using: key)", "expect": "ChaCha20-Poly1305"}],
+        "negative": [{"code": "import Other\nlet box = try ChaChaPoly.seal(msg, using: key)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: ChaChaPoly", "url": "https://developer.apple.com/documentation/cryptokit/chachapoly", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-chachapoly-open",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "ChaChaPoly.open",
+      "role": "decrypt",
+      "entity": "ChaCha20-Poly1305",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet pt = try ChaChaPoly.open(box, using: key)", "expect": "ChaCha20-Poly1305"}],
+        "negative": [{"code": "import Other\nlet pt = try ChaChaPoly.open(box, using: key)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: ChaChaPoly", "url": "https://developer.apple.com/documentation/cryptokit/chachapoly", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-cryptokit-symmetrickey",
+      "language": "swift",
+      "library": "CryptoKit",
+      "symbol": "SymmetricKey",
+      "role": "unknown",
+      "unknown_reason": "CryptoKit SymmetricKey initializer; SymmetricKey(size:) generates a random key while SymmetricKey(data:) wraps existing key bytes, and Swift argument labels/sizes are not parsed by the lexical reader",
+      "tests": {
+        "positive": [{"code": "import CryptoKit\nlet k = SymmetricKey(size: .bits256)", "expect": "unknown"}],
+        "negative": [{"code": "let k = SymmetricKey(size: .bits256)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CryptoKit: SymmetricKey", "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-commoncrypto-cc-md5",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CC_MD5",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "import CommonCrypto\nCC_MD5(ptr, len, &digest)", "expect": "MD5"}],
+        "negative": [{"code": "import Other\nCC_MD5(ptr, len, &digest)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CommonCrypto: CC_MD5", "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CC_MD5.3cc.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-commoncrypto-cc-sha1",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CC_SHA1",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "import CommonCrypto\nCC_SHA1(ptr, len, &digest)", "expect": "SHA-1"}],
+        "negative": [{"code": "import Other\nCC_SHA1(ptr, len, &digest)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CommonCrypto: CC_SHA1", "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CC_MD5.3cc.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-commoncrypto-cc-sha224",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CC_SHA224",
+      "role": "hash",
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [{"code": "import CommonCrypto\nCC_SHA224(ptr, len, &digest)", "expect": "SHA-224"}],
+        "negative": [{"code": "import Other\nCC_SHA224(ptr, len, &digest)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CommonCrypto: CC_SHA224", "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CC_MD5.3cc.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-commoncrypto-cc-sha256",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CC_SHA256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import CommonCrypto\nCC_SHA256(ptr, len, &digest)", "expect": "SHA-256"}],
+        "negative": [{"code": "import Other\nCC_SHA256(ptr, len, &digest)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CommonCrypto: CC_SHA256", "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CC_MD5.3cc.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-commoncrypto-cc-sha384",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CC_SHA384",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "import CommonCrypto\nCC_SHA384(ptr, len, &digest)", "expect": "SHA-384"}],
+        "negative": [{"code": "import Other\nCC_SHA384(ptr, len, &digest)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CommonCrypto: CC_SHA384", "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CC_MD5.3cc.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-commoncrypto-cc-sha512",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CC_SHA512",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "import CommonCrypto\nCC_SHA512(ptr, len, &digest)", "expect": "SHA-512"}],
+        "negative": [{"code": "import Other\nCC_SHA512(ptr, len, &digest)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CommonCrypto: CC_SHA512", "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CC_MD5.3cc.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "swift-commoncrypto-cccrypt",
+      "language": "swift",
+      "library": "CommonCrypto",
+      "symbol": "CCCrypt",
+      "role": "unknown",
+      "unknown_reason": "CommonCrypto symmetric cipher call; operation, algorithm (CCAlgorithm), and mode/padding options (CCOptions) are C enum arguments not parsed by the lexical reader",
+      "tests": {
+        "positive": [{"code": "import CommonCrypto\nCCCrypt(op, alg, opts, key, 16, nil, data, len, out, outLen, &moved)", "expect": "unknown"}],
+        "negative": [{"code": "CCCrypt(op, alg, opts, key, 16, nil, data, len, out, outLen, &moved)", "expect": "none"}]
+      },
+      "sources": [{"title": "Apple CommonCrypto: CCCrypt", "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CCCrypt.3cc.html", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    }
+  ]
+}

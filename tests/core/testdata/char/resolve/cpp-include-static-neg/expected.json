@@ -1,0 +1,49 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "cpp-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "helper.cpp",
+      "line": 2,
+      "col": 36,
+      "function": "inner",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "helper.cpp",
+          "line": 2,
+          "kind": "call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of EVP_get_digestbyname: is not a literal or a resolved constant; inner (helper.cpp:2) is a wrapper (its parameter flows into EVP_get_digestbyname) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-44e8a80903e41a2fb04d5b9d6be0ee6a"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.cpp",
+      "language": "cpp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    },
+    {
+      "file": "helper.cpp",
+      "language": "cpp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

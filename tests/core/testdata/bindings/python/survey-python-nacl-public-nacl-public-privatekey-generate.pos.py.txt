@@ -1,0 +1,2 @@
+import nacl.public
+k = nacl.public.PrivateKey.generate()

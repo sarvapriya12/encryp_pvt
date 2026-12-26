@@ -1,0 +1,63 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-MessageDigest-getInstance",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.scala",
+      "line": 6,
+      "col": 24,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.scala",
+          "line": 6,
+          "kind": "call",
+          "symbol": "java.security.MessageDigest.getInstance"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-11275a633b90feae048bddce9ec0826e",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.scala",
+      "language": "scala",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.scala",
+      "language": "scala",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 7
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+from cryptography.hazmat.primitives.asymmetric import ec
+import lookalike
+
+def f1():
+    ec.SECP256R2()
+
+def f2():
+    ec.SECP192R1()
+
+def f3():
+    ec.SECT163K1()
+
+def f4():
+    lookalike.SECP256R1(x)
+
+def f5():
+    lookalike.SECP384R1(x)
+
+def f6():
+    lookalike.SECP521R1(x)
+
+def f7():
+    lookalike.SECP256K1(x)
+
+def f8():
+    lookalike.SECP224R1(x)
+
+def f9():
+    lookalike.BrainpoolP256R1(x)
+
+def f10():
+    lookalike.BrainpoolP384R1(x)
+
+def f11():
+    lookalike.BrainpoolP512R1(x)
+
+def f12():
+    # ec.SECP256R1()
+
+def f13():
+    SECP256R1 = 1
+
+def f14():
+    x = 'ec.SECP256R1()'

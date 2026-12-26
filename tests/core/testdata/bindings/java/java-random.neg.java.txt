@@ -1,0 +1,59 @@
+package fx;
+
+import java.security.SecureRandom;
+import java.util.Random;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object r = ThreadLocalRandom.current();
+    }
+
+    void f2() throws Exception {
+        long t = System.nanoTime();
+    }
+
+    void f3() throws Exception {
+        Object r = new lookalike.Random();
+    }
+
+    void f4() throws Exception {
+        double d = Mathx.random();
+    }
+
+    void f5() throws Exception {
+        Object r = new SecureRandomX();
+    }
+
+    void f6() throws Exception {
+        Object o = new lookalike.SecureRandom(x);
+    }
+
+    void f7() throws Exception {
+        lookalike.SecureRandom.getInstance(x);
+    }
+
+    void f8() throws Exception {
+        lookalike.SecureRandom.getInstanceStrong(x);
+    }
+
+    void f9() throws Exception {
+        Object o = new lookalike.Random(x);
+    }
+
+    void f10() throws Exception {
+        lookalike.Math.random(x);
+    }
+
+    void f11() throws Exception {
+        lookalike.Math.random(x);
+    }
+
+    void f12() throws Exception {
+        // SecureRandom r = new SecureRandom();
+        int SecureRandom = 1;
+        String s = "SecureRandom r = new SecureRandom();";
+    }
+
+}

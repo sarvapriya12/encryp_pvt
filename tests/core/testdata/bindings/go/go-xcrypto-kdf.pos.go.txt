@@ -1,0 +1,45 @@
+package fixture
+
+import (
+	"golang.org/x/crypto/pbkdf2"
+	"golang.org/x/crypto/hkdf"
+	"golang.org/x/crypto/scrypt"
+	"golang.org/x/crypto/argon2"
+	"golang.org/x/crypto/bcrypt"
+)
+
+func f1() {
+	k := pbkdf2.Key(pw, salt, 600000, 32, h)
+}
+
+func f2() {
+	r := hkdf.New(h, secret, salt, info)
+}
+
+func f3() {
+	k := hkdf.Extract(h, secret, salt)
+}
+
+func f4() {
+	r := hkdf.Expand(h, prk, info)
+}
+
+func f5() {
+	k, _ := scrypt.Key(pw, salt, 32768, 8, 1, 32)
+}
+
+func f6() {
+	k := argon2.Key(pw, salt, 3, 65536, 4, 32)
+}
+
+func f7() {
+	k := argon2.IDKey(pw, salt, 3, 65536, 4, 32)
+}
+
+func f8() {
+	h, _ := bcrypt.GenerateFromPassword(pw, 12)
+}
+
+func f9() {
+	err := bcrypt.CompareHashAndPassword(hash, pw)
+}

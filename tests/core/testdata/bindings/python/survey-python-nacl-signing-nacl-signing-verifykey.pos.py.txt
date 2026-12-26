@@ -1,0 +1,2 @@
+import nacl.signing
+v = nacl.signing.VerifyKey(pub)

@@ -1,0 +1,41 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "batch-random-expansion",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "random-purpose-unresolved",
+      "file": "a.bat",
+      "line": 2,
+      "col": 6,
+      "role": "rng",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.bat",
+          "line": 2,
+          "kind": "reported-use",
+          "symbol": "batch-random-expansion"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "cmd RANDOM variable expansion; generator algorithm and output purpose are unknown",
+      "confidence": "high",
+      "fingerprint": "fp0-20857b4c2ec7e844be8b6f3dbc6b8aac"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.bat",
+      "language": "batch",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}

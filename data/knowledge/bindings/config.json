@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "config-ssl-protocols",
+      "language": "config",
+      "library": "nginx",
+      "symbol": "ssl_protocols",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "protocol",
+        "rest": true
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "ssl_protocols TLSv1 TLSv1.2;",
+            "expect": "TLS-1.0"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other_protocols TLSv1;",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nginx configuration documentation",
+          "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-ssl-ciphers",
+      "language": "config",
+      "library": "nginx",
+      "symbol": "ssl_ciphers",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "cipher-suite",
+        "rest": true,
+        "drop_prefixes": [
+          "!",
+          "-",
+          "+",
+          "@"
+        ]
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "ssl_ciphers GOOD:AES128-SHA:RC4-SHA;",
+            "expect": "TLS_RSA_WITH_RC4_128_SHA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other_ciphers RC4-SHA;",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nginx configuration documentation",
+          "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-ssl-ecdh-curve",
+      "language": "config",
+      "library": "nginx",
+      "symbol": "ssl_ecdh_curve",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "name",
+        "rest": true
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "ssl_ecdh_curve X25519MLKEM768:X25519;",
+            "expect": "X25519MLKEM768"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other_curve X25519MLKEM768;",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nginx configuration documentation",
+          "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-ciphers",
+      "language": "config",
+      "library": "sshd",
+      "symbol": "Ciphers",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name",
+        "rest": true,
+        "drop_prefixes": [
+          "-"
+        ],
+        "trim_prefixes": [
+          "+",
+          "^"
+        ]
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "Ciphers aes128-cbc,3des-cbc",
+            "expect": "3DES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "OtherCiphers 3des-cbc",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd configuration documentation",
+          "url": "https://man.openbsd.org/sshd_config",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-macs",
+      "language": "config",
+      "library": "sshd",
+      "symbol": "MACs",
+      "role": "mac",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name",
+        "rest": true,
+        "drop_prefixes": [
+          "-"
+        ],
+        "trim_prefixes": [
+          "+",
+          "^"
+        ]
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "MACs hmac-md5,hmac-sha2-256",
+            "expect": "HMAC-MD5"
+          }
+        ],
+        "negative": [
+          {
+            "code": "OtherMACs hmac-md5",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd configuration documentation",
+          "url": "https://man.openbsd.org/sshd_config",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-kexalgorithms",
+      "language": "config",
+      "library": "sshd",
+      "symbol": "KexAlgorithms",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name",
+        "rest": true,
+        "drop_prefixes": [
+          "-"
+        ],
+        "trim_prefixes": [
+          "+",
+          "^"
+        ]
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "KexAlgorithms diffie-hellman-group1-sha1",
+            "expect": "ssh-dh-group1-sha1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "OtherKex diffie-hellman-group1-sha1",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd configuration documentation",
+          "url": "https://man.openbsd.org/sshd_config",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-hostkeyalgorithms",
+      "language": "config",
+      "library": "sshd",
+      "symbol": "HostKeyAlgorithms",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name",
+        "rest": true,
+        "drop_prefixes": [
+          "-"
+        ],
+        "trim_prefixes": [
+          "+",
+          "^"
+        ]
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "HostKeyAlgorithms ssh-rsa,ssh-ed25519",
+            "expect": "SHA1withRSA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "OtherHostKey ssh-rsa",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd configuration documentation",
+          "url": "https://man.openbsd.org/sshd_config",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-server-ssl-protocol",
+      "language": "config",
+      "library": "spring",
+      "symbol": "server.ssl.protocol",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "protocol"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "server.ssl.protocol=TLSv1",
+            "expect": "TLS-1.0"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other.ssl.protocol=TLSv1",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "spring configuration documentation",
+          "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-server-ssl-ciphers",
+      "language": "config",
+      "library": "spring",
+      "symbol": "server.ssl.ciphers",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "cipher-suite",
+        "rest": true,
+        "drop_prefixes": [
+          "!",
+          "-",
+          "+",
+          "@"
+        ]
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "server.ssl.ciphers=TLS_RSA_WITH_AES_128_CBC_SHA",
+            "expect": "TLS_RSA_WITH_AES_128_CBC_SHA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other.ssl.ciphers=TLS_RSA_WITH_AES_128_CBC_SHA",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "spring configuration documentation",
+          "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-jwt-algorithm",
+      "language": "config",
+      "library": "spring",
+      "symbol": "jwt.algorithm",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "jose-alg"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "jwt.algorithm=none",
+            "expect": "JWS-none"
+          }
+        ],
+        "negative": [
+          {
+            "code": "other.algorithm=none",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "spring configuration documentation",
+          "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "notes": "an application-level naming convention, not a documented property of a product"
+    },
+    {
+      "id": "config-tls-min-version",
+      "language": "config",
+      "library": "yaml",
+      "symbol": "tls.min_version",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "protocol",
+        "prefix": "TLSv"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "tls.min_version: 1.0",
+            "expect": "TLS-1.0"
+          }
+        ],
+        "negative": [
+          {
+            "code": "tls.other: 1.0",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "yaml configuration documentation",
+          "url": "https://yaml.org/spec/1.2.2/",
+          "accessed": "2026-12-09",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01",
+      "notes": "an application-level naming convention, not a documented property of a product"
+    },
+    {
+      "id": "config-list-ssh-ciphers",
+      "language": "config",
+      "library": "yaml",
+      "symbol": "list.ssh-ciphers",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "ssh_ciphers:\n  - aes128-cbc",
+            "expect": "AES-CBC"
+          }
+        ],
+        "negative": [
+          {
+            "code": "colours:\n  - aes128-cbc",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd_config(5) manual page",
+          "url": "https://man.openbsd.org/sshd_config.5",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-list-ssh-macs",
+      "language": "config",
+      "library": "yaml",
+      "symbol": "list.ssh-macs",
+      "role": "mac",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "ssh_macs:\n  - hmac-sha1",
+            "expect": "HMAC-SHA-1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "colours:\n  - hmac-sha1",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd_config(5) manual page",
+          "url": "https://man.openbsd.org/sshd_config.5",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-list-ssh-kex",
+      "language": "config",
+      "library": "yaml",
+      "symbol": "list.ssh-kex",
+      "role": "key-agree",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "ssh_kex:\n  - diffie-hellman-group1-sha1",
+            "expect": "ssh-dh-group1-sha1"
+          }
+        ],
+        "negative": [
+          {
+            "code": "colours:\n  - diffie-hellman-group1-sha1",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd_config(5) manual page",
+          "url": "https://man.openbsd.org/sshd_config.5",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-list-ssh-hostkeys",
+      "language": "config",
+      "library": "yaml",
+      "symbol": "list.ssh-hostkeys",
+      "role": "sign",
+      "entity_from": {
+        "arg": 0,
+        "parse": "ssh-name"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "ssh_host_key_algorithms:\n  - ssh-ed25519",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "colours:\n  - ssh-ed25519",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sshd_config(5) manual page",
+          "url": "https://man.openbsd.org/sshd_config.5",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "config-list-tls-ciphers",
+      "language": "config",
+      "library": "yaml",
+      "symbol": "list.tls-ciphers",
+      "role": "encrypt",
+      "entity_from": {
+        "arg": 0,
+        "parse": "cipher-suite"
+      },
+      "tests": {
+        "positive": [
+          {
+            "code": "tls_ciphers:\n  - RC4-SHA",
+            "expect": "TLS_RSA_WITH_RC4_128_SHA"
+          }
+        ],
+        "negative": [
+          {
+            "code": "colours:\n  - RC4-SHA",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "nginx ssl_ciphers documentation (cipher list syntax)",
+          "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+          "accessed": "2026-12-10",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

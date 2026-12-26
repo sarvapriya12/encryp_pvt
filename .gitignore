@@ -1,0 +1,30 @@
+# Built binaries
+bin/encrypp-inv-bin
+bin/encrypp-inv-bin.exe
+*.exe
+# Test and tool output
+coverage.out
+*.test
+# Local workspace: test corpora, cloned repositories, benchmark scripts, research
+/_workspace/
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/encrypp-inv
+dist/
+__pycache__/
+# Feedback server: installed packages, local state and secrets
+deploy/feedback-worker/node_modules/
+deploy/feedback-worker/.wrangler/
+deploy/feedback-worker/.dev.vars
+
+# Signing keys must never be committed
+*.pem
+.encryp-signing/
+
+# Handover folder for the build-server operator: holds real secrets, never commit
+/oracle-handoff/
+/oracle-handoff.zip
+/oracle-handoff.zip.enc

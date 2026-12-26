@@ -1,0 +1,102 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "rust-rsa-rsaprivatekey-new",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "supported-unsafe-security-use",
+      "severity": "high",
+      "file": "main.rs",
+      "line": 3,
+      "col": 10,
+      "function": "f",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "primitive": "signature",
+      "role": "sign",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a/b.rs",
+          "line": 1,
+          "kind": "constant",
+          "symbol": "BITS"
+        },
+        {
+          "file": "main.rs",
+          "line": 3,
+          "kind": "call",
+          "symbol": "rsa::RsaPrivateKey::new"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "key-bits 1024 via const BITS at a/b.rs:1",
+      "confidence": "medium",
+      "fingerprint": "fp0-e246de3990f80e4452a01c48622de2e2",
+      "replacement": {
+        "to": [
+          "ML-DSA-65"
+        ],
+        "profile": "nist",
+        "note": "unconfirmed against a primary document; IR 8547 names ML-DSA, SLH-DSA and LMS/XMSS as the approved post-quantum signatures; choosing ML-DSA-65 as the default pick is this knowledge base's editorial choice (security category 3), not a NIST statement."
+      },
+      "policy": [
+        {
+          "profile": "nist",
+          "rule": "nist-rsa-all-deprecated-2030",
+          "kind": "deprecated",
+          "effective": "2031-01-01",
+          "in_force": false,
+          "statement": "Deprecated after 2030",
+          "source": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+        },
+        {
+          "profile": "nist",
+          "rule": "nist-rsa-all-disallowed-2035",
+          "kind": "disallowed",
+          "effective": "2036-01-01",
+          "in_force": false,
+          "statement": "Disallowed after 2035",
+          "source": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+        },
+        {
+          "profile": "nist",
+          "rule": "nist-rsa-min-2048-sign",
+          "kind": "min-key-bits",
+          "effective": "2019-03-01",
+          "in_force": true,
+          "statement": "len(n) >= 2048 for signature generation; smaller is disallowed",
+          "source": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf"
+        }
+      ]
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a/b.rs",
+      "language": "rust",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    },
+    {
+      "file": "main.rs",
+      "language": "rust",
+      "kind": "source",
+      "status": "read",
+      "observations": 6
+    }
+  ]
+}

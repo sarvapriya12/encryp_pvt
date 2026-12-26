@@ -1,0 +1,21 @@
+import Crypto.Hash
+import qualified Crypto.Hash as H
+
+h1 bs = hash bs :: Digest MD2
+h2 bs = hash bs :: Digest MD4
+h3 bs = hash bs :: Digest MD5
+h4 bs = hashWith H.SHA1 bs
+h5 bs = hashWith SHA224 bs
+h6 bs = hashWith H.SHA256 bs
+h7 bs = hashWith SHA384 bs
+h8 bs = hashWith SHA512 bs
+h9 bs = hashWith SHA3_224 bs
+h10 bs = hashWith SHA3_256 bs
+h11 bs = hashWith SHA3_384 bs
+h12 bs = hashWith SHA3_512 bs
+h13 bs = hashWith Keccak_256 bs
+h14 bs = hashWith Keccak_512 bs
+h15 bs = hashWith Blake2s_256 bs
+h16 bs = hashWith Blake2b_512 bs
+h17 bs = hashWith RIPEMD160 bs
+h18 bs = hashWith Whirlpool bs

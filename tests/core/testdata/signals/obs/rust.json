@@ -1,0 +1,4 @@
+[
+ {"kind":"call","lang":"rust","line":3,"function":"no_verify","symbol":"reqwest::ClientBuilder::new().danger_accept_invalid_certs","args":[{"kind":"literal","value":"true","lit_type":"bool"}],"raw":"reqwest::ClientBuilder::new().danger_accept_invalid_certs(true)"},
+ {"kind":"call","lang":"rust","line":5,"function":"no_host","symbol":"builder.danger_accept_invalid_hostnames","args":[{"kind":"literal","value":"true","lit_type":"bool"}],"raw":"builder.danger_accept_invalid_hostnames(true)"}
+]

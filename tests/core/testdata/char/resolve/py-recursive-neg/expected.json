@@ -1,0 +1,42 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "python-hashlib-new",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.py",
+      "line": 7,
+      "col": 5,
+      "function": "h",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.py",
+          "line": 7,
+          "kind": "call",
+          "symbol": "hashlib.new"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of hashlib.new: is not a literal or a resolved constant; h (a.py:3) is a wrapper (its parameter flows into hashlib.new) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-e17f6bacb4fddf5b54154059d420a8df"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 6
+    }
+  ]
+}

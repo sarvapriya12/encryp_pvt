@@ -1,0 +1,102 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "c-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.c",
+      "line": 1,
+      "col": 6,
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.c",
+          "line": 1,
+          "kind": "wrapper-call",
+          "symbol": "inner"
+        },
+        {
+          "file": "helper.c",
+          "line": 2,
+          "kind": "crypto-call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "argument 0 of EVP_get_digestbyname: is not a literal or a resolved constant; through wrapper inner (helper.c:2), which passes its parameter to EVP_get_digestbyname",
+      "confidence": "low",
+      "fingerprint": "fp0-78372a75ef1e19083b1f51416cd67474"
+    },
+    {
+      "id": "F0002",
+      "rule": "c-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.c",
+      "line": 2,
+      "col": 18,
+      "function": "run",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.c",
+          "line": 2,
+          "kind": "wrapper-call",
+          "symbol": "inner"
+        },
+        {
+          "file": "helper.c",
+          "line": 2,
+          "kind": "crypto-call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper inner (helper.c:2), which passes its parameter to EVP_get_digestbyname",
+      "confidence": "medium",
+      "fingerprint": "fp0-8020d7f31d5581f617d1fc3b387809c9",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    },
+    {
+      "file": "helper.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+from cryptography.hazmat.primitives.ciphers import algorithms
+from cryptography.hazmat.decrepit.ciphers import algorithms as decrepit
+
+def f1():
+    algorithms.AES(key)
+
+def f2():
+    algorithms.AES128(key)
+
+def f3():
+    algorithms.AES256(key)
+
+def f4():
+    algorithms.ChaCha20(key, nonce)
+
+def f5():
+    algorithms.SM4(key)
+
+def f6():
+    algorithms.Camellia(key)
+
+def f7():
+    algorithms.TripleDES(key)
+
+def f8():
+    algorithms.ARC4(key)
+
+def f9():
+    algorithms.Blowfish(key)
+
+def f10():
+    decrepit.TripleDES(key)
+
+def f11():
+    decrepit.ARC4(key)
+
+def f12():
+    decrepit.Blowfish(key)

@@ -1,0 +1,43 @@
+from Cryptodome.Random import get_random_bytes
+from Cryptodome import Random
+from Cryptodome.Random import random as crandom
+import lookalike
+
+def f1():
+    Random.news()
+
+def f2():
+    get_random_byte(32)
+
+def f3():
+    lookalike.get_random_bytes(x)
+
+def f4():
+    lookalike.new(x)
+
+def f5():
+    lookalike.randint(x)
+
+def f6():
+    lookalike.choice(x)
+
+def f7():
+    lookalike.getrandbits(x)
+
+def f8():
+    lookalike.randrange(x)
+
+def f9():
+    lookalike.sample(x)
+
+def f10():
+    lookalike.shuffle(x)
+
+def f11():
+    # get_random_bytes(32)
+
+def f12():
+    get_random_bytes = 1
+
+def f13():
+    x = 'get_random_bytes(32)'

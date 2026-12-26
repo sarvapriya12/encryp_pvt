@@ -1,0 +1,21 @@
+package fixture
+
+import (
+	"crypto/elliptic"
+)
+
+func f1() {
+	c := elliptic.P224()
+}
+
+func f2() {
+	c := elliptic.P256()
+}
+
+func f3() {
+	c := elliptic.P384()
+}
+
+func f4() {
+	c := elliptic.P521()
+}

@@ -1,0 +1,12 @@
+import Crypto.Hash.Algorithms (MD5, SHA1, SHA256, SHA384, SHA512)
+
+a1 :: MD5 -> MD5
+a1 = id
+a2 :: SHA1 -> SHA1
+a2 = id
+a3 :: SHA256 -> SHA256
+a3 = id
+a4 :: SHA384 -> SHA384
+a4 = id
+a5 :: SHA512 -> SHA512
+a5 = id

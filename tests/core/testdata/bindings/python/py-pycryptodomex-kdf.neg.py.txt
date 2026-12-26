@@ -1,0 +1,35 @@
+from Cryptodome.Protocol.KDF import PBKDF2, PBKDF1, scrypt, bcrypt, HKDF, SP800_108_Counter
+import lookalike
+
+def f1():
+    PBKDF3(pw, salt, 32, 1)
+
+def f2():
+    PBKDF2X(pw, salt, 32, 1)
+
+def f3():
+    lookalike.PBKDF2(x)
+
+def f4():
+    lookalike.PBKDF1(x)
+
+def f5():
+    lookalike.scrypt(x)
+
+def f6():
+    lookalike.bcrypt(x)
+
+def f7():
+    lookalike.HKDF(x)
+
+def f8():
+    lookalike.SP800_108_Counter(x)
+
+def f9():
+    # PBKDF2(pw, salt, 32, 600000)
+
+def f10():
+    PBKDF2 = 1
+
+def f11():
+    x = 'PBKDF2(pw, salt, 32, 600000)'

@@ -1,0 +1,58 @@
+package fx;
+
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.SecretKeySpec;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.DESKeySpec;
+import javax.crypto.spec.DESedeKeySpec;
+import javax.crypto.spec.OAEPParameterSpec;
+import java.security.spec.ECGenParameterSpec;
+import java.security.spec.RSAKeyGenParameterSpec;
+import java.security.spec.PSSParameterSpec;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        SecretKeyFactory f = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+        SecretKeyFactory f = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
+        SecretKeyFactory f = SecretKeyFactory.getInstance("DESede");
+    }
+
+    void f2() throws Exception {
+        Object k = new SecretKeySpec(b, "AES");
+        Object k = new SecretKeySpec(b, "DES");
+        Object k = new SecretKeySpec(b, "HmacSHA256");
+    }
+
+    void f3() throws Exception {
+        Object s = new GCMParameterSpec(128, iv);
+    }
+
+    void f4() throws Exception {
+        Object s = new DESKeySpec(b);
+    }
+
+    void f5() throws Exception {
+        Object s = new DESedeKeySpec(b);
+    }
+
+    void f6() throws Exception {
+        Object s = new OAEPParameterSpec("SHA-256", "MGF1", p, src);
+    }
+
+    void f7() throws Exception {
+        Object s = new PSSParameterSpec("SHA-256", "MGF1", p, 32, 1);
+    }
+
+    void f8() throws Exception {
+        Object s = new ECGenParameterSpec("secp256r1");
+        Object s = new ECGenParameterSpec("secp384r1");
+        Object s = new ECGenParameterSpec("secp256k1");
+    }
+
+    void f9() throws Exception {
+        Object s = new RSAKeyGenParameterSpec(2048, e);
+    }
+
+}

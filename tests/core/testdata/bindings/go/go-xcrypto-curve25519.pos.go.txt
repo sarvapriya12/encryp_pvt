@@ -1,0 +1,17 @@
+package fixture
+
+import (
+	"golang.org/x/crypto/curve25519"
+)
+
+func f1() {
+	k, _ := curve25519.X25519(scalar, point)
+}
+
+func f2() {
+	curve25519.ScalarMult(&dst, &scalar, &point)
+}
+
+func f3() {
+	curve25519.ScalarBaseMult(&dst, &scalar)
+}

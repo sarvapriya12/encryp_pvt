@@ -1,0 +1,17 @@
+package fx;
+
+import java.security.Signature;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Signature s = Signature.getInstance("SHA256withRSA");
+        Signature s = Signature.getInstance("SHA1withRSA");
+        Signature s = Signature.getInstance("SHA256withECDSA");
+        Signature s = Signature.getInstance("Ed25519");
+        Signature s = Signature.getInstance("ML-DSA");
+        Signature s = Signature.getInstance("RSASSA-PSS");
+    }
+
+}

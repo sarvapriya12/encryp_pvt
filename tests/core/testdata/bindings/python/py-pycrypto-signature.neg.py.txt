@@ -1,0 +1,23 @@
+from Crypto.Signature import PKCS1_v1_5, PKCS1_PSS
+import lookalike
+
+def f1():
+    pss.news(key)
+
+def f2():
+    pkcs1_16.new(key)
+
+def f3():
+    lookalike.new(x)
+
+def f4():
+    lookalike.new(x)
+
+def f5():
+    # PKCS1_v1_5.new(key)
+
+def f6():
+    new = 1
+
+def f7():
+    x = 'PKCS1_v1_5.new(key)'

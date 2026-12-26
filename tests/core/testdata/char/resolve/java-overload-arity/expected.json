@@ -1,0 +1,62 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-MessageDigest-getInstance",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "A.java",
+      "line": 5,
+      "col": 42,
+      "function": "run",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "A.java",
+          "line": 5,
+          "kind": "wrapper-call",
+          "symbol": "h"
+        },
+        {
+          "file": "A.java",
+          "line": 3,
+          "kind": "crypto-call",
+          "symbol": "java.security.MessageDigest.getInstance"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper A.h (A.java:3), which passes its parameter to java.security.MessageDigest.getInstance",
+      "confidence": "medium",
+      "fingerprint": "fp0-370606da2328c343c6d87e60b8823e4b",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 6
+    }
+  ]
+}

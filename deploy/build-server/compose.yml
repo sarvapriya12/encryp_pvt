@@ -1,0 +1,41 @@
+# Stand-in for the real build server. Rehearsal rules: throwaway signing keys,
+# a preview Pages project, a test Discord channel. Nothing is published as a port.
+services:
+  buildbox:
+    build:
+      context: .
+      args:
+        RUNNER_VERSION: ${RUNNER_VERSION:?set RUNNER_VERSION in .env}
+    restart: unless-stopped
+    env_file: .env                # addresses and names only, no secrets
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 4g
+    volumes:
+      - state:/state              # logs, live copy, saved releases, run records, the runner's login
+      - ../..:/work/repo:ro       # the source (rehearsal); the real server uses the runner's checkout
+    secrets:
+      - signing_primary
+      - signing_backup
+      - cloudflare_api_token
+      - discord_releases_webhook
+      - discord_alerts_webhook
+      - heartbeat_url
+      - public_repo_key
+      - runner_token
+
+volumes:
+  state:
+
+# Each secret is a one-line file in ./secrets (a git-ignored folder). Remove the
+# ones you do not use yet, and the matching lines above.
+secrets:
+  signing_primary:        { file: ./secrets/signing_primary.pem }
+  signing_backup:         { file: ./secrets/signing_backup.pem }
+  cloudflare_api_token:   { file: ./secrets/cloudflare_api_token }
+  discord_releases_webhook: { file: ./secrets/discord_releases_webhook }
+  discord_alerts_webhook: { file: ./secrets/discord_alerts_webhook }
+  heartbeat_url:          { file: ./secrets/heartbeat_url }
+  public_repo_key:        { file: ./secrets/public_repo_key }
+  runner_token:           { file: ./secrets/runner_token }

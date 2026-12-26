@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "survey-dart-package-cryptography-cryptography-dart-aesgcm-with256bits",
+      "language": "dart",
+      "library": "package:cryptography/cryptography.dart",
+      "symbol": "AesGcm.with256bits",
+      "role": "encrypt",
+      "entity": "AES-GCM",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:cryptography/cryptography.dart';\nfinal c = AesGcm.with256bits();",
+            "expect": "AES-GCM"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// AesGcm.with256bits(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:cryptography/cryptography.dart official documentation",
+          "url": "https://pub.dev/packages/cryptography",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-package-cryptography-cryptography-dart-ed25519",
+      "language": "dart",
+      "library": "package:cryptography/cryptography.dart",
+      "symbol": "Ed25519",
+      "role": "sign",
+      "entity": "Ed25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:cryptography/cryptography.dart';\nfinal c = Ed25519();",
+            "expect": "Ed25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Ed25519(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:cryptography/cryptography.dart official documentation",
+          "url": "https://pub.dev/packages/cryptography",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-package-cryptography-cryptography-dart-x25519",
+      "language": "dart",
+      "library": "package:cryptography/cryptography.dart",
+      "symbol": "X25519",
+      "role": "key-agree",
+      "entity": "X25519",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:cryptography/cryptography.dart';\nfinal c = X25519();",
+            "expect": "X25519"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// X25519(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:cryptography/cryptography.dart official documentation",
+          "url": "https://pub.dev/packages/cryptography",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-package-cryptography-cryptography-dart-sha256",
+      "language": "dart",
+      "library": "package:cryptography/cryptography.dart",
+      "symbol": "Sha256",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:cryptography/cryptography.dart';\nfinal c = Sha256();",
+            "expect": "SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Sha256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:cryptography/cryptography.dart official documentation",
+          "url": "https://pub.dev/packages/cryptography",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-package-cryptography-cryptography-dart-hmac-sha256",
+      "language": "dart",
+      "library": "package:cryptography/cryptography.dart",
+      "symbol": "Hmac.sha256",
+      "role": "mac",
+      "entity": "HMAC-SHA-256",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:cryptography/cryptography.dart';\nfinal c = Hmac.sha256();",
+            "expect": "HMAC-SHA-256"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Hmac.sha256(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:cryptography/cryptography.dart official documentation",
+          "url": "https://pub.dev/packages/cryptography",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-package-cryptography-cryptography-dart-pbkdf2",
+      "language": "dart",
+      "library": "package:cryptography/cryptography.dart",
+      "symbol": "Pbkdf2",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:cryptography/cryptography.dart';\nfinal c = Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: 1000, bits: 256);",
+            "expect": "PBKDF2"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Pbkdf2(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:cryptography/cryptography.dart official documentation",
+          "url": "https://pub.dev/packages/cryptography",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-package-encrypt-encrypt-dart-aes",
+      "language": "dart",
+      "library": "package:encrypt/encrypt.dart",
+      "symbol": "AES",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:encrypt/encrypt.dart';\nfinal c = AES(key);",
+            "expect": "AES"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// AES(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:encrypt/encrypt.dart official documentation",
+          "url": "https://pub.dev/packages/encrypt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-package-encrypt-encrypt-dart-key-fromsecurerandom",
+      "language": "dart",
+      "library": "package:encrypt/encrypt.dart",
+      "symbol": "Key.fromSecureRandom",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'package:encrypt/encrypt.dart';\nfinal k = Key.fromSecureRandom(32);",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Key.fromSecureRandom(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "package:encrypt/encrypt.dart official documentation",
+          "url": "https://pub.dev/packages/encrypt",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    },
+    {
+      "id": "survey-dart-dart-math-random-secure",
+      "language": "dart",
+      "library": "dart:math",
+      "symbol": "Random.secure",
+      "role": "rng",
+      "entity": "OS-CSPRNG",
+      "tests": {
+        "positive": [
+          {
+            "code": "import 'dart:math';\nfinal r = Random.secure();",
+            "expect": "OS-CSPRNG"
+          }
+        ],
+        "negative": [
+          {
+            "code": "lookalike()",
+            "expect": "none"
+          },
+          {
+            "code": "// Random.secure(data)",
+            "expect": "none"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "dart:math official documentation",
+          "url": "https://api.dart.dev/dart-math/Random/Random.secure.html",
+          "accessed": "2026-12-20",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-20"
+    }
+  ]
+}

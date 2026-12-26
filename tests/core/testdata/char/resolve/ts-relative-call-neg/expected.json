@@ -1,0 +1,49 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "typescript-crypto-createhash",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "m.ts",
+      "line": 2,
+      "col": 35,
+      "function": "wrap",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "m.ts",
+          "line": 2,
+          "kind": "call",
+          "symbol": "crypto.createHash"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of crypto.createHash: is not a literal or a resolved constant; wrap (m.ts:2) is a wrapper (its parameter flows into crypto.createHash) and no call to it was found in the repository",
+      "confidence": "low",
+      "fingerprint": "fp0-261dea21d9bae5f91a31d55be3907c3d"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.ts",
+      "language": "typescript",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "m.ts",
+      "language": "typescript",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

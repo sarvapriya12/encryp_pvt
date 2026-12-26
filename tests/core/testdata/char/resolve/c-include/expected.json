@@ -1,0 +1,69 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "c-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.c",
+      "line": 3,
+      "col": 16,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "x.h",
+          "line": 1,
+          "kind": "constant",
+          "symbol": "ALG"
+        },
+        {
+          "file": "a.c",
+          "line": 3,
+          "kind": "call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "\"md5\" via const ALG at x.h:1",
+      "confidence": "medium",
+      "fingerprint": "fp0-6c75d457e8924c78dfc396eafc97154b",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 4
+    },
+    {
+      "file": "x.h",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+REM certutil -hashfile artifact.zip MD5
+:: certutil -hashfile artifact.zip MD5
+echo certutil -hashfile artifact.zip MD5
+certutil -dump cert.cer

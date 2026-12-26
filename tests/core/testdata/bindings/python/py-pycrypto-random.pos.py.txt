@@ -1,0 +1,27 @@
+from Crypto.Random import get_random_bytes
+from Crypto import Random
+from Crypto.Random import random as crandom
+
+def f1():
+    get_random_bytes(32)
+
+def f2():
+    Random.new()
+
+def f3():
+    crandom.randint(x)
+
+def f4():
+    crandom.choice(x)
+
+def f5():
+    crandom.getrandbits(x)
+
+def f6():
+    crandom.randrange(x)
+
+def f7():
+    crandom.sample(x)
+
+def f8():
+    crandom.shuffle(x)

@@ -1,0 +1,9 @@
+package fx;
+
+import com.nimbusds.jose.crypto.MACSigner;
+
+class Fx {
+  void f() {
+    new MACSigner(key);
+  }
+}

@@ -1,0 +1,52 @@
+from cryptography.hazmat.primitives.kdf import pbkdf2, scrypt, hkdf, kbkdf, argon2
+from cryptography.hazmat.primitives.kdf import concatkdf
+from cryptography.hazmat.primitives import hmac, cmac, keywrap
+from cryptography.hazmat.primitives import poly1305
+
+def f1():
+    pbkdf2.PBKDF2HMAC(h, 32, salt, 600000)
+
+def f2():
+    scrypt.Scrypt(salt, 32, 32768, 8, 1)
+
+def f3():
+    hkdf.HKDF(h, 32, salt, info)
+
+def f4():
+    hkdf.HKDFExpand(h, 32, info)
+
+def f5():
+    kbkdf.KBKDFHMAC(h, mode, 32, 4, 4, loc, label, ctx, None)
+
+def f6():
+    kbkdf.KBKDFCMAC(a, mode, 32, 4, 4, loc, label, ctx, None)
+
+def f7():
+    argon2.Argon2id(salt=s, length=32, iterations=3, lanes=4, memory_cost=65536)
+
+def f8():
+    argon2.Argon2i(salt=s, length=32, iterations=3, lanes=4, memory_cost=65536)
+
+def f9():
+    argon2.Argon2d(salt=s, length=32, iterations=3, lanes=4, memory_cost=65536)
+
+def f10():
+    hmac.HMAC(key, h)
+
+def f11():
+    cmac.CMAC(alg)
+
+def f12():
+    poly1305.Poly1305(key)
+
+def f13():
+    keywrap.aes_key_wrap(kek, key)
+
+def f14():
+    keywrap.aes_key_unwrap(kek, wrapped)
+
+def f15():
+    concatkdf.ConcatKDFHash(h, 32, info)
+
+def f16():
+    concatkdf.ConcatKDFHMAC(h, 32, salt, info)

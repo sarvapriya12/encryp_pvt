@@ -1,0 +1,41 @@
+// Package familyfx holds compression and permutation functions for several
+// algorithm families. They are the code under verification, not the
+// specification, and the verifier never executes them.
+package familyfx
+
+import (
+	"encoding/binary"
+	"math/bits"
+)
+
+// SHA1Compress is the SHA-1 compression function over one 64-byte block.
+func SHA1Compress(state *[5]uint32, block []byte) {
+	var w [80]uint32
+	for i := 0; i < 16; i++ {
+		w[i] = binary.BigEndian.Uint32(block[4*i : 4*i+4])
+	}
+	for i := 16; i < 80; i++ {
+		w[i] = bits.RotateLeft32(w[i-3]^w[i-8]^w[i-14]^w[i-16], 1)
+	}
+	a, b, c, d, e := state[0], state[1], state[2], state[3], state[4]
+	for i := 0; i < 80; i++ {
+		var f, k uint32
+		switch {
+		case i < 20:
+			f, k = (b&c)|(^b&d), 0x5a827999
+		case i < 40:
+			f, k = b^c^d, 0x6ed9eba1
+		case i < 60:
+			f, k = (b&c)|(b&d)|(c&d), 0x8f1bbcdc
+		default:
+			f, k = b^c^d, 0xca62c1d6
+		}
+		t := bits.RotateLeft32(a, 5) + f + e + k + w[i]
+		e, d, c, b, a = d, c, bits.RotateLeft32(b, 30), a, t
+	}
+	state[0] += a
+	state[1] += b
+	state[2] += c
+	state[3] += d
+	state[4] += e
+}

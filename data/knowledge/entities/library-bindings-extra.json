@@ -1,0 +1,193 @@
+{
+ "schema_version": 1,
+ "entities": [
+  {
+   "id": "XChaCha20-Poly1305",
+   "type": "aead",
+   "parent": "ChaCha20-Poly1305",
+   "aliases": [
+    "XChaCha20Poly1305"
+   ],
+   "quantum": "grover-reduced",
+   "key_bits": [
+    256
+   ],
+   "notes": "Extended-nonce (24-byte) variant of ChaCha20-Poly1305; a different construction from ChaCha20-Poly1305. Added so a binding can tell chacha20poly1305.NewX from New.",
+   "sources": [
+    {
+     "title": "Go package golang.org/x/crypto/chacha20poly1305 (NewX)",
+     "url": "https://pkg.go.dev/golang.org/x/crypto/chacha20poly1305",
+     "accessed": "2026-12-09"
+    },
+    {
+     "title": "draft-irtf-cfrg-xchacha: XChaCha20-Poly1305 (Internet-Draft, not read for this entry)",
+     "url": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-xchacha/",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Fernet",
+   "type": "composite-cipher",
+   "quantum": "grover-reduced",
+   "notes": "Symmetric authenticated format: AES-128-CBC with PKCS7 padding plus HMAC-SHA256, per the cryptography documentation.",
+   "sources": [
+    {
+     "title": "cryptography: Fernet",
+     "url": "https://cryptography.io/en/latest/fernet/",
+     "accessed": "2026-12-09"
+    },
+    {
+     "title": "Fernet specification (repository, not read)",
+     "url": "https://github.com/fernet/spec/blob/master/Spec.md",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Keccak-512",
+   "type": "hash",
+   "aliases": [
+    "Keccak512"
+   ],
+   "quantum": "grover-reduced",
+   "output_bits": 512,
+   "notes": "Original Keccak submission with the pre-standard padding. Not SHA3-512: FIPS 202 appends the suffix 01 before KECCAK, so the digests differ.",
+   "sources": [
+    {
+     "title": "Keccak Team: Keccak",
+     "url": "https://keccak.team/keccak.html",
+     "accessed": "2026-12-10"
+    },
+    {
+     "title": "Go package golang.org/x/crypto/sha3 (NewLegacyKeccak512)",
+     "url": "https://pkg.go.dev/golang.org/x/crypto/sha3",
+     "accessed": "2026-12-09"
+    },
+    {
+     "title": "FIPS 202 section 6.1: SHA-3 appends the suffix 01 before KECCAK",
+     "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "PBKDF2-HMAC-SHA-1",
+   "type": "kdf",
+   "parent": "PBKDF2",
+   "quantum": "grover-reduced",
+   "names": {
+    "jca": [
+     "PBKDF2WithHmacSHA1"
+    ]
+   },
+   "notes": "JCA SecretKeyFactory name PBKDF2WithHmacSHA1: PBKDF2 with HMAC-SHA-1 as the PRF. The iteration count is a parameter.",
+   "sources": [
+    {
+     "title": "Java Security Standard Algorithm Names (Java SE 21)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "PBKDF2-HMAC-SHA-224",
+   "type": "kdf",
+   "parent": "PBKDF2",
+   "quantum": "grover-reduced",
+   "names": {
+    "jca": [
+     "PBKDF2WithHmacSHA224"
+    ]
+   },
+   "notes": "JCA SecretKeyFactory name PBKDF2WithHmacSHA224: PBKDF2 with HMAC-SHA-224 as the PRF. The iteration count is a parameter.",
+   "sources": [
+    {
+     "title": "Java Security Standard Algorithm Names (Java SE 21)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "PBKDF2-HMAC-SHA-256",
+   "type": "kdf",
+   "parent": "PBKDF2",
+   "quantum": "grover-reduced",
+   "names": {
+    "jca": [
+     "PBKDF2WithHmacSHA256"
+    ]
+   },
+   "notes": "JCA SecretKeyFactory name PBKDF2WithHmacSHA256: PBKDF2 with HMAC-SHA-256 as the PRF. The iteration count is a parameter.",
+   "sources": [
+    {
+     "title": "Java Security Standard Algorithm Names (Java SE 21)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "PBKDF2-HMAC-SHA-384",
+   "type": "kdf",
+   "parent": "PBKDF2",
+   "quantum": "grover-reduced",
+   "names": {
+    "jca": [
+     "PBKDF2WithHmacSHA384"
+    ]
+   },
+   "notes": "JCA SecretKeyFactory name PBKDF2WithHmacSHA384: PBKDF2 with HMAC-SHA-384 as the PRF. The iteration count is a parameter.",
+   "sources": [
+    {
+     "title": "Java Security Standard Algorithm Names (Java SE 21)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "PBKDF2-HMAC-SHA-512",
+   "type": "kdf",
+   "parent": "PBKDF2",
+   "quantum": "grover-reduced",
+   "names": {
+    "jca": [
+     "PBKDF2WithHmacSHA512"
+    ]
+   },
+   "notes": "JCA SecretKeyFactory name PBKDF2WithHmacSHA512: PBKDF2 with HMAC-SHA-512 as the PRF. The iteration count is a parameter.",
+   "sources": [
+    {
+     "title": "Java Security Standard Algorithm Names (Java SE 21)",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html",
+     "accessed": "2026-12-09"
+    }
+   ],
+   "review_by": "2027-06-01"
+  },
+  {
+   "id": "Salsa20",
+   "type": "stream-cipher",
+   "quantum": "grover-reduced",
+   "notes": "Added so the shared ChaCha constant and the Salsa20 rounds can be named. Specification not read.",
+   "sources": [
+    {
+     "title": "Bernstein: Salsa20 specification",
+     "url": "https://cr.yp.to/snuffle/spec.pdf",
+     "accessed": "2026-12-10",
+     "verify": true
+    }
+   ],
+   "review_by": "2027-06-01"
+  }
+ ]
+}

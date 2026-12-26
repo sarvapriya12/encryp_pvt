@@ -1,0 +1,25 @@
+package fixture
+
+import (
+	"crypto/ed25519"
+)
+
+func f1() {
+	pub, priv, _ := ed25519.GenerateKey(r)
+}
+
+func f2() {
+	s := ed25519.Sign(priv, m)
+}
+
+func f3() {
+	ok := ed25519.Verify(pub, m, sig)
+}
+
+func f4() {
+	err := ed25519.VerifyWithOptions(pub, m, sig, opts)
+}
+
+func f5() {
+	priv := ed25519.NewKeyFromSeed(seed)
+}

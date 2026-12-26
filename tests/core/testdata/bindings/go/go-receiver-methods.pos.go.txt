@@ -1,0 +1,31 @@
+package fixture
+
+import (
+	"crypto"
+	"crypto/cipher"
+	"crypto/ecdh"
+	"crypto/ecdsa"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/rsa"
+)
+
+func f(
+	ek *ecdsa.PrivateKey,
+	ed ed25519.PrivateKey,
+	rk *rsa.PrivateKey,
+	dh *ecdh.PrivateKey,
+	pub *ecdh.PublicKey,
+	s crypto.Signer,
+	aead cipher.AEAD,
+	d []byte,
+) {
+	_, _ = ek.Sign(rand.Reader, d, nil)
+	_, _ = ed.Sign(rand.Reader, d, crypto.Hash(0))
+	_, _ = rk.Sign(rand.Reader, d, crypto.SHA256)
+	_, _ = rk.Decrypt(rand.Reader, d, nil)
+	_, _ = dh.ECDH(pub)
+	_, _ = s.Sign(rand.Reader, d, nil)
+	_ = aead.Seal(nil, d, d, nil)
+	_, _ = aead.Open(nil, d, d, nil)
+}

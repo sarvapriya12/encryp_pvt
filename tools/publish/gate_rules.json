@@ -1,0 +1,19 @@
+{
+  "_": "Release gate rules. Edit this file, or point PUBLISH_GATE_FILE at another one, to reuse the gate for a different product. 'source' is checked on the repository before a release; 'site' on the folder that is about to be deployed. A file that matches 'files' (glob, relative to the folder) must not contain any 'forbid' text unless an 'allow' entry names that file and text and gives a reason.",
+  "source": {
+    "files": ["internal/*/config.json", "README.md", "INSTALL.md", "PRIVACY.md", "SECURITY.md"],
+    "forbid": [".invalid", "OWNER/REPO"],
+    "allow": [
+      {
+        "file": "internal/feedback/config.json",
+        "text": "feedback.example.invalid",
+        "why": "the feedback Worker is not deployed yet; the command says so and prints the issues link. Remove this entry when the Worker is live."
+      }
+    ]
+  },
+  "site": {
+    "files": ["install.sh", "install.ps1"],
+    "forbid": ["__BASE_URL__", "__SIGNERS__"],
+    "allow": []
+  }
+}

@@ -1,0 +1,3 @@
+import crypto from "crypto";
+crypto.createHash("sha3-256");
+crypto.createHash("keccak-256");

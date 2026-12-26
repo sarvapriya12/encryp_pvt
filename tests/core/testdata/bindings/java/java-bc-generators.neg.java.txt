@@ -1,0 +1,111 @@
+package fx;
+
+import org.bouncycastle.crypto.generators.RSAKeyPairGenerator;
+import org.bouncycastle.crypto.generators.ECKeyPairGenerator;
+import org.bouncycastle.crypto.generators.Ed25519KeyPairGenerator;
+import org.bouncycastle.crypto.generators.Ed448KeyPairGenerator;
+import org.bouncycastle.crypto.generators.X25519KeyPairGenerator;
+import org.bouncycastle.crypto.generators.X448KeyPairGenerator;
+import org.bouncycastle.crypto.generators.DHKeyPairGenerator;
+import org.bouncycastle.crypto.generators.DSAKeyPairGenerator;
+import org.bouncycastle.crypto.generators.ElGamalKeyPairGenerator;
+import org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator;
+import org.bouncycastle.crypto.generators.PKCS5S1ParametersGenerator;
+import org.bouncycastle.crypto.generators.HKDFBytesGenerator;
+import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
+import org.bouncycastle.crypto.generators.MLKEMKeyPairGenerator;
+import org.bouncycastle.crypto.generators.MLDSAKeyPairGenerator;
+import org.bouncycastle.crypto.generators.SCrypt;
+import org.bouncycastle.crypto.generators.BCrypt;
+import org.bouncycastle.crypto.generators.KDF2BytesGenerator;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new KDF2BytesGenerator(d);
+    }
+
+    void f2() throws Exception {
+        Object o = new RSAKeyPairGeneratorX();
+    }
+
+    void f3() throws Exception {
+        byte[] k = SCrypt.generate2(pw, salt, 1, 1, 1, 32);
+    }
+
+    void f4() throws Exception {
+        Object o = new lookalike.RSAKeyPairGenerator(x);
+    }
+
+    void f5() throws Exception {
+        Object o = new lookalike.ECKeyPairGenerator(x);
+    }
+
+    void f6() throws Exception {
+        Object o = new lookalike.Ed25519KeyPairGenerator(x);
+    }
+
+    void f7() throws Exception {
+        Object o = new lookalike.Ed448KeyPairGenerator(x);
+    }
+
+    void f8() throws Exception {
+        Object o = new lookalike.X25519KeyPairGenerator(x);
+    }
+
+    void f9() throws Exception {
+        Object o = new lookalike.X448KeyPairGenerator(x);
+    }
+
+    void f10() throws Exception {
+        Object o = new lookalike.DHKeyPairGenerator(x);
+    }
+
+    void f11() throws Exception {
+        Object o = new lookalike.DSAKeyPairGenerator(x);
+    }
+
+    void f12() throws Exception {
+        Object o = new lookalike.ElGamalKeyPairGenerator(x);
+    }
+
+    void f13() throws Exception {
+        Object o = new lookalike.PKCS5S2ParametersGenerator(x);
+    }
+
+    void f14() throws Exception {
+        Object o = new lookalike.PKCS5S1ParametersGenerator(x);
+    }
+
+    void f15() throws Exception {
+        Object o = new lookalike.HKDFBytesGenerator(x);
+    }
+
+    void f16() throws Exception {
+        Object o = new lookalike.Argon2BytesGenerator(x);
+    }
+
+    void f17() throws Exception {
+        Object o = new lookalike.MLKEMKeyPairGenerator(x);
+    }
+
+    void f18() throws Exception {
+        Object o = new lookalike.MLDSAKeyPairGenerator(x);
+    }
+
+    void f19() throws Exception {
+        lookalike.SCrypt.generate(x);
+    }
+
+    void f20() throws Exception {
+        lookalike.BCrypt.generate(x);
+    }
+
+    void f21() throws Exception {
+        // Object o = new RSAKeyPairGenerator();
+        int RSAKeyPairGenerator = 1;
+        String s = "Object o = new RSAKeyPairGenerator();";
+    }
+
+}

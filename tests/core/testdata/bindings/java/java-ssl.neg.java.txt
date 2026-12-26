@@ -1,0 +1,30 @@
+package fx;
+
+import javax.net.ssl.SSLContext;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        SSLContext c = SSLContext.getDefault();
+    }
+
+    void f2() throws Exception {
+        SSLContext c = SSLContext.getInstance(proto);
+    }
+
+    void f3() throws Exception {
+        SSLContext c = SSLContext.getInstance("TLSv9");
+    }
+
+    void f4() throws Exception {
+        lookalike.SSLContext.getInstance(x);
+    }
+
+    void f5() throws Exception {
+        // SSLContext c = SSLContext.getInstance("TLSv1");
+        int getInstance = 1;
+        String s = "SSLContext c = SSLContext.getInstance(\"TLSv1\");";
+    }
+
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "javascript-crypto-createhash",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.js",
+      "line": 2,
+      "col": 1,
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.js",
+          "line": 2,
+          "kind": "call",
+          "symbol": "node:crypto.createHash"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "confidence": "high",
+      "fingerprint": "fp0-ff0b990ed05a7c069b3c4cf337b40413",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "leads": [
+    {
+      "file": "a.js",
+      "line": 3,
+      "kind": "unmodeled-call",
+      "detail": "unmodeled call node:crypto.unknownFn in namespace crypto (1 call(s))",
+      "symbol": "node:crypto.unknownFn",
+      "count": 1
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.js",
+      "language": "javascript",
+      "kind": "source",
+      "status": "read",
+      "observations": 4
+    }
+  ]
+}

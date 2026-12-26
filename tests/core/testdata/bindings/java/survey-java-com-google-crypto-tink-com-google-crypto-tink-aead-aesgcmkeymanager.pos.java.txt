@@ -1,0 +1,9 @@
+package fx;
+
+import com.google.crypto.tink.aead.AesGcmKeyManager;
+
+class Fx {
+  void f() {
+    new AesGcmKeyManager();
+  }
+}

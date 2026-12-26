@@ -1,0 +1,10 @@
+import 'package:pointycastle/digests/sha256.dart';
+
+void f() {
+  RSAEngine();
+  RSAKeyGenerator();
+  RSAKeyGeneratorParameters(BigInt.parse('65537'), 2048, 64);
+  ECDSASigner();
+  PBKDF2KeyDerivator(null);
+  Scrypt();
+}

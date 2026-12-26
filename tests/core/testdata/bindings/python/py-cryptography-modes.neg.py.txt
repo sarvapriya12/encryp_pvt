@@ -1,0 +1,41 @@
+from cryptography.hazmat.primitives.ciphers import modes
+import lookalike
+
+def f1():
+    modes.GCMSIV(iv)
+
+def f2():
+    modes.CBC2(iv)
+
+def f3():
+    lookalike.ECB(x)
+
+def f4():
+    lookalike.CBC(x)
+
+def f5():
+    lookalike.CTR(x)
+
+def f6():
+    lookalike.OFB(x)
+
+def f7():
+    lookalike.CFB(x)
+
+def f8():
+    lookalike.CFB8(x)
+
+def f9():
+    lookalike.GCM(x)
+
+def f10():
+    lookalike.XTS(x)
+
+def f11():
+    # modes.ECB()
+
+def f12():
+    ECB = 1
+
+def f13():
+    x = 'modes.ECB()'

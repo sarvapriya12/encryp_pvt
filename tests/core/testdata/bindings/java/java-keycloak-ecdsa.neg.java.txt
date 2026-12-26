@@ -1,0 +1,6 @@
+public class LookalikeCrypto {
+    public void run(Object key) {
+        new LookalikeSignerContext(key);
+        new LookalikeVerifierContext(key);
+    }
+}

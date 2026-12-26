@@ -1,0 +1,28 @@
+{
+  "background": "#171717",
+  "raisedBackground": "#1D1D1C",
+  "progressTrack": "#232323",
+  "divider": "#3A3A36",
+  "text": "#F0EFE3",
+  "mutedText": "#A3A39A",
+  "primaryAction": "#92A9D8",
+  "primaryActionText": "#171717",
+  "primaryActionHover": "#A7B9DF",
+  "brandAndHighlight": "#6E93FF",
+  "selectedSurface": "#1E2947",
+  "repositoryRecognized": "#85C9A5",
+  "progressFill": "#F0EFE3",
+  "catForeground": "#F0EFE3",
+  "catMode": "block",
+  "catFps": 11.7,
+  "verbIntervalMs": 1600,
+  "verbWidth": 17,
+  "verbs": [
+    "Ciphering...     ",
+    "Fingerprinting...",
+    "Unsealing...     ",
+    "Handshaking...   ",
+    "Nonce-hunting... "
+  ],
+  "previewScanDurationMs": 9200
+}

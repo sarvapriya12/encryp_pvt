@@ -1,0 +1,279 @@
+{
+  "schema": "encryp-inv/score/v0",
+  "mode": "strict",
+  "line_tolerance": 0,
+  "headline": true,
+  "truth": {
+    "cases": 12,
+    "tp": 8,
+    "tn": 3,
+    "unk": 1,
+    "languages": [
+      "alpha",
+      "beta"
+    ]
+  },
+  "findings": {
+    "total": 9,
+    "scored": 9,
+    "ignored_corpus_metadata": 0,
+    "ignored_outside_corpus": 0,
+    "resolved": 8,
+    "ambiguous": 0,
+    "unknown": 1
+  },
+  "overall": {
+    "name": "overall",
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875
+  },
+  "macro_by_language": {
+    "groups": 2,
+    "precision": 0.916667,
+    "recall": 0.916667,
+    "f1": 0.916667
+  },
+  "macro_by_category": {
+    "groups": 6,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+  },
+  "by_language": [
+    {
+      "name": "alpha",
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.833333,
+      "recall": 0.833333,
+      "f1": 0.833333
+    },
+    {
+      "name": "beta",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "by_category": [
+    {
+      "name": "comment-only",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "config-driven",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "direct",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "near-miss",
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "signal",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "tls",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "by_primitive": [
+    {
+      "name": "(none)",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "ae",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "block-cipher",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "hash",
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.666667,
+      "recall": 0.666667,
+      "f1": 0.666667
+    },
+    {
+      "name": "pke",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "protocol",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "field_accuracy": [
+    {
+      "name": "context",
+      "total": 7,
+      "correct": 7,
+      "accuracy": 1
+    },
+    {
+      "name": "evidence",
+      "total": 7,
+      "correct": 7,
+      "accuracy": 1
+    },
+    {
+      "name": "flags",
+      "total": 7,
+      "correct": 7,
+      "accuracy": 1
+    },
+    {
+      "name": "key_bits",
+      "total": 3,
+      "correct": 3,
+      "accuracy": 1
+    },
+    {
+      "name": "mode",
+      "total": 2,
+      "correct": 2,
+      "accuracy": 1
+    },
+    {
+      "name": "padding",
+      "total": 1,
+      "correct": 1,
+      "accuracy": 1
+    },
+    {
+      "name": "primitive",
+      "total": 7,
+      "correct": 7,
+      "accuracy": 1
+    }
+  ],
+  "flag_agreement": {
+    "expected": 8,
+    "reported": 8,
+    "agreed": 8,
+    "precision": 1,
+    "recall": 1
+  },
+  "outcomes": {
+    "matched": 7,
+    "ambiguous": 0,
+    "abstained": 0,
+    "wrong": 1,
+    "missed": 0
+  },
+  "coverage": {
+    "answerable_cases": 8,
+    "resolved_answers": 8,
+    "coverage": 1,
+    "recall_on_resolved": 0.875
+  },
+  "true_negatives": {
+    "cases": 3,
+    "cases_hit": 0,
+    "false_positives": 0,
+    "false_positive_rate": 0,
+    "false_positive_rate_definition": "TN cases with at least one finding on them / TN cases"
+  },
+  "unknown_cases": {
+    "cases": 1,
+    "abstained": 1,
+    "ambiguous": 0,
+    "guessed": 0,
+    "missed": 0,
+    "correct_abstention_rate": 1
+  },
+  "missed": [
+    {
+      "id": "a-sha512-256",
+      "file": "alpha/app/a.py",
+      "line": 20,
+      "category": "near-miss",
+      "expected_algorithm": "SHA-512/256",
+      "outcome": "wrong"
+    }
+  ],
+  "false_positives": [
+    {
+      "file": "alpha/app/a.py",
+      "line": 20,
+      "rule": "test.rule",
+      "algorithm": "SHA-256",
+      "status": "resolved",
+      "reason": "wrong-answer",
+      "case": "a-sha512-256",
+      "category": "near-miss"
+    }
+  ]
+}

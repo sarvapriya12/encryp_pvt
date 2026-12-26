@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "docs": "Conservative component-name nomination for identifiers and strings; limits are based on the idea 1 prototype measurement.",
+  "verify": true,
+  "stop_words": ["none", "aria", "getrandom", "sha", "lms", "hss", "lcg", "idea", "ring", "forge", "rand", "hash", "key", "id", "format", "version", "mode", "random", "signature", "cipher", "grain", "present", "simon", "speck", "rabbit", "tiger", "magma", "balloon"],
+  "min_length_without_digit": 4,
+  "skip_entity_types": ["library"],
+  "checksum_suffixes": ["sum"],
+  "ignorable_words": ["version"],
+  "max_token_words": 24,
+  "weak_directive_prefixes": ["#define", "#ifndef", "#ifdef", "#if", "#elif", "#undef"],
+  "weak_words": ["test", "tests", "mock", "fake", "stub", "spec"],
+  "neutral_words": ["key", "keys", "type", "algo", "alg", "algorithm", "mode", "kind", "id", "name", "size", "bits", "len", "length", "hash", "digest", "cipher", "suite", "suites", "version", "new", "get", "set", "is", "with"],
+  "prose_min_words": 4,
+  "min_coverage_percent": 30,
+  "short_name_max_length": 3,
+  "min_letter_word_in_run": 2,
+  "line_comments": {"python": ["#"], "shell": ["#"]},
+  "max_words": 12,
+  "max_mentions_per_entity_per_file": 25
+}

@@ -1,0 +1,5 @@
+class Sample {
+    void f(Lookalike generator, char[] password, byte[] out) {
+        generator.generateBytes(password, out);
+    }
+}

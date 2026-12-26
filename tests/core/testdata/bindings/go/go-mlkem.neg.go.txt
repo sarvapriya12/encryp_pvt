@@ -1,0 +1,45 @@
+package fixture
+
+import (
+	"crypto/mlkem"
+	kyber "example.com/kyber"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	k, _ := mlkem.GenerateKey512()
+}
+
+func f2() {
+	k, _ := kyber.GenerateKey768()
+}
+
+func f3() {
+	lookalike.GenerateKey768()
+}
+
+func f4() {
+	lookalike.GenerateKey1024()
+}
+
+func f5() {
+	lookalike.NewDecapsulationKey768(seed)
+}
+
+func f6() {
+	lookalike.NewDecapsulationKey1024(seed)
+}
+
+func f7() {
+	lookalike.NewEncapsulationKey768(b)
+}
+
+func f8() {
+	lookalike.NewEncapsulationKey1024(b)
+}
+
+func f9() {
+	// k, _ := mlkem.GenerateKey768()
+	GenerateKey768 := 1
+	_ = "k, _ := mlkem.GenerateKey768()"
+}

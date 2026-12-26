@@ -1,0 +1,280 @@
+{
+  "schema": "encryp-inv/score/v0",
+  "mode": "strict",
+  "line_tolerance": 0,
+  "headline": true,
+  "truth": {
+    "cases": 12,
+    "tp": 8,
+    "tn": 3,
+    "unk": 1,
+    "languages": [
+      "alpha",
+      "beta"
+    ]
+  },
+  "findings": {
+    "total": 0,
+    "scored": 0,
+    "ignored_corpus_metadata": 0,
+    "ignored_outside_corpus": 0,
+    "resolved": 0,
+    "ambiguous": 0,
+    "unknown": 0
+  },
+  "overall": {
+    "name": "overall",
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "precision": null,
+    "recall": 0,
+    "f1": 0
+  },
+  "macro_by_language": {
+    "groups": 2,
+    "precision": null,
+    "recall": 0,
+    "f1": 0
+  },
+  "macro_by_category": {
+    "groups": 6,
+    "precision": null,
+    "recall": 0,
+    "f1": 0
+  },
+  "by_language": [
+    {
+      "name": "alpha",
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "beta",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    }
+  ],
+  "by_category": [
+    {
+      "name": "comment-only",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "config-driven",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "direct",
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "near-miss",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "signal",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "tls",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    }
+  ],
+  "by_primitive": [
+    {
+      "name": "(none)",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "ae",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "block-cipher",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "hash",
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "pke",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "name": "protocol",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0,
+      "f1": 0
+    }
+  ],
+  "field_accuracy": [],
+  "flag_agreement": {
+    "expected": 0,
+    "reported": 0,
+    "agreed": 0,
+    "precision": null,
+    "recall": null
+  },
+  "outcomes": {
+    "matched": 0,
+    "ambiguous": 0,
+    "abstained": 0,
+    "wrong": 0,
+    "missed": 8
+  },
+  "coverage": {
+    "answerable_cases": 8,
+    "resolved_answers": 0,
+    "coverage": 0,
+    "recall_on_resolved": null
+  },
+  "true_negatives": {
+    "cases": 3,
+    "cases_hit": 0,
+    "false_positives": 0,
+    "false_positive_rate": 0,
+    "false_positive_rate_definition": "TN cases with at least one finding on them / TN cases"
+  },
+  "unknown_cases": {
+    "cases": 1,
+    "abstained": 0,
+    "ambiguous": 0,
+    "guessed": 0,
+    "missed": 1,
+    "correct_abstention_rate": 0
+  },
+  "missed": [
+    {
+      "id": "a-aes-ecb",
+      "file": "alpha/app/a.py",
+      "line": 6,
+      "category": "direct",
+      "expected_algorithm": "AES",
+      "outcome": "missed"
+    },
+    {
+      "id": "a-aes-gcm",
+      "file": "alpha/app/a.py",
+      "line": 11,
+      "category": "direct",
+      "expected_algorithm": "AES",
+      "outcome": "missed"
+    },
+    {
+      "id": "a-sha256",
+      "file": "alpha/app/a.py",
+      "line": 16,
+      "category": "direct",
+      "expected_algorithm": "SHA-256",
+      "outcome": "missed"
+    },
+    {
+      "id": "a-sha512-256",
+      "file": "alpha/app/a.py",
+      "line": 20,
+      "category": "near-miss",
+      "expected_algorithm": "SHA-512/256",
+      "outcome": "missed"
+    },
+    {
+      "id": "a-pair-rsa",
+      "file": "alpha/app/a.py",
+      "line": 30,
+      "category": "direct",
+      "expected_algorithm": "RSA",
+      "outcome": "missed"
+    },
+    {
+      "id": "a-pair-sha1",
+      "file": "alpha/app/a.py",
+      "line": 30,
+      "category": "direct",
+      "expected_algorithm": "SHA-1",
+      "outcome": "missed"
+    },
+    {
+      "id": "b-tls10",
+      "file": "beta/nginx/site.conf",
+      "line": 4,
+      "category": "tls",
+      "expected_algorithm": "TLS 1.0/1.1",
+      "outcome": "missed"
+    },
+    {
+      "id": "b-http-redirect",
+      "file": "beta/nginx/site.conf",
+      "line": 8,
+      "category": "signal",
+      "outcome": "missed"
+    }
+  ],
+  "false_positives": []
+}

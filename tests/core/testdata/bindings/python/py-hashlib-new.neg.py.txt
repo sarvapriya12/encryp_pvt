@@ -1,0 +1,23 @@
+import hashlib
+import lookalike
+
+def f1():
+    hashlib.new("sha256-extra")
+
+def f2():
+    hashlib.new(name)
+
+def f3():
+    hashlib.new("not an algorithm")
+
+def f4():
+    lookalike.new(x)
+
+def f5():
+    # hashlib.new("sha256")
+
+def f6():
+    new = 1
+
+def f7():
+    x = 'hashlib.new("sha256")'

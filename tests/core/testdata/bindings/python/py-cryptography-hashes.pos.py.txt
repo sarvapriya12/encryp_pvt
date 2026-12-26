@@ -1,0 +1,52 @@
+from cryptography.hazmat.primitives import hashes
+
+def f1():
+    hashes.SHA1()
+
+def f2():
+    hashes.SHA224()
+
+def f3():
+    hashes.SHA256()
+
+def f4():
+    hashes.SHA384()
+
+def f5():
+    hashes.SHA512()
+
+def f6():
+    hashes.SHA512_224()
+
+def f7():
+    hashes.SHA512_256()
+
+def f8():
+    hashes.SHA3_224()
+
+def f9():
+    hashes.SHA3_256()
+
+def f10():
+    hashes.SHA3_384()
+
+def f11():
+    hashes.SHA3_512()
+
+def f12():
+    hashes.MD5()
+
+def f13():
+    hashes.BLAKE2b()
+
+def f14():
+    hashes.BLAKE2s()
+
+def f15():
+    hashes.SM3()
+
+def f16():
+    hashes.SHAKE128(32)
+
+def f17():
+    hashes.SHAKE256(64)

@@ -1,0 +1,62 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "python-hashlib-new",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.py",
+      "line": 5,
+      "col": 5,
+      "function": "run",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.py",
+          "line": 4,
+          "kind": "assignment",
+          "symbol": "alg"
+        },
+        {
+          "file": "a.py",
+          "line": 5,
+          "kind": "call",
+          "symbol": "hashlib.new"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "\"md5\" via variable alg set at a.py line 4",
+      "confidence": "medium",
+      "fingerprint": "fp0-94078d3e2b1eb3e54e35646ffc9ffc05",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 5
+    }
+  ]
+}

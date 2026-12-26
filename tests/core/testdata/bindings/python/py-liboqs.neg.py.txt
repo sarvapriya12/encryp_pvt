@@ -1,0 +1,14 @@
+import oqs
+import lookalike
+
+def f1():
+    lookalike.KeyEncapsulation("ML-KEM-768")
+
+def f2():
+    lookalike.Signature("ML-DSA-65")
+
+def f3():
+    oqs.KeyEncapsulationX("ML-KEM-768")
+
+def f4():
+    oqs.get_enabled_sig_mechanisms()

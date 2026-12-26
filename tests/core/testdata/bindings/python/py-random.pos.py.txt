@@ -1,0 +1,40 @@
+import random
+
+def f1():
+    random.random()
+
+def f2():
+    random.randint(x)
+
+def f3():
+    random.randrange(x)
+
+def f4():
+    random.choice(x)
+
+def f5():
+    random.choices(x)
+
+def f6():
+    random.sample(x)
+
+def f7():
+    random.shuffle(x)
+
+def f8():
+    random.getrandbits(x)
+
+def f9():
+    random.randbytes(x)
+
+def f10():
+    random.uniform(x)
+
+def f11():
+    random.seed(x)
+
+def f12():
+    random.gauss(x)
+
+def f13():
+    random.Random()

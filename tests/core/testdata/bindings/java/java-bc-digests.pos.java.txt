@@ -1,0 +1,79 @@
+package fx;
+
+import org.bouncycastle.crypto.digests.MD2Digest;
+import org.bouncycastle.crypto.digests.MD4Digest;
+import org.bouncycastle.crypto.digests.MD5Digest;
+import org.bouncycastle.crypto.digests.SHA1Digest;
+import org.bouncycastle.crypto.digests.SHA224Digest;
+import org.bouncycastle.crypto.digests.SHA256Digest;
+import org.bouncycastle.crypto.digests.SHA384Digest;
+import org.bouncycastle.crypto.digests.SHA512Digest;
+import org.bouncycastle.crypto.digests.SHA3Digest;
+import org.bouncycastle.crypto.digests.RIPEMD160Digest;
+import org.bouncycastle.crypto.digests.Blake2bDigest;
+import org.bouncycastle.crypto.digests.Blake2sDigest;
+import org.bouncycastle.crypto.digests.Blake3Digest;
+import org.bouncycastle.crypto.digests.SM3Digest;
+import org.bouncycastle.crypto.digests.SHA512tDigest;
+import org.bouncycastle.crypto.digests.GOST3411Digest;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new MD2Digest();
+    }
+
+    void f2() throws Exception {
+        Object o = new MD4Digest();
+    }
+
+    void f3() throws Exception {
+        Object o = new MD5Digest();
+    }
+
+    void f4() throws Exception {
+        Object o = new SHA1Digest();
+    }
+
+    void f5() throws Exception {
+        Object o = new SHA224Digest();
+    }
+
+    void f6() throws Exception {
+        Object o = new SHA256Digest();
+    }
+
+    void f7() throws Exception {
+        Object o = new SHA384Digest();
+    }
+
+    void f8() throws Exception {
+        Object o = new SHA512Digest();
+    }
+
+    void f9() throws Exception {
+        Object o = new SHA3Digest();
+    }
+
+    void f10() throws Exception {
+        Object o = new RIPEMD160Digest();
+    }
+
+    void f11() throws Exception {
+        Object o = new Blake2bDigest();
+    }
+
+    void f12() throws Exception {
+        Object o = new Blake2sDigest();
+    }
+
+    void f13() throws Exception {
+        Object o = new Blake3Digest();
+    }
+
+    void f14() throws Exception {
+        Object o = new SM3Digest();
+    }
+
+}

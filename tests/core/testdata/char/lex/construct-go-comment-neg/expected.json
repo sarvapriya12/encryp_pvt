@@ -1,0 +1,12 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_files": [
+    {
+      "file": "a.go",
+      "language": "go",
+      "kind": "source",
+      "status": "read"
+    }
+  ]
+}

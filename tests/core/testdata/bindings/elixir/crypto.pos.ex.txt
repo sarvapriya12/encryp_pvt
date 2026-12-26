@@ -1,0 +1,7 @@
+defmodule Sample do
+  def hash(x), do: :crypto.hash(:md5, x)
+  def mac(k, x), do: :crypto.mac(:hmac, :sha256, k, x)
+  def hmac(k, x), do: :crypto.hmac(:sha256, k, x)
+  def cipher(k, x), do: :crypto.crypto_one_time(:aes_128_ecb, k, x, true)
+  def key, do: :crypto.generate_key(:rsa, {1024, 65537})
+end

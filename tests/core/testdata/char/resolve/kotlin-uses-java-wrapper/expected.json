@@ -1,0 +1,77 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-MessageDigest-getInstance",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "A.kt",
+      "line": 1,
+      "col": 13,
+      "function": "run",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "A.kt",
+          "line": 1,
+          "kind": "wrapper-call",
+          "symbol": "H.digest"
+        },
+        {
+          "file": "H.java",
+          "line": 3,
+          "kind": "crypto-call",
+          "symbol": "java.security.MessageDigest.getInstance"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper H.digest (H.java:3), which passes its parameter to java.security.MessageDigest.getInstance",
+      "confidence": "medium",
+      "fingerprint": "fp0-8187f2bdbf34470f1fef0cb206526e8d",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "A.kt",
+      "language": "kotlin",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.kt",
+      "language": "kotlin",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 2
+    },
+    {
+      "file": "H.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

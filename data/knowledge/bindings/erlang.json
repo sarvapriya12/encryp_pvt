@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "erlang-crypto-hash", "language": "erlang", "library": "crypto", "symbol": "crypto.hash", "role": "hash",
+      "entity_from": {"arg": 0, "parse": "erlang-atom"},
+      "tests": {"positive": [{"code": "crypto:hash(md5, X).", "expect": "MD5"}], "negative": [{"code": "hash(md5, X).", "expect": "none"}]},
+      "sources": [{"title": "Erlang crypto hash/2", "url": "https://www.erlang.org/doc/apps/crypto/crypto.html#hash/2", "accessed": "2026-12-17", "verify": true}], "review_by": "2027-06-17"
+    },
+    {
+      "id": "erlang-crypto-mac", "language": "erlang", "library": "crypto", "symbol": "crypto.mac", "role": "mac",
+      "entity_from": {"arg": 0, "parse": "erlang-atom"},
+      "tests": {"positive": [{"code": "crypto:mac(hmac, sha256, Key, Data).", "expect": "HMAC"}], "negative": [{"code": "mac(hmac, sha256, Key, Data).", "expect": "none"}]},
+      "sources": [{"title": "Erlang crypto mac/4", "url": "https://www.erlang.org/doc/apps/crypto/crypto.html#mac/4", "accessed": "2026-12-17", "verify": true}], "review_by": "2027-06-17"
+    },
+    {
+      "id": "erlang-crypto-hmac", "language": "erlang", "library": "crypto", "symbol": "crypto.hmac", "role": "mac", "entity": "HMAC",
+      "params": [{"arg": 0, "as": "hash", "parse": "erlang-atom"}],
+      "tests": {"positive": [{"code": "crypto:hmac(sha256, Key, Data).", "expect": "HMAC"}], "negative": [{"code": "hmac(sha256, Key, Data).", "expect": "none"}]},
+      "sources": [{"title": "Erlang crypto legacy hmac/3", "url": "https://www.erlang.org/docs/24/man/crypto.html#hmac-3", "accessed": "2026-12-17", "verify": true}], "review_by": "2027-06-17"
+    },
+    {
+      "id": "erlang-crypto-one-time", "language": "erlang", "library": "crypto", "symbol": "crypto.crypto_one_time", "role": "encrypt",
+      "entity_from": {"arg": 0, "parse": "erlang-atom"},
+      "tests": {"positive": [{"code": "crypto:crypto_one_time(aes_128_ecb, Key, Data, true).", "expect": "AES-ECB"}], "negative": [{"code": "crypto_one_time(aes_128_ecb, Key, Data, true).", "expect": "none"}]},
+      "sources": [{"title": "Erlang crypto crypto_one_time/4,5", "url": "https://www.erlang.org/doc/apps/crypto/crypto.html#crypto_one_time/4", "accessed": "2026-12-17", "verify": true}], "review_by": "2027-06-17"
+    },
+    {
+      "id": "erlang-crypto-generate-key", "language": "erlang", "library": "crypto", "symbol": "crypto.generate_key", "role": "unknown",
+      "entity_from": {"arg": 0, "parse": "erlang-atom"}, "params": [{"arg": 1, "as": "key-bits", "entity": "RSA"}],
+      "tests": {"positive": [{"code": "crypto:generate_key(rsa, {1024, 65537}).", "expect": "RSA"}], "negative": [{"code": "generate_key(rsa, {1024, 65537}).", "expect": "none"}]},
+      "sources": [{"title": "Erlang crypto generate_key/2", "url": "https://www.erlang.org/doc/apps/crypto/crypto.html#generate_key/2", "accessed": "2026-12-17", "verify": true}], "review_by": "2027-06-17"
+    }
+  ]
+}

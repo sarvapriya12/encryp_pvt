@@ -1,0 +1,30 @@
+package fx;
+
+import java.security.MessageDigest;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-2-256x");
+    }
+
+    void f2() throws Exception {
+        MessageDigest md = MessageDigest.getInstance(algo);
+    }
+
+    void f3() throws Exception {
+        boolean b = MessageDigest.isEqual(a, c);
+    }
+
+    void f4() throws Exception {
+        lookalike.MessageDigest.getInstance(x);
+    }
+
+    void f5() throws Exception {
+        // MessageDigest md = MessageDigest.getInstance("SHA-256");
+        int getInstance = 1;
+        String s = "MessageDigest md = MessageDigest.getInstance(\"SHA-256\");";
+    }
+
+}

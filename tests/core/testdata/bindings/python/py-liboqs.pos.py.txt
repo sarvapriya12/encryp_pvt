@@ -1,0 +1,7 @@
+import oqs
+
+def f1():
+    kem = oqs.KeyEncapsulation("ML-KEM-768")
+
+def f2():
+    sig = oqs.Signature("ML-DSA-65")

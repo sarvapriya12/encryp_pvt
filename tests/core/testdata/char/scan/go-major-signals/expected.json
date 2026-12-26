@@ -1,0 +1,46 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "signal-plaintext-http",
+      "kind": "security-control",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "rule-assigned-severity",
+      "severity": "medium",
+      "file": "a.go",
+      "line": 6,
+      "col": 2,
+      "function": "f",
+      "primitive": "protocol",
+      "evidence": "called",
+      "flags": [
+        "missing-crypto"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.go",
+          "line": 6,
+          "kind": "reported-use",
+          "symbol": "signal-plaintext-http"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "possible missing protection: an http:// endpoint sends data without TLS: a call is given a string that is a plain http:// URL (evidence: example.com/pkg/v3.Get(http://app.acme.org))",
+      "confidence": "medium",
+      "fingerprint": "fp0-079e0c62149c8c03e0327df9bf0fadf5"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.go",
+      "language": "go",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

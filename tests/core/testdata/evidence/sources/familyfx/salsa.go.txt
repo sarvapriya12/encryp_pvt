@@ -1,0 +1,78 @@
+package familyfx
+
+import (
+	"encoding/binary"
+	"math/bits"
+)
+
+func salsaQuarter(y0, y1, y2, y3 uint32) (uint32, uint32, uint32, uint32) {
+	y1 ^= bits.RotateLeft32(y0+y3, 7)
+	y2 ^= bits.RotateLeft32(y1+y0, 9)
+	y3 ^= bits.RotateLeft32(y2+y1, 13)
+	y0 ^= bits.RotateLeft32(y3+y2, 18)
+	return y0, y1, y2, y3
+}
+
+func salsaDouble(x *[16]uint32) {
+	x[0], x[4], x[8], x[12] = salsaQuarter(x[0], x[4], x[8], x[12])
+	x[5], x[9], x[13], x[1] = salsaQuarter(x[5], x[9], x[13], x[1])
+	x[10], x[14], x[2], x[6] = salsaQuarter(x[10], x[14], x[2], x[6])
+	x[15], x[3], x[7], x[11] = salsaQuarter(x[15], x[3], x[7], x[11])
+	x[0], x[1], x[2], x[3] = salsaQuarter(x[0], x[1], x[2], x[3])
+	x[5], x[6], x[7], x[4] = salsaQuarter(x[5], x[6], x[7], x[4])
+	x[10], x[11], x[8], x[9] = salsaQuarter(x[10], x[11], x[8], x[9])
+	x[15], x[12], x[13], x[14] = salsaQuarter(x[15], x[12], x[13], x[14])
+}
+
+func salsaInit(key *[32]byte, nonce *[16]byte) [16]uint32 {
+	var in [16]uint32
+	in[0], in[5], in[10], in[15] = 0x61707865, 0x3320646e, 0x79622d32, 0x6b206574
+	for i := 0; i < 4; i++ {
+		in[1+i] = binary.LittleEndian.Uint32(key[4*i : 4*i+4])
+		in[6+i] = binary.LittleEndian.Uint32(nonce[4*i : 4*i+4])
+		in[11+i] = binary.LittleEndian.Uint32(key[16+4*i : 16+4*i+4])
+	}
+	return in
+}
+
+func salsaOut(out *[64]byte, x, in *[16]uint32) {
+	for i := 0; i < 16; i++ {
+		binary.LittleEndian.PutUint32(out[4*i:4*i+4], x[i]+in[i])
+	}
+}
+
+// Salsa20Block is the Salsa20/20 core on a 32-byte key and a 16-byte input.
+func Salsa20Block(key *[32]byte, nonce *[16]byte) [64]byte {
+	in := salsaInit(key, nonce)
+	x := in
+	for i := 0; i < 10; i++ {
+		salsaDouble(&x)
+	}
+	var out [64]byte
+	salsaOut(&out, &x, &in)
+	return out
+}
+
+// Salsa20x12Block is the Salsa20/12 core.
+func Salsa20x12Block(key *[32]byte, nonce *[16]byte) [64]byte {
+	in := salsaInit(key, nonce)
+	x := in
+	for i := 0; i < 6; i++ {
+		salsaDouble(&x)
+	}
+	var out [64]byte
+	salsaOut(&out, &x, &in)
+	return out
+}
+
+// Salsa20x8Block is the Salsa20/8 core.
+func Salsa20x8Block(key *[32]byte, nonce *[16]byte) [64]byte {
+	in := salsaInit(key, nonce)
+	x := in
+	for i := 0; i < 4; i++ {
+		salsaDouble(&x)
+	}
+	var out [64]byte
+	salsaOut(&out, &x, &in)
+	return out
+}

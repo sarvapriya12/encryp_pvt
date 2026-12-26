@@ -1,0 +1,13 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [],
+  "coverage_files": [
+    {
+      "file": "a.c",
+      "language": "c",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}

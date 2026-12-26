@@ -1,0 +1,23 @@
+# Template for the edge Worker. `publish` (PUBLISH_DEPLOYER=worker) fills the double-underscore placeholders
+# and runs `wrangler deploy` with the result; nothing here is deployed by hand.
+name = "__NAME__"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+workers_dev = false
+preview_urls = false
+routes = [__ROUTES__]
+
+[vars]
+STRIP_PREFIX = "__STRIP_PREFIX__"
+
+[assets]
+directory = "__ASSETS__"
+binding = "ASSETS"
+run_worker_first = true      # the Worker sees every request, so it can strip the prefix
+not_found_handling = "none"  # a missing file is a 404 the Worker passes on to the website
+html_handling = "none"
+
+# Workers Logs stay OFF: invocation logs can retain client IPs.
+[observability]
+enabled = false
+head_sampling_rate = 0

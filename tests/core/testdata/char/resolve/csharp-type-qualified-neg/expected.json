@@ -1,0 +1,49 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "csharp-hashalgorithm-create",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.cs",
+      "line": 2,
+      "col": 22,
+      "function": "F",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.cs",
+          "line": 2,
+          "kind": "call",
+          "symbol": "HashAlgorithm.Create"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of HashAlgorithm.Create: is not a known name",
+      "confidence": "low",
+      "fingerprint": "fp0-6b4aaf7ef8d40fa6f67744ba0e979878"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "C.cs",
+      "language": "csharp",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    },
+    {
+      "file": "a.cs",
+      "language": "csharp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

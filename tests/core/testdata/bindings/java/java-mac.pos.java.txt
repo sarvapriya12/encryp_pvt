@@ -1,0 +1,15 @@
+package fx;
+
+import javax.crypto.Mac;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Mac m = Mac.getInstance("HmacSHA256");
+        Mac m = Mac.getInstance("HmacSHA1");
+        Mac m = Mac.getInstance("HmacMD5");
+        Mac m = Mac.getInstance("HmacSHA512");
+    }
+
+}

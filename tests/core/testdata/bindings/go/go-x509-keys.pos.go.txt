@@ -1,0 +1,29 @@
+package fixture
+
+import (
+	"crypto/x509"
+)
+
+func f1() {
+	k, _ := x509.ParsePKCS1PrivateKey(der)
+}
+
+func f2() {
+	b := x509.MarshalPKCS1PrivateKey(k)
+}
+
+func f3() {
+	k, _ := x509.ParsePKCS1PublicKey(der)
+}
+
+func f4() {
+	b := x509.MarshalPKCS1PublicKey(k)
+}
+
+func f5() {
+	k, _ := x509.ParseECPrivateKey(der)
+}
+
+func f6() {
+	b, _ := x509.MarshalECPrivateKey(k)
+}

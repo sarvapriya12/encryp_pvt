@@ -1,0 +1,23 @@
+# Secret scan settings (gitleaks). The default rules stay on; the two
+# allowlists below only silence the few rules that our own fixtures trip, and
+# only in the places listed. A real key of any other kind under tests/, or any
+# key anywhere else, still fails the scan (CI proves it with a canary).
+title = "encrypp scanner repository"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "test fixtures: fake PEM bodies, fake tokens, keystore samples"
+targetRules = ["private-key", "generic-api-key", "github-pat", "pkcs12-file"]
+paths = ['''^tests/''']
+
+[[allowlists]]
+description = "public verification keys, published on purpose"
+targetRules = ["generic-api-key"]
+paths = ['''^internal/datasync/config\.json$''']
+
+[[allowlists]]
+description = "private working notes (prose only); .publish-exclude keeps this file out of the public repository"
+targetRules = ["generic-api-key"]
+paths = ['''^docs/brain\.md$''']

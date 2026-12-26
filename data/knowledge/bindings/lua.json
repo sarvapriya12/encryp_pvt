@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "lua-math-random",
+      "language": "lua",
+      "library": "lua-standard-library",
+      "symbol": "math.random",
+      "role": "rng",
+      "entity": "Lua.math.random",
+      "tests": {
+        "positive": [{"code": "math.random()", "expect": "Lua.math.random"}],
+        "negative": [{"code": "-- math.random()", "expect": "none"}, {"code": "local s = 'math.random()'", "expect": "none"}]
+      },
+      "sources": [
+        {"title": "Lua 5.4 reference manual, math.random", "url": "https://www.lua.org/manual/5.4/manual.html#pdf-math.random", "accessed": "2026-12-14", "verify": true}
+      ],
+      "review_by": "2027-06-01"
+    }
+  ]
+}

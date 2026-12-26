@@ -1,0 +1,33 @@
+package fixture
+
+import (
+	"golang.org/x/crypto/curve25519"
+	curve448 "example.com/curve448"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	k, _ := curve448.X448(scalar, point)
+}
+
+func f2() {
+	k, _ := curve25519.X25519X(scalar, point)
+}
+
+func f3() {
+	lookalike.X25519(scalar, point)
+}
+
+func f4() {
+	lookalike.ScalarMult(&dst, &scalar, &point)
+}
+
+func f5() {
+	lookalike.ScalarBaseMult(&dst, &scalar)
+}
+
+func f6() {
+	// k, _ := curve25519.X25519(scalar, point)
+	X25519 := 1
+	_ = "k, _ := curve25519.X25519(scalar, point)"
+}

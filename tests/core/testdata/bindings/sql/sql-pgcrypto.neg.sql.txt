@@ -1,0 +1,19 @@
+-- SELECT digest('abc', 'md5');
+/* SELECT hmac('a', 'b', 'sha256'); */
+SELECT 'encrypt(data, key, aes-cbc/pad:pkcs)';
+CREATE FUNCTION digest(x bytea, a text) RETURNS bytea AS $$ SELECT x; $$ LANGUAGE sql;
+CREATE OR REPLACE FUNCTION hmac(d bytea, k bytea, a text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;
+CREATE FUNCTION gen_salt(a text) RETURNS text AS $$ SELECT a; $$ LANGUAGE sql;
+CREATE FUNCTION crypt(p text, s text) RETURNS text AS $$ SELECT p; $$ LANGUAGE sql;
+CREATE FUNCTION encrypt(d bytea, k bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;
+CREATE FUNCTION decrypt(d bytea, k bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;
+CREATE FUNCTION encrypt_iv(d bytea, k bytea, i bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;
+CREATE FUNCTION decrypt_iv(d bytea, k bytea, i bytea, t text) RETURNS bytea AS $$ SELECT d; $$ LANGUAGE sql;
+CREATE FUNCTION pgp_sym_encrypt(d text, p text) RETURNS bytea AS $$ SELECT d::bytea; $$ LANGUAGE sql;
+CREATE FUNCTION pgp_sym_decrypt(d bytea, p text) RETURNS text AS $$ SELECT ''; $$ LANGUAGE sql;
+CREATE FUNCTION pgp_pub_encrypt(d text, k bytea) RETURNS bytea AS $$ SELECT k; $$ LANGUAGE sql;
+CREATE FUNCTION pgp_pub_decrypt(d bytea, k bytea) RETURNS text AS $$ SELECT ''; $$ LANGUAGE sql;
+SELECT digest('abc', 'md5'), hmac('a', 'b', 'sha256'), crypt('pw', gen_salt('bf'));
+SELECT encrypt('a', 'k', 'aes-cbc/pad:pkcs'), decrypt('a', 'k', 'aes-cbc/pad:pkcs');
+SELECT encrypt_iv('a', 'k', 'iv', 'aes-cbc/pad:pkcs'), decrypt_iv('a', 'k', 'iv', 'aes-cbc/pad:pkcs');
+SELECT pgp_sym_encrypt('a', 's'), pgp_sym_decrypt('a', 's'), pgp_pub_encrypt('a', 'k'), pgp_pub_decrypt('a', 'k');

@@ -1,0 +1,74 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "python-hashlib-new",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "pkg/a.py",
+      "line": 3,
+      "col": 1,
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "pkg/a.py",
+          "line": 3,
+          "kind": "wrapper-call",
+          "symbol": ".m.wrap"
+        },
+        {
+          "file": "pkg/m.py",
+          "line": 4,
+          "kind": "crypto-call",
+          "symbol": "hashlib.new"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper wrap (pkg/m.py:3), which passes its parameter to hashlib.new",
+      "confidence": "medium",
+      "fingerprint": "fp0-9a1b70762c426b3e5fbbfe45fc3075dd",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "pkg/__init__.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read"
+    },
+    {
+      "file": "pkg/a.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "pkg/m.py",
+      "language": "python",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

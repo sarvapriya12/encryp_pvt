@@ -1,0 +1,87 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]   # not on tags: a tagged commit was already tested on its branch
+  pull_request:
+
+permissions:
+  contents: read
+
+# Tools that CI downloads are pinned to an exact version. Raise a version on
+# purpose (Dependabot opens the pull request for actions); never use @latest.
+env:
+  GOVULNCHECK_VERSION: v1.11.0
+  GITLEAKS_VERSION: v8.30.1
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        # Release builds use the tag (docs/decisions/0002); the default build
+        # must keep working without it.
+        tags: ["", "gotreesitter_no_copyleft"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.26.x"
+      - name: gofmt
+        shell: bash
+        run: |
+          out="$(gofmt -l .)"
+          test -z "$out" || { echo "$out"; exit 1; }
+      - run: go vet -tags "${{ matrix.tags }}" ./...
+      - run: go test -tags "${{ matrix.tags }}" ./... -count=1
+      - name: race and coverage
+        if: runner.os != 'Windows'
+        # One test measures the wall-clock time of a 1 MB file against a fixed
+        # limit; the race detector and coverage make it far slower, so it runs
+        # only in the plain test step above.
+        run: go test -tags "${{ matrix.tags }}" -race -coverpkg=./internal/... ./tests/... -count=1 -skip TestManyKeysFinishQuickly
+      - run: go run -tags "${{ matrix.tags }}" . knowledge check
+      - name: static build
+        shell: bash
+        run: CGO_ENABLED=0 go build -tags "${{ matrix.tags }}" -trimpath ./...
+
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.26.x"
+      - run: go run golang.org/x/vuln/cmd/govulncheck@${{ env.GOVULNCHECK_VERSION }} -tags gotreesitter_no_copyleft ./...
+
+  secrets:
+    # No real key or token may sit in the repository. The fixtures that look like
+    # keys are allowed by path in .gitleaks.toml; the canary proves the scan is
+    # still switched on outside those paths.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.26.x"
+      - name: install gitleaks
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@${{ env.GITLEAKS_VERSION }}
+      - name: scan the repository
+        run: '"$RUNNER_TEMP/bin/gitleaks" dir . --config .gitleaks.toml --redact --no-banner'
+      - name: canary (a token outside tests/ must be found)
+        run: |
+          d="$RUNNER_TEMP/canary"; mkdir -p "$d"
+          tok="ghp_$(openssl rand -base64 90 | tr -dc 'A-Za-z0-9' | cut -c1-36)"
+          printf 'package x\nconst t = "%s"\n' "$tok" > "$d/app.go"
+          cp .gitleaks.toml "$d/"
+          cd "$d"
+          if "$RUNNER_TEMP/bin/gitleaks" dir . --config .gitleaks.toml --redact --no-banner; then
+            echo "the canary was not found: the secret scan is not working"; exit 1
+          fi
+
+# The labelled test corpus lives outside this repository, so CI cannot score
+# it; tests that need it skip. Run the benchmark locally before a release.

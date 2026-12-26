@@ -1,0 +1,25 @@
+package fixture
+
+import (
+	"crypto/ecdsa"
+)
+
+func f1() {
+	k, _ := ecdsa.GenerateKey(c, r)
+}
+
+func f2() {
+	s, _ := ecdsa.SignASN1(r, priv, h)
+}
+
+func f3() {
+	x, y, _ := ecdsa.Sign(r, priv, h)
+}
+
+func f4() {
+	ok := ecdsa.VerifyASN1(pub, h, sig)
+}
+
+func f5() {
+	ok := ecdsa.Verify(pub, h, x, y)
+}

@@ -1,0 +1,11 @@
+package auth
+
+import (
+	"context"
+	"golang.org/x/oauth2"
+)
+
+func exchange(ctx context.Context, code string) {
+	var cfg *oauth2.Config
+	_, _ = cfg.Exchange(ctx, code)
+}

@@ -1,0 +1,9 @@
+package fx;
+
+import io.jsonwebtoken.security.Keys;
+
+class Fx {
+  void f() {
+    Keys.hmacShaKeyFor(bytes);
+  }
+}

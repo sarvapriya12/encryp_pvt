@@ -1,0 +1,77 @@
+package fixture
+
+import (
+	"math/rand"
+)
+
+func f1() {
+	x := rand.Int()
+}
+
+func f2() {
+	x := rand.Intn(10)
+}
+
+func f3() {
+	x := rand.Int31()
+}
+
+func f4() {
+	x := rand.Int31n(10)
+}
+
+func f5() {
+	x := rand.Int63()
+}
+
+func f6() {
+	x := rand.Int63n(10)
+}
+
+func f7() {
+	x := rand.Uint32()
+}
+
+func f8() {
+	x := rand.Uint64()
+}
+
+func f9() {
+	x := rand.Float32()
+}
+
+func f10() {
+	x := rand.Float64()
+}
+
+func f11() {
+	x := rand.ExpFloat64()
+}
+
+func f12() {
+	x := rand.NormFloat64()
+}
+
+func f13() {
+	x := rand.Perm(10)
+}
+
+func f14() {
+	rand.Shuffle(n, swap)
+}
+
+func f15() {
+	rand.Seed(42)
+}
+
+func f16() {
+	x := rand.NewSource(42)
+}
+
+func f17() {
+	_, _ = rand.Read(b)
+}
+
+func f18() {
+	r := rand.New(src)
+}

@@ -1,0 +1,48 @@
+from cryptography.hazmat.primitives.ciphers import aead
+from cryptography.fernet import Fernet
+import lookalike
+
+def f1():
+    aead.AESGCMX(key)
+
+def f2():
+    aead.AESSIV(key)
+
+def f3():
+    Fernet2(key)
+
+def f4():
+    lookalike.ChaCha20Poly1305(x)
+
+def f5():
+    lookalike.AESGCM(x)
+
+def f6():
+    lookalike.AESCCM(x)
+
+def f7():
+    lookalike.AESOCB3(x)
+
+def f8():
+    lookalike.AESGCMSIV(x)
+
+def f9():
+    lookalike.generate_key(x)
+
+def f10():
+    lookalike.generate_key(x)
+
+def f11():
+    lookalike.Fernet(x)
+
+def f12():
+    lookalike.generate_key(x)
+
+def f13():
+    # aead.ChaCha20Poly1305(key)
+
+def f14():
+    ChaCha20Poly1305 = 1
+
+def f15():
+    x = 'aead.ChaCha20Poly1305(key)'

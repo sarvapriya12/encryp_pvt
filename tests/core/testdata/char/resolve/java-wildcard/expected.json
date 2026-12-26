@@ -1,0 +1,69 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-MessageDigest-getInstance",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "A.java",
+      "line": 3,
+      "col": 53,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "p/C.java",
+          "line": 2,
+          "kind": "constant",
+          "symbol": "ALG"
+        },
+        {
+          "file": "A.java",
+          "line": 3,
+          "kind": "call",
+          "symbol": "java.security.MessageDigest.getInstance"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "\"MD5\" via const C.ALG at p/C.java:2",
+      "confidence": "medium",
+      "fingerprint": "fp0-9173fe88ec49c2a20568886f2bb215fe",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 4
+    },
+    {
+      "file": "p/C.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}

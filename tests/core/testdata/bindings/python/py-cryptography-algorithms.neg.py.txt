@@ -1,0 +1,60 @@
+from cryptography.hazmat.primitives.ciphers import algorithms
+from cryptography.hazmat.decrepit.ciphers import algorithms as decrepit
+import lookalike
+
+def f1():
+    algorithms.AES512(key)
+
+def f2():
+    algorithms.Twofish(key)
+
+def f3():
+    cryptography.AES(key)
+
+def f4():
+    decrepit.DES(key)
+
+def f5():
+    lookalike.AES(x)
+
+def f6():
+    lookalike.AES128(x)
+
+def f7():
+    lookalike.AES256(x)
+
+def f8():
+    lookalike.ChaCha20(x)
+
+def f9():
+    lookalike.SM4(x)
+
+def f10():
+    lookalike.Camellia(x)
+
+def f11():
+    lookalike.TripleDES(x)
+
+def f12():
+    lookalike.ARC4(x)
+
+def f13():
+    lookalike.Blowfish(x)
+
+def f14():
+    lookalike.TripleDES(x)
+
+def f15():
+    lookalike.ARC4(x)
+
+def f16():
+    lookalike.Blowfish(x)
+
+def f17():
+    # algorithms.AES(key)
+
+def f18():
+    AES = 1
+
+def f19():
+    x = 'algorithms.AES(key)'

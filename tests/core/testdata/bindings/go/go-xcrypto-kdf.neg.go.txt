@@ -1,0 +1,65 @@
+package fixture
+
+import (
+	"golang.org/x/crypto/pbkdf2"
+	"golang.org/x/crypto/hkdf"
+	"golang.org/x/crypto/scrypt"
+	"golang.org/x/crypto/argon2"
+	"golang.org/x/crypto/bcrypt"
+	bcrypt2 "example.com/bcrypt2"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	k := argon2.Key2(pw, salt, 3, 65536, 4, 32)
+}
+
+func f2() {
+	h, _ := bcrypt2.GenerateFromPassword(pw, 12)
+}
+
+func f3() {
+	k, _ := scrypt.Key3(pw, salt, 1, 1, 1, 32)
+}
+
+func f4() {
+	lookalike.Key(pw, salt, 600000, 32, h)
+}
+
+func f5() {
+	lookalike.New(h, secret, salt, info)
+}
+
+func f6() {
+	lookalike.Extract(h, secret, salt)
+}
+
+func f7() {
+	lookalike.Expand(h, prk, info)
+}
+
+func f8() {
+	lookalike.Key(pw, salt, 32768, 8, 1, 32)
+}
+
+func f9() {
+	lookalike.Key(pw, salt, 3, 65536, 4, 32)
+}
+
+func f10() {
+	lookalike.IDKey(pw, salt, 3, 65536, 4, 32)
+}
+
+func f11() {
+	lookalike.GenerateFromPassword(pw, 12)
+}
+
+func f12() {
+	lookalike.CompareHashAndPassword(hash, pw)
+}
+
+func f13() {
+	// k := pbkdf2.Key(pw, salt, 600000, 32, h)
+	Key := 1
+	_ = "k := pbkdf2.Key(pw, salt, 600000, 32, h)"
+}

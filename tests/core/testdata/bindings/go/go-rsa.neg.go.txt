@@ -1,0 +1,74 @@
+package fixture
+
+import (
+	"crypto/rsa"
+	"crypto/ecdsa"
+	rsax "example.com/rsax"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	k, _ := rsa.GenerateKeyPair(r, 2048)
+}
+
+func f2() {
+	s, err := ecdsa.SignASN1(r, priv, h)
+}
+
+func f3() {
+	k, _ := rsax.GenerateKey(r, 2048)
+}
+
+func f4() {
+	lookalike.GenerateKey(r, 2048)
+}
+
+func f5() {
+	lookalike.GenerateMultiPrimeKey(r, 3, 2048)
+}
+
+func f6() {
+	lookalike.EncryptPKCS1v15(r, pub, m)
+}
+
+func f7() {
+	lookalike.DecryptPKCS1v15(r, priv, c)
+}
+
+func f8() {
+	lookalike.DecryptPKCS1v15SessionKey(r, priv, c, key)
+}
+
+func f9() {
+	lookalike.EncryptOAEP(h, r, pub, m, nil)
+}
+
+func f10() {
+	lookalike.EncryptOAEPWithOptions(r, pub, m, opts)
+}
+
+func f11() {
+	lookalike.DecryptOAEP(h, r, priv, c, nil)
+}
+
+func f12() {
+	lookalike.SignPKCS1v15(r, priv, crypto.SHA256, hashed)
+}
+
+func f13() {
+	lookalike.VerifyPKCS1v15(pub, crypto.SHA256, hashed, sig)
+}
+
+func f14() {
+	lookalike.SignPSS(r, priv, crypto.SHA256, digest, nil)
+}
+
+func f15() {
+	lookalike.VerifyPSS(pub, crypto.SHA256, digest, sig, nil)
+}
+
+func f16() {
+	// k, _ := rsa.GenerateKey(r, 2048)
+	GenerateKey := 1
+	_ = "k, _ := rsa.GenerateKey(r, 2048)"
+}

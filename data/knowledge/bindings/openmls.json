@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "rust-openmls-ciphersuite-selection", "language": "rust", "library": "openmls",
+      "symbol": "MlsGroup::builder().ciphersuite", "role": "key-agree",
+      "entity_from": {"arg": 0, "parse": "name"},
+      "tests": {"positive": [{"code": "use openmls::prelude::*;\nconst SUITE: Ciphersuite = Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519;\nMlsGroup::builder().ciphersuite(SUITE)", "expect": "X25519"}], "negative": [{"code": "OtherGroup::builder().ciphersuite(SUITE)", "expect": "none"}]},
+      "sources": [{"title": "RFC 9420: The Messaging Layer Security (MLS) Protocol", "url": "https://www.rfc-editor.org/rfc/rfc9420.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    },
+    {
+      "id": "rust-openmls-keypackage-build", "language": "rust", "library": "openmls",
+      "symbol": "KeyPackage::builder().build", "role": "key-agree",
+      "entity_from": {"arg": 0, "parse": "name"},
+      "tests": {"positive": [{"code": "use openmls::prelude::*;\nconst SUITE: Ciphersuite = Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519;\nKeyPackage::builder().build(SUITE, provider, signer, credential)", "expect": "X25519"}], "negative": [{"code": "OtherPackage::builder().build(SUITE)", "expect": "none"}]},
+      "sources": [{"title": "RFC 9420: The Messaging Layer Security (MLS) Protocol", "url": "https://www.rfc-editor.org/rfc/rfc9420.html", "accessed": "2026-12-11"}],
+      "review_by": "2027-06-11"
+    }
+  ]
+}

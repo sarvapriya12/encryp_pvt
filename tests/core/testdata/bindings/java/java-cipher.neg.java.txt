@@ -1,0 +1,34 @@
+package fx;
+
+import javax.crypto.Cipher;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Cipher c = Cipher.getInstance("AESX/GCM/NoPadding");
+    }
+
+    void f2() throws Exception {
+        Cipher c = Cipher.getInstance(transformation);
+    }
+
+    void f3() throws Exception {
+        Cipher c = Cipher.getInstance("Foo/Bar/Baz");
+    }
+
+    void f4() throws Exception {
+        int m = Cipher.ENCRYPT_MODE;
+    }
+
+    void f5() throws Exception {
+        lookalike.Cipher.getInstance(x);
+    }
+
+    void f6() throws Exception {
+        // Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+        int getInstance = 1;
+        String s = "Cipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");";
+    }
+
+}

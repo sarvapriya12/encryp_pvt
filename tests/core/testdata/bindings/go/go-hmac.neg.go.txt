@@ -1,0 +1,25 @@
+package fixture
+
+import (
+	"crypto/hmac"
+	hmacx "example.com/hmacx"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	ok := hmac.Equal(a, b)
+}
+
+func f2() {
+	m := hmacx.New(h, key)
+}
+
+func f3() {
+	lookalike.New(h, key)
+}
+
+func f4() {
+	// m := hmac.New(h, key)
+	New := 1
+	_ = "m := hmac.New(h, key)"
+}

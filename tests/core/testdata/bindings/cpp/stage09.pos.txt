@@ -1,0 +1,2 @@
+#include <botan/hash.h>
+void f() { Botan::HashFunction::create("SHA-256"); }

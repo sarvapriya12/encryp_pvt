@@ -1,0 +1,6 @@
+use strict;
+# use Digest::SHA qw(sha256_hex);
+my $ctx = Digest::SHA->new(256);
+my $a = Digest::SHA::sha1($x);
+my $b = sha256_hex($x);
+my $c = sha512_hex($x);

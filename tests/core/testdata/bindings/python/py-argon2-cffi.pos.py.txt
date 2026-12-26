@@ -1,0 +1,4 @@
+import argon2
+
+def f1():
+    argon2.PasswordHasher()

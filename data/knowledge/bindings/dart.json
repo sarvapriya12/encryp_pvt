@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "dart-crypto-md5-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "md5.convert",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = md5.convert(bytes);", "expect": "MD5"}],
+        "negative": [{"code": "import 'package:other/other.dart';\nvar d = md5.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (md5)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-sha1-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "sha1.convert",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = sha1.convert(bytes);", "expect": "SHA-1"}],
+        "negative": [{"code": "var d = sha1.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (sha1)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-sha224-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "sha224.convert",
+      "role": "hash",
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = sha224.convert(bytes);", "expect": "SHA-224"}],
+        "negative": [{"code": "var d = sha224.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (sha224)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-sha256-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "sha256.convert",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = sha256.convert(bytes);", "expect": "SHA-256"}],
+        "negative": [{"code": "var d = sha256.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (sha256)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-sha384-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "sha384.convert",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = sha384.convert(bytes);", "expect": "SHA-384"}],
+        "negative": [{"code": "var d = sha384.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (sha384)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-sha512-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "sha512.convert",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = sha512.convert(bytes);", "expect": "SHA-512"}],
+        "negative": [{"code": "var d = sha512.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (sha512)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-sha512224-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "sha512224.convert",
+      "role": "hash",
+      "entity": "SHA-512/224",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = sha512224.convert(bytes);", "expect": "SHA-512/224"}],
+        "negative": [{"code": "var d = sha512224.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (sha512224)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-sha512256-convert",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "sha512256.convert",
+      "role": "hash",
+      "entity": "SHA-512/256",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar d = sha512256.convert(bytes);", "expect": "SHA-512/256"}],
+        "negative": [{"code": "var d = sha512256.convert(bytes);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (sha512256)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-crypto-hmac",
+      "language": "dart",
+      "library": "package:crypto/crypto.dart",
+      "symbol": "Hmac",
+      "role": "mac",
+      "entity": "HMAC",
+      "tests": {
+        "positive": [{"code": "import 'package:crypto/crypto.dart';\nvar h = Hmac(sha256, key);", "expect": "HMAC"}],
+        "negative": [{"code": "var h = Hmac(sha256, key);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: crypto package (Hmac)", "url": "https://pub.dev/packages/crypto", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-md5-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "MD5Digest",
+      "role": "hash",
+      "entity": "MD5",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = MD5Digest();", "expect": "MD5"}],
+        "negative": [{"code": "final d = MD5Digest();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-sha1-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "SHA1Digest",
+      "role": "hash",
+      "entity": "SHA-1",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = SHA1Digest();", "expect": "SHA-1"}],
+        "negative": [{"code": "final d = SHA1Digest();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-sha224-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "SHA224Digest",
+      "role": "hash",
+      "entity": "SHA-224",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = SHA224Digest();", "expect": "SHA-224"}],
+        "negative": [{"code": "final d = SHA224Digest();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-sha256-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "SHA256Digest",
+      "role": "hash",
+      "entity": "SHA-256",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = SHA256Digest();", "expect": "SHA-256"}],
+        "negative": [{"code": "final d = SHA256Digest();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-sha384-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "SHA384Digest",
+      "role": "hash",
+      "entity": "SHA-384",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = SHA384Digest();", "expect": "SHA-384"}],
+        "negative": [{"code": "final d = SHA384Digest();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-sha512-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "SHA512Digest",
+      "role": "hash",
+      "entity": "SHA-512",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = SHA512Digest();", "expect": "SHA-512"}],
+        "negative": [{"code": "final d = SHA512Digest();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-ripemd160-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "RIPEMD160Digest",
+      "role": "hash",
+      "entity": "RIPEMD-160",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = RIPEMD160Digest();", "expect": "RIPEMD-160"}],
+        "negative": [{"code": "final d = RIPEMD160Digest();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-digest",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "Digest",
+      "role": "hash",
+      "entity_from": {"arg": 0, "parse": "name"},
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal d = Digest('SHA-256');", "expect": "SHA-256"}],
+        "negative": [{"code": "final d = Digest('SHA-256');", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-aes-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "AESEngine",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = AESEngine();", "expect": "AES"}],
+        "negative": [{"code": "final c = AESEngine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-aes-fast-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "AESFastEngine",
+      "role": "encrypt",
+      "entity": "AES",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = AESFastEngine();", "expect": "AES"}],
+        "negative": [{"code": "final c = AESFastEngine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-des-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "DESEngine",
+      "role": "encrypt",
+      "entity": "DES",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = DESEngine();", "expect": "DES"}],
+        "negative": [{"code": "final c = DESEngine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-desede-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "DESedeEngine",
+      "role": "encrypt",
+      "entity": "3DES",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = DESedeEngine();", "expect": "3DES"}],
+        "negative": [{"code": "final c = DESedeEngine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-rc4-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "RC4Engine",
+      "role": "encrypt",
+      "entity": "RC4",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = RC4Engine();", "expect": "RC4"}],
+        "negative": [{"code": "final c = RC4Engine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-chacha20-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "ChaCha20Engine",
+      "role": "encrypt",
+      "entity": "ChaCha20",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = ChaCha20Engine();", "expect": "ChaCha20"}],
+        "negative": [{"code": "final c = ChaCha20Engine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-chacha7539-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "ChaCha7539Engine",
+      "role": "encrypt",
+      "entity": "ChaCha20",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = ChaCha7539Engine();", "expect": "ChaCha20"}],
+        "negative": [{"code": "final c = ChaCha7539Engine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-ecb-block-cipher",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "ECBBlockCipher",
+      "role": "encrypt",
+      "entity": "ECB",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal e = AESEngine();\nfinal c = ECBBlockCipher(e);", "expect": "ECB"}],
+        "negative": [{"code": "final c = ECBBlockCipher(e);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-cbc-block-cipher",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "CBCBlockCipher",
+      "role": "encrypt",
+      "entity": "CBC",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal e = AESEngine();\nfinal c = CBCBlockCipher(e);", "expect": "CBC"}],
+        "negative": [{"code": "final c = CBCBlockCipher(e);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-ctr-stream-cipher",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "CTRStreamCipher",
+      "role": "encrypt",
+      "entity": "CTR",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal e = AESEngine();\nfinal c = CTRStreamCipher(e);", "expect": "CTR"}],
+        "negative": [{"code": "final c = CTRStreamCipher(e);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-gcm-block-cipher",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "GCMBlockCipher",
+      "role": "encrypt",
+      "entity": "GCM",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal e = AESEngine();\nfinal c = GCMBlockCipher(e);", "expect": "GCM"}],
+        "negative": [{"code": "final c = GCMBlockCipher(e);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-block-cipher",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "BlockCipher",
+      "role": "encrypt",
+      "entity_from": {"arg": 0, "parse": "transformation"},
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = BlockCipher('AES/CBC');", "expect": "AES-CBC"}],
+        "negative": [{"code": "final c = BlockCipher('AES/CBC');", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-padded-block-cipher",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "PaddedBlockCipher",
+      "role": "encrypt",
+      "entity_from": {"arg": 0, "parse": "transformation"},
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = PaddedBlockCipher('AES/CBC/PKCS7');", "expect": "AES-CBC"}],
+        "negative": [{"code": "final c = PaddedBlockCipher('AES/CBC/PKCS7');", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-rsa-engine",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "RSAEngine",
+      "role": "encrypt",
+      "entity": "RSA",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal c = RSAEngine();", "expect": "RSA"}],
+        "negative": [{"code": "final c = RSAEngine();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-rsa-key-generator",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "RSAKeyGenerator",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal g = RSAKeyGenerator();", "expect": "RSA"}],
+        "negative": [{"code": "final g = RSAKeyGenerator();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-rsa-key-generator-params",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "RSAKeyGeneratorParameters",
+      "role": "sign",
+      "entity": "RSA",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal p = RSAKeyGeneratorParameters(e, 2048, 64);", "expect": "RSA"}],
+        "negative": [{"code": "final p = RSAKeyGeneratorParameters(e, 2048, 64);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-ecdsa-signer",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "ECDSASigner",
+      "role": "sign",
+      "entity": "ECDSA",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal s = ECDSASigner();", "expect": "ECDSA"}],
+        "negative": [{"code": "final s = ECDSASigner();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-pbkdf2-key-derivator",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "PBKDF2KeyDerivator",
+      "role": "kdf",
+      "entity": "PBKDF2",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal k = PBKDF2KeyDerivator(mac);", "expect": "PBKDF2"}],
+        "negative": [{"code": "final k = PBKDF2KeyDerivator(mac);", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    },
+    {
+      "id": "dart-pointycastle-scrypt",
+      "language": "dart",
+      "library": "package:pointycastle",
+      "symbol": "Scrypt",
+      "role": "kdf",
+      "entity": "scrypt",
+      "tests": {
+        "positive": [{"code": "import 'package:pointycastle/export.dart';\nfinal k = Scrypt();", "expect": "scrypt"}],
+        "negative": [{"code": "final k = Scrypt();", "expect": "none"}]
+      },
+      "sources": [{"title": "pub.dev: pointycastle", "url": "https://pub.dev/packages/pointycastle", "accessed": "2026-12-17", "verify": true}],
+      "review_by": "2027-06-17"
+    }
+  ]
+}

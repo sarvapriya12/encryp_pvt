@@ -1,0 +1,7 @@
+[
+ {"kind":"config-key","lang":"csharp","line":3,"function":"TrustAll","symbol":"ServerCertificateCustomValidationCallback","value":"(_, _, _, _) => true","raw":"ServerCertificateCustomValidationCallback = (_, _, _, _) => true"},
+ {"kind":"call","lang":"csharp","line":5,"function":"TrustAll2","symbol":"HttpClientHandler","args":[{"kind":"expression","value":"(a, b, c, d) => true","name":"ServerCertificateCustomValidationCallback"}],"raw":"new HttpClientHandler { ServerCertificateCustomValidationCallback = (a, b, c, d) => true }"},
+ {"kind":"call","lang":"csharp","line":7,"function":"Old","symbol":"SslStream.AuthenticateAsClient","args":[{"kind":"literal","value":"host","lit_type":"string"},{"kind":"identifier","value":"SslProtocols.Tls11"}],"raw":"AuthenticateAsClient(\"host\", SslProtocols.Tls11)"},
+ {"kind":"config-key","lang":"csharp","line":9,"function":"Old2","symbol":"ServicePointManager.SecurityProtocol","value":"SecurityProtocolType.Tls","raw":"ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls"},
+ {"kind":"call","lang":"csharp","line":11,"function":"NewSessionToken","symbol":"System.Random","raw":"new Random()"}
+]

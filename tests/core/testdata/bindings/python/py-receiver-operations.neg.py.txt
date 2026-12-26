@@ -1,0 +1,9 @@
+import lookalike
+
+def f(key, data, secret, code):
+    cipher = lookalike.Fernet(key)
+    cipher.encrypt(data)
+    cipher.decrypt(data)
+    totp = lookalike.TOTP(secret)
+    totp.verify(code)
+    lookalike.random_base32()

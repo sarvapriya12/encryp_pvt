@@ -1,0 +1,42 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "java-java-security-MessageDigest-getInstance",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "A.java",
+      "line": 10,
+      "col": 23,
+      "function": "run",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "A.java",
+          "line": 10,
+          "kind": "call",
+          "symbol": "java.security.MessageDigest.getInstance"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of java.security.MessageDigest.getInstance: is not a literal or a resolved constant",
+      "confidence": "low",
+      "fingerprint": "fp0-b128befcc0f131234fb54c0fca6f2e9f"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "A.java",
+      "language": "java",
+      "kind": "source",
+      "status": "read",
+      "observations": 7
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import 'package:pointycastle/export.dart';
+
+void f() {
+  MD5Digest();
+  SHA1Digest();
+  SHA224Digest();
+  SHA256Digest();
+  SHA384Digest();
+  SHA512Digest();
+  RIPEMD160Digest();
+  Digest('SHA-256');
+}

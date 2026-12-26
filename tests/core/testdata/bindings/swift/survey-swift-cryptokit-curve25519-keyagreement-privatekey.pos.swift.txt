@@ -1,0 +1,2 @@
+import CryptoKit
+let k = Curve25519.KeyAgreement.PrivateKey()

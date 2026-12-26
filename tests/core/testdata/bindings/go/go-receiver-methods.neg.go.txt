@@ -1,0 +1,19 @@
+package fixture
+
+type key struct{}
+
+func (k key) Sign(a, b, c any) {}
+func (k key) Decrypt(a, b, c any) {}
+func (k key) ECDH(a any) {}
+func (k key) Seal(a, b, c, d any) {}
+func (k key) Open(a, b, c, d any) {}
+
+func f(k key, unknown interface{ Sign() }) {
+	k.Sign(nil, nil, nil)
+	k.Decrypt(nil, nil, nil)
+	k.ECDH(nil)
+	k.Seal(nil, nil, nil, nil)
+	k.Open(nil, nil, nil, nil)
+	unknown.Sign()
+	lookalike.Sign(nil, nil, nil)
+}

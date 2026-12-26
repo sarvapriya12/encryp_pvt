@@ -1,0 +1,16 @@
+package sample
+import (
+    "crypto/rand"
+    "crypto/rsa"
+    "crypto/x509"
+)
+func run() {
+    rsa.GenerateKey(rand.Reader, 2048)
+    x509.MarshalECPrivateKey(nil)
+    x509.CreateCertificate(rand.Reader, nil, nil, nil, nil)
+    x509.ParsePKCS1PrivateKey(nil)
+    x509.MarshalPKCS1PrivateKey(nil)
+    x509.ParsePKCS1PublicKey(nil)
+    x509.MarshalPKCS1PublicKey(nil)
+    x509.ParseECPrivateKey(nil)
+}

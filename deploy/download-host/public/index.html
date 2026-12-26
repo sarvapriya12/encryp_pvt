@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encrypp: find where cryptography is used in your code</title>
+<meta name="description" content="Encrypp scans a code folder, without running it, and lists where cryptography is used and what quantum computers could break. A small app for Windows, macOS and Linux. Open source, Apache-2.0.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('encrypp-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var d = document.documentElement; d.dataset.theme = t; d.classList.add('js');
+  try { if (document.createElement('canvas').getContext('webgl') && matchMedia('(min-width:861px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('dive-on'); } catch (e) {}
+})();
+</script>
+<style>
+@font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --bg:#f7f8f6; --raised:#ffffff; --band:#222522; --band-text:#f7f8f6; --text:#222522; --muted:#636763; --faint:#b6cbb9;
+  --accent:#538cbe; --accent-text:#2f6a9e; --accent-soft:#e8eee9; --accent-tint:#538cbe14; --on-accent:#ffffff; --btn:#222522; --on-btn:#f7f8f6;
+  --warn:#fa6838; --warn-text:#a13512; --line:#d8dcd6; --line-soft:#e9ece7; --nav-bg:#f7f8f6e8; --band-accent:#8fb6dc;
+  --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r1:6px; --r2:10px; --r3:12px; --nav:64px; --edge:max(24px,calc((100vw - 1232px) / 2));
+  --shadow:none; --out:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=dark]{
+  --bg:#151715; --raised:#1c1e1b; --text:#f1f2ef; --muted:#a1a59f; --faint:#4a5249; --accent:#7aa6cf; --accent-text:#8fb6dc; --accent-soft:#222622; --accent-tint:#7aa6cf1f;
+  --btn:#f1f2ef; --on-btn:#151715; --on-accent:#151715; --warn-text:#fa6838; --line:#32352f; --line-soft:#242723; --nav-bg:#151715e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 8px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{padding-left:var(--edge);padding-right:var(--edge)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--btn);color:var(--on-btn);padding:8px 14px;border-radius:var(--r1);z-index:80}
+.skip:focus{left:8px}
+h1,h2,h3{font-weight:500;margin:0}
+h1{font-size:clamp(34px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em}
+h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08;letter-spacing:-.025em}
+.lead{font-size:clamp(16px,1.3vw,18px);color:var(--muted);max-width:34em;margin:0}
+.tag{font:500 12.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* nav: logo, links, theme, install */
+.nav{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s}
+.nav.on{box-shadow:0 1px 0 var(--line-soft)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;letter-spacing:-.03em;line-height:1}
+.logo svg{width:22px;height:22px;flex:none}
+.links{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.links a{display:block;padding:8px 12px;border-radius:var(--r1);text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover{background:var(--accent-tint)}
+.links a[aria-current=true]{background:var(--accent-tint);color:var(--accent-text)}
+.acts{display:flex;align-items:center;gap:8px}
+.theme{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line-soft);border-radius:var(--r1);background:transparent;color:var(--text);cursor:pointer;padding:0}
+.theme:hover{background:var(--accent-tint)}
+.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun{display:none}
+:root[data-theme=dark] .theme .sun{display:block}
+:root[data-theme=dark] .theme .moon{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border:0;border-radius:var(--r1);background:var(--btn);color:var(--on-btn);font:500 13px var(--mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.82}
+.btn.lg{min-height:48px;padding:0 22px}
+.btn.ghost{background:var(--line-soft);color:var(--text)}
+.btn.ghost:hover{opacity:1;background:var(--line)}
+
+/* hero: the dark panel grows as you scroll */
+.dive{position:relative}
+.stick{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--bg)}
+.stick.gl{background:transparent}
+.dive-spacer{display:none}
+.left{position:absolute;top:0;bottom:0;left:0;right:50%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:calc(var(--nav) + 24px) 40px 40px var(--edge);will-change:transform,opacity;z-index:1}
+.uses{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.uses li{display:flex;gap:12px;align-items:baseline}
+.uses li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.hint{position:absolute;left:var(--edge);bottom:36px;display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hint i{width:18px;height:18px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center}
+.hint i::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+.panel{position:absolute;inset:0;z-index:0;background:var(--band);clip-path:inset(0 0 0 50%);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.gl .panel{background:none;clip-path:none}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:861px){
+  .dive-on .stick{position:sticky;top:0;z-index:2}
+  .dive-on .dive-spacer{display:block;height:200svh}
+  .dive-on #numbers{position:sticky;top:0;z-index:1;margin-top:calc(-1 * max(100svh,640px));min-height:max(100svh,640px)}
+}
+.cur{position:absolute;left:0;top:0;z-index:2;pointer-events:none;background:#fff;color:#222522;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 6px;opacity:0;white-space:nowrap;will-change:transform}
+@media (pointer:coarse){.cur{display:none}}
+section{position:relative}
+.pad{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}
+.head{display:grid;gap:18px;justify-items:start;margin-bottom:clamp(32px,5vw,64px)}
+.head h2{max-width:14em}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--out),transform .8s var(--out)}
+.js .rv.in{opacity:1;transform:none}
+
+/* numbers */
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.num{font:500 clamp(88px,14vw,200px)/.85 var(--sans);letter-spacing:-.05em;margin:0 0 40px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 10px;border-radius:var(--r1);background:var(--accent-soft);color:var(--text);font:500 13px var(--mono)}
+.receipt{margin:0;padding:6px;list-style:none;background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);font:500 14.5px/1 var(--mono)}
+.receipt li{display:flex;align-items:baseline;gap:10px;padding:15px 18px;border-radius:var(--r1);transition:background-color .3s,color .3s}
+.receipt li i{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-3px)}
+.receipt .sub2{padding-left:40px;color:var(--muted)}
+.receipt li.on{background:var(--btn);color:var(--on-btn)}
+.receipt li.on i{border-color:var(--on-btn)}
+.receipt .top{color:var(--muted);border-radius:0;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
+
+/* how to read: a sticky screen, the pointers arrive as you scroll */
+.how{height:460svh;padding:0}
+.hstick{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:calc(var(--nav) + 8px) var(--edge) 32px}
+.dots{display:none;position:absolute;inset:-20% 0;background:radial-gradient(circle,var(--line) 1.2px,transparent 1.5px) 0 0/28px 28px;opacity:.55;pointer-events:none;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 70%,transparent)}
+.hl{position:relative;display:grid;gap:22px;justify-items:start;will-change:transform}
+.steps{position:relative;min-height:190px;width:100%}
+.step{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(24px);transition:opacity .6s var(--out),transform .6s var(--out);pointer-events:none}
+.step.on{opacity:1;transform:none}
+.step .n{font:500 14px var(--mono);color:var(--accent-text);display:block;margin-bottom:10px}
+.step h3{font-size:clamp(26px,2.6vw,36px);line-height:1.08;letter-spacing:-.025em;margin-bottom:12px}
+.step p{margin:0;color:var(--muted);max-width:26em}
+.ticks{display:flex;gap:6px}
+.ticks i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background-color .4s,width .4s var(--out)}
+.ticks i.on{background:var(--accent);width:44px}
+.doc{position:relative;overflow:hidden;background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);padding:14px;will-change:transform;min-width:0}
+.doc .cap{font:500 12px var(--mono);color:var(--muted);padding:6px 10px 12px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 4px;font:500 12.5px/1.3 var(--mono)}
+.tbl th{text-align:left;font-weight:500;color:var(--muted);padding:6px 8px;white-space:nowrap}
+.tbl td:nth-child(3){white-space:normal;min-width:9em}
+.tbl td{padding:10px 8px;white-space:nowrap;transition:background-color .4s,color .4s}
+.tbl td:first-child{border-radius:var(--r1) 0 0 var(--r1)}.tbl td:last-child{border-radius:0 var(--r1) var(--r1) 0}
+.tbl tr.dim td{color:var(--muted)}
+.tbl tr.hi td{background:var(--accent-tint);color:var(--text)}
+.tbl th.col-on{color:var(--accent-text)}
+.tbl td.cell-on{background:var(--btn);color:var(--on-btn)}
+.tbl .w{color:var(--warn-text)}
+.tbl tr.hi td.cell-on.w{color:var(--on-btn)}
+
+/* report viewer */
+.formats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.formats button{padding:8px 14px;border:1px solid var(--line);border-radius:var(--r1);background:transparent;color:var(--text);font:500 14px var(--mono);cursor:pointer}
+.formats button:hover{background:var(--accent-tint)}
+.formats button[aria-selected=true]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.ide{border-radius:var(--r2);overflow:hidden;background:var(--band);color:var(--band-text);display:grid;grid-template-columns:260px minmax(0,1fr);height:min(70svh,620px);min-height:440px}
+:root[data-theme=dark] .ide{border:1px solid var(--line)}
+.tree{margin:0;padding:10px 0;list-style:none;border-right:1px solid #3a3a36;overflow:auto;font:400 13px/1.4 var(--mono)}
+.tree ul{margin:0;padding:0;list-style:none}
+.tree .dir{padding:6px 16px;color:#a3a39a}
+.tree button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:10px;width:100%;padding:6px 16px 6px 32px;color:#e2e1d3;white-space:nowrap}
+.tree button:hover{background:#2e2e2c}
+.tree button[aria-current=true]{background:#33332f;color:#fff}
+.tree button:focus-visible{outline:2px solid var(--band-accent);outline-offset:-2px}
+.tree button em{font-style:normal;color:#8d8d84}
+.tree .k{padding-left:46px}
+.tree .fold{padding-left:16px;color:#a3a39a}
+.pane{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+.fname{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid #3a3a36;font:500 12.5px var(--mono);color:#a3a39a}
+.fname b{font-weight:500;color:#f0efe3}
+.code{overflow:auto;padding:12px 0;font:400 13px/1.65 var(--mono);tab-size:2}
+.ln{display:flex;white-space:pre;padding:0 18px}
+.ln i{flex:none;width:30px;font-style:normal;color:#6f6f66;text-align:right;margin-right:18px;user-select:none}
+.ln .h{color:#8fb0ff}.ln .u{color:#fa6838}
+.how-to{margin:18px 0 0;color:var(--muted);font-size:15px;max-width:60em}
+.how-to code{font:500 13px var(--mono);background:var(--accent-soft);color:var(--accent-text);padding:2px 8px;border-radius:6px}
+
+/* demo and install */
+.stage{position:relative;border-radius:var(--r2);overflow:hidden;background:#05070f}
+.stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05070f}
+.stage .busy{position:absolute;inset:0;display:none;place-items:center;background:#232323cc;color:#f0efe3;font:500 14px var(--mono)}
+.stage.loading .busy{display:grid}
+.vnote{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:62em}
+.install{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px);display:grid;gap:22px;justify-items:start}
+.otabs{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r1);background:var(--line-soft)}
+.otabs button{all:unset;cursor:pointer;padding:7px 14px;border-radius:5px;color:var(--muted);font:500 13px var(--mono)}
+.otabs button[aria-selected=true]{background:var(--btn);color:var(--on-btn)}
+.otabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmd{display:flex;align-items:stretch;gap:8px;width:100%}
+.cmd code{flex:1;min-width:0;font:500 14.5px/1.4 var(--mono);white-space:nowrap;overflow-x:auto;padding:16px 18px;border-radius:var(--r1);background:var(--band);color:var(--band-text);scrollbar-width:thin}
+.cmd .btn{flex:none;min-height:0}
+.after{margin:0;color:var(--muted);font-size:15px}
+.after b{color:var(--text);font-weight:500}
+
+footer{padding:56px var(--edge) 40px;display:grid;gap:18px;color:var(--muted);font-size:14px}
+.fl{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+footer a{color:var(--muted)}footer a:hover{color:var(--text)}
+footer .logo{color:var(--text);font-size:20px}
+footer p{margin:0;max-width:72em}
+
+@media (max-width:1000px){.ide{grid-template-columns:200px minmax(0,1fr)}}
+@media (max-width:860px){
+  .links{display:none}
+  .hint{display:none}
+  .stick{position:relative;height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}
+  .left{position:relative;inset:auto;order:0;padding:calc(var(--nav) + 28px) var(--edge) 36px}
+  .panel{position:relative;inset:auto;order:1;clip-path:none;height:58svh;min-height:340px}
+  .stat{grid-template-columns:1fr}
+  .how{height:auto;padding:clamp(72px,9vw,128px) 0}
+  .hstick{position:relative;height:auto;overflow:visible;display:block;padding:0 var(--edge)}
+  .dots{display:none}
+  .steps{min-height:0;display:grid;gap:26px;margin-bottom:26px}
+  .step{position:relative;opacity:1;transform:none;inset:auto}
+  .ticks{display:none}
+  .doc{overflow-x:auto}
+  .ide{grid-template-columns:1fr;grid-template-rows:150px minmax(0,1fr);height:auto}
+  .tree{border-right:0;border-bottom:1px solid #3a3a36}
+  .code{max-height:380px}
+}
+@media (max-width:520px){.nav .btn{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{transition:none;opacity:1;transform:none}
+  .stick{position:relative;height:100svh;min-height:640px}
+  .how{height:auto;padding:clamp(72px,9vw,128px) 0}
+  .hstick{position:relative;height:auto;overflow:visible;display:block}
+  .dots{display:none}
+  .steps{min-height:0;display:grid;gap:26px;margin-bottom:26px}
+  .step{position:relative;opacity:1;transform:none;inset:auto}
+  .ticks{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#install">Skip to install</a>
+
+<header class="nav wrap" id="nav">
+  <a class="logo" href="#top" aria-label="Encrypp home">
+    <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="3" cy="3" r="2.25" fill="currentColor"/><circle cx="11" cy="3" r="2.25" fill="currentColor"/><circle cx="19" cy="3" r="2.25" fill="currentColor"/><circle cx="3" cy="11" r="2.25" fill="currentColor"/><circle cx="11" cy="11" r="3" fill="var(--accent)"/><circle cx="19" cy="11" r="2.25" fill="currentColor"/><circle cx="3" cy="19" r="2.25" fill="currentColor"/><circle cx="11" cy="19" r="2.25" fill="currentColor"/><circle cx="19" cy="19" r="2.25" fill="currentColor"/></svg>
+    <span>Encrypp</span>
+  </a>
+  <nav aria-label="Sections"><ul class="links">
+    <li><a href="#numbers">Numbers</a></li>
+    <li><a href="#how">How to read</a></li>
+    <li><a href="#report">Report</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#install">Install</a></li>
+  </ul></nav>
+  <div class="acts">
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn" href="#install">Install</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="dive" id="top">
+  <div class="stick" id="stick">
+    <div class="panel" id="panel">
+      <canvas id="spiral" aria-hidden="true"></canvas>
+      <div class="cur" id="cur" aria-hidden="true">Click &amp; hold</div>
+    </div>
+    <div class="left" id="left">
+      <span class="tag">Open-source scanner for source code</span>
+      <h1>Find every place your code uses cryptography.</h1>
+      <p class="lead">Encrypp reads a folder of source code, never runs it, and lists each use of encryption, hashing, keys and certificates. It marks what is weak and what quantum computers could break.</p>
+      <ul class="uses">
+        <li>Before an audit, list every RSA, SHA-1 and fixed key.</li>
+        <li>Plan your post-quantum migration from a real inventory.</li>
+        <li>Check a vendor's or an acquired company's source code.</li>
+        <li>Stop weak cryptography coming back, in CI.</li>
+      </ul>
+      <div class="row"><a class="btn lg" href="#install">Install</a><a class="btn lg ghost" href="#demo">Watch demo</a></div>
+      <span class="hint"><i></i>Scroll to dive in</span>
+    </div>
+  </div>
+<section id="numbers" class="pad wrap">
+  <div class="head">
+    <span class="tag">One scan of a real project</span>
+    <h2 class="rv">A whole project, read in about a second.</h2>
+    <p class="lead rv">This is PyJWT, an open-source Python library. The numbers below are from a real run of Encrypp, not an estimate.</p>
+  </div>
+  <div class="stat">
+    <div class="rv">
+      <p class="num" id="num" aria-label="1,253">1,253</p>
+      <div class="chips"><span>Places found</span><span>69 files read</span></div>
+    </div>
+    <ul class="receipt rv" id="receipt" aria-label="Result of the scan">
+      <li class="top"><span>Result</span><i></i><span>PyJWT</span></li>
+      <li><span>Found</span><i></i><b>1,253</b></li>
+      <li class="sub2"><span>Code that uses it</span><i></i><b>306</b></li>
+      <li class="sub2"><span>Names in code</span><i></i><b>947</b></li>
+      <li><span>Leads</span><i></i><b>77</b></li>
+      <li><span>Files read</span><i></i><b>69</b></li>
+      <li><span>Time taken</span><i></i><b>1.0 s</b></li>
+    </ul>
+  </div>
+</section>
+  <div class="dive-spacer" id="spacer" aria-hidden="true"></div>
+</div>
+
+<section id="how" class="how">
+  <div class="hstick" id="hstick">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="hl" id="hl">
+      <span class="tag">How to read a result</span>
+      <h2>Every result says how sure it is.</h2>
+      <div class="steps" id="steps">
+        <div class="step on"><span class="n">001</span><h3>A call is a firm finding.</h3><p>A call into a crypto library is reported as code that uses cryptography, with a role such as sign, mac or key agreement.</p></div>
+        <div class="step"><span class="n">002</span><h3>A name is a mention.</h3><p>A name that only appears in code is listed too, marked low confidence, and never counted as a failure.</p></div>
+        <div class="step"><span class="n">003</span><h3>A lead is a place to look.</h3><p>Where the algorithm cannot be told from the code, Encrypp says unknown and points at the spot. It never guesses.</p></div>
+        <div class="step"><span class="n">004</span><h3>Whole names only.</h3><p>sha512_256 is not SHA-256. Names match as whole names, so a longer name is never read as a shorter one.</p></div>
+        <div class="step"><span class="n">005</span><h3>Nothing is run.</h3><p>Files are read as text. Nothing you scan is executed, and nothing about it leaves your computer.</p></div>
+      </div>
+      <div class="ticks" id="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="doc" id="doc">
+      <div class="cap">py-pyjwt, as saved by Encrypp</div>
+      <table class="tbl" id="tbl">
+        <thead><tr><th>LOCATION</th><th>STATUS</th><th>FINDING</th><th>ROLE</th><th>EVIDENCE</th></tr></thead>
+        <tbody>
+          <tr><td>jwt/algorithms.py:766:37</td><td>resolved</td><td>ECDSA</td><td>sign</td><td>called</td></tr>
+          <tr><td>docs/conf.py:93:5</td><td>resolved</td><td>cryptography</td><td>-</td><td>mentioned</td></tr>
+          <tr><td>jwt/algorithms.py:555:34</td><td class="w">unknown</td><td class="w">unknown: key type is in the key data</td><td>unknown</td><td>called</td></tr>
+          <tr><td>jwt/algorithms.py:4:8</td><td>resolved</td><td>HMAC</td><td>-</td><td>mentioned</td></tr>
+          <tr><td>jwt/algorithms.py:921:17</td><td>resolved</td><td>RSASSA-PSS</td><td>sign</td><td>called</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="pad wrap">
+  <div class="head">
+    <span class="tag">The output</span>
+    <h2 class="rv">This is a real report.</h2>
+    <p class="lead rv">Every scan is saved in four formats: a simple report in Markdown, a spreadsheet in CSV, the full data in JSON, and plain text. Pick a file and a format to see exactly what Encrypp writes.</p>
+  </div>
+  <div class="formats" id="formats" role="tablist" aria-label="Report format">
+    <button role="tab" aria-selected="true" data-f="md">report.md</button>
+    <button role="tab" aria-selected="false" data-f="csv">report.csv</button>
+    <button role="tab" aria-selected="false" data-f="json">report.json</button>
+    <button role="tab" aria-selected="false" data-f="txt">report.txt</button>
+  </div>
+  <div class="ide rv" id="ide">
+    <ul class="tree" id="tree" aria-label="Files with findings"></ul>
+    <div class="pane">
+      <div class="fname"><b id="fn">jwt/algorithms.py</b><span id="fi">Loading the sample…</span></div>
+      <div class="code" id="code" tabindex="0" role="region" aria-label="The saved report for the selected file" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="how-to">From the command line: <code>encrypp-inv scan ./project --format csv &gt; report.csv</code> (also <code>json</code>, <code>md</code>, <code>sarif</code>, <code>cbom</code>). The app saves the .md, .csv, .json and .txt files every time. These are real rows from the PyJWT scan; each file shows its first few.</p>
+</section>
+
+<section id="demo" class="pad wrap">
+  <div class="head">
+    <span class="tag">Demo</span>
+    <h2 class="rv">From one command to a finished scan.</h2>
+    <p class="lead rv">30 seconds, with sound: install, pick a folder, scan, read the report, History and a data update.</p>
+  </div>
+  <div class="stage rv" id="stage">
+    <video controls preload="none" playsinline poster="/demo/poster.jpg" aria-label="Screen recording of installing Encrypp with one command, then scanning a folder and reading the report in the app">
+      <source src="/demo/encryp-demo.webm" type="video/webm">
+      <source src="/demo/encryp-demo.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="/demo/encryp-demo.mp4">Download it</a>.
+    </video>
+    <div class="busy" aria-live="polite">Loading the video…</div>
+  </div>
+  <p class="vnote">The terminal output is rendered from what the app really prints, from a real scan of PyJWT. The desktop is staged and the folder names are shortened.</p>
+</section>
+
+<section id="install" class="pad wrap">
+  <div class="install rv">
+    <span class="tag">Install</span>
+    <h2>One command.</h2>
+    <div class="otabs" role="tablist" aria-label="Operating system">
+      <button role="tab" aria-selected="false" aria-controls="cmdbox" data-os="win">Windows</button>
+      <button role="tab" aria-selected="false" aria-controls="cmdbox" data-os="unix">macOS and Linux</button>
+    </div>
+    <div class="cmd" id="cmdbox" role="tabpanel"><code id="cmd"></code><button class="btn lg" id="copy" type="button">Copy</button></div>
+    <p class="after">It downloads the right file for your computer, checks that it arrived intact, and installs it. Then open a new terminal and type <b>encrypp</b> (or the short <b>encrp</b>).</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fl"><a class="logo" href="#top" aria-label="Encrypp home"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="3" cy="3" r="2.25" fill="currentColor"/><circle cx="11" cy="3" r="2.25" fill="currentColor"/><circle cx="19" cy="3" r="2.25" fill="currentColor"/><circle cx="3" cy="11" r="2.25" fill="currentColor"/><circle cx="11" cy="11" r="3" fill="var(--accent)"/><circle cx="19" cy="11" r="2.25" fill="currentColor"/><circle cx="3" cy="19" r="2.25" fill="currentColor"/><circle cx="11" cy="19" r="2.25" fill="currentColor"/><circle cx="19" cy="19" r="2.25" fill="currentColor"/></svg><span>Encrypp</span></a>
+    <span>Open source, Apache-2.0</span><a href="/LICENSE">License</a><a href="/THIRD_PARTY_NOTICES.md">Notices</a><a href="/PRIVACY.md">Privacy</a><a href="/install.sh">install.sh</a><a href="/install.ps1">install.ps1</a></div>
+  <p>This site sets no cookies and loads nothing from other sites. The theme choice stays in your browser. Installs and updates carry no version, system or identifier. Cloudflare's own network logs are outside the project's control.</p>
+  <p>Fonts: Inter Tight and IBM Plex Mono, served from this site under the SIL Open Font License 1.1 (<a href="/fonts/OFL-InterTight.txt">Inter Tight</a>, <a href="/fonts/OFL-IBMPlexMono.txt">IBM Plex Mono</a>).</p>
+</footer>
+
+<script type="x-shader/x-vertex" id="vs-bg">
+attribute vec2 aP;
+void main(){ gl_Position = vec4(aP, 0.0, 1.0); }
+</script>
+<script type="x-shader/x-fragment" id="fs-bg">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes, uHoleC; uniform float uDpr, uSplit, uHoleR; uniform vec3 uPaper, uInk;
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+  float h = uHoleR > 0.0 ? smoothstep(uHoleR - 0.7, uHoleR + 0.7, length(p - uHoleC)) : 1.0;
+  vec3 c = p.x < uSplit ? uPaper : uInk;
+  gl_FragColor = vec4(c * h, h);
+}
+</script>
+<script type="x-shader/x-vertex" id="vs-glyph">
+precision highp float;
+attribute vec2 aC; attribute float aK; attribute float aI;
+uniform vec2 uRes, uCen; uniform float uT, uTime, uDrop, uBuild, uShake, uRmax;
+varying vec2 vUV; varying vec2 vP; varying float vA;
+const float K = 28.0;
+float h11(float x){ return fract(sin(x * 127.1 + 31.7) * 43758.5453); }
+float h12(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float ringR(float s){ return 70.0 + (uRmax - 70.0) * pow(s, 1.12); }
+void main(){
+  float q = aK + uT;
+  float s = fract(q / K);
+  float seed = aK + K * floor(q / K);
+  float r = ringR(s);
+  float f = 8.5 + 0.026 * r;
+  float n = floor(6.2832 * r / (0.93 * f));
+  vA = 0.0; vUV = vec2(0.0); vP = vec2(-9999.0);
+  gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+  if (aI >= n) return;
+  float u = aI / n;
+  float dir = mod(seed, 2.0) < 1.0 ? 1.0 : -1.0;
+  float na = 1.0 + floor(h11(seed + 5.0) * 2.0);
+  float st = h11(seed + 3.1) + uTime * 0.012 * dir;
+  float len = mix(0.34, 1.0, 0.5 + 0.5 * sin(uTime * (0.25 + 0.3 * h11(seed + 9.0)) + seed * 1.7)) * uBuild;
+  float v = fract(u * na - st);
+  float vis = step(v, len);
+  float tail = vis * step(len - 2.5 * na / n, v);
+  vis *= step(uDrop, h12(vec2(aI + seed * 13.0, floor(uTime * 1.2))));
+  if (tail > 0.5) vis *= step(0.5, h12(vec2(aI, floor(uTime * 9.0))));
+  float fade = smoothstep(0.0, 0.05, s) * (1.0 - smoothstep(0.88, 1.0, s)) * mix(0.55, 1.0, smoothstep(0.0, 0.35, s));
+  float a = vis * fade;
+  if (a < 0.01) return;
+  float qn = floor(uTime * 14.0);
+  float th = h11(seed) * 6.2832 - aI * 6.2832 / n + dir * uTime * 0.05 * (1.5 - s);
+  th += (h12(vec2(seed, aI + qn)) - 0.5) * uShake * 0.14;
+  float rr = r + (h12(vec2(aI, seed + qn)) - 0.5) * uShake * 34.0;
+  vec2 cen = uCen;
+  vec2 outv = vec2(cos(th), sin(th));
+  vec2 rx = vec2(sin(th), -cos(th));
+  float cw = f * 0.89;
+  vec2 p = cen + outv * rr + rx * (aC.x * cw) + outv * (aC.y * cw);
+  float ci = mod(aI + mod(seed * 5.0, 27.0), 27.0);
+  vUV = vec2(mod(ci, 16.0) + aC.x * 0.96 + 0.5, floor(ci / 16.0) + aC.y * 0.96 + 0.5) / vec2(16.0, 2.0);
+  vP = p; vA = a * 0.95;
+  gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);
+}
+</script>
+<script type="x-shader/x-fragment" id="fs-glyph">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vUV; varying vec2 vP; varying float vA;
+uniform sampler2D uTex; uniform vec2 uHoleC; uniform float uHoleR, uSplit;
+void main(){
+  if (vP.x < uSplit) discard;
+  float h = uHoleR > 0.0 ? smoothstep(uHoleR - 0.7, uHoleR + 0.7, length(vP - uHoleC)) : 1.0;
+  float a = texture2D(uTex, vUV).a * vA * h;
+  gl_FragColor = vec4(vec3(0.972, 0.973, 0.965) * a, a);
+}
+</script>
+<script type="x-shader/x-vertex" id="vs-dot">
+precision highp float;
+attribute float aK; attribute float aJ;
+uniform vec2 uRes, uCen; uniform float uT, uTime, uRmax, uDpr;
+varying vec2 vP; varying float vA;
+const float K = 28.0;
+float h11(float x){ return fract(sin(x * 127.1 + 31.7) * 43758.5453); }
+float ringR(float s){ return 70.0 + (uRmax - 70.0) * pow(s, 1.12); }
+void main(){
+  float q = aK + 0.5 + uT;
+  float s = fract(q / K);
+  float seed = aK + K * floor(q / K) + 0.37;
+  float r = ringR(s);
+  float nd = floor(6.2832 * r / (11.0 + 0.017 * r));
+  vA = 0.0; vP = vec2(-9999.0); gl_PointSize = 0.0;
+  gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+  if (aJ >= nd) return;
+  float dir = mod(seed, 2.0) < 1.0 ? 1.0 : -1.0;
+  float th = h11(seed) * 6.2832 + 6.2832 * aJ / nd + dir * uTime * 0.02;
+  vec2 cen = uCen;
+  vec2 p = cen + vec2(cos(th), sin(th)) * r;
+  vP = p;
+  vA = 0.38 * smoothstep(0.0, 0.05, s) * (1.0 - smoothstep(0.88, 1.0, s));
+  gl_PointSize = (1.3 + r * 0.0024) * uDpr;
+  gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);
+}
+</script>
+<script type="x-shader/x-fragment" id="fs-dot">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vP; varying float vA;
+uniform vec2 uHoleC; uniform float uHoleR, uSplit;
+void main(){
+  vec2 d = gl_PointCoord - 0.5;
+  if (dot(d, d) > 0.25 || vP.x < uSplit) discard;
+  float h = uHoleR > 0.0 ? smoothstep(uHoleR - 0.7, uHoleR + 0.7, length(vP - uHoleC)) : 1.0;
+  float a = vA * h;
+  gl_FragColor = vec4(vec3(0.972, 0.973, 0.965) * a, a);
+}
+</script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide = matchMedia('(min-width: 861px)').matches;
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function(x, a, b){ return Math.max(a, Math.min(b, x)); };
+  var ease = function(x){ return x * x * (3 - 2 * x); };
+  function watch(el, fn, margin){
+    if (!('IntersectionObserver' in window)) { fn(true); return; }
+    new IntersectionObserver(function(es){ fn(es[0].isIntersecting); }, { rootMargin: margin || '80px' }).observe(el);
+  }
+
+  /* theme */
+  var meta = $('meta[name=theme-color]');
+  function applyMeta(){ meta.setAttribute('content', root.dataset.theme === 'dark' ? '#151715' : '#f7f8f6'); }
+  applyMeta();
+  $('#theme').addEventListener('click', function(){
+    var n = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = n; applyMeta(); themeRedraw();
+    try { localStorage.setItem('encrypp-theme', n); } catch (e) {}
+  });
+
+  /* install command */
+  var BASE = location.origin;
+  var cmds = {
+    win: 'irm ' + BASE + '/install.ps1 | iex',
+    unix: 'curl -fsSL ' + BASE + '/install.sh | sh && exec "$SHELL" -l'
+  };
+  var os = /Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : 'unix';
+  var cmdEl = $('#cmd'), otabs = $$('.otabs button');
+  function show(o){ os = o; cmdEl.textContent = cmds[o]; otabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.os === o)); }); }
+  otabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.os); }); });
+  show(os);
+  var copy = $('#copy');
+  copy.addEventListener('click', function(){
+    var done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(cmds[os]).then(done, function(){});
+    else { var r = document.createRange(); r.selectNodeContents(cmdEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+
+  /* reveals */
+  var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+  }, { threshold: .12 }) : null;
+  $$('.rv').forEach(function(e){ if (seen) seen.observe(e); else e.classList.add('in'); });
+
+  /* one loop drives everything that follows the scroll: eased progress, the hero text, the WebGL tunnel, the how-to-read screen */
+  var nav = $('#nav'), links = $$('.links a'), secs = links.map(function(a){ return $(a.getAttribute('href')); });
+  var dive = $('.dive'), stick = $('#stick'), left = $('#left'), numbers = $('#numbers'), spacer = $('#spacer'), sp = $('#spiral'), curEl = $('#cur'), panel = $('#panel');
+  var how = $('#how'), hl = $('#hl'), doc = $('#doc'), dots = $('#dots');
+  var steps = $$('.step'), ticks = $$('#ticks i'), tbl = $('#tbl'), rows = $$('tbody tr', tbl), ths = $$('th', tbl);
+  var mqWide = matchMedia('(min-width: 861px)');
+  var diveOn = root.classList.contains('dive-on'), howOn = !reduce && mqWide.matches;
+  var tgt = { d: 0, h: 0 }, cur = { d: 0, h: 0 }, raf = 0, curStep = -1, lastT = 0, glOn = false, glLive = false;
+  var COL = [3, 4, 1, 2, 0]; /* step -> highlighted column */
+  function live(){ return diveOn && mqWide.matches; }
+  function measure(){
+    var dv = live();
+    tgt.d = dv ? clamp(-dive.getBoundingClientRect().top / Math.max(1, spacer.offsetHeight), 0, 1) : 0;
+    var c = how.getBoundingClientRect(); tgt.h = clamp(-c.top / (c.height - innerHeight), 0, 1);
+    nav.classList.toggle('on', scrollY > 8);
+    var y = innerHeight * .4, ci = -1;
+    secs.forEach(function(s, i){ if (dv && s === numbers && tgt.d < .999) return; var r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) ci = i; });
+    links.forEach(function(a, i){ if (i === ci) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function setStep(i){
+    if (i === curStep) return; curStep = i;
+    steps.forEach(function(s, k){ s.classList.toggle('on', k === i); });
+    ticks.forEach(function(s, k){ s.classList.toggle('on', k === i); });
+    ths.forEach(function(th, k){ th.className = k === COL[i] ? 'col-on' : ''; });
+    rows.forEach(function(r, k){
+      r.className = k === i ? 'hi' : 'dim';
+      $$('td', r).forEach(function(td, c){ td.classList.toggle('cell-on', k === i && c === COL[i]); });
+    });
+  }
+  function tick(){
+    raf = 0;
+    var now = performance.now(), dt = Math.min(64, now - (lastT || now - 16.7)), kk = 1 - Math.pow(.84, dt / 16.7); lastT = now;
+    cur.d += (tgt.d - cur.d) * kk; cur.h += (tgt.h - cur.h) * kk;
+    var moving = Math.abs(tgt.d - cur.d) > .0004 || Math.abs(tgt.h - cur.h) > .0008;
+    if (!moving) { cur.d = tgt.d; cur.h = tgt.h; }
+    if (live()) {
+      var e1 = ease(clamp(cur.d / .3, 0, 1)), hp = clamp((cur.d - .62) / .38, 0, 1);
+      left.style.opacity = clamp(1 - e1 * 1.6, 0, 1);
+      left.style.transform = 'translate3d(' + (-70 * e1).toFixed(1) + 'px,0,0)';
+      left.style.pointerEvents = e1 > .5 ? 'none' : '';
+      stick.style.pointerEvents = hp > .35 ? 'none' : '';
+      stick.style.visibility = hp > .995 ? 'hidden' : '';
+      if (hp > .55) startCount();
+    }
+    if (glOn) drawGL(now);
+    if (howOn) {
+      var p = cur.h;
+      setStep(clamp(Math.floor((p - .02) / .19), 0, 4));
+      hl.style.transform = 'translate3d(0,' + (-p * 36) + 'px,0)';
+      doc.style.transform = 'translate3d(0,' + (24 - p * 70) + 'px,0)';
+      dots.style.transform = 'translate3d(0,' + (-p * 160) + 'px,0)';
+    }
+    if (moving || (glOn && glLive && !reduce)) raf = requestAnimationFrame(tick); else lastT = 0;
+  }
+  if (howOn) setStep(0);
+  addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure();
+
+  /* "Numbers" sits pinned under the hero for the whole animation, so its link goes to the end of the animation */
+  function goNumbers(smooth){
+    if (!live()) return false;
+    var top = dive.getBoundingClientRect().top + scrollY + spacer.offsetHeight;
+    scrollTo({ top: top, behavior: smooth ? 'smooth' : 'instant' });
+    if (!smooth) { measure(); cur.d = tgt.d; cur.h = tgt.h; }
+    return true;
+  }
+  $$('a[href="#numbers"]').forEach(function(a){ a.addEventListener('click', function(e){ if (goNumbers(true)) { e.preventDefault(); try { history.pushState(null, '', '#numbers'); } catch (x) {} } }); });
+  addEventListener('hashchange', function(){ if (location.hash === '#numbers') goNumbers(true); });
+  if (location.hash === '#numbers') requestAnimationFrame(function(){ goNumbers(false); });
+
+  /* hero: a tunnel of one phrase, drawn by the GPU. Letter geometry, arcs, drop-outs and the rings' flight all live in the vertex shader. */
+  var SW = 0, SH = 0, NAVH = 64, gl = null, G = {}, lastSplit = 0, lastToff = 0, paper = [.969, .973, .965], ink = [.133, .145, .133];
+  var K = 28, NG = 160, ND = 320, PHRASE = 'THE CRYPTOGRAPHY INVENTORY ';
+  var hs = { down: false, t0: 0, Tb: 0, anim: null }, lbl = '';
+  function hex3(c, fb){ c = (c || '').trim(); return /^#[0-9a-f]{6}$/i.test(c) ? [parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255] : fb; }
+  function readColors(){ var cs = getComputedStyle(root); paper = hex3(cs.getPropertyValue('--bg'), paper); ink = hex3(cs.getPropertyValue('--band'), ink); }
+  function themeRedraw(){ if (glOn) { readColors(); drawGL(performance.now()); } }
+  function src(id){ return document.getElementById(id).textContent; }
+  function mk(vs, fs){
+    function sh(t, s){ var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+    var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, src(vs))); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, src(fs))); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return { p: p, u: {}, a: {} };
+  }
+  function U(P, n){ return n in P.u ? P.u[n] : (P.u[n] = gl.getUniformLocation(P.p, n)); }
+  function A(P, n){ return n in P.a ? P.a[n] : (P.a[n] = gl.getAttribLocation(P.p, n)); }
+  function setupGL(){
+    gl = sp.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
+    if (!gl) return false;
+    G.bg = mk('vs-bg', 'fs-bg'); G.gl = mk('vs-glyph', 'fs-glyph'); G.dot = mk('vs-dot', 'fs-dot');
+    var c = document.createElement('canvas'); c.width = 1024; c.height = 128;
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '500 72px "IBM Plex Mono",monospace';
+    for (var i = 0; i < PHRASE.length; i++) if (PHRASE[i] !== ' ') x.fillText(PHRASE[i], (i % 16) * 64 + 32, Math.floor(i / 16) * 64 + 36);
+    G.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, G.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    var cn = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]], v = new Float32Array(K * NG * 16), ix = new Uint16Array(K * NG * 6), o = 0, io = 0, vi = 0, k, j, q;
+    for (k = 0; k < K; k++) for (j = 0; j < NG; j++) {
+      for (q = 0; q < 4; q++) { v[o++] = cn[q][0]; v[o++] = cn[q][1]; v[o++] = k; v[o++] = j; }
+      ix[io++] = vi; ix[io++] = vi + 1; ix[io++] = vi + 2; ix[io++] = vi; ix[io++] = vi + 2; ix[io++] = vi + 3; vi += 4;
+    }
+    G.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+    G.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
+    var d = new Float32Array(K * ND * 2); o = 0;
+    for (k = 0; k < K; k++) for (j = 0; j < ND; j++) { d[o++] = k; d[o++] = j; }
+    G.db = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, G.db); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+    G.qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, G.qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    return true;
+  }
+  function size(){
+    var d = Math.min(devicePixelRatio || 1, 1.5); SW = sp.clientWidth; SH = sp.clientHeight; NAVH = nav.offsetHeight || 64;
+    sp.width = Math.max(1, Math.round(SW * d)); sp.height = Math.max(1, Math.round(SH * d));
+  }
+  function setLabel(t){ if (t !== lbl) { lbl = t; curEl.textContent = t; } }
+  function drawGL(now){
+    if (!gl || gl.isContextLost() || !SW) return;
+    var W = SW, H = SH, d = cur.d, split, T = 0, hr = 0, dv = live();
+    if (dv) {
+      var e1 = ease(clamp(d / .3, 0, 1));
+      split = W * .5 * (1 - e1); T = 11 * d;
+      hr = Math.hypot(W, H) * .56 * Math.pow(clamp((d - .62) / .38, 0, 1), 2.4);
+    } else split = mqWide.matches ? W * .5 : 0;
+    /* one centre for every ring and the reveal hole: the middle of the visible dark area (right of the split; below the fixed nav when the panel fills the stage, whole canvas when stacked) */
+    var top = mqWide.matches ? NAVH : 0, cx = (split + W) * .5, cy = top + (H - top) * .5;
+    /* press and hold: rings thin out and shake; release: they fly outward and the arcs type back in */
+    var charge = hs.down ? clamp((now - hs.t0) / 1100, 0, 1) : 0, Toff = hs.Tb - (hs.down ? .6 * ease(charge) : 0), drop = .08 + .47 * charge, build = 1, shake = charge * .55;
+    if (hs.anim) {
+      var ts = now - hs.anim.t0, kq = clamp(ts / 700, 0, 1);
+      Toff = hs.anim.from + (hs.anim.to - hs.anim.from) * (1 - Math.pow(1 - kq, 3));
+      drop = .08 + .8 * (1 - clamp(ts / 900, 0, 1)); build = ease(clamp((ts - 300) / 1000, 0, 1)); shake = .5 * (1 - clamp(ts / 600, 0, 1));
+      if (ts > 1300) { hs.Tb = hs.anim.to; hs.anim = null; Toff = hs.Tb; drop = .08; build = 1; shake = 0; }
+    }
+    lastToff = Toff; lastSplit = split;
+    if (hs.down) setLabel(charge >= 1 ? 'Release' : 'Keep holding'); else setLabel('Click & hold');
+    var t = reduce ? 3 : (now / 1000) % 1000, dpr = sp.width / W;
+    gl.viewport(0, 0, sp.width, sp.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    var rmax = Math.hypot(W, H) * .78;
+    function common(P){
+      gl.uniform2f(U(P, 'uRes'), W, H); gl.uniform2f(U(P, 'uCen'), cx, cy); gl.uniform2f(U(P, 'uHoleC'), cx, cy);
+      gl.uniform1f(U(P, 'uDpr'), dpr); gl.uniform1f(U(P, 'uSplit'), split); gl.uniform1f(U(P, 'uHoleR'), hr);
+      gl.uniform1f(U(P, 'uT'), T + Toff); gl.uniform1f(U(P, 'uTime'), t); gl.uniform1f(U(P, 'uRmax'), rmax);
+      gl.uniform1f(U(P, 'uDrop'), drop); gl.uniform1f(U(P, 'uBuild'), build); gl.uniform1f(U(P, 'uShake'), shake);
+      gl.uniform3fv(U(P, 'uPaper'), paper); gl.uniform3fv(U(P, 'uInk'), ink);
+    }
+    function attr(P, n, size, stride, off){ var l = A(P, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride, off); return l; }
+    gl.disable(gl.BLEND); gl.useProgram(G.bg.p); common(G.bg); gl.bindBuffer(gl.ARRAY_BUFFER, G.qb);
+    var l0 = attr(G.bg, 'aP', 2, 8, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(l0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(G.dot.p); common(G.dot); gl.bindBuffer(gl.ARRAY_BUFFER, G.db);
+    var l1 = attr(G.dot, 'aK', 1, 8, 0), l2 = attr(G.dot, 'aJ', 1, 8, 4); gl.drawArrays(gl.POINTS, 0, K * ND); gl.disableVertexAttribArray(l1); gl.disableVertexAttribArray(l2);
+    gl.useProgram(G.gl.p); common(G.gl); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.tex); gl.uniform1i(U(G.gl, 'uTex'), 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib);
+    var a0 = attr(G.gl, 'aC', 2, 16, 0), a1 = attr(G.gl, 'aK', 1, 16, 8), a2 = attr(G.gl, 'aI', 1, 16, 12);
+    gl.drawElements(gl.TRIANGLES, K * NG * 6, gl.UNSIGNED_SHORT, 0); gl.disableVertexAttribArray(a0); gl.disableVertexAttribArray(a1); gl.disableVertexAttribArray(a2);
+  }
+  function glFail(){ glOn = false; root.classList.add('nogl'); root.classList.remove('dive-on'); diveOn = false; stick.classList.remove('gl'); if (!reduce) watch($('#num'), function(v){ if (v) startCount(); }); measure(); }
+  function glStart(){
+    try { if (!setupGL()) return glFail(); } catch (e) { return glFail(); }
+    readColors(); size(); glOn = true; stick.classList.add('gl'); measure(); drawGL(performance.now());
+  }
+  sp.addEventListener('webglcontextlost', function(e){ e.preventDefault(); glOn = false; stick.classList.remove('gl'); });
+  sp.addEventListener('webglcontextrestored', function(){ glStart(); });
+  (document.fonts && document.fonts.load ? document.fonts.load('500 72px "IBM Plex Mono"') : Promise.resolve()).then(glStart, glStart);
+  addEventListener('resize', function(){ if (glOn) { size(); drawGL(performance.now()); } });
+  if (!reduce) {
+    watch(stick, function(v){ glLive = v; if (v && !raf) raf = requestAnimationFrame(tick); });
+    function inStage(e){ var r = stick.getBoundingClientRect(); return e.clientY >= r.top + 64 && e.clientY <= r.bottom && e.clientX > lastSplit + 2 && (!live() || cur.d < .62); }
+    addEventListener('pointermove', function(e){
+      var r = panel.getBoundingClientRect(), on = glOn && inStage(e);
+      curEl.style.opacity = on ? 1 : 0; curEl.style.transform = 'translate3d(' + (e.clientX - r.left + 14) + 'px,' + (e.clientY - r.top + 14) + 'px,0)';
+    }, { passive: true });
+    sp.addEventListener('pointerdown', function(e){
+      if (!glOn || e.button > 0 || !inStage(e)) return;
+      hs.Tb = lastToff; hs.anim = null; hs.down = true; hs.t0 = performance.now();
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    addEventListener('pointerup', function(){
+      if (!hs.down) return; var now = performance.now(), ch = clamp((now - hs.t0) / 1100, 0, 1);
+      hs.down = false; hs.anim = { t0: now, from: lastToff, to: hs.Tb + 6 * (.35 + .65 * ch) };
+    });
+    addEventListener('pointercancel', function(){ if (hs.down) { hs.down = false; hs.Tb = lastToff; } });
+    document.addEventListener('pointerleave', function(){ curEl.style.opacity = 0; });
+  }
+
+  /* the big number counts up once; the receipt bar steps down its rows */
+  var num = $('#num'), counted = false;
+  function startCount(){
+    if (counted || reduce) return; counted = true;
+    var t0 = performance.now();
+    (function step(now){ var k = clamp((now - t0) / 1500, 0, 1); num.textContent = Math.round(1253 * (1 - Math.pow(1 - k, 4))).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  if (!reduce) {
+    if (!diveOn) watch(num, function(v){ if (v) startCount(); });
+    var rrows = $$('#receipt li:not(.top)'), ri = 0, rt = 0;
+    watch($('#receipt'), function(v){
+      clearInterval(rt); rrows.forEach(function(r){ r.classList.remove('on'); });
+      if (!v) return; rrows[ri].classList.add('on');
+      rt = setInterval(function(){ rrows[ri].classList.remove('on'); ri = (ri + 1) % rrows.length; rrows[ri].classList.add('on'); }, 1300);
+    });
+  }
+
+  /* the report viewer: the sample is fetched only when you get near it */
+  var data = null, fmt = 'md', curFile = '', tree = $('#tree'), code = $('#code');
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function open(name){
+    curFile = name; var f = data[name], lines = f[fmt] || [];
+    code.textContent = ''; code.scrollTop = 0;
+    lines.forEach(function(r, i){
+      var cls = '';
+      if (fmt === 'csv' && i === 0) cls = 'h';
+      else if (fmt === 'md' && /^#|^\| Location/.test(r)) cls = 'h';
+      else if ((fmt === 'csv' || fmt === 'md') && /(^|,|\| )unknown( |,|\|)/.test(r)) cls = 'u';
+      var d = el('div', 'ln'); d.appendChild(el('i', '', i + 1)); d.appendChild(el('span', cls, r)); code.appendChild(d);
+    });
+    $$('button', tree).forEach(function(b){ if (b.dataset.f) b.setAttribute('aria-current', String(b.dataset.f === name)); });
+    $('#fn').textContent = name;
+    $('#fi').textContent = f.n + (f.n === 1 ? ' finding' : ' findings') + ' in this file';
+  }
+  function build(){
+    var names = Object.keys(data).sort(), groups = {};
+    names.forEach(function(n){ var i = n.lastIndexOf('/'), d = i < 0 ? '' : n.slice(0, i); (groups[d] = groups[d] || []).push(n); });
+    Object.keys(groups).sort().forEach(function(d){
+      var li = el('li'), keys = d === 'tests/keys', ul = el('ul');
+      if (keys) {
+        var label = d + '/ (' + groups[d].length + ' files)';
+        var fold = el('button', 'fold', '+ ' + label); fold.type = 'button'; fold.setAttribute('aria-expanded', 'false'); ul.hidden = true;
+        fold.addEventListener('click', function(){ ul.hidden = !ul.hidden; fold.setAttribute('aria-expanded', String(!ul.hidden)); fold.textContent = (ul.hidden ? '+ ' : '- ') + label; });
+        li.appendChild(fold);
+      } else li.appendChild(el('div', 'dir', (d || '.') + '/'));
+      groups[d].forEach(function(n){ var l = el('li'), b = el('button', keys ? 'k' : ''); b.type = 'button'; b.dataset.f = n; b.appendChild(el('span', '', n.split('/').pop())); b.appendChild(el('em', '', data[n].n)); b.addEventListener('click', function(){ open(n); }); l.appendChild(b); ul.appendChild(l); });
+      li.appendChild(ul); tree.appendChild(li);
+    });
+    open(data['jwt/algorithms.py'] ? 'jwt/algorithms.py' : names[0]);
+  }
+  var loadedData = false;
+  watch($('#report'), function(v){
+    if (!v || loadedData) return; loadedData = true;
+    fetch('/sample-report.json').then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ data = j; build(); }).catch(function(){ $('#fi').textContent = 'The sample could not be loaded.'; });
+  }, '700px');
+  $$('#formats button').forEach(function(b){ b.addEventListener('click', function(){
+    fmt = b.dataset.f; $$('#formats button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); }); if (data) open(curFile);
+  }); });
+
+  /* the demo video. This host cannot answer byte-range requests, so a streamed file cannot be seeked.
+     On the first play the small file is fetched whole as a blob, which always seeks. */
+  var vid = $('#demo video'), stage = $('#stage'), blobbed = false;
+  vid.addEventListener('play', function(){
+    if (blobbed || !window.fetch || !window.URL) return; blobbed = true;
+    vid.pause(); stage.classList.add('loading');
+    var src = vid.canPlayType('video/webm; codecs="vp9, opus"') ? '/demo/encryp-demo.webm' : '/demo/encryp-demo.mp4';
+    fetch(src).then(function(r){ if (!r.ok) throw new Error('video'); return r.blob(); }).then(function(b){
+      vid.src = URL.createObjectURL(b); vid.load();
+      vid.addEventListener('canplay', function f(){ vid.removeEventListener('canplay', f); stage.classList.remove('loading'); vid.play().catch(function(){}); });
+    }).catch(function(){ blobbed = false; stage.classList.remove('loading'); });
+  });
+})();
+</script>
+</body>
+</html>

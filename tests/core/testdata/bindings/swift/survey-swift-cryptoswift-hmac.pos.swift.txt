@@ -1,0 +1,2 @@
+import CryptoSwift
+let h = HMAC(key: key, variant: .sha256)

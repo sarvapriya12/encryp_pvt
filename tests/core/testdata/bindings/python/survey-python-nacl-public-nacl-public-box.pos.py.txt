@@ -1,0 +1,2 @@
+import nacl.public
+box = nacl.public.Box(private, public)

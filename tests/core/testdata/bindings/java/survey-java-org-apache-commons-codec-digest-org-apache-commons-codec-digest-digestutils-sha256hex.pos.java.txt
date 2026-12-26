@@ -1,0 +1,9 @@
+package fx;
+
+import org.apache.commons.codec.digest.DigestUtils;
+
+class Fx {
+  void f() {
+    DigestUtils.sha256Hex(data);
+  }
+}

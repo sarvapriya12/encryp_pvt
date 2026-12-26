@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.6",
+  "spec": {
+    "id": "sm3.compress",
+    "version": "1",
+    "fingerprint": "d9c362589479ab3cadc7e94820aa5411830a3715a1a1e6fad0d6639bbab182a0",
+    "algorithm": "SM3",
+    "variant": "GB/T 32905-2016",
+    "scope": "compress",
+    "provenance": {
+      "document": "GB/T 32905-2016 SM3 Cryptographic Hash Algorithm",
+      "section": "5.3, 5.4",
+      "url": "https://datatracker.ietf.org/doc/html/draft-sca-cfrg-sm3"
+    }
+  },
+  "contract": "sm3-gbt32905-compress",
+  "target": {
+    "dir": "testdata/llfixtures/sm3_O2scalar.ll",
+    "symbol": "compress",
+    "goos": "",
+    "goarch": "",
+    "int_bits": 0,
+    "language": "llvm-ir",
+    "file_hashes": [
+      "sm3_O2scalar.ll:4d6472656ab8774bf1d1edb176bf2eb4ce3e0b343dcb96caf8a35061e7921d05"
+    ]
+  },
+  "status": "proved",
+  "obligations": [
+    {
+      "id": "output:state_out#0",
+      "kind": "output:state_out",
+      "status": "proved",
+      "method": "equivalence sweeping (Z3 unsat on cut-point regions)",
+      "detail": "0 of 8 elements identical terms, 8 decided by the solver",
+      "occurrences": 1
+    }
+  ],
+  "cases": 0,
+  "solver": "Z3 version 5.5.0 - 64 bit - build hashcode a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c",
+  "solver_queries": 196,
+  "structural_proofs": 0,
+  "ssa_instructions_executed": 0,
+  "duration_ms": 3627,
+  "verified_claim": "SM3 compression function"
+}

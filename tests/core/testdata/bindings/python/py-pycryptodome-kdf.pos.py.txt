@@ -1,0 +1,19 @@
+from Crypto.Protocol.KDF import PBKDF2, PBKDF1, scrypt, bcrypt, HKDF, SP800_108_Counter
+
+def f1():
+    PBKDF2(pw, salt, 32, 600000)
+
+def f2():
+    PBKDF1(pw, salt, 16, 1000)
+
+def f3():
+    scrypt(pw, salt, 32, 32768, 8, 1)
+
+def f4():
+    bcrypt(pw, 12)
+
+def f5():
+    HKDF(master, 32, salt, SHA256)
+
+def f6():
+    SP800_108_Counter(master, 32, prf)

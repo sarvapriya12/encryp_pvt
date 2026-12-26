@@ -1,0 +1,2 @@
+use sha2::Sha256;
+fn f() { sha2::Sha256::digest(b"x"); }

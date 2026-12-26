@@ -1,0 +1,37 @@
+package fixture
+
+import (
+	"crypto/dsa"
+	"crypto/ecdsa"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	ok := ecdsa.Verify(pub, h, x, y)
+}
+
+func f2() {
+	err := dsa.GenerateKeys(priv, r)
+}
+
+func f3() {
+	lookalike.GenerateKey(priv, r)
+}
+
+func f4() {
+	lookalike.GenerateParameters(params, r, dsa.L2048N256)
+}
+
+func f5() {
+	lookalike.Sign(r, priv, h)
+}
+
+func f6() {
+	lookalike.Verify(pub, h, x, y)
+}
+
+func f7() {
+	// err := dsa.GenerateKey(priv, r)
+	GenerateKey := 1
+	_ = "err := dsa.GenerateKey(priv, r)"
+}

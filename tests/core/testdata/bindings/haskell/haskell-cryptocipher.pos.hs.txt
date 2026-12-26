@@ -1,0 +1,17 @@
+import Crypto.Cipher.AES (AES128, AES192, AES256)
+import Crypto.Cipher.Blowfish (Blowfish)
+import Crypto.Cipher.DES (DES)
+import Crypto.Cipher.RC4 (RC4)
+
+c1 :: AES128 -> AES128
+c1 = id
+c2 :: AES192 -> AES192
+c2 = id
+c3 :: AES256 -> AES256
+c3 = id
+c4 :: Blowfish -> Blowfish
+c4 = id
+c5 :: DES -> DES
+c5 = id
+c6 :: RC4 -> RC4
+c6 = id

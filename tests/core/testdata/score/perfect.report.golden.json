@@ -1,0 +1,259 @@
+{
+  "schema": "encryp-inv/score/v0",
+  "mode": "strict",
+  "line_tolerance": 0,
+  "headline": true,
+  "truth": {
+    "cases": 12,
+    "tp": 8,
+    "tn": 3,
+    "unk": 1,
+    "languages": [
+      "alpha",
+      "beta"
+    ]
+  },
+  "findings": {
+    "total": 9,
+    "scored": 9,
+    "ignored_corpus_metadata": 0,
+    "ignored_outside_corpus": 0,
+    "resolved": 8,
+    "ambiguous": 0,
+    "unknown": 1
+  },
+  "overall": {
+    "name": "overall",
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "macro_by_language": {
+    "groups": 2,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "macro_by_category": {
+    "groups": 6,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "by_language": [
+    {
+      "name": "alpha",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "beta",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "by_category": [
+    {
+      "name": "comment-only",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "config-driven",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "direct",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "near-miss",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "signal",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "tls",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "by_primitive": [
+    {
+      "name": "(none)",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "name": "ae",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "block-cipher",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "hash",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "pke",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "name": "protocol",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "field_accuracy": [
+    {
+      "name": "context",
+      "total": 8,
+      "correct": 8,
+      "accuracy": 1
+    },
+    {
+      "name": "evidence",
+      "total": 8,
+      "correct": 8,
+      "accuracy": 1
+    },
+    {
+      "name": "flags",
+      "total": 8,
+      "correct": 8,
+      "accuracy": 1
+    },
+    {
+      "name": "key_bits",
+      "total": 3,
+      "correct": 3,
+      "accuracy": 1
+    },
+    {
+      "name": "mode",
+      "total": 2,
+      "correct": 2,
+      "accuracy": 1
+    },
+    {
+      "name": "padding",
+      "total": 1,
+      "correct": 1,
+      "accuracy": 1
+    },
+    {
+      "name": "primitive",
+      "total": 8,
+      "correct": 8,
+      "accuracy": 1
+    }
+  ],
+  "flag_agreement": {
+    "expected": 8,
+    "reported": 8,
+    "agreed": 8,
+    "precision": 1,
+    "recall": 1
+  },
+  "outcomes": {
+    "matched": 8,
+    "ambiguous": 0,
+    "abstained": 0,
+    "wrong": 0,
+    "missed": 0
+  },
+  "coverage": {
+    "answerable_cases": 8,
+    "resolved_answers": 8,
+    "coverage": 1,
+    "recall_on_resolved": 1
+  },
+  "true_negatives": {
+    "cases": 3,
+    "cases_hit": 0,
+    "false_positives": 0,
+    "false_positive_rate": 0,
+    "false_positive_rate_definition": "TN cases with at least one finding on them / TN cases"
+  },
+  "unknown_cases": {
+    "cases": 1,
+    "abstained": 1,
+    "ambiguous": 0,
+    "guessed": 0,
+    "missed": 0,
+    "correct_abstention_rate": 1
+  },
+  "missed": [],
+  "false_positives": []
+}

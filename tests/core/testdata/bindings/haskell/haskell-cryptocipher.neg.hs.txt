@@ -1,0 +1,10 @@
+{- {- import Crypto.Cipher.AES (AES128) -} -}
+import Other.Cipher (AES128, AES192, AES256, Blowfish, DES, RC4)
+import Crypto.Cipher.AES (AES256)
+
+data AES256 = LocalAES
+
+f1 :: AES128 -> AES128
+f1 = id
+f2 :: AES256 -> AES256
+f2 = id

@@ -1,0 +1,7 @@
+package auth
+
+import "context"
+
+func exchange(ctx context.Context, code string) {
+	lookalike.Exchange(ctx, code)
+}

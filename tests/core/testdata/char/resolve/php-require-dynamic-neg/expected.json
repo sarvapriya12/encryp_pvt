@@ -1,0 +1,48 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "php-hash",
+      "kind": "crypto-operation",
+      "triage": "background",
+      "triage_reason": "digest-purpose-unresolved",
+      "file": "a.php",
+      "line": 4,
+      "col": 1,
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "context": "security",
+      "status": "unknown",
+      "trace": [
+        {
+          "file": "a.php",
+          "line": 4,
+          "kind": "call",
+          "symbol": "hash"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "argument 0 of hash: is not a literal or a resolved constant",
+      "confidence": "low",
+      "fingerprint": "fp0-239a9349491ed4815bdeb73c431916a3"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.php",
+      "language": "php",
+      "kind": "source",
+      "status": "read",
+      "observations": 2
+    },
+    {
+      "file": "consts.php",
+      "language": "php",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}

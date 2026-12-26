@@ -1,0 +1,47 @@
+package fixture
+
+import (
+	"crypto/sha256"
+	"crypto/sha512"
+	"crypto/sha3"
+	sha256x "example.com/sha256x"
+	lookalike "example.com/lookalike"
+)
+
+func f1() {
+	_ = sha512.Sum512_256(d)
+}
+
+func f2() {
+	h := sha512.New512_256()
+}
+
+func f3() {
+	_ = sha3.Sum256(d)
+}
+
+func f4() {
+	_ = sha256x.Sum256(d)
+}
+
+func f5() {
+	lookalike.Sum256(d)
+}
+
+func f6() {
+	lookalike.Sum224(d)
+}
+
+func f7() {
+	lookalike.New()
+}
+
+func f8() {
+	lookalike.New224()
+}
+
+func f9() {
+	// _ = sha256.Sum256(d)
+	Sum256 := 1
+	_ = "_ = sha256.Sum256(d)"
+}

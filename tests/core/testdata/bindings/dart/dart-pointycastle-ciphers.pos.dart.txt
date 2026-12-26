@@ -1,0 +1,17 @@
+import 'package:pointycastle/export.dart';
+
+void f() {
+  AESEngine();
+  AESFastEngine();
+  DESEngine();
+  DESedeEngine();
+  RC4Engine();
+  ChaCha20Engine();
+  ChaCha7539Engine();
+  ECBBlockCipher(AESEngine());
+  CBCBlockCipher(AESEngine());
+  CTRStreamCipher(AESEngine());
+  GCMBlockCipher(AESEngine());
+  BlockCipher('AES/CBC');
+  PaddedBlockCipher('AES/CBC/PKCS7');
+}

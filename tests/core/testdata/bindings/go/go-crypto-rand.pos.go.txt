@@ -1,0 +1,21 @@
+package fixture
+
+import (
+	"crypto/rand"
+)
+
+func f1() {
+	_, _ = rand.Read(b)
+}
+
+func f2() {
+	n, _ := rand.Int(rand.Reader, max)
+}
+
+func f3() {
+	p, _ := rand.Prime(rand.Reader, 2048)
+}
+
+func f4() {
+	t := rand.Text()
+}

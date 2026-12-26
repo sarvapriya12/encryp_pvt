@@ -1,0 +1,10 @@
+import hmac
+
+def f1():
+    hmac.new(key, msg, "sha256")
+
+def f2():
+    hmac.digest(key, msg, "sha256")
+
+def f3():
+    hmac.HMAC(key, msg, "sha256")

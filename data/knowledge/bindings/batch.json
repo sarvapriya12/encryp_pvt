@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "id": "batch-certutil-hashfile",
+      "language": "batch",
+      "library": "windows-certutil",
+      "symbol": "certutil",
+      "any_arg_equals": "-hashfile",
+      "role": "hash",
+      "entity_from": {
+        "arg": 2,
+        "parse": "name",
+        "default": "SHA-1"
+      },
+      "tests": {
+        "positive": [
+          {"code": "certutil -hashfile artifact.zip MD5", "expect": "MD5"},
+          {"code": "certutil -hashfile artifact.zip SHA256", "expect": "SHA-256"},
+          {"code": "certutil -hashfile artifact.zip", "expect": "SHA-1"}
+        ],
+        "negative": [
+          {"code": "certutil -dump cert.cer", "expect": "none"},
+          {"code": "REM certutil -hashfile artifact.zip MD5", "expect": "none"},
+          {"code": "echo certutil -hashfile artifact.zip MD5", "expect": "none"}
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft Learn: certutil (-hashfile)",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil",
+          "accessed": "2026-12-17",
+          "verify": true
+        }
+      ],
+      "review_by": "2027-06-17"
+    }
+  ]
+}

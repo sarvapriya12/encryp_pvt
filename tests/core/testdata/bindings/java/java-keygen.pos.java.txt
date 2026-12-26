@@ -1,0 +1,34 @@
+package fx;
+
+import javax.crypto.KeyGenerator;
+import java.security.KeyPairGenerator;
+import java.security.KeyFactory;
+import javax.crypto.KeyAgreement;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        KeyGenerator g = KeyGenerator.getInstance("AES");
+    }
+
+    void f2() throws Exception {
+        KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
+        KeyPairGenerator g = KeyPairGenerator.getInstance("EC");
+        KeyPairGenerator g = KeyPairGenerator.getInstance("Ed25519");
+        KeyPairGenerator g = KeyPairGenerator.getInstance("DiffieHellman");
+        KeyPairGenerator g = KeyPairGenerator.getInstance("X25519");
+    }
+
+    void f3() throws Exception {
+        KeyFactory f = KeyFactory.getInstance("RSA");
+        KeyFactory f = KeyFactory.getInstance("EC");
+    }
+
+    void f4() throws Exception {
+        KeyAgreement a = KeyAgreement.getInstance("ECDH");
+        KeyAgreement a = KeyAgreement.getInstance("DiffieHellman");
+        KeyAgreement a = KeyAgreement.getInstance("X25519");
+    }
+
+}

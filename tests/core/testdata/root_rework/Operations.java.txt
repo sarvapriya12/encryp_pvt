@@ -1,0 +1,18 @@
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
+import javax.crypto.spec.OAEPParameterSpec;
+import java.security.SecureRandom;
+import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
+
+class Operations {
+    SecretKeyFactory factory() throws Exception { return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256"); }
+    void run(char[] password, byte[] salt, byte[] output) throws Exception {
+        PBEKeySpec spec = new PBEKeySpec(password, salt, 600000, 256);
+        factory().generateSecret(spec);
+        SecureRandom random = new SecureRandom();
+        random.nextBytes(salt);
+        OAEPParameterSpec params = new OAEPParameterSpec("SHA-256", "MGF1", null, null);
+        Argon2BytesGenerator generator = new Argon2BytesGenerator();
+        generator.generateBytes(password, output);
+    }
+}

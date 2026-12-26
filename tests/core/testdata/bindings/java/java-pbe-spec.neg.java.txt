@@ -1,0 +1,5 @@
+class Neg {
+    void f(char[] pw, byte[] salt) {
+        new MyKeySpec(pw, salt, 600000, 256);
+    }
+}

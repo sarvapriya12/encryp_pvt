@@ -1,0 +1,84 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "go-crypto-rsa-GenerateKey",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "security-operation",
+      "severity_reason": "dated-policy-or-classical-key-establishment",
+      "severity": "medium",
+      "file": "a.go",
+      "line": 8,
+      "col": 12,
+      "function": "f",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "role": "encrypt",
+      "evidence": "called",
+      "flags": [
+        "quantum-vulnerable"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.go",
+          "line": 8,
+          "kind": "call",
+          "symbol": "crypto/rsa.GenerateKey"
+        }
+      ],
+      "trace_status": "anchor-only",
+      "detail": "key-bits is not a literal or a resolved constant",
+      "confidence": "medium",
+      "fingerprint": "fp0-8151b062ee9498dc0f75bb65d507daa3",
+      "replacement": {
+        "to": [
+          "ML-KEM-768"
+        ],
+        "profile": "nist",
+        "note": "unconfirmed against a primary document; RSA encryption is used to move keys; the post-quantum counterpart is a KEM. ML-KEM-768 as default is from IR 8547; mapping RSA encrypt to a KEM is this knowledge base's reading."
+      },
+      "policy": [
+        {
+          "profile": "nist",
+          "rule": "nist-rsa-all-deprecated-2030",
+          "kind": "deprecated",
+          "effective": "2031-01-01",
+          "in_force": false,
+          "statement": "Deprecated after 2030",
+          "source": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+        },
+        {
+          "profile": "nist",
+          "rule": "nist-rsa-all-disallowed-2035",
+          "kind": "disallowed",
+          "effective": "2036-01-01",
+          "in_force": false,
+          "statement": "Disallowed after 2035",
+          "source": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+        }
+      ]
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.go",
+      "language": "go",
+      "kind": "source",
+      "status": "read",
+      "observations": 4
+    },
+    {
+      "file": "sub/consts.go",
+      "language": "go",
+      "kind": "source",
+      "status": "read",
+      "observations": 1
+    }
+  ]
+}

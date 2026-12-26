@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "nist",
+      "title": "NIST (US federal guidance)",
+      "description": "Rules taken from NIST publications read in primary form (IR 8547, SP 800-131A Rev. 2, SP 800-52 Rev. 2, SP 800-67 Rev. 2 withdrawal notice, FIPS 186-5). Dates are the first day a rule applies; 'after 2030' is 2031-01-01.",
+      "rules": [
+        {
+          "id": "nist-rsa-all-deprecated-2030",
+          "subject": "RSA",
+          "kind": "deprecated",
+          "effective": "2031-01-01",
+          "as_stated": "Deprecated after 2030",
+          "status": "verified",
+          "notes": "IR 8547 Tables 2 and 4: quantum-vulnerable RSA deprecated after 2030. Federal high-value and high-impact systems have earlier deadlines (key establishment 2030-12-31, signatures 2031-12-31) under OMB M-26-15 as described in IR 8547; those are not encoded here.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-rsa-all-disallowed-2035",
+          "subject": "RSA",
+          "kind": "disallowed",
+          "effective": "2036-01-01",
+          "as_stated": "Disallowed after 2035",
+          "status": "verified",
+          "notes": "IR 8547 Tables 2 and 4: disallowed under NIST standards and guidelines after 2035.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-ecdsa-sign-deprecated-2030",
+          "subject": "ECDSA",
+          "role": "sign",
+          "kind": "deprecated",
+          "effective": "2031-01-01",
+          "as_stated": "Deprecated after 2030",
+          "status": "verified",
+          "notes": "IR 8547 Table 2: quantum-vulnerable ECDSA deprecated after 2030. Federal high-value and high-impact systems have earlier deadlines (key establishment 2030-12-31, signatures 2031-12-31) under OMB M-26-15 as described in IR 8547; those are not encoded here.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-ecdsa-sign-disallowed-2035",
+          "subject": "ECDSA",
+          "role": "sign",
+          "kind": "disallowed",
+          "effective": "2036-01-01",
+          "as_stated": "Disallowed after 2035",
+          "status": "verified",
+          "notes": "IR 8547 Table 2: disallowed under NIST standards and guidelines after 2035.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-eddsa-sign-deprecated-2030",
+          "subject": "EdDSA",
+          "role": "sign",
+          "kind": "deprecated",
+          "effective": "2031-01-01",
+          "as_stated": "Deprecated after 2030",
+          "status": "verified",
+          "notes": "IR 8547 Table 2: quantum-vulnerable EdDSA deprecated after 2030. Federal high-value and high-impact systems have earlier deadlines (key establishment 2030-12-31, signatures 2031-12-31) under OMB M-26-15 as described in IR 8547; those are not encoded here.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-eddsa-sign-disallowed-2035",
+          "subject": "EdDSA",
+          "role": "sign",
+          "kind": "disallowed",
+          "effective": "2036-01-01",
+          "as_stated": "Disallowed after 2035",
+          "status": "verified",
+          "notes": "IR 8547 Table 2: disallowed under NIST standards and guidelines after 2035.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-dh-key-agree-deprecated-2030",
+          "subject": "DH",
+          "role": "key-agree",
+          "kind": "deprecated",
+          "effective": "2031-01-01",
+          "as_stated": "Deprecated after 2030",
+          "status": "verified",
+          "notes": "IR 8547 Table 4: quantum-vulnerable DH deprecated after 2030. Federal high-value and high-impact systems have earlier deadlines (key establishment 2030-12-31, signatures 2031-12-31) under OMB M-26-15 as described in IR 8547; those are not encoded here.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-dh-key-agree-disallowed-2035",
+          "subject": "DH",
+          "role": "key-agree",
+          "kind": "disallowed",
+          "effective": "2036-01-01",
+          "as_stated": "Disallowed after 2035",
+          "status": "verified",
+          "notes": "IR 8547 Table 4: disallowed under NIST standards and guidelines after 2035.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-ecdh-key-agree-deprecated-2030",
+          "subject": "ECDH",
+          "role": "key-agree",
+          "kind": "deprecated",
+          "effective": "2031-01-01",
+          "as_stated": "Deprecated after 2030",
+          "status": "verified",
+          "notes": "IR 8547 Table 4: quantum-vulnerable ECDH deprecated after 2030. Federal high-value and high-impact systems have earlier deadlines (key establishment 2030-12-31, signatures 2031-12-31) under OMB M-26-15 as described in IR 8547; those are not encoded here.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-ecdh-key-agree-disallowed-2035",
+          "subject": "ECDH",
+          "role": "key-agree",
+          "kind": "disallowed",
+          "effective": "2036-01-01",
+          "as_stated": "Disallowed after 2035",
+          "status": "verified",
+          "notes": "IR 8547 Table 4: disallowed under NIST standards and guidelines after 2035.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-sha1-fips-disallowed-2030",
+          "subject": "SHA-1",
+          "kind": "disallowed",
+          "effective": "2031-01-01",
+          "as_stated": "Disallowed for use in FIPS-validated cryptographic modules after 2030",
+          "status": "verified",
+          "notes": "IR 8547 Table 8 note 4: SHA-1 is deprecated for all remaining technical applications and will be disallowed in FIPS-validated cryptographic modules after 2030.",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-ml-kem-768-default",
+          "subject": "ML-KEM-768",
+          "role": "key-agree",
+          "kind": "recommended",
+          "effective": "2026-10-21",
+          "as_stated": "NIST recommends using ML-KEM-768 as the default parameter set",
+          "status": "verified",
+          "notes": "IR 8547 section 4.1.2. Effective date is the approval date in the publication history (2026-10-21).",
+          "sources": [
+            {
+              "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-sha1-signature-generation-disallowed",
+          "subject": "SHA-1",
+          "role": "sign",
+          "kind": "disallowed",
+          "effective": "2019-03-01",
+          "as_stated": "Disallowed (digital signature generation), except where specifically allowed by NIST protocol-specific guidance",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 8. Verification is legacy use; non-signature uses that do not need collision resistance are acceptable. The date is the publication month; the restriction is older.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-rsa-min-2048-sign",
+          "subject": "RSA",
+          "role": "sign",
+          "kind": "min-key-bits",
+          "value": 2048,
+          "effective": "2019-03-01",
+          "as_stated": "len(n) >= 2048 for signature generation; smaller is disallowed",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 2. 1024 to 1792-bit moduli are legacy use for verification only.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-rsa-min-2048-key-agree",
+          "subject": "RSA",
+          "role": "key-agree",
+          "kind": "min-key-bits",
+          "value": 2048,
+          "effective": "2019-03-01",
+          "as_stated": "len(n) >= 2048 for key agreement and key transport; smaller is disallowed",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 5.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-ecdsa-min-224",
+          "subject": "ECDSA",
+          "role": "sign",
+          "kind": "min-key-bits",
+          "value": 224,
+          "effective": "2019-03-01",
+          "as_stated": "len(n) >= 224 for signature generation; smaller is disallowed",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 2 (ECDSA and EdDSA).",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-ecdh-min-224",
+          "subject": "ECDH",
+          "role": "key-agree",
+          "kind": "min-key-bits",
+          "value": 224,
+          "effective": "2019-03-01",
+          "as_stated": "len(n) >= 224 for key agreement; smaller is disallowed",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 4.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-dh-min-2048",
+          "subject": "DH",
+          "role": "key-agree",
+          "kind": "min-key-bits",
+          "value": 2048,
+          "effective": "2019-03-01",
+          "as_stated": "len(p) >= 2048 (or listed safe-prime groups); (1024,160) is disallowed",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 4.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-pkcs1v15-keytransport-deprecated",
+          "subject": "RSAES-PKCS1-v1_5",
+          "role": "key-agree",
+          "kind": "deprecated",
+          "effective": "2019-03-01",
+          "as_stated": "Deprecated through 2023",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 5: PKCS #1 v1.5 padding for key transport.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-pkcs1v15-keytransport-disallowed-2023",
+          "subject": "RSAES-PKCS1-v1_5",
+          "role": "key-agree",
+          "kind": "disallowed",
+          "effective": "2024-01-01",
+          "as_stated": "Disallowed after 2023",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 5.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-dual-ec-drbg-disallowed",
+          "subject": "Dual_EC_DRBG",
+          "kind": "disallowed",
+          "effective": "2019-03-01",
+          "as_stated": "Disallowed",
+          "status": "verified",
+          "notes": "SP 800-131A Rev. 2 Table 3; removed from SP 800-90A Rev. 1.",
+          "sources": [
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-3des-encrypt-disallowed-2024",
+          "subject": "3DES",
+          "role": "encrypt",
+          "kind": "disallowed",
+          "effective": "2024-01-01",
+          "as_stated": "Disallowed after 2023 (SP 800-67 Rev. 2 withdrawn 2024-01-01)",
+          "status": "verified",
+          "notes": "TDEA is no longer an approved block cipher; decryption, key unwrapping and MAC verification of already-protected data remain allowed (withdrawal notice).",
+          "sources": [
+            {
+              "title": "NIST SP 800-67 Rev. 2 (withdrawn 2024-01-01): Triple Data Encryption Algorithm (TDEA) Block Cipher",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-67r2.pdf",
+              "accessed": "2026-12-09"
+            },
+            {
+              "title": "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-dsa-sign-disallowed",
+          "subject": "DSA",
+          "role": "sign",
+          "kind": "disallowed",
+          "effective": "2024-02-03",
+          "as_stated": "No longer approved for signature generation; may verify signatures generated earlier",
+          "status": "verified",
+          "notes": "FIPS 186-5 published and effective 2023-02-03; FIPS 186-4 stays in effect one year after publication, so 2024-02-03 is when only FIPS 186-5 applies.",
+          "sources": [
+            {
+              "title": "FIPS 186-5: Digital Signature Standard (DSS)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-tls-ssl2-disallowed",
+          "subject": "SSL-2.0",
+          "kind": "disallowed",
+          "effective": "2019-08-01",
+          "as_stated": "Servers shall not use SSL 2.0",
+          "status": "verified",
+          "notes": "SP 800-52 Rev. 2 section 3.1 (government-only and citizen/business-facing servers).",
+          "sources": [
+            {
+              "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-tls-ssl3-disallowed",
+          "subject": "SSL-3.0",
+          "kind": "disallowed",
+          "effective": "2019-08-01",
+          "as_stated": "Servers shall not use SSL 3.0",
+          "status": "verified",
+          "notes": "SP 800-52 Rev. 2 section 3.1.",
+          "sources": [
+            {
+              "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-tls-1-0-disallowed-gov",
+          "subject": "TLS-1.0",
+          "kind": "disallowed",
+          "effective": "2019-08-01",
+          "as_stated": "Government-only servers shall not use TLS 1.0; discouraged elsewhere",
+          "status": "verified",
+          "notes": "SP 800-52 Rev. 2 section 3.1: for citizen or business-facing servers TLS 1.0 and 1.1 are discouraged but may be configured when necessary. A revision of SP 800-52 was announced (planning note 2026-11-19).",
+          "sources": [
+            {
+              "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-tls-1-1-deprecated",
+          "subject": "TLS-1.1",
+          "kind": "deprecated",
+          "effective": "2019-08-01",
+          "as_stated": "Government-only servers should not use TLS 1.1; discouraged elsewhere",
+          "status": "verified",
+          "notes": "SP 800-52 Rev. 2 section 3.1.",
+          "sources": [
+            {
+              "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-tls-1-3-required-2024",
+          "subject": "TLS-1.3",
+          "kind": "required",
+          "effective": "2024-01-01",
+          "as_stated": "Agencies shall support TLS 1.3 by January 1, 2024",
+          "status": "verified",
+          "notes": "SP 800-52 Rev. 2 section 3.1. TLS 1.2 is the minimum acceptable version, configured with approved cipher suites.",
+          "sources": [
+            {
+              "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-des-disallowed",
+          "subject": "DES",
+          "kind": "disallowed",
+          "effective": "2005-05-19",
+          "as_stated": "FIPS 46-3 withdrawn",
+          "status": "unverified",
+          "notes": "The NIST page shows the withdrawal on 19 May 2005. Reading withdrawn as disallowed is this knowledge base's inference, so the rule stays unverified.",
+          "sources": [
+            {
+              "title": "FIPS 46-3 page: withdrawn on 19 May 2005",
+              "url": "https://csrc.nist.gov/pubs/fips/46-3/final",
+              "accessed": "2026-12-10"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {
+          "id": "nist-md5-not-approved",
+          "subject": "MD5",
+          "kind": "disallowed",
+          "effective": "2019-08-01",
+          "as_stated": "MD5 is not a NIST-approved algorithm",
+          "status": "unverified",
+          "notes": "SP 800-52 Rev. 2 section 3.3.1 says MD5 is not NIST-approved (and tolerates it inside the TLS 1.0/1.1 PRF). Reading 'not approved' as 'disallowed' is this knowledge base's inference, so the rule stays unverified.",
+          "sources": [
+            {
+              "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf",
+              "accessed": "2026-12-09"
+            }
+          ],
+          "review_by": "2027-03-01"
+        },
+        {"id": "nist-pbe-min-iterations", "subject": "PBE", "role": "kdf", "kind": "min-iterations", "value": 1000, "effective": "2010-12-01", "as_stated": "A minimum iteration count of 1,000 is recommended", "status": "verified", "notes": "SP 800-132 section 5.2 recommends it; far higher counts are advised where performance allows.", "sources": [{"title": "NIST SP 800-132: Recommendation for Password-Based Key Derivation (section 5.2)", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf", "accessed": "2026-12-10"}], "review_by": "2027-03-01"},
+        {"id": "nist-pbkdf2-min-iterations", "subject": "PBKDF2", "role": "kdf", "kind": "min-iterations", "value": 1000, "effective": "2010-12-01", "as_stated": "A minimum iteration count of 1,000 is recommended", "status": "verified", "notes": "SP 800-132 section 5.2 recommends it; far higher counts are advised where performance allows.", "sources": [{"title": "NIST SP 800-132: Recommendation for Password-Based Key Derivation (section 5.2)", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf", "accessed": "2026-12-10"}], "review_by": "2027-03-01"},
+        {"id": "nist-pbkdf1-min-iterations", "subject": "PBKDF1", "role": "kdf", "kind": "min-iterations", "value": 1000, "effective": "2010-12-01", "as_stated": "A minimum iteration count of 1,000 is recommended", "status": "verified", "notes": "SP 800-132 section 5.2 recommends it; far higher counts are advised where performance allows.", "sources": [{"title": "NIST SP 800-132: Recommendation for Password-Based Key Derivation (section 5.2)", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf", "accessed": "2026-12-10"}], "review_by": "2027-03-01"}
+      ]
+    }
+  ]
+}

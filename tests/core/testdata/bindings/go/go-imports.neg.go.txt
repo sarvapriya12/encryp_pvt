@@ -1,0 +1,15 @@
+package fixture
+
+import (
+	"crypto/subtle"
+	"crypto/x509"
+	"crypto"
+	"hash/fnv"
+	fake1 "example.com/crypto/md5"
+	fake2 "crypto/md5x"
+	fake3 "vendor.example.com/golang.org/x/crypto/bcrypt2"
+	fake4 "golang.org/x/crypto/sha3x"
+	fake5 "crypto/sha384"
+	fake6 "github.com/someone/crypto/rand"
+	lookalike "example.com/lookalike"
+)

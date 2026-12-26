@@ -1,0 +1,18 @@
+[
+ {"kind":"config-key","lang":"config","line":3,"symbol":"endpoints.payments","value":"http://payments.example.invalid/api"},
+ {"kind":"config-key","lang":"config","line":4,"symbol":"ftp_server","value":"ftp://files.corp.net/pub"},
+ {"kind":"config-key","lang":"config","line":5,"symbol":"console","value":"telnet://box.corp.net"},
+ {"kind":"config-key","lang":"config","line":6,"symbol":"directory.url","value":"ldap://dir.corp.net:389"},
+ {"kind":"config-key","lang":"config","line":7,"symbol":"tls.verify_certificates","value":"false"},
+ {"kind":"config-key","lang":"config","line":8,"symbol":"tls.insecure_skip_verify","value":"true"},
+ {"kind":"config-key","lang":"config","line":9,"symbol":"ssl_protocols","value":"TLSv1 TLSv1.1 TLSv1.2"},
+ {"kind":"config-key","lang":"config","line":10,"symbol":"server.ssl.protocol","value":"TLSv1"},
+ {"kind":"config-key","lang":"config","line":11,"symbol":"tls.min_version","value":"1.0"},
+ {"kind":"config-key","lang":"config","line":12,"symbol":"MinProtocol","value":"TLSv1"},
+ {"kind":"config-key","lang":"config","line":13,"symbol":"jwt.algorithm","value":"none"},
+ {"kind":"config-key","lang":"config","line":14,"symbol":"listen","value":"80"},
+ {"kind":"config-key","lang":"config","line":15,"symbol":"server.ssl.enabled","value":"false"},
+ {"kind":"config-key","lang":"config","line":16,"symbol":"use_tls","value":"no"},
+ {"kind":"config-key","lang":"config","line":17,"symbol":"NODE_TLS_REJECT_UNAUTHORIZED","value":"0"},
+ {"kind":"config-key","lang":"config","line":18,"symbol":"listen","value":"[::]:80 default_server"}
+]

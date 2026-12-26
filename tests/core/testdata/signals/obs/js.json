@@ -1,0 +1,12 @@
+[
+ {"kind":"import","lang":"javascript","line":1,"symbol":"jsonwebtoken"},
+ {"kind":"config-key","lang":"javascript","line":3,"function":"badTls","symbol":"rejectUnauthorized","value":"false","raw":"rejectUnauthorized: false"},
+ {"kind":"call","lang":"javascript","line":5,"function":"agent","symbol":"https.Agent","args":[{"kind":"literal","value":"false","lit_type":"bool","name":"rejectUnauthorized"}],"raw":"new https.Agent({ rejectUnauthorized: false })"},
+ {"kind":"call","lang":"typescript","line":7,"function":"req","symbol":"https.request","args":[{"kind":"expression","value":"{ host: 'x', rejectUnauthorized: false }"}],"raw":"https.request({ host: 'x', rejectUnauthorized: false })"},
+ {"kind":"config-key","lang":"javascript","line":9,"function":"env","symbol":"process.env.NODE_TLS_REJECT_UNAUTHORIZED","value":"0","raw":"process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'"},
+ {"kind":"config-key","lang":"javascript","line":11,"function":"old","symbol":"minVersion","value":"TLSv1","raw":"minVersion: 'TLSv1'"},
+ {"kind":"call","lang":"typescript","line":13,"function":"old2","symbol":"tls.connect","args":[{"kind":"expression","value":"{ secureProtocol: 'TLSv1_method' }"}],"raw":"tls.connect({ secureProtocol: 'TLSv1_method' })"},
+ {"kind":"config-key","lang":"javascript","line":15,"function":"signNone","symbol":"algorithm","value":"none","raw":"algorithm: 'none'"},
+ {"kind":"call","lang":"typescript","line":17,"function":"signNone2","symbol":"jwt.sign","args":[{"kind":"identifier","value":"payload"},{"kind":"expression","value":"{ algorithm: \"none\" }"}],"raw":"jwt.sign(payload, \"\", { algorithm: \"none\" })"},
+ {"kind":"call","lang":"javascript","line":19,"function":"makeToken","symbol":"Math.random","raw":"Math.random()"}
+]

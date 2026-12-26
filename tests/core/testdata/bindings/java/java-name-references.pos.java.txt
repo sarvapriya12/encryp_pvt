@@ -1,0 +1,27 @@
+package fx;
+
+import java.security.Key;
+import javax.crypto.Mac;
+
+class Names {
+    void all() {
+        new Signer("HmacMD5");
+        new Signer("HmacSHA1");
+        new Signer("HmacSHA224");
+        new Signer("HmacSHA256");
+        new Signer("HmacSHA3-256");
+        new Signer("HmacSHA384");
+        new Signer("HmacSHA512");
+        new Signer("HmacSHA512/256");
+        new Signer("MD5withRSA");
+        new Signer("SHA1withECDSA");
+        new Signer("SHA1withRSA");
+        new Signer("SHA256withDSA");
+        new Signer("SHA256withECDSA");
+        new Signer("SHA256withRSA");
+        new Signer("SHA384withECDSA");
+        new Signer("SHA384withRSA");
+        new Signer("SHA512withECDSA");
+        new Signer("SHA512withRSA");
+    }
+}

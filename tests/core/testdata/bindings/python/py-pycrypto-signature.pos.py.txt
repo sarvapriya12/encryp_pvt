@@ -1,0 +1,7 @@
+from Crypto.Signature import PKCS1_v1_5, PKCS1_PSS
+
+def f1():
+    PKCS1_v1_5.new(key)
+
+def f2():
+    PKCS1_PSS.new(key)

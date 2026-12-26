@@ -1,0 +1,6 @@
+import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
+class Sample {
+    void f(Argon2BytesGenerator generator, char[] password, byte[] out) {
+        generator.generateBytes(password, out);
+    }
+}

@@ -1,0 +1,2 @@
+using System.Security.Cryptography;
+class X { void F() { SHA256.Create(); } }

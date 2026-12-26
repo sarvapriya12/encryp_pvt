@@ -1,0 +1,26 @@
+package fx;
+
+import java.security.Signature;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Signature s = Signature.getInstance("SHA256withRSAX");
+    }
+
+    void f2() throws Exception {
+        Signature s = Signature.getInstance(alg);
+    }
+
+    void f3() throws Exception {
+        lookalike.Signature.getInstance(x);
+    }
+
+    void f4() throws Exception {
+        // Signature s = Signature.getInstance("SHA256withRSA");
+        int getInstance = 1;
+        String s = "Signature s = Signature.getInstance(\"SHA256withRSA\");";
+    }
+
+}

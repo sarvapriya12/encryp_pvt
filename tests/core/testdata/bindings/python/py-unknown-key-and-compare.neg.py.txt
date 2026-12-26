@@ -1,0 +1,5 @@
+import lookalike
+
+def f(a, b, pem_data):
+    lookalike.compare_digest(a, b)
+    lookalike.load_pem_public_key(pem_data)

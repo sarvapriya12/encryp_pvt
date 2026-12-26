@@ -1,0 +1,28 @@
+package fx;
+
+import org.bouncycastle.crypto.macs.HMac;
+import org.bouncycastle.crypto.macs.CMac;
+import org.bouncycastle.crypto.macs.GMac;
+import org.bouncycastle.crypto.macs.Poly1305;
+import org.bouncycastle.crypto.macs.SipHash;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new HMac();
+    }
+
+    void f2() throws Exception {
+        Object o = new CMac();
+    }
+
+    void f3() throws Exception {
+        Object o = new GMac();
+    }
+
+    void f4() throws Exception {
+        Object o = new Poly1305();
+    }
+
+}

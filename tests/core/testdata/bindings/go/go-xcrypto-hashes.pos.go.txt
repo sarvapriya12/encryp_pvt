@@ -1,0 +1,52 @@
+package fixture
+
+import (
+	"golang.org/x/crypto/md4"
+	"golang.org/x/crypto/ripemd160"
+	"golang.org/x/crypto/blake2b"
+	"golang.org/x/crypto/blake2s"
+)
+
+func f1() {
+	h := md4.New()
+}
+
+func f2() {
+	h := ripemd160.New()
+}
+
+func f3() {
+	_ = blake2b.Sum256(d)
+}
+
+func f4() {
+	_ = blake2b.Sum384(d)
+}
+
+func f5() {
+	_ = blake2b.Sum512(d)
+}
+
+func f6() {
+	h, _ := blake2b.New256(nil)
+}
+
+func f7() {
+	h, _ := blake2b.New384(nil)
+}
+
+func f8() {
+	h, _ := blake2b.New512(nil)
+}
+
+func f9() {
+	h, _ := blake2b.New(32, nil)
+}
+
+func f10() {
+	_ = blake2s.Sum256(d)
+}
+
+func f11() {
+	h, _ := blake2s.New256(nil)
+}

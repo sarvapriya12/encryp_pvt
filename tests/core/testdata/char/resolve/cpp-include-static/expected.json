@@ -1,0 +1,69 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "cpp-evp-get-digestbyname",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.cpp",
+      "line": 2,
+      "col": 16,
+      "function": "f",
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.cpp",
+          "line": 2,
+          "kind": "wrapper-call",
+          "symbol": "inner"
+        },
+        {
+          "file": "helper.cpp",
+          "line": 2,
+          "kind": "crypto-call",
+          "symbol": "EVP_get_digestbyname"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper inner (helper.cpp:2), which passes its parameter to EVP_get_digestbyname",
+      "confidence": "medium",
+      "fingerprint": "fp0-53448637dfff04197afe8dce059d43ee",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.cpp",
+      "language": "cpp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    },
+    {
+      "file": "helper.cpp",
+      "language": "cpp",
+      "kind": "source",
+      "status": "read",
+      "observations": 3
+    }
+  ]
+}

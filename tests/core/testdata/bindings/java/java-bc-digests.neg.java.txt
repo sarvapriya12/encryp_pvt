@@ -1,0 +1,101 @@
+package fx;
+
+import org.bouncycastle.crypto.digests.MD2Digest;
+import org.bouncycastle.crypto.digests.MD4Digest;
+import org.bouncycastle.crypto.digests.MD5Digest;
+import org.bouncycastle.crypto.digests.SHA1Digest;
+import org.bouncycastle.crypto.digests.SHA224Digest;
+import org.bouncycastle.crypto.digests.SHA256Digest;
+import org.bouncycastle.crypto.digests.SHA384Digest;
+import org.bouncycastle.crypto.digests.SHA512Digest;
+import org.bouncycastle.crypto.digests.SHA3Digest;
+import org.bouncycastle.crypto.digests.RIPEMD160Digest;
+import org.bouncycastle.crypto.digests.Blake2bDigest;
+import org.bouncycastle.crypto.digests.Blake2sDigest;
+import org.bouncycastle.crypto.digests.Blake3Digest;
+import org.bouncycastle.crypto.digests.SM3Digest;
+import org.bouncycastle.crypto.digests.SHA512tDigest;
+import org.bouncycastle.crypto.digests.GOST3411Digest;
+
+public class Fixture {
+    static final String MODE = "CBC";
+
+    void f1() throws Exception {
+        Object o = new SHA512tDigest(256);
+    }
+
+    void f2() throws Exception {
+        Object o = new GOST3411Digest();
+    }
+
+    void f3() throws Exception {
+        Object o = new SHA256DigestX();
+    }
+
+    void f4() throws Exception {
+        Object o = new SHA2Digest();
+    }
+
+    void f5() throws Exception {
+        Object o = new lookalike.MD2Digest(x);
+    }
+
+    void f6() throws Exception {
+        Object o = new lookalike.MD4Digest(x);
+    }
+
+    void f7() throws Exception {
+        Object o = new lookalike.MD5Digest(x);
+    }
+
+    void f8() throws Exception {
+        Object o = new lookalike.SHA1Digest(x);
+    }
+
+    void f9() throws Exception {
+        Object o = new lookalike.SHA224Digest(x);
+    }
+
+    void f10() throws Exception {
+        Object o = new lookalike.SHA256Digest(x);
+    }
+
+    void f11() throws Exception {
+        Object o = new lookalike.SHA384Digest(x);
+    }
+
+    void f12() throws Exception {
+        Object o = new lookalike.SHA512Digest(x);
+    }
+
+    void f13() throws Exception {
+        Object o = new lookalike.SHA3Digest(x);
+    }
+
+    void f14() throws Exception {
+        Object o = new lookalike.RIPEMD160Digest(x);
+    }
+
+    void f15() throws Exception {
+        Object o = new lookalike.Blake2bDigest(x);
+    }
+
+    void f16() throws Exception {
+        Object o = new lookalike.Blake2sDigest(x);
+    }
+
+    void f17() throws Exception {
+        Object o = new lookalike.Blake3Digest(x);
+    }
+
+    void f18() throws Exception {
+        Object o = new lookalike.SM3Digest(x);
+    }
+
+    void f19() throws Exception {
+        // Object o = new MD2Digest();
+        int MD2Digest = 1;
+        String s = "Object o = new MD2Digest();";
+    }
+
+}

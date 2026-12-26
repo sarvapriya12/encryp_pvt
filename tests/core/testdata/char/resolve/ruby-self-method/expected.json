@@ -1,0 +1,69 @@
+{
+  "schema": "encryp-inv/findings/v1",
+  "findings": [
+    {
+      "id": "F0001",
+      "rule": "ruby-openssl-digest-new",
+      "kind": "crypto-operation",
+      "triage": "review",
+      "triage_reason": "weak-digest-purpose-unresolved",
+      "severity_reason": "unsafe-use-purpose-unknown",
+      "severity": "high",
+      "file": "a.rb",
+      "line": 5,
+      "col": 1,
+      "algorithm": "MD5",
+      "primitive": "hash",
+      "role": "hash",
+      "purpose": "unknown",
+      "evidence": "called",
+      "flags": [
+        "grover-reduced",
+        "weak"
+      ],
+      "context": "security",
+      "status": "resolved",
+      "trace": [
+        {
+          "file": "a.rb",
+          "line": 5,
+          "kind": "wrapper-call",
+          "symbol": "self.inner"
+        },
+        {
+          "file": "a.rb",
+          "line": 3,
+          "kind": "crypto-call",
+          "symbol": "OpenSSL::Digest.new"
+        }
+      ],
+      "trace_status": "supporting",
+      "detail": "through wrapper inner (a.rb:2), which passes its parameter to OpenSSL::Digest.new",
+      "confidence": "medium",
+      "fingerprint": "fp0-3119f3520335637844f2b0e131173bc8",
+      "replacement": {
+        "to": [
+          "SHA-256"
+        ],
+        "profile": "nist"
+      }
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "reason": "token-reader"
+    }
+  ],
+  "coverage_files": [
+    {
+      "file": "a.rb",
+      "language": "ruby",
+      "kind": "source",
+      "status": "partial",
+      "reason": "token-reader",
+      "observations": 4
+    }
+  ]
+}

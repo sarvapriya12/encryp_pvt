@@ -1,0 +1,9 @@
+import CryptoKit
+
+func f(msg: Data) throws {
+    let key = SymmetricKey(size: .bits256)
+    let gcmBox = try AES.GCM.seal(msg, using: key)
+    _ = try AES.GCM.open(gcmBox, using: key)
+    let chaBox = try ChaChaPoly.seal(msg, using: key)
+    _ = try ChaChaPoly.open(chaBox, using: key)
+}
