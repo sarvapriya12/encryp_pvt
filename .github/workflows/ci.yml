@@ -16,7 +16,7 @@ on:
   pull_request:
     paths-ignore: ["*.md", "docs/*.md", "docs/decisions/**"]
   push:
-    branches: [main]
+    branches: [main, ci-test]
     paths-ignore: ["*.md", "docs/*.md", "docs/decisions/**"]
   workflow_dispatch:
 
